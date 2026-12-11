@@ -83,11 +83,11 @@
   ${select}${gnav()}
   <article class="card rapid-lesson" data-m2g-method="${esc(m.id)}"><span class="tag">SESSION ${n} · METHOD ${s.index+1} OF ${list.length}</span><h2 id="m2GuideHeading" tabindex="-1">${esc(m.title)}</h2>
    <h3>1. Spot the question</h3><p class="teaching">${rich(m.trigger)}</p>
-   <h3>2. Know the shorter method</h3><div class="shortcut"><p>${rich(m.shortcut||'')}</p></div>
-   <h3>3. Know the equations</h3>${(m.formula||[]).map(displayMath).join('')}<p class="symbol-key">${rich(m.symbols||(w&&w.symbols)||'')}</p>
-   ${order?`<h3>4. Know the order of a full answer</h3>${order}`:''}
-   ${applyHTML(m,order?5:4)}
-   ${quizOf(m.id).length?`<h3>${(order?5:4)+((!m.example&&/select/i.test(m.id))?1:applyList(m).length?(applyList(m).length>1?2:1):0)}. Check yourself</h3><div class="m2g-check">${selfCheck(m)}</div>`:''}
+   ${m.shortcut?`<h3>2. Know the shorter method</h3><div class="shortcut"><p>${rich(m.shortcut)}</p></div>`:''}
+   <h3>${m.shortcut?3:2}. Know the equations</h3>${(m.formula||[]).map(displayMath).join('')}<p class="symbol-key">${rich(m.symbols||(w&&w.symbols)||'')}</p>
+   ${order?`<h3>${m.shortcut?4:3}. Know the order of a full answer</h3>${order}`:''}
+   ${applyHTML(m,(order?5:4)-(m.shortcut?0:1))}
+   ${quizOf(m.id).length?`<h3>${(order?5:4)-(m.shortcut?0:1)+((!m.example&&/select/i.test(m.id))?1:applyList(m).length?(applyList(m).length>1?2:1):0)}. Check yourself</h3><div class="m2g-check">${selfCheck(m)}</div>`:''}
    <div class="rapid-success"><strong>Before moving on</strong>${m2Read('method:'+m.id)}<div class="row"><button data-m2g-learn="${s.index}">Learn this method in full</button><button data-module="${n}">Session ${n} collection</button></div></div>
   </article>${gnav()}`}
 

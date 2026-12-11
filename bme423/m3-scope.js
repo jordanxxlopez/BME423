@@ -50,9 +50,16 @@
   h=h.replace(/<p>Each question includes its context, data, requested calculation, and population interpretation\.<\/p>/,intro);
   if(worked)h=h.replace(/<div class="m2-answer">[\s\S]*?<\/div><\/div>/,'');
   return h};
- // The shorter-method box appears once per method in a collection, on the first card where that method is worked out.
+ // Shorter methods are shown only when they are a real shortcut for solving (a faster formula or a check),
+ // not a restatement in words; reviewed one by one on 2026-12-11. Applies to Module II and Module III.
+ const SHORT_KEEP=new Set(['twoMeans','s18line','s18syx','s18predict','s18compare','s18corr','s19margin','s19mlrtest','s19logistic','s20unpaired','s20paired','s20rmanova','s21rmAnova','s21holm','s21mcnemar','s21diagnostic','s22distance','s22knn','s23knn','s23confusion','s24mwtable','s24wtable','s24wnormal','s25kwties','s27ci','s27paired','s27rmanova','s27mcnemar','s27wilcoxon']);
+ const pruneShort=list=>list.forEach(m=>{const b=String(m.id).replace(/^u\d+-/,'');if(!SHORT_KEEP.has(b))m.shortcut='';else if(m.shortcut)m.shortcut=m.shortcut.replace('For p7, ','For example, ')});
+ pruneShort(M2.methods);pruneShort(X.methods);
+ const emptyShort=/<div class="shortcut">(?:<strong>[^<]*<\/strong>)?<p><\/p><\/div>/g;
+ const prevMethodScreen=m2MethodScreen;m2MethodScreen=function(){return prevMethodScreen().replace(emptyShort,'')};
+ // In a collection the box appears once per method, on the first card where that method is worked out.
  let shortSeen=null;
- const prevSlideText2=m2SlideText;m2SlideText=function(s){let h=prevSlideText2(s);if(!shortSeen)return h;const keep=s.case&&!shortSeen.has(s.topic);if(keep)shortSeen.add(s.topic);return keep?h:h.replace(/<div class="shortcut">[\s\S]*?<\/div>/,'')};
+ const prevSlideText2=m2SlideText;m2SlideText=function(s){let h=prevSlideText2(s).replace(emptyShort,'');if(!shortSeen)return h;const keep=s.case&&!shortSeen.has(s.topic)&&!!(m2Methods.get(s.topic)||{}).shortcut;if(keep)shortSeen.add(s.topic);return keep?h:h.replace(/<div class="shortcut">[\s\S]*?<\/div>/,'')};
  const prevColl=m2Collection;m2Collection=function(){shortSeen=new Set();try{return prevColl()}finally{shortSeen=null}};
  const prevNotesScreen=m2Screen;m2Screen=function(){if(view==='m2core'||view==='m2notes'){shortSeen=new Set();try{return prevNotesScreen()}finally{shortSeen=null}}return prevNotesScreen()};
  // Questions read as exam questions: no symbol list under the question in Module III.
