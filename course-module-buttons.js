@@ -24,11 +24,12 @@
   empty.id = 'pendingCourseModule'; empty.tabIndex = -1; empty.hidden = true;
   empty.innerHTML = `<div class="hero"><span class="tag">${course.toUpperCase()} · MODULE III</span><h1>Module III</h1><p>Module III materials have not been added yet.</p></div>`;
   document.querySelector('#content').after(empty);
-  const labels = ling ? ['Module I · Midterm 1','Module II · Midterm 2','Module III'] : course === 'bme423' ? ['Module I · Midterm','Module II · Second half','Module III'] : ['Module I · Midterm 1','Module II · Midterm 2','Module III'];
+  const labels = ling ? ['Module I · Midterm 1','Module II · Midterm 2','Module III'] : course === 'bme423' ? ['Module I · Midterm','Module II · Second half','Module III · Final exam'] : ['Module I · Midterm 1','Module II · Midterm 2','Module III'];
   function activeModule() {
     if (course==='psyc301' && window.PsycCourseFocus) return window.PsycCourseFocus.active();
     if (pending) return 3;
     if (ling) return Number(document.querySelector('#moduleNav [aria-pressed="true"]')?.dataset.module?.replace('module','')) || 2;
+    if (course === 'bme423' && window.BME_M3_READY && typeof view !== 'undefined' && String(view).startsWith('m3')) return 3;
     if (course === 'bme423') return typeof inModuleII === 'function' && inModuleII() ? 2 : (typeof view !== 'undefined' && view === 'courseOverview' ? 0 : 1);
     return (typeof inSecondHalf === 'function' && inSecondHalf()) || (typeof view !== 'undefined' && view === 'home') ? 2 : 1;
   }
@@ -67,6 +68,11 @@
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     if (course==='psyc301' && window.PsycCourseFocus) {
       clearPending();window.PsycCourseFocus.open(id==='overview'?window.PsycCourseFocus.active():Number(id));install();return;
+    }
+    if (course === 'bme423' && window.BME_M3_READY && typeof go === 'function') {
+      clearPending(); go(id === 'overview' ? 'courseOverview' : id === '1' ? 'home' : id === '2' ? 'm2home' : 'm3home'); install();
+      if (id === '1') { const archive = document.querySelector('#moduleIArchive'); if (archive) archive.open = true; }
+      return;
     }
     if (id === '3') {
       pending = true;
