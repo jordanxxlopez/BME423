@@ -43,6 +43,18 @@
  const blocksHTML=bs=>bs.map(b=>`<p>${rich(b.text)}</p>${(b.math||[]).map(displayMath).join('')}`).join('');
  const prevSlideText=m2SlideText;m2SlideText=function(s){let h=prevSlideText(s);if(active===3&&s.blocks)h=h.replace(/(<section class="slide-lecture teaching"[^>]*>)[\s\S]*?(<\/section>)/,(m,a,b)=>a+blocksHTML(s.blocks)+b);if(active===3&&s.stepCards)h=h.replace(/(<\/section>)/,'$1<div class="m2-steps m3-stepcards">'+s.stepCards.map((x,i)=>m2StepHTML(x,i)).join('')+'</div>');return h};
  const prevSlideCard=m2SlideCard;m2SlideCard=function(s,open){let h=prevSlideCard(s,open);if(active===3&&s.source)h=h.replace(/Original Session \d+ · PDF page \d+/,esc(s.source)).replace(/alt="[^"]*"/,`alt="${esc(s.source)}"`);return h};
+ // Worked examples and Practice problems look different at a glance (both modules): worked shows the full
+ // solution with no answer box; practice hides the steps and keeps the answer box and the step-by-step reveal.
+ const prevProblem=m2ProblemScreen;m2ProblemScreen=function(worked){let h=prevProblem(worked);
+  const intro=worked?'<p class="m2-mode worked"><strong>Every step is already worked out below the question.</strong> Read the question, then follow each step, with the general equation first and then the numbers. Switch to Practice problems to try the same kind of question yourself.</p>':'<p class="m2-mode practice"><strong>Your turn.</strong> The steps are hidden. Work the problem, type the final number in the box and check it. Reveal one step at a time only when stuck.</p>';
+  h=h.replace(/<p>Each question includes its context, data, requested calculation, and population interpretation\.<\/p>/,intro);
+  if(worked)h=h.replace(/<div class="m2-answer">[\s\S]*?<\/div><\/div>/,'');
+  return h};
+ // The shorter-method box appears once per method in a collection, on the first card where that method is worked out.
+ let shortSeen=null;
+ const prevSlideText2=m2SlideText;m2SlideText=function(s){let h=prevSlideText2(s);if(!shortSeen)return h;const keep=s.case&&!shortSeen.has(s.topic);if(keep)shortSeen.add(s.topic);return keep?h:h.replace(/<div class="shortcut">[\s\S]*?<\/div>/,'')};
+ const prevColl=m2Collection;m2Collection=function(){shortSeen=new Set();try{return prevColl()}finally{shortSeen=null}};
+ const prevNotesScreen=m2Screen;m2Screen=function(){if(view==='m2core'||view==='m2notes'){shortSeen=new Set();try{return prevNotesScreen()}finally{shortSeen=null}}return prevNotesScreen()};
  // Questions read as exam questions: no symbol list under the question in Module III.
  const prevPrompt=m2CasePrompt;m2CasePrompt=function(c){const h=prevPrompt(c);return active===3?h.replace(/<p class="symbol-key">[\s\S]*?<\/p><\/div>$/,'</div>'):h};
  const prevHome=m2Home;m2Home=function(){return active===3?home():prevHome()};
@@ -71,6 +83,6 @@
   root.querySelectorAll('img[alt]').forEach(img=>{img.alt=img.alt.replace(/Session (3\d\d)/g,'Final review page for unit').replace(/PDF page \d+/,'')})}
  const prevRender=render;render=function(){if(active===3&&!inModuleII()&&view!=='viewer')swap(2);prevRender.apply(this,arguments);if(active===3&&inModuleII()){document.body.classList.add('module-iii');relabel(document.getElementById('content'));relabel(document.getElementById('courseHeading'));const h=document.getElementById('courseHeading');if(h)h.textContent='BME423 / MODULE III'}else document.body.classList.remove('module-iii')};
 
- const css=document.createElement('style');css.textContent='.m3-dots{color:#b45309;letter-spacing:1px}.m3-chance{font-size:1.05rem;font-weight:600}.m3-cardsview{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.m3-unitnav{justify-content:space-between;margin:.4rem 0 1rem}#moduleNav [data-module] small{opacity:.85}';document.head.appendChild(css);
+ const css=document.createElement('style');css.textContent='.m3-dots{color:#b45309;letter-spacing:1px}.m3-chance{font-size:1.05rem;font-weight:600}.m3-cardsview{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.m2-mode{padding:.6rem .8rem;border-radius:10px;border-left:5px solid}.m2-mode.worked{border-color:#15803d;background:#15803d14}.m2-mode.practice{border-color:#b45309;background:#b4530914}.m3-unitnav{justify-content:space-between;margin:.4rem 0 1rem}#moduleNav [data-module] small{opacity:.85}';document.head.appendChild(css);
  if(localStorage.getItem(KEY)==='3'&&inModuleII()){swap(3);render()}
 })();
