@@ -90,6 +90,7 @@ THOLM = ('t_table.pdf', 'Use the class t table (two-tailed) with the within-grou
 CHIHOLM = ('Chi_Squared_Table2.pdf', 'Use the class chi-square table with 1 degree of freedom. A level like 0.0167 is not printed, so bracket it between the 0.01 and 0.025 columns.')
 MW = ('MannWhitney_RankSumT_Table.pdf', 'Use the class Mann-Whitney T table (two-tailed). Find the row for the smaller group size and then the larger group size. The pair of critical values is read in the column near 0.05, and the next column gives the exact P for that pair.')
 WT = ('WilcoxonW_Table.pdf', 'Use the class Wilcoxon W table (two-tailed). Find the row for n, the number of nonzero differences, and compare the size of W with the critical value. The P column gives the exact probability for that cutoff.')
+FRIEDMAN = ('Friedman_ChiSquared_Table.pdf', 'Use the class Friedman table. Find the block for k of 3 or k of 4 treatments and read the row for n, the number of subjects. Each row prints values of the Friedman statistic with the exact P of reaching them. The k of 4 P values are printed on the Session 25 copy of the table, because the class PDF is cropped.')
 POWER = (None, 'Use the class power chart for the t test, posted with the statistical tables.')
 TABLE_STEPS = [
  (5, 'Look up each left area', Z), (5, 'Find the z with that left area', Z), (5, 'Use the table and combine', Z),
@@ -106,6 +107,8 @@ TABLE_STEPS = [
  (19, 'Read the F statistic', F),
  (20, 'Compare with the two-tailed cutoff', T),
  (24, 'Look up the critical pair for the two group sizes', MW), (24, 'Compare z with the infinity row', TINF), (24, 'If n is 8 or fewer, compare the size of W', WT),
+ (25, 'Read the chi-square critical value with k minus 1', CHI), (25, 'Use the Friedman table when', FRIEDMAN), (25, 'Otherwise read the chi-square critical value', CHI),
+ (26, 'Use the infinity row of the two-tailed t table for z alpha', TINF), (26, 'The lower and upper 95 percent limits of the survival', TINF), (26, 'The critical value z alpha comes from the infinity row', TINF),
  (21, 'Compare with the F cutoff', F), (21, 'Use the residual degrees of freedom for the table', THOLM), (21, 'Compare with the chi-square cutoff', CHI),
 ]
 for lid, prefix, (path, note) in TABLE_STEPS:

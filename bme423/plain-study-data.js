@@ -6,7 +6,8 @@ const PLAIN_STUDY={
 "review": "On the review and homework",
 "out": "Not on the midterm",
 "m2": "Module II · Homework 3",
-"m2b": "Module II · after Homework 3"
+"m2b": "Module II · after Homework 3",
+"m2c": "Module II · Homework 4"
 },
 "lectures": [
 {
@@ -6611,7 +6612,7 @@ const PLAIN_STUDY={
 },
 {
 "id": 24,
-"tier": "m2b",
+"tier": "m2c",
 "title": "Nonparametric methods based on ranks",
 "lead": "When data are not Normal, you can replace the values with their ranks and test the ranks instead. The Mann-Whitney test compares two different groups, and the Wilcoxon test compares two measurements on the same subjects.",
 "topics": [
@@ -7353,6 +7354,1997 @@ const PLAIN_STUDY={
 "say": "Sample 1 is consistent with Normal data, so a t test is fine. Sample 2 is not Normal, so use the Mann-Whitney test for two separate groups or the Wilcoxon signed-rank test for paired data.",
 "work": [
 "P=0.004374<0.05"
+]
+}
+]
+}
+}
+]
+},
+{
+"id": 25,
+"tier": "m2c",
+"title": "Kruskal-Wallis and Friedman tests",
+"lead": "When three or more groups of different individuals are compared and the data are ranks or are not Normal, the Kruskal-Wallis test replaces one-way analysis of variance. When the same subjects receive three or more treatments, the Friedman test replaces repeated measures analysis of variance.",
+"topics": [
+{
+"title": "Choosing a test by scale and design",
+"blocks": [
+{
+"pages": [
+2
+],
+"main": "**The right test depends on the scale of the data and on the design of the experiment.** Ordinal data, or interval data that are not Normal, are ranked and tested with a rank method. Each rank method matches one design.",
+"sub": [
+"Two groups of different individuals use the Mann-Whitney rank-sum test, and one group measured before and after uses the Wilcoxon signed-rank test.",
+"Three or more groups of different individuals use the **Kruskal-Wallis test**, the rank version of one-way analysis of variance.",
+"Three or more treatments in the same individuals use the **Friedman test**, the rank version of repeated measures analysis of variance."
+]
+}
+]
+},
+{
+"title": "Rank sums and mean ranks",
+"blocks": [
+{
+"pages": [
+3
+],
+"main": "**The Kruskal-Wallis test ranks all N observations together, from 1 to N, without regard to group.** Each group then gets a **rank sum**, the total of its ranks, and a **mean rank**, that total divided by the group size.",
+"sub": [
+"The mean of all the ranks 1 to N is N plus 1, divided by 2.",
+"If the treatment has no effect, the ranks are scattered at random among the groups. So every group's mean rank should sit close to that overall mean rank."
+]
+}
+]
+},
+{
+"title": "The Kruskal-Wallis statistic H",
+"blocks": [
+{
+"pages": [
+4
+],
+"main": "**D measures how far the group mean ranks spread away from the overall mean rank.** For each group, the distance between its mean rank and the overall mean rank is squared and multiplied by the group size. D is the sum of these weighted squared differences.",
+"sub": [
+"The **Kruskal-Wallis statistic H** is D divided by N times N plus 1, over 12.",
+"H follows a chi-square distribution with k minus 1 degrees of freedom, where k is the number of groups. A large H means the groups differ by more than chance."
+]
+},
+{
+"pages": [
+5
+],
+"main": "**The procedure has three steps.** All observations are ranked together, H is calculated from the mean ranks and D, and H is compared with the chi-square critical value.",
+"sub": [
+"Tied values share the average of the ranks they would have taken, as in the other rank tests.",
+"With ties, H is divided by a **correction factor**, which is 1 minus the sum of tau minus 1, times tau, times tau plus 1, over N times N squared minus 1. Tau is the number of values in each set of ties.",
+"The correction factor is below 1, so dividing by it makes H a little larger."
+]
+}
+]
+},
+{
+"title": "Prenatal marijuana exposure and child behavior",
+"blocks": [
+{
+"pages": [
+6,
+7
+],
+"main": "**Goldschmidt and colleagues (2000) followed children whose mothers had used marijuana during pregnancy and scored their attention at age 10.** The score was the SNAP score, a measure of attention deficit and hyperactivity. The children formed three groups by the mothers' average number of joints per day.",
+"sub": [
+"The groups had 13, 9 and 9 children, so N is 31. All 31 scores were ranked together.",
+"The rank sums were 146, 152 and 198, which give mean ranks of 11.23, 16.89 and 22.00."
+]
+},
+{
+"pages": [
+8
+],
+"main": "**The groups differ in hyperactivity and attention deficit, with P below 0.05.** The overall mean rank is 31 plus 1, over 2, which is 16. D comes to about 627, and dividing by 31 times 32, over 12, gives H of 7.58.",
+"sub": [
+"There are 3 groups, so there are 2 degrees of freedom. The chi-square critical value at 0.05 is 5.991.",
+"H of 7.58 is above 5.991, so the null hypothesis of no difference is rejected."
+]
+}
+]
+},
+{
+"title": "The idea of the Friedman test",
+"blocks": [
+{
+"pages": [
+9
+],
+"main": "**The Friedman test ranks each subject's own values against each other, from 1 to k.** Here k is the number of treatments and n is the number of subjects. Ranking within each subject removes the differences between subjects, just as a repeated measures design intends.",
+"sub": [
+"If the treatments have no effect, each subject's ranks fall in random order. The average rank for 4 treatments is then 1 plus 2 plus 3 plus 4, over 4, which is 2.5.",
+"So with 5 subjects every treatment's rank sum should be near 5 times 2.5, which is 12.5. Rank sums of 11, 14, 13 and 12 fit that.",
+"Rank sums of 20, 5, 15 and 10 come from every subject ranking the treatments in the same order. That is strong evidence of a treatment effect."
+]
+}
+]
+},
+{
+"title": "The Friedman statistic",
+"blocks": [
+{
+"pages": [
+10
+],
+"main": "**The Friedman statistic, written chi-square r, measures how far the treatment rank sums are from what no effect would give.** Under the null hypothesis each rank sum is expected to be n times k plus 1, over 2.",
+"sub": [
+"S is the sum of the squared differences between each rank sum and that expected value.",
+"Chi-square r is S divided by n times k times k plus 1, over 12. The working form is 12 over n k times k plus 1, times the sum of the squared rank sums, minus 3n times k plus 1."
+]
+},
+{
+"pages": [
+12
+],
+"main": "**The procedure has four steps.** Observations are ranked within each subject, the rank sum of each treatment is added up, the Friedman statistic is calculated and corrected for ties, and it is compared with its critical value."
+}
+]
+},
+{
+"title": "The Friedman table or the chi-square table",
+"blocks": [
+{
+"pages": [
+11,
+12
+],
+"main": "**For small studies the Friedman statistic takes only a few separate values, so its exact critical values come from the Friedman table.** The table is used when k is 3 and n is 15 or fewer, or when k is 4 and n is 8 or fewer.",
+"sub": [
+"The table is read by n under k of 3 or k of 4. Each row prints values of chi-square r with the exact P of reaching them.",
+"In larger studies chi-square r follows the chi-square distribution with k minus 1 degrees of freedom. That covers k of 5 or more, k of 4 with n above 8, and k of 3 with n above 15."
+]
+}
+]
+},
+{
+"title": "Ties within a subject",
+"blocks": [
+{
+"pages": [
+13
+],
+"main": "**When a subject has tied values, chi-square r is divided by a correction factor built from the ties within every subject.** The factor is 1 minus a double sum over subjects and their ties, divided by n k times k squared minus 1.",
+"sub": [
+"Each set of ties adds tau minus 1, times tau, times tau plus 1, where tau is the number of tied values in that set.",
+"Suppose subject 1 has one tie of 2 values and one tie of 4 values, and subject 7 has one tie of 3 values. The double sum is 6 plus 60 plus 24, which is 90."
+]
+}
+]
+},
+{
+"title": "Lung function after endotoxin and salbutamol",
+"blocks": [
+{
+"pages": [
+14
+],
+"main": "**Four people had FEV1, the volume breathed out in the first second, measured under three conditions.** The conditions were no drug, 1 hour after endotoxin, and 2 hours after endotoxin plus salbutamol. In every person the endotoxin value was lowest and the salbutamol value was highest.",
+"sub": [
+"Ranking within each person gives the same ranks every time, so the rank sums are 8, 4 and 12."
+]
+},
+{
+"pages": [
+15
+],
+"main": "**The Friedman statistic is 8.0, so FEV1 differs among the three conditions with P of 0.005.** It is 12 over 4 times 3 times 4, times the sum of the squared rank sums, minus 48.",
+"sub": [
+"With k of 3 and n of 4, the Friedman table prints 6.50 at P of 0.042 and 8.00 at P of 0.005.",
+"The test only says that some conditions differ. It does not say which ones, because the differences have not been isolated."
+]
+}
+]
+},
+{
+"title": "Mood scores with both designs",
+"blocks": [
+{
+"pages": [
+16,
+17,
+18
+],
+"main": "**Three groups of 8 depressed people had no exercise, 20 minutes of jogging a day or 60 minutes a day, and mood differed among the groups.** The groups hold different people, so the Kruskal-Wallis test fits.",
+"sub": [
+"Ranking all 24 scores together gives rank sums of 74, 82 and 144, so the mean ranks are 9.25, 10.25 and 18. The overall mean rank is 12.5.",
+"D is 8 times the sum of the squared distances, which is 367. H is 12 times 367, over 24 times 25, which is 7.34.",
+"H is above 5.991, the critical value at 0.05 with 2 degrees of freedom, so P is below 0.05."
+]
+},
+{
+"pages": [
+19,
+20,
+21
+],
+"main": "**When each of 8 people does all three exercise programs, the Friedman test also finds a difference in mood, with P of 0.01.** Each person's three scores are ranked 1 to 3, which removes the differences between people.",
+"sub": [
+"The rank sums are 10, 16 and 22, and their squares add to 840.",
+"Chi-square r is 12 over 8 times 3 times 4, times 840, minus 96, which is 9.",
+"With k of 3 and n of 8, the Friedman table prints 9.00 at P of 0.010. The statistic reaches that value, so the null hypothesis is rejected with P of 0.01."
+]
+}
+]
+}
+],
+"questions": [
+{
+"q": "When is the Kruskal-Wallis test used instead of one-way analysis of variance?",
+"a": "It is used when three or more groups of different individuals are compared and the data are ordinal or not Normal. This is because analysis of variance assumes Normal populations."
+},
+{
+"q": "When is the Friedman test used?",
+"a": "It is used when the same subjects receive three or more treatments and the data are ordinal or not Normal. It is the rank version of repeated measures analysis of variance."
+},
+{
+"q": "How does ranking differ between the Kruskal-Wallis and Friedman tests?",
+"a": "The Kruskal-Wallis test ranks all observations together regardless of group. The Friedman test ranks only within each subject, from 1 to k, so differences between subjects drop out."
+},
+{
+"q": "What does D measure in the Kruskal-Wallis test?",
+"a": "D measures how far the group mean ranks are from the overall mean rank. Each squared distance is weighted by the group size, so larger groups count more."
+},
+{
+"q": "What distribution does H follow, and with how many degrees of freedom?",
+"a": "H follows a chi-square distribution with k minus 1 degrees of freedom. Here k is the number of groups."
+},
+{
+"q": "When is the Friedman table used instead of the chi-square table?",
+"a": "The Friedman table is used when k is 3 and n is 15 or fewer, or k is 4 and n is 8 or fewer. This is because the statistic takes only a few separate values in such small studies."
+},
+{
+"q": "What happens to H or the Friedman statistic when there are ties?",
+"a": "The statistic is divided by a correction factor that is a little below 1, so it grows slightly. For Friedman the ties are counted within each subject."
+},
+{
+"q": "Does a significant Kruskal-Wallis or Friedman test show which groups differ?",
+"a": "No. It only shows that at least one group or treatment differs, because the differences between particular groups have not been isolated."
+}
+],
+"memorize": [
+{
+"title": "Kruskal-Wallis test",
+"when": "Three or more groups of different individuals are compared and the data are ordinal or not Normal, like mood scores in three exercise groups.",
+"steps": [
+{
+"do": "The answer names the Kruskal-Wallis test with its reason.",
+"why": "This is because there are three or more groups of different individuals and the data are ordinal or not Normal."
+},
+{
+"do": "The null hypothesis states in words that the groups do not differ.",
+"why": "This is because the test asks whether the group ranks differ by more than chance."
+},
+{
+"do": "All observations are ranked together from smallest to largest regardless of group, with ties sharing the average rank.",
+"why": "This is because the test compares where each group falls in one combined order."
+},
+{
+"do": "Each group gets its rank sum and its mean rank.",
+"why": "This is because a group with higher values has a higher mean rank.",
+"tex": "R_t=\\sum_{s=1}^{n_t}R_{ts},\\quad \\bar R_t=\\frac{R_t}{n_t}"
+},
+{
+"do": "The overall mean rank comes from N, the total number of observations.",
+"why": "This is because every group mean rank sits near it when the groups do not differ.",
+"tex": "\\bar R=\\frac{N+1}{2},\\quad N=\\sum_{t=1}^k n_t"
+},
+{
+"do": "D adds up each group size times the squared distance of its mean rank from the overall mean rank.",
+"why": "This is because D measures how far the mean ranks spread apart.",
+"tex": "D=\\sum_{t=1}^k n_t\\left(\\bar R_t-\\bar R\\right)^2"
+},
+{
+"do": "H is D divided by N times N plus 1, over 12.",
+"why": "This is because that scaling makes H follow a chi-square distribution.",
+"tex": "H=\\frac{D}{N(N+1)/12}=\\frac{12D}{N(N+1)}"
+},
+{
+"do": "With ties, H is divided by the correction factor, and with no ties the answer says so.",
+"why": "This is because ties reduce the spread of the ranks.",
+"tex": "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)},\\quad H_{\\text{corrected}}=\\frac{H}{CF}"
+},
+{
+"do": "Read the chi-square critical value with k minus 1 degrees of freedom.",
+"why": "This is because H follows the chi-square distribution with one fewer degree of freedom than groups.",
+"tex": "H\\sim\\chi^2(\\nu),\\quad \\nu=k-1",
+"table": "Use the class chi-square table (upper tail). Read the row for the degrees of freedom and the column for alpha. For 1 degree of freedom at 0.05 the printed value is 3.841.",
+"tablePath": "sources/tables/Chi_Squared_Table2.pdf"
+},
+{
+"do": "The null hypothesis is rejected if H is above the critical value, and the P range is given.",
+"why": "This is because a large H is rare when the groups do not differ."
+},
+{
+"do": "The conclusion says in words whether the groups differ, with the P value.",
+"why": "This is because the question asks about the groups, not about H."
+}
+],
+"example": {
+"source": "Session 25 exercise (pages 16 to 18)",
+"prompt": "Three groups of eight depressed people were assigned to no exercise, jogging 20 minutes a day, or jogging 60 minutes a day. After one month each rated mood on a 100-point scale. Is there a difference in mood among the three exercise groups?",
+"table": {
+"headers": [
+"No exercise",
+"Jogging 20 min",
+"Jogging 60 min"
+],
+"rows": [
+[
+"23",
+"22",
+"38"
+],
+[
+"26",
+"27",
+"50"
+],
+[
+"29",
+"30",
+"56"
+],
+[
+"37",
+"39",
+"57"
+],
+[
+"44",
+"46",
+"59"
+],
+[
+"49",
+"48",
+"60"
+],
+[
+"51",
+"52",
+"62"
+],
+[
+"58",
+"65",
+"66"
+]
+]
+},
+"steps": [
+{
+"say": "The test is the Kruskal-Wallis test, because there are three groups made up of different people and the mood scores are ordinal ratings.",
+"work": []
+},
+{
+"say": "The null hypothesis is that there is no difference in mood scores among the three exercise groups.",
+"work": [
+"H_0:\\text{no difference in mood among the three groups}"
+]
+},
+{
+"say": "All 24 scores are ranked together from 1 to 24 without regard to group. No two scores are equal, so there are no ties to average.",
+"work": [
+"\\text{no exercise}\\ \\ 2,\\ 3,\\ 5,\\ 7,\\ 10,\\ 13,\\ 15,\\ 19",
+"\\text{jog 20}\\ \\ 1,\\ 4,\\ 6,\\ 9,\\ 11,\\ 12,\\ 16,\\ 23",
+"\\text{jog 60}\\ \\ 8,\\ 14,\\ 17,\\ 18,\\ 20,\\ 21,\\ 22,\\ 24"
+]
+},
+{
+"say": "Each group has 8 people, so each mean rank is its rank sum divided by 8. The 60 minute group has the highest mean rank.",
+"work": [
+"R_t=\\sum_{s=1}^{n_t}R_{ts},\\quad \\bar R_t=\\frac{R_t}{n_t}",
+"R_1=2+3+5+7+10+13+15+19=74,\\quad \\bar R_1=\\frac{74}{8}=9.25",
+"R_2=1+4+6+9+11+12+16+23=82,\\quad \\bar R_2=\\frac{82}{8}=10.25",
+"R_3=8+14+17+18+20+21+22+24=144,\\quad \\bar R_3=\\frac{144}{8}=18"
+]
+},
+{
+"say": "There are 24 people in all, so the overall mean rank is 12.5.",
+"work": [
+"N=8+8+8=24",
+"\\bar R=\\frac{N+1}{2}=\\frac{24+1}{2}=12.5"
+]
+},
+{
+"say": "All three groups have 8 people, so the 8 comes out in front of the sum.",
+"work": [
+"D=\\sum_{t=1}^k n_t\\left(\\bar R_t-\\bar R\\right)^2",
+"D=8[(9.25-12.5)^2+(10.25-12.5)^2+(18-12.5)^2]",
+"D=8[10.5625+5.0625+30.25]=8(45.875)=367"
+]
+},
+{
+"say": "Dividing D by N times N plus 1, over 12, gives H.",
+"work": [
+"H=\\frac{12D}{N(N+1)}",
+"H=\\frac{12(367)}{24(24+1)}=\\frac{4404}{600}=7.34"
+]
+},
+{
+"say": "No two scores are equal, so there are no ties and no correction factor is needed.",
+"work": [
+"\\text{no ties}\\quad CF=1"
+]
+},
+{
+"say": "There are 3 groups, so there are 2 degrees of freedom. The chi-square table gives 5.991 at 0.05 and 7.378 at 0.025.",
+"work": [
+"\\nu=k-1=3-1=2",
+"\\chi^2_{0.05}(2)=5.991\\quad (\\text{row }2,\\ \\text{column }0.05)",
+"\\chi^2_{0.025}(2)=7.378\\quad (\\text{row }2,\\ \\text{column }0.025)"
+]
+},
+{
+"say": "H of 7.34 is above 5.991, so the null hypothesis is rejected. It is below 7.378, so P lies between 0.025 and 0.05.",
+"work": [
+"H=7.34>5.991",
+"5.991<7.34<7.378",
+"0.025<P<0.05"
+]
+},
+{
+"say": "There is a difference in mood scores among the three exercise groups, with P below 0.05.",
+"work": [
+"P<0.05"
+]
+}
+]
+}
+},
+{
+"title": "Friedman test",
+"when": "The same subjects receive three or more treatments and the data are ordinal or not Normal, like mood scores of the same people after each exercise program.",
+"steps": [
+{
+"do": "The answer names the Friedman test with its reason.",
+"why": "This is because there are three or more observations in the same subjects and the data are ordinal or not Normal."
+},
+{
+"do": "The null hypothesis states in words that the treatments do not differ.",
+"why": "This is because the test asks whether the treatment ranks differ by more than chance."
+},
+{
+"do": "Each subject's values are ranked from 1 to k within that subject, with ties sharing the average rank.",
+"why": "This is because ranking within subjects removes the differences between subjects."
+},
+{
+"do": "Each treatment gets its rank sum over the n subjects.",
+"why": "This is because each rank sum is near n times k plus 1, over 2, when the treatments do not differ.",
+"tex": "R_t=\\sum_{s=1}^{n}R_{ts}"
+},
+{
+"do": "The Friedman statistic comes from the squared rank sums.",
+"why": "This is because it measures how far the rank sums are from what no effect would give.",
+"tex": "\\chi_r^2=\\frac{12}{nk(k+1)}\\sum_{t=1}^k R_t^2-3n(k+1)"
+},
+{
+"do": "With ties, the statistic is divided by the correction factor, and with no ties the answer says so.",
+"why": "This is because ties within subjects reduce the spread of the ranks.",
+"tex": "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)}"
+},
+{
+"do": "Use the Friedman table when k is 3 and n is 15 or fewer, or k is 4 and n is 8 or fewer.",
+"why": "This is because the statistic takes only a few separate values in small studies.",
+"table": "Use the class Friedman table. Find the block for k of 3 or k of 4 treatments and read the row for n, the number of subjects. Each row prints values of the Friedman statistic with the exact P of reaching them. The k of 4 P values are printed on the Session 25 copy of the table, because the class PDF is cropped.",
+"tablePath": "sources/tables/Friedman_ChiSquared_Table.pdf"
+},
+{
+"do": "Otherwise read the chi-square critical value with k minus 1 degrees of freedom.",
+"why": "This is because the statistic follows the chi-square distribution in larger studies.",
+"tex": "\\chi_r^2\\sim\\chi^2(\\nu),\\quad \\nu=k-1",
+"table": "Use the class chi-square table (upper tail). Read the row for the degrees of freedom and the column for alpha. For 1 degree of freedom at 0.05 the printed value is 3.841.",
+"tablePath": "sources/tables/Chi_Squared_Table2.pdf"
+},
+{
+"do": "The null hypothesis is rejected if the statistic reaches the critical value, and the P value or range is given.",
+"why": "This is because a large statistic is rare when the treatments do not differ."
+},
+{
+"do": "The conclusion says in words whether the treatments differ, with the P value.",
+"why": "This is because the question asks about the treatments, not about the statistic."
+}
+],
+"example": {
+"source": "Session 25 exercise (pages 19 to 21)",
+"prompt": "The same study is repeated with each of 8 subjects doing all three regimens, one month each, with no lasting effects. Mood is rated after each month. Does exercise appear to affect mood?",
+"table": {
+"headers": [
+"Subject",
+"No exercise",
+"Jogging 20 min",
+"Jogging 60 min"
+],
+"rows": [
+[
+"1",
+"25",
+"37",
+"61"
+],
+[
+"2",
+"42",
+"41",
+"64"
+],
+[
+"3",
+"19",
+"65",
+"62"
+],
+[
+"4",
+"23",
+"28",
+"47"
+],
+[
+"5",
+"44",
+"42",
+"55"
+],
+[
+"6",
+"16",
+"25",
+"32"
+],
+[
+"7",
+"39",
+"61",
+"58"
+],
+[
+"8",
+"27",
+"43",
+"65"
+]
+]
+},
+"steps": [
+{
+"say": "The test is the Friedman test, because there are three observations in the same subjects and the mood scores are ordinal ratings.",
+"work": []
+},
+{
+"say": "The null hypothesis is that there is no difference in the subjects' mood scores across the three exercise conditions.",
+"work": [
+"H_0:\\text{no difference in mood across the three conditions}"
+]
+},
+{
+"say": "Each subject's three scores are ranked 1 to 3 against each other. No subject has two equal scores, so there are no ties.",
+"work": [
+"\\text{subject 1}\\ \\ 25,\\ 37,\\ 61\\ \\ \\text{ranks}\\ \\ 1,\\ 2,\\ 3",
+"\\text{subject 2}\\ \\ 42,\\ 41,\\ 64\\ \\ \\text{ranks}\\ \\ 2,\\ 1,\\ 3",
+"\\text{no exercise ranks}\\ \\ 1,\\ 2,\\ 1,\\ 1,\\ 2,\\ 1,\\ 1,\\ 1",
+"\\text{jog 20 ranks}\\ \\ 2,\\ 1,\\ 3,\\ 2,\\ 1,\\ 2,\\ 3,\\ 2",
+"\\text{jog 60 ranks}\\ \\ 3,\\ 3,\\ 2,\\ 3,\\ 3,\\ 3,\\ 2,\\ 3"
+]
+},
+{
+"say": "Adding each column of ranks gives the rank sums. With no effect each would be near 16, and the 60 minute sum is well above that.",
+"work": [
+"R_t=\\sum_{s=1}^{n}R_{ts}",
+"R_1=1+2+1+1+2+1+1+1=10",
+"R_2=2+1+3+2+1+2+3+2=16",
+"R_3=3+3+2+3+3+3+2+3=22",
+"\\frac{n(k+1)}{2}=\\frac{8(3+1)}{2}=16"
+]
+},
+{
+"say": "There are 8 subjects and 3 treatments, so n is 8 and k is 3. The squared rank sums add to 840.",
+"work": [
+"\\chi_r^2=\\frac{12}{nk(k+1)}\\sum_{t=1}^k R_t^2-3n(k+1)",
+"10^2+16^2+22^2=100+256+484=840",
+"\\chi_r^2=\\frac{12}{8\\cdot3\\cdot(3+1)}(840)-3\\cdot8\\cdot(3+1)=105-96=9"
+]
+},
+{
+"say": "No subject has tied scores, so no correction factor is needed.",
+"work": [
+"\\text{no ties}\\quad CF=1"
+]
+},
+{
+"say": "With k of 3 and n of 8, the Friedman table is used. Its row for n of 8 prints 6.25 at P of 0.047 and 9.00 at P of 0.010.",
+"work": [
+"k=3,\\quad n=8\\le15",
+"\\chi^2_{r,0.047}=6.25,\\quad \\chi^2_{r,0.010}=9.00\\quad (k\\ 3,\\ \\text{row }n\\ 8)"
+]
+},
+{
+"say": "The Friedman table applies here, so the chi-square table is not needed. It would only be used for k of 3 with more than 15 subjects.",
+"work": []
+},
+{
+"say": "The statistic of 9 reaches the printed value of 9.00, so the null hypothesis is rejected with P of 0.01.",
+"work": [
+"\\chi_r^2=9\\ge9.00",
+"P=0.01"
+]
+},
+{
+"say": "There is a difference in the subjects' mood scores across the three exercise conditions, with P of 0.01.",
+"work": [
+"P=0.01"
+]
+}
+]
+}
+}
+]
+},
+{
+"id": 26,
+"tier": "m2c",
+"title": "Time-to-event (survival) analysis",
+"lead": "Survival analysis follows how long it takes until an event happens, such as death or failure of a transplanted organ, even when some people leave the study early. The Kaplan-Meier curve estimates the chance of lasting past each time, and the log-rank test compares two such curves.",
+"topics": [
+{
+"title": "What makes a survival study different",
+"blocks": [
+{
+"pages": [
+3
+],
+"main": "**A survival study measures the time from a starting point until an event, such as death after cancer treatment or failure of a transplanted organ.** The same methods describe how long products last before they fail, which is called reliability analysis.",
+"sub": [
+"The outcome is measured over time, and the study runs for a limited, fixed length of time.",
+"People enter the study at different times, and some leave it before the event happens. They may stop taking part or die of other causes."
+]
+},
+{
+"pages": [
+3,
+4,
+5
+],
+"main": "**When the study ends, or a person leaves it, before that person's event is seen, the observation is censored, also called lost to follow-up.** Censoring is the distinguishing feature of a clinical survival study. Only the fact that the person lasted at least that long is known.",
+"sub": [
+"In the Plutonian example, ten Plutonians started work in a smoky workplace at different calendar times between 0 and 12. Filled dots mark deaths and open circles mark censored people.",
+"Each person's line is then shifted to start at 0, so time is counted from entering the study. Plutonians D, E and I are censored at 12, 11 and 7."
+]
+}
+]
+},
+{
+"title": "The survival function",
+"blocks": [
+{
+"pages": [
+6,
+7
+],
+"main": "**The survival function S(t) is the probability of lasting longer than time t without the event.** If T is the time to the event and F(t) is its cumulative distribution, then S(t) is 1 minus F(t), the probability that T is greater than t.",
+"sub": [
+"S(t) starts at 1 and falls toward 0 as time goes on.",
+"From a sample, S(t) is estimated as the number of individuals surviving longer than t, divided by the total number in the sample. That simple ratio breaks down once people are censored, because their later fate is unknown."
+]
+},
+{
+"pages": [
+12
+],
+"main": "**The chance of surviving to a time is a product of step by step chances.** It is the chance of surviving to the first time, times the chance of surviving to the second time given survival to the first, and so on to the time of interest."
+}
+]
+},
+{
+"title": "The survival table and the Kaplan-Meier estimate",
+"blocks": [
+{
+"pages": [
+9
+],
+"main": "**The survival table lists the survival times in order and gives an interval number i only to times where a death happens.** For each interval it records n i, the **number at risk**, which is the number known to be alive at the start. It also records d i, the number of deaths at its end.",
+"sub": [
+"Censored times are marked with a plus sign, like 7+, 11+ and 12+, and get no interval number.",
+"A censored person counts in n i up to the time of censoring and then drops out. So after J dies at 2, H at 6, A and C at 7 and I is censored at 7, only 5 Plutonians are at risk at time 8."
+]
+},
+{
+"pages": [
+10,
+11
+],
+"main": "**The Kaplan-Meier product-limit estimate multiplies the fraction surviving each interval by the cumulative survival before it.** The fraction surviving interval i, F i, is n i minus d i, over n i. The cumulative survival starts at 1 before the first death.",
+"sub": [
+"For the Plutonians, F i is 0.900, 0.889, 0.750, 0.800, 0.750 and 0.500 at times 2, 6, 7, 8, 9 and 12.",
+"The cumulative survival is 0.900, 0.800, 0.600, 0.480, 0.360 and 0.180.",
+"The **Kaplan-Meier curve** is drawn as steps. It stays flat between deaths and drops at each death time, because the estimate only changes when an event happens."
+]
+}
+]
+},
+{
+"title": "Median survival time",
+"blocks": [
+{
+"pages": [
+13
+],
+"main": "**The median survival time is the smallest observed time at which the estimated survival is 0.5 or below.** For the Plutonians the survival first falls to 0.5 or below at time 8, where it is 0.480, so the median survival time is 8.",
+"sub": [
+"The median is used because the curve often never reaches 0 when people are censored, so a mean time cannot be found."
+]
+}
+]
+},
+{
+"title": "Standard error and confidence interval curves",
+"blocks": [
+{
+"pages": [
+14
+],
+"main": "**The estimated survival at a time comes from a sample, so it has a standard error.** The standard error is the estimated survival times the square root of a sum. The sum adds d i over n i times n i minus d i for every death time up to and including that time.",
+"sub": [
+"The 95 percent confidence interval for the survival at that time is the estimate plus or minus z alpha times the standard error.",
+"For 95 percent, z alpha is 1.960, read from the infinity row of the two-tailed t table at 0.05."
+]
+},
+{
+"pages": [
+15
+],
+"main": "**At time 7 the Plutonian standard error is 0.155.** It is 0.600 times the square root of 1 over 10 times 9, plus 1 over 9 times 8, plus 2 over 8 times 6. The terms are 0.011, 0.014 and 0.042.",
+"sub": [
+"The 95 percent interval at time 7 runs from 0.296 to 0.904.",
+"At times 2 and 6 the upper limits come out above 1, so they are set to 1. At time 12 the lower limit comes out below 0, so it is set to 0. This is because a survival probability cannot go above 1 or below 0."
+]
+},
+{
+"pages": [
+16
+],
+"main": "**Joining the lower limits and the upper limits at every death time gives two dashed step curves around the Kaplan-Meier curve.** These are the 95 percent confidence interval curves for the whole survival function."
+}
+]
+},
+{
+"title": "Confidence interval for the median survival time",
+"blocks": [
+{
+"pages": [
+17
+],
+"main": "**The 95 percent confidence interval for the median survival time is read where the two confidence curves cross 0.5.** The lower limit is the first time the lower curve falls to 0.5 or below. The upper limit is the first time the upper curve falls to 0.5 or below.",
+"sub": [
+"For the Plutonians the lower curve drops to 0.296 at time 7, and the upper curve drops to 0.475 at time 12.",
+"So the 95 percent confidence interval for the median survival time is 7 to 12."
+]
+}
+]
+},
+{
+"title": "Kaplan-Meier curves in published studies",
+"blocks": [
+{
+"pages": [
+18,
+19,
+20
+],
+"main": "**A trial randomly assigned 129 people with end-stage heart failure to a left ventricular assist device, a pump that helps the left ventricle, or to the best medical care.** The device group of 68 kept higher survival than the medical group of 61 across most of the follow-up.",
+"sub": [
+"Crosses on the curves mark censored patients.",
+"The numbers at risk are printed under the time axis. They fall over time as people die or are censored, so the right end of each curve rests on few people."
+]
+},
+{
+"pages": [
+21
+],
+"main": "**Survival of children with acute lymphoblastic leukemia rose with each era of treatment.** Survival at 5 years was about 21 percent for children treated from 1962 to 1966 and above 90 percent for those treated from 2007 to 2017."
+},
+{
+"pages": [
+22,
+23
+],
+"main": "**In metastatic breast cancer, patients with fewer than 5 circulating tumor cells per 7.5 ml of blood had longer progression-free survival.** The median progression-free survival was about 7.0 months for them and about 2.7 months for patients with 5 or more cells."
+}
+]
+},
+{
+"title": "Survival after two kinds of bone marrow transplant",
+"blocks": [
+{
+"pages": [
+24,
+25
+],
+"main": "**The bone marrow data compare 33 people who received an autologous transplant, their own marrow, with 21 who received an allogenic transplant, marrow from a donor.** Each group has its own survival table built with the product-limit rule.",
+"sub": [
+"The times run in months, and censored times carry a plus sign, like 20+ and 132+.",
+"The autologous cumulative survival falls to 0.485 at 17 months and to 0.145 at 50 months. The allogenic survival levels off at 0.605 after 24 months."
+]
+},
+{
+"pages": [
+26
+],
+"main": "**The two Kaplan-Meier curves separate after about a year, with the allogenic curve higher.** The log-rank test asks whether that gap is larger than chance alone would give."
+}
+]
+},
+{
+"title": "The log-rank test",
+"blocks": [
+{
+"pages": [
+27,
+28
+],
+"main": "**The log-rank test compares two survival curves by comparing the observed deaths in one group with the deaths expected if both groups had the same survival.** At every time with a death in either group, the deaths and numbers at risk of both groups are added together.",
+"sub": [
+"The fraction of all people at risk who die at that time is f i, the total deaths over the total number at risk.",
+"If the groups do not differ, the autologous group should have its share of those deaths. So the expected autologous deaths e i are the autologous number at risk times f i."
+]
+},
+{
+"pages": [
+29,
+30
+],
+"main": "**U L adds up the observed minus expected autologous deaths over all the death times.** For the bone marrow data U L comes to about 6.57, so the autologous group had about 6.6 more deaths than expected.",
+"sub": [
+"Each death time also adds a contribution to the standard error of U L. The contributions add to a variance of 7.884, so the standard error s UL is 2.808."
+]
+},
+{
+"pages": [
+31
+],
+"main": "**The log-rank z is the size of U L minus one half, divided by s UL, and here it is 2.163.** The one half is a continuity correction, because U L moves in steps while the Normal curve is smooth.",
+"sub": [
+"The critical value comes from the infinity row of the two-tailed t table, 1.960 at 0.05.",
+"z of 2.163 is above 1.960, so the two survival curves differ, with P below 0.05. People with allogenic transplants survived longer."
+]
+}
+]
+},
+{
+"title": "Survival analysis output in R",
+"blocks": [
+{
+"pages": [
+32,
+33
+],
+"main": "**In R, the survival package fits Kaplan-Meier curves with survfit and Surv.** Surv(Time, Event) ~ Group names the column with the time to the event, the column with the event code and the column that splits the groups.",
+"sub": [
+"The event code is 1 for a death and 0 for a person lost to follow-up.",
+"With only one group, the formula ends in ~ 1 instead of a group column."
+]
+},
+{
+"pages": [
+34
+],
+"main": "**The summary table lists, for each event time, the number at risk, the number of events, the survival estimate, its standard error and the lower and upper 95 percent limits.** For the autologous group the survival first falls below 0.5 at 17 months, where it is 0.485.",
+"sub": [
+"So the median survival time of the autologous group is 17 months."
+]
+},
+{
+"pages": [
+35,
+36
+],
+"main": "**plot draws the Kaplan-Meier curves, and plotting one group alone adds its 95 percent confidence curves.** autoplot from ggfortify draws both groups with shaded confidence regions and plus marks for people lost to follow-up."
+},
+{
+"pages": [
+37
+],
+"main": "**survdiff with rho set to 0 runs the log-rank test.** It prints the observed and expected deaths in each group, 26 against 19.4 for the autologous group and 8 against 14.6 for the allogenic group.",
+"sub": [
+"It reports a chi-square of 5.5 with 1 degree of freedom and P of 0.02, so the two survival curves differ.",
+"That chi-square equals the log-rank z squared when no continuity correction is used."
+]
+}
+]
+}
+],
+"questions": [
+{
+"q": "What is censoring in a survival study?",
+"a": "Censoring means a person's event was not observed because the study ended or the person was lost to follow-up. It is only known that the person lasted at least until the censored time."
+},
+{
+"q": "What is the survival function S(t)?",
+"a": "It is the probability of lasting longer than time t without the event. It equals 1 minus F(t), where F(t) is the cumulative distribution of the time to the event."
+},
+{
+"q": "How is the Kaplan-Meier product-limit estimate calculated?",
+"a": "At each death time the fraction surviving, n i minus d i over n i, is multiplied by the cumulative survival before it. The cumulative survival starts at 1."
+},
+{
+"q": "How are censored people handled in the survival table?",
+"a": "They get no interval number and no fraction surviving. They count in the number at risk up to their censored time, and then they drop out of later intervals."
+},
+{
+"q": "How is the median survival time found?",
+"a": "It is the smallest observed time at which the estimated survival is 0.5 or below. For the Plutonians that is time 8."
+},
+{
+"q": "How is the 95 percent confidence interval for the median survival time found?",
+"a": "Its lower limit is the first time the lower confidence curve falls to 0.5 or below. Its upper limit is the first time the upper confidence curve falls to 0.5 or below."
+},
+{
+"q": "Why are confidence limits for survival truncated at 0 and 1?",
+"a": "A survival probability cannot go below 0 or above 1. So any limit that comes out beyond them is set to 0 or 1."
+},
+{
+"q": "What does the log-rank test compare, and how is its z judged?",
+"a": "It compares two survival curves through the observed minus expected deaths in one group. The z is compared with the infinity row of the two-tailed t table, 1.960 at 0.05."
+}
+],
+"memorize": [
+{
+"title": "Survival table and Kaplan-Meier curve",
+"when": "Times to an event are given with censored times marked by a plus sign, and the problem asks for the survival table, the Kaplan-Meier curve or the median time.",
+"steps": [
+{
+"do": "The times to the event are listed from shortest to longest, with censored times marked by a plus sign.",
+"why": "This is because the estimate moves forward through time, and a censored time listed at the same time as a death goes after it."
+},
+{
+"do": "Each time with at least one event gets an interval number i, and censored times get none.",
+"why": "This is because the estimated survival only changes when an event happens."
+},
+{
+"do": "For each interval, the number at risk n i counts the people known to be event-free at its start.",
+"why": "This is because people who had the event or were censored earlier are no longer followed.",
+"tex": "n_{i}=n_{i-1}-d_{i-1}-(\\text{censored between } t_{i-1}\\text{ and } t_i)"
+},
+{
+"do": "For each interval, d i counts the events at its end.",
+"why": "This is because tied events at one time all fall in the same interval."
+},
+{
+"do": "The fraction without the event in each interval is n i minus d i, over n i.",
+"why": "This is because it is the chance of getting through that interval given survival to its start.",
+"tex": "F_i=\\frac{n_i-d_i}{n_i}"
+},
+{
+"do": "The cumulative fraction without the event multiplies each fraction by the cumulative value before it, starting from 1.",
+"why": "This is because surviving to a time means surviving every interval before it.",
+"tex": "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad \\hat S(t_0)=1,\\quad \\hat S(t_j)=\\prod_{i=1}^{m}\\frac{n_i-d_i}{n_i}"
+},
+{
+"do": "The Kaplan-Meier curve is drawn as steps that start at 1, stay flat between events and drop at each event time.",
+"why": "This is because the estimate stays the same until the next event, and censored times are only marked on the curve."
+},
+{
+"do": "The median time to the event is the smallest observed time with a cumulative value of 0.5 or below.",
+"why": "This is because that is where half of the people are estimated to have had the event.",
+"tex": "t_{\\text{median}}=\\min\\{t_j:\\hat S(t_j)\\le0.5\\}"
+}
+],
+"example": {
+"source": "Homework 4 Problem 3",
+"prompt": "Fourteen patients with small-airway dysfunction were treated, and the time in days until normal lung function returned was recorded. A plus sign marks a patient lost to follow-up. Construct the survival table, draw the Kaplan-Meier curve and find the median time to the event.",
+"table": {
+"headers": [
+"Patient",
+"Time to event (days)"
+],
+"rows": [
+[
+"1",
+"22"
+],
+[
+"2",
+"39+"
+],
+[
+"3",
+"44"
+],
+[
+"4",
+"58"
+],
+[
+"5",
+"44"
+],
+[
+"6",
+"39"
+],
+[
+"7",
+"65"
+],
+[
+"8",
+"83+"
+],
+[
+"9",
+"32"
+],
+[
+"10",
+"39"
+],
+[
+"11",
+"50"
+],
+[
+"12",
+"28+"
+],
+[
+"13",
+"22"
+],
+[
+"14",
+"39"
+]
+]
+},
+"steps": [
+{
+"say": "The 14 times are put in order. Patients 12, 2 and 8 were lost to follow-up, so their times carry a plus sign, and 39+ goes after the three events at 39.",
+"work": [
+"22,\\ 22,\\ 28^+,\\ 32,\\ 39,\\ 39,\\ 39,\\ 39^+,\\ 44,\\ 44,\\ 50,\\ 58,\\ 65,\\ 83^+"
+]
+},
+{
+"say": "Seven different times have at least one event, so there are seven intervals. The censored times 28, 39 and 83 get no interval number.",
+"work": [
+"i=1,\\dots,7\\quad\\text{at}\\quad t_i=22,\\ 32,\\ 39,\\ 44,\\ 50,\\ 58,\\ 65"
+]
+},
+{
+"say": "All 14 are at risk at 22. Each later count removes the events of the interval before and anyone censored in between, like patient 12 at 28 and patient 2 at 39.",
+"work": [
+"n_1=14",
+"n_2=14-2-1=11",
+"n_3=11-1=10",
+"n_4=10-3-1=6",
+"n_5=6-2=4",
+"n_6=4-1=3",
+"n_7=3-1=2"
+]
+},
+{
+"say": "Two patients regained lung function at 22 days, three at 39 days and two at 44 days. Every other interval has one event.",
+"work": [
+"d_1=2,\\quad d_2=1,\\quad d_3=3,\\quad d_4=2,\\quad d_5=1,\\quad d_6=1,\\quad d_7=1"
+]
+},
+{
+"say": "Each fraction is the share of the people at risk who got through that interval without the event.",
+"work": [
+"F_i=\\frac{n_i-d_i}{n_i}",
+"F_1=\\frac{14-2}{14}=0.85714",
+"F_2=\\frac{11-1}{11}=0.90909",
+"F_3=\\frac{10-3}{10}=0.70000",
+"F_4=\\frac{6-2}{6}=0.66667",
+"F_5=\\frac{4-1}{4}=0.75000",
+"F_6=\\frac{3-1}{3}=0.66667",
+"F_7=\\frac{2-1}{2}=0.50000"
+]
+},
+{
+"say": "Each cumulative value is the fraction for that interval times the cumulative value before it, starting from 1.",
+"work": [
+"\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad \\hat S(t_0)=1",
+"\\hat S(22)=0.85714(1.00000)=0.85714",
+"\\hat S(32)=0.90909(0.85714)=0.77922",
+"\\hat S(39)=0.70000(0.77922)=0.54545",
+"\\hat S(44)=0.66667(0.54545)=0.36364",
+"\\hat S(50)=0.75000(0.36364)=0.27273",
+"\\hat S(58)=0.66667(0.27273)=0.18182",
+"\\hat S(65)=0.50000(0.18182)=0.09091"
+]
+},
+{
+"say": "The curve starts at 1 and drops at each event time to the cumulative value. Plus marks show the censored times at 28, 39 and 83 days.",
+"work": [
+"\\text{flat at }1\\text{ until }22,\\ \\text{then }0.85714\\text{ until }32,\\ \\text{then }0.77922\\text{ until }39",
+"\\text{then }0.54545\\text{ until }44,\\ \\text{then }0.36364\\text{ until }50,\\ \\text{then }0.27273\\text{ until }58",
+"\\text{then }0.18182\\text{ until }65,\\ \\text{then }0.09091\\text{ to }83"
+]
+},
+{
+"say": "The cumulative value is still above 0.5 at 39 days and first falls to 0.5 or below at 44 days. So the median time to return of normal lung function is 44 days.",
+"work": [
+"\\hat S(39)=0.54545>0.5",
+"\\hat S(44)=0.36364\\le0.5",
+"t_{\\text{median}}=44\\ \\text{days}"
+]
+}
+]
+}
+},
+{
+"title": "Standard error and 95% confidence interval of the survival",
+"when": "A survival table is given and the problem asks for the standard error or the confidence interval of the estimated survival at one time, like the Plutonians at time 7.",
+"steps": [
+{
+"do": "The estimated survival at the chosen time is read from the survival table.",
+"why": "This is because the standard error and the interval are built around that estimate."
+},
+{
+"do": "For every death time up to and including the chosen time, d i over n i times n i minus d i is calculated.",
+"why": "This is because each earlier interval adds its own uncertainty to the estimate.",
+"tex": "\\frac{d_i}{n_i(n_i-d_i)}"
+},
+{
+"do": "The standard error is the estimated survival times the square root of the sum of those terms.",
+"why": "This is because the uncertainty grows as the intervals add up.",
+"tex": "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}"
+},
+{
+"do": "Use the infinity row of the two-tailed t table for z alpha, 1.960 for a 95 percent interval.",
+"why": "This is because the interval uses the Normal distribution, which is the t distribution with infinite degrees of freedom.",
+"table": "Use the class t table, infinity row on PDF page 2. The 0.05 column gives 1.96 and the 0.01 column gives 2.576.",
+"tablePath": "sources/tables/t_table.pdf#page=2"
+},
+{
+"do": "The lower and upper limits are the estimated survival minus and plus z alpha times the standard error.",
+"why": "This is because the true survival lies in that range with 95 percent confidence.",
+"tex": "\\hat S(t_j)-z_\\alpha s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha s_{\\hat S(t_j)}"
+},
+{
+"do": "A limit above 1 is set to 1, and a limit below 0 is set to 0.",
+"why": "This is because a survival probability cannot leave the range from 0 to 1."
+},
+{
+"do": "The answer states the interval in words for the chosen time.",
+"why": "This is because the question asks about the chance of surviving past that time."
+}
+],
+"example": {
+"source": "Session 26 example (pages 14 and 15)",
+"prompt": "Ten Plutonians began work in a smoky workplace. The survival table is below, with plus signs for censored times. Find the standard error of the estimated survival at time 7 and its 95 percent confidence interval.",
+"table": {
+"headers": [
+"Plutonian",
+"t_i",
+"n_i",
+"d_i",
+"F_i",
+"Cumulative survival"
+],
+"rows": [
+[
+"J",
+"2",
+"10",
+"1",
+"0.900",
+"0.900"
+],
+[
+"H",
+"6",
+"9",
+"1",
+"0.889",
+"0.800"
+],
+[
+"A and C",
+"7",
+"8",
+"2",
+"0.750",
+"0.600"
+],
+[
+"I",
+"7+",
+"",
+"",
+"",
+""
+],
+[
+"F",
+"8",
+"5",
+"1",
+"0.800",
+"0.480"
+],
+[
+"G",
+"9",
+"4",
+"1",
+"0.750",
+"0.360"
+],
+[
+"E",
+"11+",
+"",
+"",
+"",
+""
+],
+[
+"B",
+"12",
+"2",
+"1",
+"0.500",
+"0.180"
+],
+[
+"D",
+"12+",
+"",
+"",
+"",
+""
+]
+]
+},
+"steps": [
+{
+"say": "Two Plutonians died at time 7, and the survival table gives a cumulative survival of 0.600 there.",
+"work": [
+"\\hat S(7)=0.600"
+]
+},
+{
+"say": "The death times up to and including 7 are 2, 6 and 7, so there are three terms.",
+"work": [
+"\\frac{d_i}{n_i(n_i-d_i)}",
+"t=2\\quad \\frac{1}{10(10-1)}=0.01111",
+"t=6\\quad \\frac{1}{9(9-1)}=0.01389",
+"t=7\\quad \\frac{2}{8(8-2)}=0.04167"
+]
+},
+{
+"say": "The three terms add to 0.06667, and the square root of that times 0.600 gives a standard error of 0.155.",
+"work": [
+"s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}",
+"s_{\\hat S(7)}=0.600\\sqrt{0.01111+0.01389+0.04167}=0.600\\sqrt{0.06667}=0.1549"
+]
+},
+{
+"say": "A 95 percent interval uses the 0.05 column of the infinity row, which prints 1.9600.",
+"work": [
+"z_{0.05}=t_{0.05}(\\infty)=1.9600\\quad (\\text{row }\\infty,\\ \\text{column }0.05)"
+]
+},
+{
+"say": "The limits are 0.600 minus and plus 1.960 times 0.1549.",
+"work": [
+"\\hat S(t_j)-z_\\alpha s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha s_{\\hat S(t_j)}",
+"0.600-1.960(0.1549)=0.2964,\\quad 0.600+1.960(0.1549)=0.9036"
+]
+},
+{
+"say": "Both limits lie between 0 and 1, so neither one needs to be truncated.",
+"work": [
+"0<0.2964,\\quad 0.9036<1"
+]
+},
+{
+"say": "With 95 percent confidence, the probability that a Plutonian in the smoky workplace survives past time 7 is between 0.296 and 0.904.",
+"work": [
+"0.296<S(7)<0.904"
+]
+}
+]
+}
+},
+{
+"title": "95% confidence interval for the median survival time",
+"when": "A survival table is given and the problem asks for the median survival time with its confidence interval, like the Plutonian median of 8 with interval 7 to 12.",
+"steps": [
+{
+"do": "The median survival time is the smallest observed time with an estimated survival of 0.5 or below.",
+"why": "This is because the interval is built around that median."
+},
+{
+"do": "The lower and upper 95 percent limits of the survival are calculated at every death time and truncated at 0 and 1.",
+"why": "This is because the median interval is read from the whole lower and upper confidence curves.",
+"tex": "\\hat S(t_j)\\pm1.960\\,s_{\\hat S(t_j)}",
+"table": "Use the class t table, infinity row on PDF page 2. The 0.05 column gives 1.96 and the 0.01 column gives 2.576.",
+"tablePath": "sources/tables/t_table.pdf#page=2"
+},
+{
+"do": "The lower limit of the median is the first time the lower confidence curve falls to 0.5 or below.",
+"why": "This is because the lower curve reaches 0.5 sooner than the estimate does."
+},
+{
+"do": "The upper limit of the median is the first time the upper confidence curve falls to 0.5 or below.",
+"why": "This is because the upper curve reaches 0.5 later than the estimate does."
+},
+{
+"do": "The answer writes the median with its interval of times.",
+"why": "This is because the question asks how long half of the people last and how sure that value is."
+}
+],
+"example": {
+"source": "Session 26 example (pages 13 to 17)",
+"prompt": "For the same ten Plutonians, find the median survival time and its 95 percent confidence interval.",
+"table": {
+"headers": [
+"Plutonian",
+"t_i",
+"n_i",
+"d_i",
+"F_i",
+"Cumulative survival"
+],
+"rows": [
+[
+"J",
+"2",
+"10",
+"1",
+"0.900",
+"0.900"
+],
+[
+"H",
+"6",
+"9",
+"1",
+"0.889",
+"0.800"
+],
+[
+"A and C",
+"7",
+"8",
+"2",
+"0.750",
+"0.600"
+],
+[
+"I",
+"7+",
+"",
+"",
+"",
+""
+],
+[
+"F",
+"8",
+"5",
+"1",
+"0.800",
+"0.480"
+],
+[
+"G",
+"9",
+"4",
+"1",
+"0.750",
+"0.360"
+],
+[
+"E",
+"11+",
+"",
+"",
+"",
+""
+],
+[
+"B",
+"12",
+"2",
+"1",
+"0.500",
+"0.180"
+],
+[
+"D",
+"12+",
+"",
+"",
+"",
+""
+]
+]
+},
+"steps": [
+{
+"say": "The cumulative survival is 0.600 at time 7 and first falls to 0.5 or below at time 8, where it is 0.480. So the median survival time is 8.",
+"work": [
+"\\hat S(7)=0.600>0.5",
+"\\hat S(8)=0.480\\le0.5",
+"t_{\\text{median}}=8"
+]
+},
+{
+"say": "The standard error at each death time is found as before, and the 95 percent limits use 1.960 from the infinity row. Two upper limits and one lower limit leave the range from 0 to 1 and are truncated.",
+"work": [
+"\\hat S(t_j)\\pm1.960\\,s_{\\hat S(t_j)}",
+"t=2\\quad 0.900-1.960(0.09487)=0.7141,\\quad 0.900+1.960(0.09487)=1.0859,\\quad \\text{upper set to }1",
+"t=6\\quad 0.800-1.960(0.12649)=0.5521,\\quad 0.800+1.960(0.12649)=1.0479,\\quad \\text{upper set to }1",
+"t=7\\quad 0.600-1.960(0.15492)=0.2964,\\quad 0.600+1.960(0.15492)=0.9036",
+"t=8\\quad 0.480-1.960(0.16395)=0.1587,\\quad 0.480+1.960(0.16395)=0.8013",
+"t=9\\quad 0.360-1.960(0.16100)=0.0444,\\quad 0.360+1.960(0.16100)=0.6756",
+"t=12\\quad 0.180-1.960(0.15060)=-0.1152,\\quad 0.180+1.960(0.15060)=0.4752,\\quad \\text{lower set to }0"
+]
+},
+{
+"say": "The lower curve is 0.5521 at time 6 and drops to 0.2964 at time 7. So the lower limit of the median is 7.",
+"work": [
+"0.5521>0.5",
+"0.2964\\le0.5",
+"\\text{lower limit}\\ 7"
+]
+},
+{
+"say": "The upper curve is 0.6756 at time 9 and drops to 0.4752 at time 12. So the upper limit of the median is 12.",
+"work": [
+"0.6756>0.5",
+"0.4752\\le0.5",
+"\\text{upper limit}\\ 12"
+]
+},
+{
+"say": "The median survival time of Plutonians in the smoky workplace is 8, with a 95 percent confidence interval from 7 to 12.",
+"work": [
+"t_{\\text{median}}=8,\\quad 95\\%\\ \\text{CI}\\ [7,\\ 12]"
+]
+}
+]
+}
+},
+{
+"title": "Log-rank test",
+"when": "Two groups have times to an event with some censored times, like autologous and allogenic bone marrow transplants, and the problem asks whether their survival differs.",
+"steps": [
+{
+"do": "The answer names the log-rank test with its reason.",
+"why": "This is because two survival curves are compared from time-to-event data that include censored times."
+},
+{
+"do": "The null hypothesis states in words that the two groups have the same survival curve.",
+"why": "This is because the test asks whether the gap between the curves is larger than chance."
+},
+{
+"do": "Every time with a death in either group is listed in order, with the deaths and numbers at risk of each group and of both together.",
+"why": "This is because the expected deaths are worked out separately at every death time."
+},
+{
+"do": "The fraction of all people at risk who die at each time is the total deaths over the total number at risk.",
+"why": "This is because under the null hypothesis everyone at risk has the same chance of dying at that time.",
+"tex": "f_i=\\frac{d_{\\text{total},i}}{n_{\\text{total},i}}"
+},
+{
+"do": "The expected deaths in the first group are its number at risk times that fraction.",
+"why": "This is because that is the first group's fair share of the deaths when the groups do not differ.",
+"tex": "e_i=n_{\\text{autologous},i}\\,f_i"
+},
+{
+"do": "U L adds up the observed minus expected deaths in the first group.",
+"why": "This is because a large total means that group died more or less often than chance would give.",
+"tex": "U_L=\\sum\\left(d_{\\text{autologous},i}-e_i\\right)"
+},
+{
+"do": "The standard error of U L is the square root of the sum of each death time's contribution.",
+"why": "This is because z needs the spread of U L under the null hypothesis.",
+"tex": "s_{U_L}=\\sqrt{\\sum\\frac{n_{\\text{autologous},i}\\,n_{\\text{allogenic},i}\\,d_{\\text{total},i}\\left(n_{\\text{total},i}-d_{\\text{total},i}\\right)}{n_{\\text{total},i}^2\\left(n_{\\text{total},i}-1\\right)}}"
+},
+{
+"do": "The log-rank z is the size of U L minus one half, divided by its standard error.",
+"why": "This is because U L moves in steps while the Normal curve is smooth, so the continuity correction is subtracted.",
+"tex": "z=\\frac{|U_L|-\\frac12}{s_{U_L}}"
+},
+{
+"do": "The critical value z alpha comes from the infinity row of the two-tailed t table.",
+"why": "This is because z follows the Normal distribution, which is the infinity row of the t table.",
+"tex": "z_{\\text{critical}}=t_\\alpha(\\nu\\to\\infty)",
+"table": "Use the class t table, infinity row on PDF page 2. The 0.05 column gives 1.96 and the 0.01 column gives 2.576.",
+"tablePath": "sources/tables/t_table.pdf#page=2"
+},
+{
+"do": "The null hypothesis is rejected if z is above the critical value, and the P range is given.",
+"why": "This is because a large z is rare when the two survival curves are the same.",
+"tex": "z>z_\\alpha"
+},
+{
+"do": "The conclusion says in words whether survival differs and which group survives longer, with the P value.",
+"why": "This is because the question asks about the groups, not about z."
+}
+],
+"example": {
+"source": "Session 26 example (pages 24 to 31)",
+"prompt": "Thirty-three people received autologous bone marrow transplants and 21 received allogenic transplants. The table gives the month of each death or loss to follow-up, with a plus sign for a loss. Do the two survival curves differ?",
+"table": {
+"headers": [
+"Autologous month",
+"Deaths or lost",
+"Allogenic month",
+"Deaths or lost"
+],
+"rows": [
+[
+"1",
+"3",
+"1",
+"1"
+],
+[
+"2",
+"2",
+"2",
+"1"
+],
+[
+"3",
+"1",
+"3",
+"1"
+],
+[
+"4",
+"1",
+"4",
+"1"
+],
+[
+"5",
+"1",
+"6",
+"1"
+],
+[
+"6",
+"1",
+"7",
+"1"
+],
+[
+"7",
+"1",
+"12",
+"1"
+],
+[
+"8",
+"2",
+"15+",
+"1"
+],
+[
+"10",
+"1",
+"20+",
+"1"
+],
+[
+"12",
+"2",
+"21+",
+"1"
+],
+[
+"14",
+"1",
+"24",
+"1"
+],
+[
+"17",
+"1",
+"30+",
+"1"
+],
+[
+"20+",
+"1",
+"60+",
+"1"
+],
+[
+"27",
+"2",
+"85+",
+"2"
+],
+[
+"28",
+"1",
+"86+",
+"1"
+],
+[
+"30",
+"2",
+"87+",
+"1"
+],
+[
+"36",
+"1",
+"90+",
+"1"
+],
+[
+"38+",
+"1",
+"100+",
+"1"
+],
+[
+"40+",
+"1",
+"119+",
+"1"
+],
+[
+"45+",
+"1",
+"132+",
+"1"
+],
+[
+"50",
+"3",
+"",
+""
+],
+[
+"63+",
+"1",
+"",
+""
+],
+[
+"132+",
+"2",
+"",
+""
+]
+]
+},
+"steps": [
+{
+"say": "The test is the log-rank test, because two survival curves are compared from times to death that include people lost to follow-up.",
+"work": []
+},
+{
+"say": "The null hypothesis is that people with autologous and allogenic transplants have the same survival curve.",
+"work": [
+"H_0\\!:\\ S_{\\text{autologous}}(t)=S_{\\text{allogenic}}(t)"
+]
+},
+{
+"say": "There are 18 months with at least one death. Each number at risk drops by the deaths and losses before that month, so the allogenic group has 13 at 17 months after the loss at 15.",
+"work": [
+"A=\\text{autologous},\\quad B=\\text{allogenic}",
+"t=1\\quad d_A=3,\\ n_A=33,\\quad d_B=1,\\ n_B=21,\\quad d=4,\\ n=54",
+"t=2\\quad d_A=2,\\ n_A=30,\\quad d_B=1,\\ n_B=20,\\quad d=3,\\ n=50",
+"t=3\\quad d_A=1,\\ n_A=28,\\quad d_B=1,\\ n_B=19,\\quad d=2,\\ n=47",
+"t=4\\quad d_A=1,\\ n_A=27,\\quad d_B=1,\\ n_B=18,\\quad d=2,\\ n=45",
+"t=5\\quad d_A=1,\\ n_A=26,\\quad d_B=0,\\ n_B=17,\\quad d=1,\\ n=43",
+"t=6\\quad d_A=1,\\ n_A=25,\\quad d_B=1,\\ n_B=17,\\quad d=2,\\ n=42",
+"t=7\\quad d_A=1,\\ n_A=24,\\quad d_B=1,\\ n_B=16,\\quad d=2,\\ n=40",
+"t=8\\quad d_A=2,\\ n_A=23,\\quad d_B=0,\\ n_B=15,\\quad d=2,\\ n=38",
+"t=10\\quad d_A=1,\\ n_A=21,\\quad d_B=0,\\ n_B=15,\\quad d=1,\\ n=36",
+"t=12\\quad d_A=2,\\ n_A=20,\\quad d_B=1,\\ n_B=15,\\quad d=3,\\ n=35",
+"t=14\\quad d_A=1,\\ n_A=18,\\quad d_B=0,\\ n_B=14,\\quad d=1,\\ n=32",
+"t=17\\quad d_A=1,\\ n_A=17,\\quad d_B=0,\\ n_B=13,\\quad d=1,\\ n=30",
+"t=24\\quad d_A=0,\\ n_A=15,\\quad d_B=1,\\ n_B=11,\\quad d=1,\\ n=26",
+"t=27\\quad d_A=2,\\ n_A=15,\\quad d_B=0,\\ n_B=10,\\quad d=2,\\ n=25",
+"t=28\\quad d_A=1,\\ n_A=13,\\quad d_B=0,\\ n_B=10,\\quad d=1,\\ n=23",
+"t=30\\quad d_A=2,\\ n_A=12,\\quad d_B=0,\\ n_B=10,\\quad d=2,\\ n=22",
+"t=36\\quad d_A=1,\\ n_A=10,\\quad d_B=0,\\ n_B=9,\\quad d=1,\\ n=19",
+"t=50\\quad d_A=3,\\ n_A=6,\\quad d_B=0,\\ n_B=9,\\quad d=3,\\ n=15"
+]
+},
+{
+"say": "Each fraction is the total deaths at that month divided by the total number at risk.",
+"work": [
+"f_i=\\frac{d_{\\text{total},i}}{n_{\\text{total},i}}",
+"t=1\\quad f=\\frac{4}{54}=0.0741",
+"t=2\\quad f=\\frac{3}{50}=0.0600",
+"t=3\\quad f=\\frac{2}{47}=0.0426",
+"t=4\\quad f=\\frac{2}{45}=0.0444",
+"t=5\\quad f=\\frac{1}{43}=0.0233",
+"t=6\\quad f=\\frac{2}{42}=0.0476",
+"t=7\\quad f=\\frac{2}{40}=0.0500",
+"t=8\\quad f=\\frac{2}{38}=0.0526",
+"t=10\\quad f=\\frac{1}{36}=0.0278",
+"t=12\\quad f=\\frac{3}{35}=0.0857",
+"t=14\\quad f=\\frac{1}{32}=0.0312",
+"t=17\\quad f=\\frac{1}{30}=0.0333",
+"t=24\\quad f=\\frac{1}{26}=0.0385",
+"t=27\\quad f=\\frac{2}{25}=0.0800",
+"t=28\\quad f=\\frac{1}{23}=0.0435",
+"t=30\\quad f=\\frac{2}{22}=0.0909",
+"t=36\\quad f=\\frac{1}{19}=0.0526",
+"t=50\\quad f=\\frac{3}{15}=0.2000"
+]
+},
+{
+"say": "The expected autologous deaths are the autologous number at risk times each fraction.",
+"work": [
+"e_i=n_{\\text{autologous},i}\\,f_i",
+"t=1\\quad e=\\frac{33(4)}{54}=2.4444",
+"t=2\\quad e=\\frac{30(3)}{50}=1.8000",
+"t=3\\quad e=\\frac{28(2)}{47}=1.1915",
+"t=4\\quad e=\\frac{27(2)}{45}=1.2000",
+"t=5\\quad e=\\frac{26(1)}{43}=0.6047",
+"t=6\\quad e=\\frac{25(2)}{42}=1.1905",
+"t=7\\quad e=\\frac{24(2)}{40}=1.2000",
+"t=8\\quad e=\\frac{23(2)}{38}=1.2105",
+"t=10\\quad e=\\frac{21(1)}{36}=0.5833",
+"t=12\\quad e=\\frac{20(3)}{35}=1.7143",
+"t=14\\quad e=\\frac{18(1)}{32}=0.5625",
+"t=17\\quad e=\\frac{17(1)}{30}=0.5667",
+"t=24\\quad e=\\frac{15(1)}{26}=0.5769",
+"t=27\\quad e=\\frac{15(2)}{25}=1.2000",
+"t=28\\quad e=\\frac{13(1)}{23}=0.5652",
+"t=30\\quad e=\\frac{12(2)}{22}=1.0909",
+"t=36\\quad e=\\frac{10(1)}{19}=0.5263",
+"t=50\\quad e=\\frac{6(3)}{15}=1.2000"
+]
+},
+{
+"say": "The observed minus expected autologous deaths add up to 6.572. The autologous group had about 6.6 more deaths than equal survival would give.",
+"work": [
+"U_L=\\sum\\left(d_{\\text{autologous},i}-e_i\\right)",
+"t=1\\quad 3-2.4444=0.5556",
+"t=2\\quad 2-1.8000=0.2000",
+"t=3\\quad 1-1.1915=-0.1915",
+"t=4\\quad 1-1.2000=-0.2000",
+"t=5\\quad 1-0.6047=0.3953",
+"t=6\\quad 1-1.1905=-0.1905",
+"t=7\\quad 1-1.2000=-0.2000",
+"t=8\\quad 2-1.2105=0.7895",
+"t=10\\quad 1-0.5833=0.4167",
+"t=12\\quad 2-1.7143=0.2857",
+"t=14\\quad 1-0.5625=0.4375",
+"t=17\\quad 1-0.5667=0.4333",
+"t=24\\quad 0-0.5769=-0.5769",
+"t=27\\quad 2-1.2000=0.8000",
+"t=28\\quad 1-0.5652=0.4348",
+"t=30\\quad 2-1.0909=0.9091",
+"t=36\\quad 1-0.5263=0.4737",
+"t=50\\quad 3-1.2000=1.8000",
+"U_L=6.5723"
+]
+},
+{
+"say": "Each month adds its contribution to the variance, and the 18 contributions add to 7.884. Its square root is 2.808.",
+"work": [
+"s_{U_L}=\\sqrt{\\sum\\frac{n_{\\text{autologous},i}\\,n_{\\text{allogenic},i}\\,d_{\\text{total},i}\\left(n_{\\text{total},i}-d_{\\text{total},i}\\right)}{n_{\\text{total},i}^2\\left(n_{\\text{total},i}-1\\right)}}",
+"t=1\\quad \\frac{33(21)(4)(54-4)}{54^2(54-1)}=0.8968",
+"t=2\\quad 0.6906",
+"t=3\\quad 0.4712",
+"t=4\\quad 0.4691",
+"t=5\\quad 0.2390",
+"t=6\\quad 0.4701",
+"t=7\\quad 0.4677",
+"t=8\\quad 0.4649",
+"t=10\\quad 0.2431",
+"t=12\\quad 0.6915",
+"t=14\\quad 0.2461",
+"t=17\\quad 0.2456",
+"t=24\\quad 0.2441",
+"t=27\\quad 0.4600",
+"t=28\\quad 0.2457",
+"t=30\\quad 0.4723",
+"t=36\\quad 0.2493",
+"t=50\\quad 0.6171",
+"s_{U_L}^2=7.8842,\\quad s_{U_L}=\\sqrt{7.8842}=2.8079"
+]
+},
+{
+"say": "Taking one half off the size of U L and dividing by 2.808 gives a z of 2.163.",
+"work": [
+"z=\\frac{|U_L|-\\frac12}{s_{U_L}}",
+"z=\\frac{6.5723-0.5}{2.8079}=2.163"
+]
+},
+{
+"say": "The infinity row of the two-tailed t table prints 1.9600 at 0.05 and 2.3263 at 0.02.",
+"work": [
+"z_{0.05}=t_{0.05}(\\infty)=1.9600\\quad (\\text{row }\\infty,\\ \\text{column }0.05)",
+"z_{0.02}=t_{0.02}(\\infty)=2.3263\\quad (\\text{row }\\infty,\\ \\text{column }0.02)"
+]
+},
+{
+"say": "z of 2.163 is above 1.960, so the null hypothesis is rejected. It is below 2.326, so P lies between 0.02 and 0.05.",
+"work": [
+"z=2.163>1.9600",
+"1.9600<2.163<2.3263",
+"0.02<P<0.05"
+]
+},
+{
+"say": "Survival differs between the two kinds of transplant, with P below 0.05. People who received allogenic transplants survived longer than those who received autologous transplants.",
+"work": [
+"P<0.05"
+]
+}
+]
+}
+},
+{
+"title": "Reading R survival output",
+"when": "The problem shows output from survfit, summary or survdiff, like the bone marrow data, and asks what the numbers mean.",
+"steps": [
+{
+"do": "Each row of the summary table is read as one event time with its number at risk, number of events, survival estimate, standard error and 95 percent limits.",
+"why": "This is because these are the same columns as the hand-built survival table and its confidence limits."
+},
+{
+"do": "The median survival time is the first time in the summary table with a survival value of 0.5 or below.",
+"why": "This is because the median rule is the same as by hand."
+},
+{
+"do": "The survdiff output with rho set to 0 is read as the log-rank test, with observed and expected deaths for each group.",
+"why": "This is because rho set to 0 chooses the log-rank test, and observed above expected means that group died more often."
+},
+{
+"do": "The chi-square with 1 degree of freedom and its P value give the conclusion about the two survival curves.",
+"why": "This is because P below 0.05 means the curves differ by more than chance."
+}
+],
+"example": {
+"source": "Session 26 example (pages 34 and 37)",
+"prompt": "The bone marrow data were fitted in R with survfit(Surv(Time, Event) ~ Group). Part of summary(Fit) for the autologous group and the survdiff output are below. Read the first row, the median survival time and the log-rank result.",
+"table": {
+"headers": [
+"time",
+"n.risk",
+"n.event",
+"survival",
+"std.err",
+"lower 95% CI",
+"upper 95% CI"
+],
+"rows": [
+[
+"1",
+"33",
+"3",
+"0.909",
+"0.0500",
+"0.81101",
+"1.000"
+],
+[
+"2",
+"30",
+"2",
+"0.848",
+"0.0624",
+"0.72615",
+"0.971"
+],
+[
+"12",
+"20",
+"2",
+"0.545",
+"0.0867",
+"0.37557",
+"0.715"
+],
+[
+"14",
+"18",
+"1",
+"0.515",
+"0.0870",
+"0.34464",
+"0.686"
+],
+[
+"17",
+"17",
+"1",
+"0.485",
+"0.0870",
+"0.31433",
+"0.655"
+],
+[
+"27",
+"15",
+"2",
+"0.420",
+"0.0866",
+"0.25051",
+"0.590"
+],
+[
+"survdiff",
+"N",
+"Observed",
+"Expected",
+"(O-E)^2/E",
+"(O-E)^2/V",
+""
+],
+[
+"Group 1",
+"33",
+"26",
+"19.4",
+"2.22",
+"5.48",
+""
+],
+[
+"Group 2",
+"21",
+"8",
+"14.6",
+"2.96",
+"5.48",
+""
+],
+[
+"Chisq 5.5 on 1 df, p 0.02",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"steps": [
+{
+"say": "At month 1, 33 autologous patients were at risk and 3 died, so the survival is 30 over 33. The standard error and plain 95 percent limits follow the hand formulas, and the upper limit is truncated at 1.",
+"work": [
+"\\hat S(1)=\\frac{33-3}{33}=0.9091",
+"s_{\\hat S(1)}=0.9091\\sqrt{\\frac{3}{33(33-3)}}=0.0500",
+"0.9091-1.960(0.0500)=0.8110,\\quad 0.9091+1.960(0.0500)=1.0072,\\quad \\text{upper set to }1"
+]
+},
+{
+"say": "The survival is 0.515 at 14 months and first falls to 0.5 or below at 17 months, where it is 0.485. So the median survival time of the autologous group is 17 months.",
+"work": [
+"\\hat S(14)=0.515>0.5",
+"\\hat S(17)=0.485\\le0.5",
+"t_{\\text{median}}=17\\ \\text{months}"
+]
+},
+{
+"say": "The autologous group had 26 deaths against 19.4 expected, and the allogenic group had 8 against 14.6. The autologous group died more often than equal survival would give.",
+"work": [
+"26-19.4=6.6",
+"8-14.6=-6.6"
+]
+},
+{
+"say": "The chi-square is 5.5 with 1 degree of freedom and P of 0.02, so the two survival curves differ. The value 5.48 is U L squared over its variance, with no continuity correction.",
+"work": [
+"P=0.02<0.05",
+"\\frac{6.5723^2}{7.8842}=5.479"
 ]
 }
 ]

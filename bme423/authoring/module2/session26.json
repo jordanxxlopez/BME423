@@ -1,0 +1,4303 @@
+{
+ "module": {
+  "id": 26,
+  "title": "Time-to-event (survival) analysis: Kaplan-Meier curves and the log-rank test",
+  "date": "2026-11-30",
+  "count": 37,
+  "pdf": "sources/session26.pdf",
+  "pptx": "sources/session26.pptx",
+  "slides": [
+   {
+    "page": 1,
+    "title": "Time-to-event (survival) analysis outline",
+    "topic": "s26design",
+    "paragraphs": [
+     "The session develops time-to-event analysis, also called survival analysis, for outcomes measured as the time until an event such as death. Part I sets out the idea and why these data need their own methods.",
+     "Part II builds the survival curve, first through the survival function and its Kaplan-Meier estimate and then through the median survival time read from that curve. Part III adds the standard error of the estimate and the confidence interval curves around it.",
+     "Part IV compares two survival curves with the log-rank test, using autologous and allogenic bone marrow transplants as the illustration. Part V carries out the same survival analysis in R."
+    ],
+    "equations": [],
+    "symbols": "",
+    "case": null,
+    "subset": null,
+    "core": false
+   },
+   {
+    "page": 2,
+    "title": "Discussion Week 15 outline: survival analysis in R and Homework 4",
+    "topic": "s26routput",
+    "paragraphs": [
+     "This page is the outline of the Week 15 discussion section that accompanies the lecture. It opens with a recap of survival analysis.",
+     "A guided tour then runs the bone marrow transplant data through the R functions Surv(), survfit() and survdiff(), followed by a second guided tour that analyzes HIV survival data in R.",
+     "The section closes with an overview of Homework 4, whose survival problem builds a survival table, a Kaplan-Meier plot and a median time to event by hand."
+    ],
+    "equations": [],
+    "symbols": "",
+    "case": null,
+    "subset": null,
+    "core": false
+   },
+   {
+    "page": 3,
+    "title": "Survival study examples and characteristics: censoring",
+    "topic": "s26design",
+    "paragraphs": [
+     "Time-to-event data appear whenever the outcome is the time until something happens: survival times of cancer patients from treatment to death, the time from an operation until a transplanted organ fails, or the lifetime of a product until failure, which engineers call reliability analysis.",
+     "A survival study measures the outcome over time but runs for a limited, fixed duration, so the study ends before the outcome is observed in every subject. This is called censoring, and it is the distinguishing feature of a clinical survival study. In addition, subjects enter the trial at different times, and some leave it early because they stop participating or die of other causes.",
+     "Because censored subjects have no observed event time, the usual tests that need a complete value for every subject do not fit these data. Survival curves are estimated with the Kaplan-Meier method, and two survival curves are compared with the log-rank test."
+    ],
+    "equations": [],
+    "symbols": "",
+    "case": null,
+    "subset": null,
+    "core": true
+   },
+   {
+    "page": 4,
+    "title": "Plutonian deaths from second-hand smoke on calendar time",
+    "topic": "s26design",
+    "paragraphs": [
+     "Ten Plutonians, A to J, start work in a smoky workplace and are followed during a study that runs from calendar time 0 to 15. Each line starts when a Plutonian enters the study and ends at death (filled circle) or at the last time the Plutonian is known to be alive (open circle).",
+     "Entry is staggered: A and B start at time 0, C at 2, D and E at 3, F and G at 6, H and I at 8, and J at 12. Plutonians D and I are still alive when the study ends at 15, and E is lost to follow-up at 14, so their deaths are never observed.",
+     "On calendar time the lines are hard to compare because each Plutonian has a different starting point. The analysis therefore measures time from each Plutonian's own entry into the study."
+    ],
+    "equations": [],
+    "symbols": "",
+    "case": "s26-plutonian-timeline",
+    "subset": [
+     1,
+     2
+    ],
+    "core": true
+   },
+   {
+    "page": 5,
+    "title": "Plutonian deaths on time since entering the study",
+    "topic": "s26design",
+    "paragraphs": [
+     "Shifting every line to start at zero gives the time since entering the study, \\(t\\). A Plutonian who enters at 2 and dies at 9, like C, has a survival time of 7.",
+     "On this scale the deaths occur at 2 (J), 6 (H), 7 (A and C), 8 (F), 9 (G) and 12 (B), and the open circles fall at 7 (I), 11 (E) and 12 (D). An open circle is a censored observation, written with a plus sign such as 7+, meaning the Plutonian is known to be alive for at least that long.",
+     "Censored Plutonians still carry information: each was at risk of dying up to the censoring time. The survival table keeps them in the count at risk until they leave, instead of discarding them."
+    ],
+    "equations": [],
+    "symbols": "",
+    "case": "s26-plutonian-timeline",
+    "subset": [
+     2,
+     2
+    ],
+    "core": true
+   },
+   {
+    "page": 6,
+    "title": "Survival function S(t)",
+    "topic": "s26km",
+    "paragraphs": [
+     "Let \\(T\\) be the time to the event of interest, with cumulative distribution function \\(F(t)=\\Pr(T\\le t)\\) and probability density function \\(f(t)\\). The survival (or survivor) function is \\(S(t)=1-F(t)=\\Pr(T>t)\\), the probability of surviving beyond time \\(t\\).",
+     "The survival function starts at 1 at \\(t=0\\), when everyone is alive, and falls toward 0 as time passes. It never increases, because a subject who has died cannot survive to a later time.",
+     "The time at which the curve crosses 0.50 is the median survival time: half of the population survives longer than it and half does not."
+    ],
+    "equations": [
+     "S(t)=1-F(t)=\\Pr(T>t)"
+    ],
+    "symbols": "\\(T\\) (time to the event of interest), \\(F(t)\\) (cumulative distribution function of \\(T\\), \\(\\Pr(T\\le t)\\)), \\(f(t)\\) (probability density function of \\(T\\)), \\(S(t)\\) (survival function, probability of surviving beyond time \\(t\\)).",
+    "case": null,
+    "subset": null,
+    "core": true
+   },
+   {
+    "page": 7,
+    "title": "Estimating the survival function from a sample",
+    "topic": "s26km",
+    "paragraphs": [
+     "In a sample the survival function is estimated by the surviving fraction: the number of individuals surviving longer than time \\(t\\) divided by the total number of individuals in the sample. The hat on \\(\\hat S(t)\\) marks it as an estimate of \\(S(t)\\).",
+     "This simple fraction works only when every subject is followed until the event. With censored subjects it is not known whether they survive beyond \\(t\\), so dividing by the original sample size gives a wrong answer.",
+     "The Kaplan-Meier method keeps the idea of a surviving fraction but builds it step by step from the subjects known to be at risk at each death time."
+    ],
+    "equations": [
+     "S(t)=1-F(t)=\\Pr(T>t)",
+     "\\hat S(t)=\\frac{\\text{number of individuals surviving longer than time }t}{\\text{total number of individuals in sample}}"
+    ],
+    "symbols": "\\(T\\) (time to the event of interest), \\(F(t)\\) (cumulative distribution function of \\(T\\), \\(\\Pr(T\\le t)\\)), \\(f(t)\\) (probability density function of \\(T\\)), \\(S(t)\\) (survival function, probability of surviving beyond time \\(t\\)). \\(\\hat S(t)\\) (estimate of the survival function from a sample).",
+    "case": null,
+    "subset": null,
+    "core": true
+   },
+   {
+    "page": 8,
+    "title": "Plutonian survival times since entering the study",
+    "topic": "s26design",
+    "paragraphs": [
+     "The time-since-entry lines for the ten Plutonians are the raw data for the survival table. Seven lines end in a death and three end in an open circle.",
+     "Reading the ends of the lines in order gives 2, 6, 7, 7, 7+, 8, 9, 11+, 12 and 12+. Two Plutonians, A and C, die at the same time, 7.",
+     "The deaths fix the intervals of the survival table. The censored times affect only how many Plutonians are known to be alive at the start of later intervals."
+    ],
+    "equations": [],
+    "symbols": "",
+    "case": "s26-plutonian-timeline",
+    "subset": [
+     3,
+     3
+    ],
+    "core": true
+   },
+   {
+    "page": 9,
+    "title": "Table 11-1: pattern of deaths over time for Plutonians",
+    "topic": "s26design",
+    "paragraphs": [
+     "Table 11-1 lists each Plutonian's survival time \\(t_i\\) in order, numbers each death time as an interval \\(i\\), and gives the number alive at the beginning of the interval \\(n_i\\) and the number of deaths at the end of the interval \\(d_i\\).",
+     "The count \\(n_i\\) means the number known to be alive. It starts at 10, then falls to 9 and 8 as deaths occur; after the two deaths at 7 and the loss of I at 7+, only 5 Plutonians remain at risk at 8. After G dies at 9 and E is lost at 11+, 2 remain at 12.",
+     "Censored rows (7+, 11+, 12+) receive dashes because no interval ends at a censoring time. A censored Plutonian is counted in \\(n_i\\) up to the censoring time and removed before the next interval."
+    ],
+    "equations": [],
+    "symbols": "",
+    "case": "s26-plutonian-timeline",
+    "subset": [
+     3,
+     4
+    ],
+    "core": true
+   },
+   {
+    "page": 10,
+    "title": "Table 11-2: estimation of the survival curve for Plutonians",
+    "topic": "s26km",
+    "paragraphs": [
+     "Table 11-2 adds two columns. The fraction surviving interval \\(i\\) is \\(F_i=(n_i-d_i)/n_i\\), and the cumulative survival rate is \\(\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1})\\), starting from \\(\\hat S(t_0)=1\\).",
+     "For the Plutonians the fractions are 0.900, 0.889, 0.750, 0.800, 0.750 and 0.500. Each is multiplied by the cumulative value above it, so the cumulative survival rate runs 0.900, 0.800, 0.600, 0.480, 0.360 and 0.180.",
+     "The censored rows have no fraction or cumulative value of their own. Their only effect is to lower \\(n_i\\) for the next interval, which is how the information they carry enters the estimate."
+    ],
+    "equations": [
+     "F_i=\\frac{n_i-d_i}{n_i}",
+     "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad \\hat S(t_0)=1"
+    ],
+    "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)).",
+    "case": "s26-plutonian-km",
+    "subset": [
+     1,
+     2
+    ],
+    "core": true
+   },
+   {
+    "page": 11,
+    "title": "Kaplan-Meier product-limit estimate and plot",
+    "topic": "s26km",
+    "paragraphs": [
+     "Writing out the recursion gives the Kaplan-Meier product-limit estimate: \\(\\hat S(t_j)\\) is the product of the fractions \\(F_i=(n_i-d_i)/n_i\\) over every interval up to \\(t_j\\).",
+     "The Kaplan-Meier plot draws \\(\\hat S(t)\\) as a step function. It is 1.0 until the first death at 2, drops to 0.9, stays flat until the next death at 6, and so on down to 0.18 after 12.",
+     "The curve drops only at death times, and the size of each drop depends on how many are still at risk. With fewer Plutonians at risk late in the study, each death produces a larger step."
+    ],
+    "equations": [
+     "\\hat S(t_j)=\\prod_{i=1}^{m}F_i=\\prod_{i=1}^{m}\\left(\\frac{n_i-d_i}{n_i}\\right),\\quad m\\ \\text{such that}\\ t_i\\le t_j"
+    ],
+    "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)).",
+    "case": "s26-plutonian-km",
+    "subset": [
+     2,
+     3
+    ],
+    "core": true
+   },
+   {
+    "page": 12,
+    "title": "Kaplan-Meier curve as an estimate of the survival function",
+    "topic": "s26km",
+    "paragraphs": [
+     "The probability of surviving to time \\(t_i\\) is a chain of conditional probabilities: the probability of surviving to \\(t_1\\), times the probability of surviving to \\(t_2\\) given survival to \\(t_1\\), and so on up to the probability of surviving to \\(t_i\\) given survival to \\(t_{i-1}\\).",
+     "Each fraction \\(F_i\\) in the survival table estimates one of those conditional probabilities from the subjects known to be alive at the start of the interval. Multiplying them reproduces the chain, which is why the Kaplan-Meier curve estimates the smooth survival function.",
+     "Because each conditional probability uses only the subjects still under observation, censored subjects contribute for as long as they are followed and no longer."
+    ],
+    "equations": [
+     "S(t_i)=\\Pr(\\text{surviving to }t_1)\\times\\Pr(\\text{surviving to }t_2\\mid t_1)\\times\\cdots\\times\\Pr(\\text{surviving to }t_i\\mid t_{i-1})"
+    ],
+    "symbols": "\\(S(t_i)\\) (probability of surviving to time \\(t_i\\)), \\(\\Pr(\\cdot\\mid\\cdot)\\) (conditional probability of surviving one interval given survival to its start).",
+    "case": null,
+    "subset": null,
+    "core": true
+   },
+   {
+    "page": 13,
+    "title": "Median survival time from the Kaplan-Meier curve",
+    "topic": "s26median",
+    "paragraphs": [
+     "The median survival time is the smallest observed time for which \\(\\hat S(t_j)\\le0.5\\). On the Kaplan-Meier curve it is where a horizontal line at 0.5 meets the step function.",
+     "For the Plutonians the estimate is 0.600 at 7 and first reaches 0.5 or below at 8, where it is 0.480, so the median survival time is 8.",
+     "The rule uses an observed death time, not a value between steps, and uses less than or equal to 0.5. A curve that never reaches 0.5 has no median within the study."
+    ],
+    "equations": [
+     "t_{\\text{median}}=\\text{smallest observed time for which }\\hat S(t_j)\\le0.5"
+    ],
+    "symbols": "\\(\\hat S(t_j)\\) (Kaplan-Meier estimate at the observed time \\(t_j\\)), \\(t_{\\text{median}}\\) (median survival time).",
+    "case": "s26-plutonian-km",
+    "subset": [
+     4,
+     4
+    ],
+    "core": true
+   },
+   {
+    "page": 14,
+    "title": "Standard error of Ŝ(t) and confidence interval curves",
+    "topic": "s26ci",
+    "paragraphs": [
+     "Part III treats \\(\\hat S(t_j)\\) as an estimate of the true \\(S(t_j)\\), so it needs a standard error. The standard error is \\(\\hat S(t_j)\\) times the square root of the sum of \\(d_i/(n_i(n_i-d_i))\\) over all death times up to \\(t_j\\).",
+     "The \\((1-\\alpha)\\times100\\%\\) confidence interval at each time is \\(\\hat S(t_j)\\pm z_\\alpha s_{\\hat S(t_j)}\\). For 95% intervals \\(z_{0.05}=1.96\\), read from the infinity row of the two-tailed t table.",
+     "Computing the interval at every death time and joining the limits gives two step curves above and below the Kaplan-Meier curve, the confidence interval curves."
+    ],
+    "equations": [
+     "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{\\text{all }t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}",
+     "\\hat S(t_j)-z_\\alpha\\cdot s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha\\cdot s_{\\hat S(t_j)}"
+    ],
+    "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)), \\(s_{\\hat S(t_j)}\\) (standard error of \\(\\hat S(t_j)\\)), \\(z_\\alpha\\) (two-tailed critical value from the infinity row of the t table), \\(S(t_j)\\) (true survival function).",
+    "case": null,
+    "subset": null,
+    "core": true
+   },
+   {
+    "page": 15,
+    "title": "Standard error at t = 7 and Table 11-3",
+    "topic": "s26ci",
+    "paragraphs": [
+     "At \\(t=7\\) the three death times up to 7 contribute \\(1/(10\\cdot9)=0.011\\), \\(1/(9\\cdot8)=0.014\\) and \\(2/(8\\cdot6)=0.042\\). Their sum is 0.067, and \\(0.600\\sqrt{0.067}=0.155\\).",
+     "Table 11-3 repeats this at every death time: the standard errors are 0.095, 0.126, 0.155, 0.164, 0.161 and 0.151, and the 95% limits are 0.714 to 1.000, 0.552 to 1.000, 0.296 to 0.904, 0.159 to 0.801, 0.044 to 0.676 and 0.000 to 0.475.",
+     "The computed values are truncated at 1 and 0 because the survival function cannot go above 1 or below 0. That is why the upper limits at 2 and 6 and the lower limit at 12 are marked with an asterisk."
+    ],
+    "equations": [
+     "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{\\text{all }t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}",
+     "\\hat S(t_j)-z_\\alpha\\cdot s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha\\cdot s_{\\hat S(t_j)}"
+    ],
+    "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)), \\(s_{\\hat S(t_j)}\\) (standard error of \\(\\hat S(t_j)\\)), \\(z_\\alpha\\) (two-tailed critical value from the infinity row of the t table), \\(S(t_j)\\) (true survival function).",
+    "case": "s26-plutonian-ci",
+    "subset": [
+     2,
+     5
+    ],
+    "core": true
+   },
+   {
+    "page": 16,
+    "title": "95% confidence interval curves for the Plutonian survival curve",
+    "topic": "s26ci",
+    "paragraphs": [
+     "The dashed step curves are the lower and upper 95% confidence limits from Table 11-3, drawn around the solid Kaplan-Meier curve.",
+     "The band is narrow early, when many Plutonians are at risk, and widens later as the number at risk falls and each death carries more weight.",
+     "The band also shows how uncertain the curve is. After 12 months the true probability of survival could lie anywhere from 0 to about 0.48."
+    ],
+    "equations": [],
+    "symbols": "",
+    "case": "s26-plutonian-ci",
+    "subset": [
+     5,
+     5
+    ],
+    "core": true
+   },
+   {
+    "page": 17,
+    "title": "95% confidence interval for the median survival time",
+    "topic": "s26ci",
+    "paragraphs": [
+     "The confidence interval for the median survival time is read from the confidence curves at 0.5. The lower curve first reaches 0.5 or below at 7, where its value is 0.296, and the upper curve first does so at 12, where its value is 0.475.",
+     "The 95% confidence interval for the median survival time is therefore [7, 12], around the median of 8.",
+     "The interval is not symmetric about 8, because it follows the steps of the confidence curves and not a formula of the form estimate plus or minus a multiple of a standard error."
+    ],
+    "equations": [
+     "t_{\\text{median}}=\\text{smallest observed time for which }\\hat S(t_j)\\le0.5"
+    ],
+    "symbols": "\\(\\hat S(t_j)\\) (Kaplan-Meier estimate at the observed time \\(t_j\\)), \\(t_{\\text{median}}\\) (median survival time).",
+    "case": "s26-plutonian-ci",
+    "subset": [
+     6,
+     6
+    ],
+    "core": true
+   },
+   {
+    "page": 18,
+    "title": "Published example: left ventricular assist device trial",
+    "topic": "s26design",
+    "paragraphs": [
+     "The first published example is a 2001 New England Journal of Medicine trial of the long-term use of a left ventricular assist device for end-stage heart failure. Such devices were already used as a bridge to heart transplantation.",
+     "Patients with end-stage heart failure who were not eligible for transplantation were randomly assigned to receive the device (68 patients) or optimal medical management (61 patients), 129 in all, and all had New York Heart Association class IV heart failure.",
+     "The outcome is survival time after randomization, so the result is reported as two Kaplan-Meier curves and compared as a survival analysis."
+    ],
+    "equations": [],
+    "symbols": "",
+    "case": null,
+    "subset": null,
+    "core": false
+   },
+   {
+    "page": 19,
+    "title": "Left ventricular assist device",
+    "topic": "s26design",
+    "paragraphs": [
+     "The illustration shows the implanted device: a prosthetic left ventricle with inflow and outflow valve housings, connected to the heart and to the aorta.",
+     "A drive line passes through the skin to a system controller and an external battery pack worn outside the body, with a vent adapter and vent filter.",
+     "The page gives the clinical setting for the survival curves on the next page; it contains no data to analyze."
+    ],
+    "equations": [],
+    "symbols": "",
+    "case": null,
+    "subset": null,
+    "core": false
+   },
+   {
+    "page": 20,
+    "title": "Reading published Kaplan-Meier curves: device versus medical therapy",
+    "topic": "s26median",
+    "paragraphs": [
+     "Figure 2 of the trial shows Kaplan-Meier survival curves in percent against months for the device group (\\(n=68\\)) and the medical-therapy group (\\(n=61\\)). The device curve lies above the medical-therapy curve for most of the follow-up.",
+     "Crosses on the curves mark censored patients. The rows below the axis give the number at risk at 0, 6, 12, 18, 24 and 30 months: 68, 38, 22, 11, 5 and 1 for the device and 61, 27, 11, 4, 3 and 0 for medical therapy.",
+     "The numbers at risk show how much information supports each part of the curves. Late in follow-up very few patients remain, so the right-hand steps are large and uncertain. The caption also notes that enrollment stopped after 92 deaths and that 95 deaths had occurred by the final analysis."
+    ],
+    "equations": [],
+    "symbols": "",
+    "case": null,
+    "subset": null,
+    "core": true
+   },
+   {
+    "page": 21,
+    "title": "Kaplan-Meier curves across eras of treating pediatric acute lymphoblastic leukemia",
+    "topic": "s26median",
+    "paragraphs": [
+     "This figure from Haematologica (vol. 105, 2020) plots the probability of overall survival against years from diagnosis for children treated for acute lymphoblastic leukemia in successive groups of treatment protocols from 1962 to 2017.",
+     "Each era has its own Kaplan-Meier curve, labeled with its number of patients and years, and the printed values along the curves are survival percentages with their standard errors. The earliest era, Total I-IV (\\(n=90\\), 1962-1966), falls to about 0.1, while the most recent era, Total XVI (\\(n=598\\), 2007-2017), stays above 0.9.",
+     "Comparing the heights of the curves at the same time since diagnosis shows the improvement in survival across eras. Later eras have shorter curves because their patients have been followed for fewer years."
+    ],
+    "equations": [],
+    "symbols": "",
+    "case": null,
+    "subset": null,
+    "core": true
+   },
+   {
+    "page": 22,
+    "title": "Published example: circulating tumor cells in metastatic breast cancer",
+    "topic": "s26design",
+    "paragraphs": [
+     "The third published example is a 2004 New England Journal of Medicine study testing whether the level of circulating tumor cells predicts survival in metastatic breast cancer.",
+     "In a prospective multicenter study, 177 patients with measurable metastatic breast cancer had circulating tumor cells counted before starting a new line of treatment and at the first follow-up visit. Disease progression or response was judged from standard imaging at each center.",
+     "The illustration shows the progression from a cell with a genetic mutation through hyperplasia, dysplasia and in situ cancer to invasive cancer that enters the blood, which is the source of circulating tumor cells."
+    ],
+    "equations": [],
+    "symbols": "",
+    "case": null,
+    "subset": null,
+    "core": false
+   },
+   {
+    "page": 23,
+    "title": "Progression-free survival by circulating tumor cell count",
+    "topic": "s26median",
+    "paragraphs": [
+     "Figure 1 shows Kaplan-Meier estimates of progression-free survival for patients with fewer than 5 circulating tumor cells per 7.5 ml of whole blood and for those with 5 or more, before the new line of therapy. The event is disease progression, so the curve is the fraction still free of progression.",
+     "The dashed line at 50% marks each group's median: about 7.0 months for the group with fewer than 5 cells and about 2.7 months for the group with 5 or more, so a high count goes with faster progression.",
+     "The number at risk below the plot falls from 90 to 0 in the group with fewer than 5 cells and from 87 to 0 in the group with 5 or more, which shows how many patients support each part of the curves."
+    ],
+    "equations": [],
+    "symbols": "",
+    "case": null,
+    "subset": null,
+    "core": true
+   },
+   {
+    "page": 24,
+    "title": "Table 11-4: time to death or loss to follow-up after bone marrow transplantation",
+    "topic": "s26logrank",
+    "paragraphs": [
+     "Part IV compares two survival curves. Table 11-4 lists the month of death or loss to follow-up for 33 people receiving autologous bone marrow transplants (their own marrow) and 21 receiving allogenic transplants (marrow from a donor).",
+     "A plus sign marks loss to follow-up. The autologous group has 7 censored people (20+, 38+, 40+, 45+, 63+ and two at 132+) and 26 deaths; the allogenic group has 13 censored people and 8 deaths.",
+     "The question is whether the two groups have different survival, which is a comparison of two survival curves built from censored data."
+    ],
+    "equations": [],
+    "symbols": "",
+    "case": "s26-marrow-logrank",
+    "subset": [
+     1,
+     1
+    ],
+    "core": true,
+    "hypotheses": {
+     "null": "H_0:S_{\\text{autologous}}(t)=S_{\\text{allogenic}}(t)",
+     "alternative": "H_A:S_{\\text{autologous}}(t)\\ne S_{\\text{allogenic}}(t)",
+     "nullWords": "The survival curves of people receiving autologous and allogenic bone marrow transplants are the same.",
+     "alternativeWords": "The survival curves of the two transplant groups differ."
+    }
+   },
+   {
+    "page": 25,
+    "title": "Table 11-5: survival curves for the two transplant groups",
+    "topic": "s26logrank",
+    "paragraphs": [
+     "Table 11-5 builds a separate survival table for each group, with the number at risk \\(n_i\\), deaths or losses \\(d_i\\), fraction surviving \\((n_i-d_i)/n_i\\) and cumulative survival rate at each death time.",
+     "The autologous survival falls from 0.909 at 1 month to 0.484 at 17 months and 0.145 at 50 months. The allogenic survival falls from 0.952 at 1 month to 0.666 at 12 months and 0.605 at 24 months, after which there are no more deaths.",
+     "The censored rows, such as 20+ in the autologous group and 15+, 20+ and 21+ in the allogenic group, lower the number at risk for the next death time without adding a fraction of their own."
+    ],
+    "equations": [
+     "F_i=\\frac{n_i-d_i}{n_i}",
+     "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad \\hat S(t_0)=1"
+    ],
+    "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)).",
+    "case": "s26-marrow-logrank",
+    "subset": [
+     1,
+     2
+    ],
+    "core": true
+   },
+   {
+    "page": 26,
+    "title": "Autologous versus allogenic survival curves",
+    "topic": "s26logrank",
+    "paragraphs": [
+     "The two Kaplan-Meier curves plot the estimated survival function against months. Both fall steeply in the first year, but the allogenic curve levels off at about 0.6 after 24 months while the autologous curve keeps falling, to about 0.15 after 50 months.",
+     "The curves suggest better survival with allogenic transplants, but each curve is an estimate with its own sampling variability, especially in the tail where few people are at risk.",
+     "A formal test is needed to decide whether the difference between the curves is larger than chance alone would produce. That test is the log-rank test."
+    ],
+    "equations": [],
+    "symbols": "",
+    "case": null,
+    "subset": null,
+    "core": true,
+    "hypotheses": {
+     "null": "H_0:S_{\\text{autologous}}(t)=S_{\\text{allogenic}}(t)",
+     "alternative": "H_A:S_{\\text{autologous}}(t)\\ne S_{\\text{allogenic}}(t)",
+     "nullWords": "The survival curves of people receiving autologous and allogenic bone marrow transplants are the same.",
+     "alternativeWords": "The survival curves of the two transplant groups differ."
+    }
+   },
+   {
+    "page": 27,
+    "title": "Under the null hypothesis of no difference: fraction of all people who die",
+    "topic": "s26logrank",
+    "paragraphs": [
+     "The log-rank test asks what would happen if the null hypothesis were true and the two survival curves were the same. At each death time, the two groups are pooled and the fraction of all people at risk who die is \\(f_i=d_{\\text{total},i}/n_{\\text{total},i}\\).",
+     "At month 1, for example, 3 of 33 autologous and 1 of 21 allogenic patients die, so 4 of 54 die and \\(f_1=0.074\\). At month 12, 3 of 35 die and \\(f=0.086\\).",
+     "The table includes every month in which a death occurs in either group, 18 intervals in all, with the deaths and the number alive at the beginning of the interval listed for each group and for the total."
+    ],
+    "equations": [
+     "f_i=\\frac{d_{\\text{total},i}}{n_{\\text{total},i}}"
+    ],
+    "symbols": "\\(t_i\\) (time of interval \\(i\\), every distinct death time in either group), \\(d_{1,i},\\ n_{1,i}\\) (deaths and number at risk in the first group), \\(d_{2,i},\\ n_{2,i}\\) (deaths and number at risk in the second group), \\(d_{\\text{total},i},\\ n_{\\text{total},i}\\) (pooled deaths and number at risk), \\(f_i\\) (fraction of all people at risk who die), \\(e_i\\) (expected deaths in the first group under the null hypothesis), \\(U_L\\) (log-rank statistic, sum of observed minus expected deaths), \\(s_{U_L}\\) (standard error of \\(U_L\\)), \\(z\\) (log-rank test statistic).",
+    "case": "s26-marrow-logrank",
+    "subset": [
+     2,
+     3
+    ],
+    "core": true,
+    "hypotheses": {
+     "null": "H_0:S_{\\text{autologous}}(t)=S_{\\text{allogenic}}(t)",
+     "alternative": "H_A:S_{\\text{autologous}}(t)\\ne S_{\\text{allogenic}}(t)",
+     "nullWords": "The survival curves of people receiving autologous and allogenic bone marrow transplants are the same.",
+     "alternativeWords": "The survival curves of the two transplant groups differ."
+    }
+   },
+   {
+    "page": 28,
+    "title": "Expected number of autologous deaths",
+    "topic": "s26logrank",
+    "paragraphs": [
+     "Under the null hypothesis the same fraction \\(f_i\\) of each group dies, so the expected number of autologous deaths at each time is \\(e_i=n_{\\text{autologous},i}f_i=n_{\\text{autologous},i}(d_{\\text{total},i}/n_{\\text{total},i})\\).",
+     "At month 1 the expected autologous deaths are \\(33\\times4/54=2.444\\), and at month 50 they are \\(6\\times3/15=1.200\\).",
+     "Expected values do not need to be whole numbers. They are compared with the observed autologous deaths in the next step."
+    ],
+    "equations": [
+     "e_i=n_{\\text{autologous},i}f_i=n_{\\text{autologous},i}\\left(\\frac{d_{\\text{total},i}}{n_{\\text{total},i}}\\right)"
+    ],
+    "symbols": "\\(t_i\\) (time of interval \\(i\\), every distinct death time in either group), \\(d_{1,i},\\ n_{1,i}\\) (deaths and number at risk in the first group), \\(d_{2,i},\\ n_{2,i}\\) (deaths and number at risk in the second group), \\(d_{\\text{total},i},\\ n_{\\text{total},i}\\) (pooled deaths and number at risk), \\(f_i\\) (fraction of all people at risk who die), \\(e_i\\) (expected deaths in the first group under the null hypothesis), \\(U_L\\) (log-rank statistic, sum of observed minus expected deaths), \\(s_{U_L}\\) (standard error of \\(U_L\\)), \\(z\\) (log-rank test statistic).",
+    "case": "s26-marrow-logrank",
+    "subset": [
+     3,
+     3
+    ],
+    "core": true,
+    "hypotheses": {
+     "null": "H_0:S_{\\text{autologous}}(t)=S_{\\text{allogenic}}(t)",
+     "alternative": "H_A:S_{\\text{autologous}}(t)\\ne S_{\\text{allogenic}}(t)",
+     "nullWords": "The survival curves of people receiving autologous and allogenic bone marrow transplants are the same.",
+     "alternativeWords": "The survival curves of the two transplant groups differ."
+    }
+   },
+   {
+    "page": 29,
+    "title": "Table 11-6: observed minus expected autologous deaths and U_L",
+    "topic": "s26logrank",
+    "paragraphs": [
+     "Table 11-6 adds the observed minus expected autologous deaths, \\(d_{\\text{autologous},i}-e_{\\text{autologous},i}\\), for each interval, such as \\(3-2.444=0.556\\) at month 1 and \\(0-0.593=-0.593\\) at month 24.",
+     "Their total is the log-rank statistic \\(U_L=\\sum(d_{\\text{autologous},i}-e_{\\text{autologous},i})=6.575\\).",
+     "A positive \\(U_L\\) means more autologous deaths occur than equal survival curves would predict. If the curves were the same, \\(U_L\\) would be near zero."
+    ],
+    "equations": [
+     "U_L=\\sum\\left(d_{\\text{autologous},i}-e_{\\text{autologous},i}\\right)"
+    ],
+    "symbols": "\\(t_i\\) (time of interval \\(i\\), every distinct death time in either group), \\(d_{1,i},\\ n_{1,i}\\) (deaths and number at risk in the first group), \\(d_{2,i},\\ n_{2,i}\\) (deaths and number at risk in the second group), \\(d_{\\text{total},i},\\ n_{\\text{total},i}\\) (pooled deaths and number at risk), \\(f_i\\) (fraction of all people at risk who die), \\(e_i\\) (expected deaths in the first group under the null hypothesis), \\(U_L\\) (log-rank statistic, sum of observed minus expected deaths), \\(s_{U_L}\\) (standard error of \\(U_L\\)), \\(z\\) (log-rank test statistic).",
+    "case": "s26-marrow-logrank",
+    "subset": [
+     4,
+     4
+    ],
+    "core": true,
+    "hypotheses": {
+     "null": "H_0:S_{\\text{autologous}}(t)=S_{\\text{allogenic}}(t)",
+     "alternative": "H_A:S_{\\text{autologous}}(t)\\ne S_{\\text{allogenic}}(t)",
+     "nullWords": "The survival curves of people receiving autologous and allogenic bone marrow transplants are the same.",
+     "alternativeWords": "The survival curves of the two transplant groups differ."
+    }
+   },
+   {
+    "page": 30,
+    "title": "Table 11-6: contributions to the standard error of U_L",
+    "topic": "s26logrank",
+    "paragraphs": [
+     "The last column of Table 11-6 holds each interval's contribution to the variance of \\(U_L\\). Only intervals with an observed death contribute.",
+     "At month 1 the contribution is \\(33\\cdot21\\cdot4(54-4)/(54^2(54-1))=0.897\\), and at month 50 it is \\(6\\cdot9\\cdot3(15-3)/(15^2(15-1))=0.617\\).",
+     "The contributions add to \\(s^2_{U_L}=7.884\\), the variance of \\(U_L\\) under the null hypothesis."
+    ],
+    "equations": [
+     "s_{U_L}=\\sqrt{\\sum\\frac{n_{\\text{autologous},i}\\cdot n_{\\text{allogenic},i}\\cdot d_{\\text{total},i}\\left(n_{\\text{total},i}-d_{\\text{total},i}\\right)}{n_{\\text{total},i}^{2}\\left(n_{\\text{total},i}-1\\right)}}"
+    ],
+    "symbols": "\\(t_i\\) (time of interval \\(i\\), every distinct death time in either group), \\(d_{1,i},\\ n_{1,i}\\) (deaths and number at risk in the first group), \\(d_{2,i},\\ n_{2,i}\\) (deaths and number at risk in the second group), \\(d_{\\text{total},i},\\ n_{\\text{total},i}\\) (pooled deaths and number at risk), \\(f_i\\) (fraction of all people at risk who die), \\(e_i\\) (expected deaths in the first group under the null hypothesis), \\(U_L\\) (log-rank statistic, sum of observed minus expected deaths), \\(s_{U_L}\\) (standard error of \\(U_L\\)), \\(z\\) (log-rank test statistic).",
+    "case": "s26-marrow-logrank",
+    "subset": [
+     5,
+     5
+    ],
+    "core": true,
+    "hypotheses": {
+     "null": "H_0:S_{\\text{autologous}}(t)=S_{\\text{allogenic}}(t)",
+     "alternative": "H_A:S_{\\text{autologous}}(t)\\ne S_{\\text{allogenic}}(t)",
+     "nullWords": "The survival curves of people receiving autologous and allogenic bone marrow transplants are the same.",
+     "alternativeWords": "The survival curves of the two transplant groups differ."
+    }
+   },
+   {
+    "page": 31,
+    "title": "Log-rank test statistic z",
+    "topic": "s26logrank",
+    "paragraphs": [
+     "The standard error of \\(U_L\\) is the square root of the summed contributions, \\(s_{U_L}=\\sqrt{7.884}=2.808\\). The log-rank statistic is \\(z=(|U_L|-\\tfrac12)/s_{U_L}\\), where subtracting one half is the continuity correction.",
+     "For the transplant data \\(z=(6.575-0.500)/2.808=2.163\\). The test compares \\(z\\) with \\(z_\\alpha\\), which equals \\(t_\\alpha\\) with \\(\\nu\\to\\infty\\) in the two-tailed t table; for \\(\\alpha=0.05\\) this is 1.96.",
+     "Because \\(2.163>1.96\\), the null hypothesis is rejected, and the printed 0.02 column value 2.3263 places P between 0.02 and 0.05. The survival curves differ, with longer survival after allogenic transplants."
+    ],
+    "equations": [
+     "s_{U_L}=\\sqrt{\\sum\\frac{n_{\\text{autologous},i}\\cdot n_{\\text{allogenic},i}\\cdot d_{\\text{total},i}\\left(n_{\\text{total},i}-d_{\\text{total},i}\\right)}{n_{\\text{total},i}^{2}\\left(n_{\\text{total},i}-1\\right)}}",
+     "U_L=\\sum\\left(d_{\\text{autologous},i}-e_{\\text{autologous},i}\\right)",
+     "z=\\frac{|U_L|-\\frac12}{s_{U_L}}",
+     "z_{\\text{critical}}=t_\\alpha(\\nu\\to\\infty)"
+    ],
+    "symbols": "\\(t_i\\) (time of interval \\(i\\), every distinct death time in either group), \\(d_{1,i},\\ n_{1,i}\\) (deaths and number at risk in the first group), \\(d_{2,i},\\ n_{2,i}\\) (deaths and number at risk in the second group), \\(d_{\\text{total},i},\\ n_{\\text{total},i}\\) (pooled deaths and number at risk), \\(f_i\\) (fraction of all people at risk who die), \\(e_i\\) (expected deaths in the first group under the null hypothesis), \\(U_L\\) (log-rank statistic, sum of observed minus expected deaths), \\(s_{U_L}\\) (standard error of \\(U_L\\)), \\(z\\) (log-rank test statistic). \\(z_\\alpha\\) (two-tailed critical value from the infinity row of the t table).",
+    "case": "s26-marrow-logrank",
+    "subset": [
+     5,
+     8
+    ],
+    "core": true,
+    "hypotheses": {
+     "null": "H_0:S_{\\text{autologous}}(t)=S_{\\text{allogenic}}(t)",
+     "alternative": "H_A:S_{\\text{autologous}}(t)\\ne S_{\\text{allogenic}}(t)",
+     "nullWords": "The survival curves of people receiving autologous and allogenic bone marrow transplants are the same.",
+     "alternativeWords": "The survival curves of the two transplant groups differ."
+    }
+   },
+   {
+    "page": 32,
+    "title": "Survival analysis in R: packages and data file",
+    "topic": "s26routput",
+    "paragraphs": [
+     "The R analysis uses four packages: survival for the survival functions, KMsurv for survival data sets, and ggplot2 and ggfortify for plotting. Each is installed once with install.packages() and loaded with library().",
+     "The data file has one row per person and three columns: Time, the time to the event in months; Event, coded 1 for death and 0 for lost to follow-up; and Group, coded 1 for autologous and 2 for allogenic.",
+     "The Kaplan-Meier fit is created with survfit(Surv(Time, Event) ~ Group, data = Data, conf.type = \"plain\", type = \"kaplan-meier\"), where data names the data frame that holds the three columns."
+    ],
+    "equations": [
+     "\\text{Fit}\\leftarrow\\text{survfit(Surv(Time, Event)}\\sim\\text{Group, data=Data, conf.type=\"plain\", type=\"kaplan-meier\")}"
+    ],
+    "symbols": "\\(\\text{Time}\\) (time to the event or to loss to follow-up), \\(\\text{Event}\\) (1 for the event, 0 for lost to follow-up), \\(\\text{Group}\\) (1 autologous, 2 allogenic).",
+    "case": null,
+    "subset": null,
+    "core": true
+   },
+   {
+    "page": 33,
+    "title": "Fitting the survival function with Surv and survfit",
+    "topic": "s26routput",
+    "paragraphs": [
+     "Inside survfit, the term Surv(Time, Event) ~ Group names the function Surv, the column holding the time to the event, the column indicating an event (1) or loss to follow-up (0), and the column used to split the data into separate curves.",
+     "The Event column is how R knows which times are censored: a 0 plays the role of the plus sign in a survival table.",
+     "With only one group the formula becomes Surv(Time, Event) ~ 1, which fits a single Kaplan-Meier curve."
+    ],
+    "equations": [
+     "\\text{Surv(Time, Event)}\\sim\\text{Group}",
+     "\\text{Surv(Time, Event)}\\sim1"
+    ],
+    "symbols": "\\(\\text{Time}\\) (time to the event or to loss to follow-up), \\(\\text{Event}\\) (1 for the event, 0 for lost to follow-up), \\(\\text{Group}\\) (1 autologous, 2 allogenic).",
+    "case": null,
+    "subset": null,
+    "core": true
+   },
+   {
+    "page": 34,
+    "title": "Summary table from summary(Fit)",
+    "topic": "s26routput",
+    "paragraphs": [
+     "summary(Fit) prints one row per death time for each group. For Group = 1 (autologous) the columns are time, n.risk (number at risk \\(n_i\\)), n.event (deaths \\(d_i\\)), survival (\\(\\hat S(t)\\)), std.err (\\(s_{\\hat S(t)}\\)) and the lower and upper 95% limits.",
+     "The survival column agrees with Table 11-5 to rounding, and the standard errors follow the lecture formula; at month 1, \\(0.909\\sqrt{3/(33\\cdot30)}=0.0500\\). With conf.type = \"plain\" the limits are the estimate plus or minus 1.96 standard errors, truncated at 1.",
+     "The highlighted row at 17 months is the first with survival at or below 0.5 (0.485), so the autologous median survival time is 17 months. Group = 2 results are displayed in a separate table."
+    ],
+    "equations": [],
+    "symbols": "",
+    "case": "s26-marrow-routput",
+    "subset": [
+     1,
+     3
+    ],
+    "core": true
+   },
+   {
+    "page": 35,
+    "title": "Plotting the fit with plot()",
+    "topic": "s26routput",
+    "paragraphs": [
+     "plot(Fit) draws both Kaplan-Meier curves on one set of axes, here the autologous and allogenic curves against months.",
+     "plot(Fit[1]) draws only Group 1 (autologous) and plot(Fit[2]) only Group 2 (allogenic), each with dashed lines for its 95% confidence region.",
+     "The single-group plots show the same widening of the confidence band in the tail as the Plutonian confidence curves."
+    ],
+    "equations": [],
+    "symbols": "",
+    "case": null,
+    "subset": null,
+    "core": true
+   },
+   {
+    "page": 36,
+    "title": "Plotting the fit with autoplot()",
+    "topic": "s26routput",
+    "paragraphs": [
+     "autoplot(Fit) from ggfortify draws both groups in color with shaded 95% confidence regions and marks each loss to follow-up with a plus sign on the curve.",
+     "Group 1 (autologous) falls to about 15% while Group 2 (allogenic) levels off at about 60%, and the shaded regions overlap early but separate in the later months.",
+     "The plus signs mark censored people. They sit on flat parts of the curves because a censored time does not produce a drop."
+    ],
+    "equations": [],
+    "symbols": "",
+    "case": null,
+    "subset": null,
+    "core": true
+   },
+   {
+    "page": 37,
+    "title": "Log-rank test in R with survdiff",
+    "topic": "s26routput",
+    "paragraphs": [
+     "survdiff(Surv(Time, Event) ~ Group, data = Data, rho = 0) runs the log-rank test; the argument rho = 0 selects the log-rank test.",
+     "The output lists, for each group, N, the observed deaths, the expected deaths under the null hypothesis, \\((O-E)^2/E\\) and \\((O-E)^2/V\\): 33, 26, 19.4, 2.22 and 5.48 for Group 1 and 21, 8, 14.6, 2.96 and 5.48 for Group 2.",
+     "The test statistic is Chisq = 5.5 on 1 degree of freedom with p = 0.02, so the null hypothesis that the two survival curves are the same is rejected at the 0.05 level. The chi-square equals \\((U_L/s_{U_L})^2\\) without the continuity correction, \\((6.575/2.808)^2=5.48\\)."
+    ],
+    "equations": [
+     "\\text{survdiff(Surv(Time, Event)}\\sim\\text{Group, data=Data, rho=0)}",
+     "\\chi^2=\\frac{(O-E)^2}{V}=\\left(\\frac{U_L}{s_{U_L}}\\right)^2"
+    ],
+    "symbols": "\\(\\text{Time}\\) (time to the event or to loss to follow-up), \\(\\text{Event}\\) (1 for the event, 0 for lost to follow-up), \\(\\text{Group}\\) (1 autologous, 2 allogenic). \\(O\\) (observed deaths), \\(E\\) (expected deaths), \\(V\\) (variance of \\(O-E\\)), \\(\\chi^2\\) (log-rank chi-square), \\(U_L\\) (log-rank statistic), \\(s_{U_L}\\) (standard error of \\(U_L\\)).",
+    "case": "s26-marrow-routput",
+    "subset": [
+     4,
+     7
+    ],
+    "core": true,
+    "hypotheses": {
+     "null": "H_0:S_{\\text{autologous}}(t)=S_{\\text{allogenic}}(t)",
+     "alternative": "H_A:S_{\\text{autologous}}(t)\\ne S_{\\text{allogenic}}(t)",
+     "nullWords": "The survival curves of people receiving autologous and allogenic bone marrow transplants are the same.",
+     "alternativeWords": "The survival curves of the two transplant groups differ."
+    }
+   }
+  ]
+ },
+ "methods": [
+  {
+   "id": "s26design",
+   "title": "Time-to-event outcome with censored or staggered subjects → survival analysis, log-rank test for two curves",
+   "trigger": "The outcome is the time until an event such as death or failure, some subjects are lost to follow-up or still event-free when the study ends, and the question asks which analysis or test to use.",
+   "pages": [
+    1,
+    3,
+    4,
+    5,
+    8,
+    9,
+    18,
+    19,
+    22
+   ],
+   "formula": [
+    "S(t)=1-F(t)=\\Pr(T>t)",
+    "t=\\text{exit time}-\\text{entry time}"
+   ],
+   "example": "s26-plutonian-timeline",
+   "shortcut": "Time to an event with censoring means survival analysis: one group gets a Kaplan-Meier curve, and two groups are compared with the log-rank test. Each subject's time is measured from its own entry, and censored times carry a plus sign.",
+   "paragraphs": [
+    "A survival study measures the time until an event over a limited follow-up. Subjects enter at different times, some leave early, and some are still event-free when the study ends, so their event times are censored.",
+    "Censored times are not complete values, so a t test or a rank test on the times would either drop them or treat them as events. The Kaplan-Meier product-limit estimate uses every subject while it is under observation, and the log-rank test compares two such curves.",
+    "The data are set up by measuring time since each subject's entry, listing the times in order with a plus sign on censored ones, and counting the number at risk and the deaths at each event time."
+   ],
+   "symbols": "\\(T\\) (time to the event), \\(S(t)\\) (survival function), \\(t\\) (time since entering the study), \\(t^{+}\\) (censored time, subject known to be event-free at least that long)."
+  },
+  {
+   "id": "s26km",
+   "title": "Survival times with censored values → survival table and Kaplan-Meier product-limit estimate Ŝ(t)",
+   "trigger": "A list of survival times, some marked with a plus sign, needs a survival table, a cumulative survival rate or a Kaplan-Meier plot.",
+   "pages": [
+    6,
+    7,
+    10,
+    11,
+    12,
+    25
+   ],
+   "formula": [
+    "F_i=\\frac{n_i-d_i}{n_i}",
+    "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad \\hat S(t_0)=1",
+    "\\hat S(t_j)=\\prod_{i=1}^{m}F_i=\\prod_{i=1}^{m}\\left(\\frac{n_i-d_i}{n_i}\\right),\\quad m\\ \\text{such that}\\ t_i\\le t_j"
+   ],
+   "example": "s26-plutonian-km",
+   "shortcut": "One row per distinct event time: n_i known at risk at the start, d_i events, F_i = (n_i − d_i)/n_i and Ŝ = F_i × previous Ŝ. Censored rows get dashes and only lower the next n_i; an event and a censored time at the same value count the censored subject as still at risk.",
+   "paragraphs": [
+    "The survival function \\(S(t)=1-F(t)=\\Pr(T>t)\\) is estimated by the Kaplan-Meier product-limit estimate, the product of the fractions surviving each interval up to \\(t\\).",
+    "Each interval ends at a distinct death time. The number at risk \\(n_i\\) counts the subjects known to be alive at its beginning, and censored subjects are removed from the count after their censoring time, never before.",
+    "The Kaplan-Meier plot is a step function that starts at 1, drops only at death times and stays flat across censored times."
+   ],
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\))."
+  },
+  {
+   "id": "s26median",
+   "title": "Kaplan-Meier curve or survival table → median survival time (smallest observed time with Ŝ ≤ 0.5)",
+   "trigger": "A question asks for the median survival time or median time to an event, or asks what a published Kaplan-Meier curve, its crosses or its numbers at risk show.",
+   "pages": [
+    13,
+    20,
+    21,
+    23
+   ],
+   "formula": [
+    "t_{\\text{median}}=\\text{smallest observed time for which }\\hat S(t_j)\\le0.5"
+   ],
+   "example": "s26-hw4-lung",
+   "shortcut": "The median is the first observed time in the cumulative column with Ŝ ≤ 0.5. A value equal to 0.5 counts, and a curve that never reaches 0.5 has no median.",
+   "paragraphs": [
+    "The median survival time is the smallest observed time for which \\(\\hat S(t_j)\\le0.5\\), where a horizontal line at 0.5 meets the Kaplan-Meier curve.",
+    "The rule includes equality, so a time where the estimate is exactly 0.500 is the median. A group whose curve stays above 0.5 has no median within the follow-up.",
+    "Published curves add crosses for censored subjects and a row of numbers at risk below the time axis. Few subjects at risk late in follow-up make the right-hand part of a curve uncertain."
+   ],
+   "symbols": "\\(\\hat S(t_j)\\) (Kaplan-Meier estimate at the observed time \\(t_j\\)), \\(t_{\\text{median}}\\) (median survival time)."
+  },
+  {
+   "id": "s26ci",
+   "title": "Standard error of Ŝ(t) → 95% confidence interval, confidence curves and the CI for the median",
+   "trigger": "A question asks for the standard error of a Kaplan-Meier estimate, a 95% confidence interval for S(t), the confidence interval curves or the confidence interval for the median survival time.",
+   "pages": [
+    14,
+    15,
+    16,
+    17
+   ],
+   "formula": [
+    "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{\\text{all }t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}",
+    "\\hat S(t_j)-z_\\alpha\\cdot s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha\\cdot s_{\\hat S(t_j)}",
+    "z_{0.05}=t_{0.05}(\\infty)=1.96"
+   ],
+   "example": "s26-plutonian-ci",
+   "shortcut": "s = Ŝ × sqrt(running sum of d/(n(n − d))). CI = Ŝ ± 1.96 s, cut at 0 and 1. CI for the median: first time the lower curve ≤ 0.5 to first time the upper curve ≤ 0.5.",
+   "paragraphs": [
+    "The standard error of \\(\\hat S(t_j)\\) is the estimate times the square root of the running sum of \\(d_i/(n_i(n_i-d_i))\\) over all death times up to \\(t_j\\).",
+    "The 95% confidence interval is \\(\\hat S(t_j)\\pm1.96\\,s_{\\hat S(t_j)}\\), with 1.96 read from the infinity row and two-tailed 0.05 column of the t table. Limits above 1 or below 0 are truncated, because a survival function cannot leave that range.",
+    "Joining the limits gives the confidence interval curves, and the confidence interval for the median runs from the time where the lower curve first reaches 0.5 or below to the time where the upper curve first does."
+   ],
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)), \\(s_{\\hat S(t_j)}\\) (standard error of \\(\\hat S(t_j)\\)), \\(z_\\alpha\\) (two-tailed critical value from the infinity row of the t table), \\(S(t_j)\\) (true survival function)."
+  },
+  {
+   "id": "s26logrank",
+   "title": "Two survival curves → log-rank test z = (|U_L| − 1/2)/s_UL against the t table infinity row",
+   "trigger": "Two groups with censored survival times are compared, and the question asks for expected deaths, U_L, s_UL, z or whether the survival curves differ.",
+   "pages": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "formula": [
+    "f_i=\\frac{d_{\\text{total},i}}{n_{\\text{total},i}}",
+    "e_i=n_{\\text{autologous},i}f_i=n_{\\text{autologous},i}\\left(\\frac{d_{\\text{total},i}}{n_{\\text{total},i}}\\right)",
+    "U_L=\\sum\\left(d_{\\text{autologous},i}-e_{\\text{autologous},i}\\right)",
+    "s_{U_L}=\\sqrt{\\sum\\frac{n_{\\text{autologous},i}\\cdot n_{\\text{allogenic},i}\\cdot d_{\\text{total},i}\\left(n_{\\text{total},i}-d_{\\text{total},i}\\right)}{n_{\\text{total},i}^{2}\\left(n_{\\text{total},i}-1\\right)}}",
+    "z=\\frac{|U_L|-\\frac12}{s_{U_L}}",
+    "z_{\\text{critical}}=t_\\alpha(\\nu\\to\\infty)"
+   ],
+   "example": "s26-marrow-logrank",
+   "shortcut": "At every death time in either group, f = d_total/n_total and e = n_1 f; U_L sums d_1 − e and s² sums n_1 n_2 d (n − d)/(n²(n − 1)). Then z = (|U_L| − 0.5)/sqrt(s²) is compared with 1.9600, and the infinity row brackets P.",
+   "paragraphs": [
+    "The null hypothesis of the log-rank test is that the two survival curves are the same. At each death time the groups are pooled, and the fraction of all people at risk who die gives the expected deaths in the first group.",
+    "\\(U_L\\) adds the observed minus expected deaths in the first group, and its standard error \\(s_{U_L}\\) is the square root of the summed variance contributions. The statistic \\(z=(|U_L|-\\tfrac12)/s_{U_L}\\) includes a one-half continuity correction.",
+    "\\(z\\) is compared with \\(z_\\alpha=t_\\alpha(\\infty)\\), 1.9600 for \\(\\alpha=0.05\\), and the other printed columns of the infinity row bracket P when the null hypothesis is rejected."
+   ],
+   "symbols": "\\(t_i\\) (time of interval \\(i\\), every distinct death time in either group), \\(d_{1,i},\\ n_{1,i}\\) (deaths and number at risk in the first group), \\(d_{2,i},\\ n_{2,i}\\) (deaths and number at risk in the second group), \\(d_{\\text{total},i},\\ n_{\\text{total},i}\\) (pooled deaths and number at risk), \\(f_i\\) (fraction of all people at risk who die), \\(e_i\\) (expected deaths in the first group under the null hypothesis), \\(U_L\\) (log-rank statistic, sum of observed minus expected deaths), \\(s_{U_L}\\) (standard error of \\(U_L\\)), \\(z\\) (log-rank test statistic)."
+  },
+  {
+   "id": "s26routput",
+   "title": "survfit and survdiff output → reading R survival results",
+   "trigger": "R output from summary(survfit(...)) or survdiff(...) is given, and the question asks what a column means, the median, a confidence limit or the log-rank decision.",
+   "pages": [
+    2,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+   ],
+   "formula": [
+    "\\text{n.risk}=n_i,\\ \\text{n.event}=d_i,\\ \\text{survival}=\\hat S(t_i),\\ \\text{std.err}=s_{\\hat S(t_i)}",
+    "\\chi^2=\\frac{(O-E)^2}{V}=\\left(\\frac{U_L}{s_{U_L}}\\right)^2,\\quad\\nu=1"
+   ],
+   "example": "s26-marrow-routput",
+   "shortcut": "Surv(Time, Event) with Event 1 = event, 0 = lost to follow-up. summary(Fit) is the survival table with standard errors; survdiff(..., rho = 0) is the log-rank test: observed versus expected deaths and Chisq on 1 df with its p.",
+   "paragraphs": [
+    "The fit survfit(Surv(Time, Event) ~ Group, ...) builds one Kaplan-Meier curve per group, and summary(Fit) prints its survival table: n.risk, n.event, survival, std.err and the confidence limits, which with conf.type = \"plain\" match the lecture formulas.",
+    "survdiff(Surv(Time, Event) ~ Group, rho = 0) is the log-rank test. It reports observed and expected deaths for each group and a chi-square on 1 degree of freedom with its P value.",
+    "The chi-square equals \\((U_L/s_{U_L})^2\\) without the one-half continuity correction, so it is slightly larger than the square of the hand-computed \\(z\\); both lead to the same decision for the transplant data."
+   ],
+   "symbols": "\\(\\text{Time}\\) (time to the event or to loss to follow-up), \\(\\text{Event}\\) (1 for the event, 0 for lost to follow-up), \\(\\text{Group}\\) (1 autologous, 2 allogenic). \\(O\\) (observed deaths), \\(E\\) (expected deaths), \\(\\chi^2\\) (log-rank chi-square)."
+  }
+ ],
+ "cases": [
+  {
+   "id": "s26-plutonian-timeline",
+   "title": "Plutonian deaths after starting work in a smoky workplace: from calendar time to survival times",
+   "topic": "s26design",
+   "context": "Ten Plutonians (A to J) start work in a smoky workplace at different calendar times and are followed until death or until they are lost to follow-up. Filled circles mark deaths and open circles mark Plutonians lost to follow-up (censored). The study runs from calendar time 0 to 15.",
+   "unit": "months",
+   "table": {
+    "headers": [
+     "Plutonian",
+     "Entry (calendar)",
+     "Exit (calendar)",
+     "Outcome",
+     "Time since entering study"
+    ],
+    "rows": [
+     [
+      "A",
+      0,
+      "7",
+      "death",
+      "7"
+     ],
+     [
+      "B",
+      0,
+      "12",
+      "death",
+      "12"
+     ],
+     [
+      "C",
+      2,
+      "9",
+      "death",
+      "7"
+     ],
+     [
+      "D",
+      3,
+      "15+",
+      "lost to follow-up",
+      "12+"
+     ],
+     [
+      "E",
+      3,
+      "14+",
+      "lost to follow-up",
+      "11+"
+     ],
+     [
+      "F",
+      6,
+      "14",
+      "death",
+      "8"
+     ],
+     [
+      "G",
+      6,
+      "15",
+      "death",
+      "9"
+     ],
+     [
+      "H",
+      8,
+      "14",
+      "death",
+      "6"
+     ],
+     [
+      "I",
+      8,
+      "15+",
+      "lost to follow-up",
+      "7+"
+     ],
+     [
+      "J",
+      12,
+      "14",
+      "death",
+      "2"
+     ]
+    ]
+   },
+   "tasks": [
+    "Convert each Plutonian's calendar entry and exit into the time since entering the study, marking censored times with a plus sign.",
+    "Order the survival times and build the columns of Table 11-1: interval number, number known to be alive at the beginning of each interval n_i and number of deaths d_i.",
+    "Give the number at risk at the beginning of the interval that ends at t = 8."
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)).",
+   "steps": [
+    {
+     "title": "Identify the design",
+     "general": [
+      "T=\\text{time from entering the study to death}"
+     ],
+     "work": [
+      "\\text{deaths: A, B, C, F, G, H, J}",
+      "\\text{lost to follow-up: D, E, I}"
+     ],
+     "words": "The outcome is the time until death, the Plutonians enter at different calendar times and three of them leave before their death is observed. Censoring and staggered entry make this a survival analysis, so the times are summarized by the Kaplan-Meier product-limit estimate and not by a mean."
+    },
+    {
+     "title": "Convert calendar time to time since entering the study",
+     "general": [
+      "t=\\text{exit time}-\\text{entry time}"
+     ],
+     "work": [
+      "A:\\ 7-0=7,\\quad B:\\ 12-0=12,\\quad C:\\ 9-2=7",
+      "D:\\ 15-3=12^{+},\\quad E:\\ 14-3=11^{+},\\quad F:\\ 14-6=8",
+      "G:\\ 15-6=9,\\quad H:\\ 14-8=6,\\quad I:\\ 15-8=7^{+},\\quad J:\\ 14-12=2"
+     ],
+     "words": "Each Plutonian's clock starts when that Plutonian enters the study, so the entry time is subtracted from the exit time. A plus sign marks a censored time: Plutonian I is known to be alive for 7 months and nothing is known after that."
+    },
+    {
+     "title": "Order the times and number the intervals",
+     "general": [
+      "t_1<t_2<\\cdots,\\quad\\text{one interval per distinct death time}"
+     ],
+     "work": [
+      "2\\ (J),\\ 6\\ (H),\\ 7\\ (A, C),\\ 7^{+}\\ (I),\\ 8\\ (F),\\ 9\\ (G),\\ 11^{+}\\ (E),\\ 12\\ (B),\\ 12^{+}\\ (D)",
+      "i=1,\\dots,6\\ \\text{at}\\ t=2,6,7,8,9,12"
+     ],
+     "words": "The survival times are sorted from shortest to longest. A death and a censored time that are equal are listed with the death first, because the censored Plutonian was still known to be alive when the death occurred. Only death times start a new interval, so the ten Plutonians give six intervals."
+    },
+    {
+     "title": "Number at risk and deaths in each interval",
+     "general": [
+      "n_{i}=n_{i-1}-d_{i-1}-(\\text{censored between }t_{i-1}\\text{ and }t_i)"
+     ],
+     "work": [
+      "n_1=10,\\ d_1=1",
+      "n_2=10-1=9,\\ d_2=1",
+      "n_3=9-1=8,\\ d_3=2",
+      "n_4=8-2-1=5,\\ d_4=1\\quad(\\text{I lost at }7^{+})",
+      "n_5=5-1=4,\\ d_5=1",
+      "n_6=4-1-1=2,\\ d_6=1\\quad(\\text{E lost at }11^{+})"
+     ],
+     "words": "The number at risk counts the Plutonians known to be alive at the beginning of each interval. A censored Plutonian stays in the count up to the censoring time and leaves it before the next interval, so I drops out before t = 8 and E drops out before t = 12. Censored rows get dashes because no interval ends there."
+    }
+   ],
+   "conclusion": "The survival times since entering the study are 2, 6, 7, 7, 7+, 8, 9, 11+, 12 and 12+ months. Table 11-1 has six intervals with numbers at risk 10, 9, 8, 5, 4 and 2 and deaths 1, 1, 2, 1, 1 and 1; the interval ending at t = 8 begins with n_4 = 5 Plutonians at risk.",
+   "source": "Session 26 pages 4, 5, 8 and 9",
+   "lookup": null,
+   "values": {
+    "plutonians": [
+     [
+      "A",
+      0,
+      7,
+      1
+     ],
+     [
+      "B",
+      0,
+      12,
+      1
+     ],
+     [
+      "C",
+      2,
+      9,
+      1
+     ],
+     [
+      "D",
+      3,
+      15,
+      0
+     ],
+     [
+      "E",
+      3,
+      14,
+      0
+     ],
+     [
+      "F",
+      6,
+      14,
+      1
+     ],
+     [
+      "G",
+      6,
+      15,
+      1
+     ],
+     [
+      "H",
+      8,
+      14,
+      1
+     ],
+     [
+      "I",
+      8,
+      15,
+      0
+     ],
+     [
+      "J",
+      12,
+      14,
+      1
+     ]
+    ],
+    "times": [
+     "7",
+     "12",
+     "7",
+     "12+",
+     "11+",
+     "8",
+     "9",
+     "6",
+     "7+",
+     "2"
+    ],
+    "survivalTable": [
+     [
+      "J",
+      "2",
+      1,
+      10,
+      1
+     ],
+     [
+      "H",
+      "6",
+      2,
+      9,
+      1
+     ],
+     [
+      "A and C",
+      "7",
+      3,
+      8,
+      2
+     ],
+     [
+      "I",
+      "7+",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "F",
+      "8",
+      4,
+      5,
+      1
+     ],
+     [
+      "G",
+      "9",
+      5,
+      4,
+      1
+     ],
+     [
+      "E",
+      "11+",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "B",
+      "12",
+      6,
+      2,
+      1
+     ],
+     [
+      "D",
+      "12+",
+      "—",
+      "—",
+      "—"
+     ]
+    ],
+    "n": [
+     10,
+     9,
+     8,
+     5,
+     4,
+     2
+    ],
+    "d": [
+     1,
+     1,
+     2,
+     1,
+     1,
+     1
+    ]
+   },
+   "module": 26,
+   "tolerance": 0.001,
+   "answerName": "Number at risk n_4 at t = 8",
+   "answer": 5
+  },
+  {
+   "id": "s26-plutonian-km",
+   "title": "Table 11-2: Kaplan-Meier survival curve for Plutonians in a smoky workplace",
+   "topic": "s26km",
+   "context": "The ten Plutonians of Table 11-1 have survival times since entering the study of 2, 6, 7, 7, 7+, 8, 9, 11+, 12 and 12+ months, where a plus sign marks a Plutonian lost to follow-up.",
+   "unit": "months",
+   "table": {
+    "headers": [
+     "Subject",
+     "Survival time t_i (months)",
+     "Interval i",
+     "Number at risk n_i",
+     "Deaths d_i",
+     "F_i = (n_i − d_i)/n_i",
+     "Cumulative Ŝ(t_i)"
+    ],
+    "rows": [
+     [
+      "J",
+      "2",
+      1,
+      10,
+      1,
+      0.9,
+      0.9
+     ],
+     [
+      "H",
+      "6",
+      2,
+      9,
+      1,
+      0.889,
+      0.8
+     ],
+     [
+      "A and C",
+      "7",
+      3,
+      8,
+      2,
+      0.75,
+      0.6
+     ],
+     [
+      "I",
+      "7+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "F",
+      "8",
+      4,
+      5,
+      1,
+      0.8,
+      0.48
+     ],
+     [
+      "G",
+      "9",
+      5,
+      4,
+      1,
+      0.75,
+      0.36
+     ],
+     [
+      "E",
+      "11+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "B",
+      "12",
+      6,
+      2,
+      1,
+      0.5,
+      0.18
+     ],
+     [
+      "D",
+      "12+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    ]
+   },
+   "tasks": [
+    "Complete the fraction surviving each interval and the cumulative survival rate for every interval.",
+    "Describe the Kaplan-Meier curve and find the median survival time.",
+    "Give the cumulative survival at 12 months."
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)).",
+   "steps": [
+    {
+     "title": "Name the procedure",
+     "general": [
+      "\\hat S(t_j)=\\prod_{i=1}^{m}F_i=\\prod_{i=1}^{m}\\left(\\frac{n_i-d_i}{n_i}\\right),\\quad t_m\\le t_j"
+     ],
+     "work": [
+      "\\hat S(t_0)=1"
+     ],
+     "words": "Three Plutonians are censored, so the surviving fraction cannot be found by dividing by the original 10. The Kaplan-Meier product-limit estimate multiplies the fraction surviving each interval, starting from \\(\\hat S(t_0)=1\\)."
+    },
+    {
+     "title": "Fraction surviving each interval and cumulative survival",
+     "general": [
+      "F_i=\\frac{n_i-d_i}{n_i}",
+      "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1})"
+     ],
+     "work": [
+      "i=1:\\ t=2,\\ F_1=\\frac{10-1}{10}=0.900,\\ \\hat S=0.900\\times1.000=0.900",
+      "i=2:\\ t=6,\\ F_2=\\frac{9-1}{9}=0.889,\\ \\hat S=0.889\\times0.900=0.800",
+      "i=3:\\ t=7,\\ F_3=\\frac{8-2}{8}=0.750,\\ \\hat S=0.750\\times0.800=0.600",
+      "i=4:\\ t=8,\\ F_4=\\frac{5-1}{5}=0.800,\\ \\hat S=0.800\\times0.600=0.480",
+      "i=5:\\ t=9,\\ F_5=\\frac{4-1}{4}=0.750,\\ \\hat S=0.750\\times0.480=0.360",
+      "i=6:\\ t=12,\\ F_6=\\frac{2-1}{2}=0.500,\\ \\hat S=0.500\\times0.360=0.180"
+     ],
+     "words": "Each row's fraction surviving is \\((n_i-d_i)/n_i\\), and the cumulative survival is that fraction times the cumulative survival of the row above. The censored rows (7+, 11+, 12+) have no fraction of their own; they only lower the next \\(n_i\\)."
+    },
+    {
+     "title": "Kaplan-Meier curve",
+     "general": [
+      "\\hat S(t)=\\hat S(t_i)\\ \\text{for}\\ t_i\\le t<t_{i+1}"
+     ],
+     "work": [
+      "\\hat S=1\\ (0\\le t<2),\\ 0.900,\\ 0.800,\\ 0.600,\\ 0.480,\\ 0.360,\\ 0.180\\ (t\\ge12)"
+     ],
+     "words": "The estimate is a step function. It stays flat between death times and drops only at a death time, and after the last death at 12 months it stays at 0.180."
+    },
+    {
+     "title": "Median survival time",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed }t_j\\text{ with }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [
+      "\\hat S(7)=0.600>0.5",
+      "\\hat S(8)=0.480\\le0.5\\Rightarrow t_{\\text{median}}=8"
+     ],
+     "words": "The cumulative survival first reaches 0.5 or less at 8 months, so the median survival time is 8 months. The estimate at 7 months is still 0.600, so 7 is not the median."
+    }
+   ],
+   "conclusion": "The cumulative survival estimates are 0.900, 0.800, 0.600, 0.480, 0.360 and 0.180 at 2, 6, 7, 8, 9 and 12 months. The median survival time is 8 months, and the estimated probability of surviving beyond 12 months in the smoky workplace is 0.180.",
+   "source": "Session 26 pages 10, 11 and 13",
+   "lookup": null,
+   "values": {
+    "times": [
+     "7",
+     "12",
+     "7",
+     "12+",
+     "11+",
+     "8",
+     "9",
+     "6",
+     "7+",
+     "2"
+    ],
+    "F": [
+     0.9,
+     0.8888888888888888,
+     0.75,
+     0.8,
+     0.75,
+     0.5
+    ],
+    "S": [
+     0.9,
+     0.7999999999999999,
+     0.6,
+     0.48,
+     0.36,
+     0.18
+    ],
+    "median": 8.0
+   },
+   "module": 26,
+   "tolerance": 0.001,
+   "answerName": "Cumulative survival Ŝ(12)",
+   "answer": 0.18
+  },
+  {
+   "id": "s26-plutonian-ci",
+   "title": "Table 11-3: standard error and 95% confidence interval of the Plutonian survival curve",
+   "topic": "s26ci",
+   "context": "The Kaplan-Meier estimates for the ten Plutonians in the smoky workplace (Table 11-2) are 0.900, 0.800, 0.600, 0.480, 0.360 and 0.180 at 2, 6, 7, 8, 9 and 12 months. Each estimate needs a standard error and a 95% confidence interval.",
+   "unit": "months",
+   "table": {
+    "headers": [
+     "t_i",
+     "n_i",
+     "i",
+     "d_i",
+     "(n_i − d_i)/n_i",
+     "Ŝ(t_i)",
+     "d_i/(n_i(n_i − d_i))",
+     "s_Ŝ(t_i)",
+     "Lower 95% CI",
+     "Upper 95% CI"
+    ],
+    "rows": [
+     [
+      "2",
+      10,
+      1,
+      1,
+      0.9,
+      0.9,
+      0.011,
+      0.095,
+      "0.714",
+      "1.000*"
+     ],
+     [
+      "6",
+      9,
+      2,
+      1,
+      0.889,
+      0.8,
+      0.014,
+      0.126,
+      "0.552",
+      "1.000*"
+     ],
+     [
+      "7",
+      8,
+      3,
+      2,
+      0.75,
+      0.6,
+      0.042,
+      0.155,
+      "0.296",
+      "0.904"
+     ],
+     [
+      "8",
+      5,
+      4,
+      1,
+      0.8,
+      0.48,
+      0.05,
+      0.164,
+      "0.159",
+      "0.801"
+     ],
+     [
+      "9",
+      4,
+      5,
+      1,
+      0.75,
+      0.36,
+      0.083,
+      0.161,
+      "0.044",
+      "0.676"
+     ],
+     [
+      "12",
+      2,
+      6,
+      1,
+      0.5,
+      0.18,
+      0.5,
+      0.151,
+      "0.000*",
+      "0.475"
+     ]
+    ]
+   },
+   "tasks": [
+    "Compute the standard error of Ŝ(t) at t = 7 months.",
+    "Compute the standard error and the 95% confidence interval at every death time, truncating at 0 and 1.",
+    "Give the 95% confidence interval for the median survival time."
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)), \\(s_{\\hat S(t_j)}\\) (standard error of \\(\\hat S(t_j)\\)), \\(z_\\alpha\\) (two-tailed critical value from the infinity row of the t table), \\(S(t_j)\\) (true survival function).",
+   "steps": [
+    {
+     "title": "Name the procedure",
+     "general": [
+      "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{\\text{all }t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}"
+     ],
+     "work": [
+      "\\hat S(t_j)\\ \\text{from Table 11-2}"
+     ],
+     "words": "\\(\\hat S(t_j)\\) is an estimate of the true survival function \\(S(t_j)\\), so it has a standard error. The standard error is the estimate times the square root of the running sum of \\(d_i/(n_i(n_i-d_i))\\) over every death time up to \\(t_j\\)."
+    },
+    {
+     "title": "Standard error at t = 7",
+     "general": [
+      "s_{\\hat S(t=7)}=\\hat S(7)\\sqrt{\\frac{d_1}{n_1(n_1-d_1)}+\\frac{d_2}{n_2(n_2-d_2)}+\\frac{d_3}{n_3(n_3-d_3)}}"
+     ],
+     "work": [
+      "s_{\\hat S(t=7)}=0.600\\sqrt{\\frac{1}{10(10-1)}+\\frac{1}{9(9-1)}+\\frac{2}{8(8-2)}}",
+      "=0.600\\sqrt{0.011+0.014+0.042}=0.600\\sqrt{0.0667}=0.155"
+     ],
+     "words": "The three death times up to 7 months each add a term, and the square root of their sum is multiplied by \\(\\hat S(7)=0.600\\)."
+    },
+    {
+     "title": "Standard error at every death time",
+     "general": [
+      "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}"
+     ],
+     "work": [
+      "t=2:\\ s=0.900\\sqrt{\\frac{1}{10(10-1)}}=0.900\\sqrt{0.0111}=0.095",
+      "t=6:\\ s=0.800\\sqrt{\\frac{1}{10(10-1)}+\\frac{1}{9(9-1)}}=0.800\\sqrt{0.0250}=0.126",
+      "t=7:\\ s=0.600\\sqrt{\\frac{1}{10(10-1)}+\\frac{1}{9(9-1)}+\\frac{2}{8(8-2)}}=0.600\\sqrt{0.0667}=0.155",
+      "t=8:\\ s=0.480\\sqrt{\\frac{1}{10(10-1)}+\\frac{1}{9(9-1)}+\\frac{2}{8(8-2)}+\\frac{1}{5(5-1)}}=0.480\\sqrt{0.1167}=0.164",
+      "t=9:\\ s=0.360\\sqrt{\\frac{1}{10(10-1)}+\\frac{1}{9(9-1)}+\\frac{2}{8(8-2)}+\\frac{1}{5(5-1)}+\\frac{1}{4(4-1)}}=0.360\\sqrt{0.2000}=0.161",
+      "t=12:\\ s=0.180\\sqrt{\\frac{1}{10(10-1)}+\\frac{1}{9(9-1)}+\\frac{2}{8(8-2)}+\\frac{1}{5(5-1)}+\\frac{1}{4(4-1)}+\\frac{1}{2(2-1)}}=0.180\\sqrt{0.7000}=0.151"
+     ],
+     "words": "The sum keeps growing as deaths accumulate while \\(\\hat S\\) keeps shrinking, so the standard error rises to about 0.16 and then falls slightly to 0.151 at 12 months."
+    },
+    {
+     "title": "Read the critical value",
+     "general": [
+      "z_\\alpha=t_{\\alpha}(\\infty)"
+     ],
+     "work": [
+      "z_{0.05}=1.9600"
+     ],
+     "words": "Open t_table.pdf, PDF page 2. In the infinity row and the two-tailed 0.05 column, the printed value is 1.9600, so the 95% interval uses \\(z_{0.05}=1.96\\).",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "∞",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "95% confidence interval at every death time",
+     "general": [
+      "\\hat S(t_j)-z_\\alpha\\cdot s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha\\cdot s_{\\hat S(t_j)}"
+     ],
+     "work": [
+      "t=2:\\ 0.900\\pm1.96(0.095)=(0.714,\\ 1.086)\\to(0.714,\\ 1.000)",
+      "t=6:\\ 0.800\\pm1.96(0.126)=(0.552,\\ 1.048)\\to(0.552,\\ 1.000)",
+      "t=7:\\ 0.600\\pm1.96(0.155)=(0.296,\\ 0.904)",
+      "t=8:\\ 0.480\\pm1.96(0.164)=(0.159,\\ 0.801)",
+      "t=9:\\ 0.360\\pm1.96(0.161)=(0.044,\\ 0.676)",
+      "t=12:\\ 0.180\\pm1.96(0.151)=(-0.115,\\ 0.475)\\to(0.000,\\ 0.475)"
+     ],
+     "words": "Each interval is the estimate plus or minus 1.96 standard errors. A survival function cannot go above 1 or below 0, so the upper limits at 2 and 6 months are truncated at 1.000 and the lower limit at 12 months is truncated at 0.000."
+    },
+    {
+     "title": "95% confidence interval for the median survival time",
+     "general": [
+      "\\text{lower limit: first }t_j\\text{ with lower CI}\\le0.5,\\quad\\text{upper limit: first }t_j\\text{ with upper CI}\\le0.5"
+     ],
+     "work": [
+      "\\text{lower CI}: 0.714,\\ 0.552,\\ 0.296\\le0.5\\Rightarrow7",
+      "\\text{upper CI}: 1.000,\\ 1.000,\\ 0.904,\\ 0.801,\\ 0.676,\\ 0.475\\le0.5\\Rightarrow12",
+      "95\\%\\ \\text{CI for the median}=[7,\\ 12]"
+     ],
+     "words": "The confidence interval for the median is read where the lower and upper confidence curves cross 0.5. The lower curve first drops to 0.5 or below at 7 months and the upper curve first does so at 12 months."
+    }
+   ],
+   "conclusion": "The standard error at 7 months is 0.155, and the 95% confidence interval for S(7) is 0.296 to 0.904. Across the curve the intervals run from (0.714, 1.000) at 2 months to (0.000, 0.475) at 12 months after truncation, and the 95% confidence interval for the median survival time of 8 months is [7, 12] months.",
+   "source": "Session 26 pages 14-17",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "∞",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "times": [
+     "7",
+     "12",
+     "7",
+     "12+",
+     "11+",
+     "8",
+     "9",
+     "6",
+     "7+",
+     "2"
+    ],
+    "se": [
+     0.09486832980505137,
+     0.12649110640673517,
+     0.15491933384829665,
+     0.16395121225535356,
+     0.16099689437998485,
+     0.1505988047761336
+    ],
+    "lower": [
+     0.7140580735820994,
+     0.552077431442799,
+     0.29635810565733856,
+     0.158655623979507,
+     0.044446087015229674,
+     0
+    ],
+    "upper": [
+     1,
+     1,
+     0.9036418943426614,
+     0.801344376020493,
+     0.6755539129847703,
+     0.47517365736122186
+    ],
+    "medianCI": [
+     7.0,
+     12.0
+    ],
+    "z": 1.96
+   },
+   "module": 26,
+   "tolerance": 0.001,
+   "answerName": "Standard error s at t = 7",
+   "answer": 0.154919
+  },
+  {
+   "id": "s26-hw4-lung",
+   "title": "Restoration of normal lung function after treatment for small-airway dysfunction",
+   "topic": "s26median",
+   "context": "Fourteen patients with a form of small-airway dysfunction are treated, and the time in days from the start of treatment until normal lung function returns (judged by a forced expiratory volume test) is recorded. Patients lost to follow-up are marked with a plus sign. The event of interest is the restoration of normal lung function, so the survival function is the fraction still without the event.",
+   "unit": "days",
+   "table": {
+    "headers": [
+     "Patient",
+     "Survival time t_i (days)",
+     "Interval i",
+     "Number without event n_i",
+     "Events d_i",
+     "F_i = (n_i − d_i)/n_i",
+     "Cumulative fraction without event Ŝ(t_i)"
+    ],
+    "rows": [
+     [
+      "1 and 13",
+      "22",
+      1,
+      14,
+      2,
+      0.85714,
+      0.85714
+     ],
+     [
+      "12",
+      "28+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "9",
+      "32",
+      2,
+      11,
+      1,
+      0.90909,
+      0.77922
+     ],
+     [
+      "6, 10 and 14",
+      "39",
+      3,
+      10,
+      3,
+      0.7,
+      0.54545
+     ],
+     [
+      "2",
+      "39+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "3 and 5",
+      "44",
+      4,
+      6,
+      2,
+      0.66667,
+      0.36364
+     ],
+     [
+      "11",
+      "50",
+      5,
+      4,
+      1,
+      0.75,
+      0.27273
+     ],
+     [
+      "4",
+      "58",
+      6,
+      3,
+      1,
+      0.66667,
+      0.18182
+     ],
+     [
+      "7",
+      "65",
+      7,
+      2,
+      1,
+      0.5,
+      0.09091
+     ],
+     [
+      "8",
+      "83+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    ]
+   },
+   "tasks": [
+    "Construct the survival table by hand: time to event, interval number, number without an event at the beginning of each interval, number with the event at the end of the interval, fraction without an event in the interval and cumulative fraction without an event.",
+    "Describe the Kaplan-Meier curve and find the median time to restoration of normal lung function."
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)).",
+   "steps": [
+    {
+     "title": "Name the procedure and order the times",
+     "general": [
+      "\\hat S(t_j)=\\prod_{i=1}^{m}\\left(\\frac{n_i-d_i}{n_i}\\right),\\quad t_m\\le t_j"
+     ],
+     "work": [
+      "22,\\ 22,\\ 28^{+},\\ 32,\\ 39,\\ 39,\\ 39,\\ 39^{+},\\ 44,\\ 44,\\ 50,\\ 58,\\ 65,\\ 83^{+}"
+     ],
+     "words": "The times include three patients lost to follow-up, so the survival table and the Kaplan-Meier product-limit estimate are used. At 39 days three events and one censored time coincide; the events are counted first and the censored patient is still at risk at 39 days."
+    },
+    {
+     "title": "Number without the event at the beginning of each interval",
+     "general": [
+      "n_i=n_{i-1}-d_{i-1}-(\\text{censored between }t_{i-1}\\text{ and }t_i)"
+     ],
+     "work": [
+      "n_1=14",
+      "n_2=14-2-1=11\\quad(28^{+}\\ \\text{leaves})",
+      "n_3=11-1=10\\quad(39^{+}\\ \\text{still at risk at }39)",
+      "n_4=10-3-1=6\\quad(39^{+}\\ \\text{leaves})",
+      "n_5=6-2=4",
+      "n_6=4-1=3",
+      "n_7=3-1=2"
+     ],
+     "words": "Each censored patient stays in the count up to the censoring time and is removed before the next interval. The censored rows (28+, 39+, 83+) receive dashes in the interval columns."
+    },
+    {
+     "title": "Fraction without the event and cumulative fraction",
+     "general": [
+      "F_i=\\frac{n_i-d_i}{n_i}",
+      "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad\\hat S(t_0)=1"
+     ],
+     "work": [
+      "i=1:\\ t=22,\\ n=14,\\ d=2,\\ F=\\frac{14-2}{14}=0.85714,\\ \\hat S=0.85714\\times1.00000=0.85714",
+      "i=2:\\ t=32,\\ n=11,\\ d=1,\\ F=\\frac{11-1}{11}=0.90909,\\ \\hat S=0.90909\\times0.85714=0.77922",
+      "i=3:\\ t=39,\\ n=10,\\ d=3,\\ F=\\frac{10-3}{10}=0.70000,\\ \\hat S=0.70000\\times0.77922=0.54545",
+      "i=4:\\ t=44,\\ n=6,\\ d=2,\\ F=\\frac{6-2}{6}=0.66667,\\ \\hat S=0.66667\\times0.54545=0.36364",
+      "i=5:\\ t=50,\\ n=4,\\ d=1,\\ F=\\frac{4-1}{4}=0.75000,\\ \\hat S=0.75000\\times0.36364=0.27273",
+      "i=6:\\ t=58,\\ n=3,\\ d=1,\\ F=\\frac{3-1}{3}=0.66667,\\ \\hat S=0.66667\\times0.27273=0.18182",
+      "i=7:\\ t=65,\\ n=2,\\ d=1,\\ F=\\frac{2-1}{2}=0.50000,\\ \\hat S=0.50000\\times0.18182=0.09091"
+     ],
+     "words": "Each interval's fraction without the event is multiplied by the cumulative fraction of the row above. The last cumulative value is 0.18182 × 0.5 = 0.09091."
+    },
+    {
+     "title": "Kaplan-Meier curve",
+     "general": [
+      "\\hat S(t)=\\hat S(t_i)\\ \\text{for}\\ t_i\\le t<t_{i+1}"
+     ],
+     "work": [
+      "1\\ (0\\le t<22),\\ 0.857,\\ 0.779,\\ 0.545,\\ 0.364,\\ 0.273,\\ 0.182,\\ 0.091\\ (t\\ge65)"
+     ],
+     "words": "The curve is a step function that drops at 22, 32, 39, 44, 50, 58 and 65 days. The censored times at 28, 39 and 83 days do not produce drops; they are marked on the curve without changing its height."
+    },
+    {
+     "title": "Median time to event",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed }t_j\\text{ with }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [
+      "\\hat S(39)=0.54545>0.5",
+      "\\hat S(44)=0.36364\\le0.5\\Rightarrow t_{\\text{median}}=44\\ \\text{days}"
+     ],
+     "words": "The cumulative fraction without the event is still above 0.5 at 39 days and first falls to 0.5 or below at 44 days, so the median time to restoration of normal lung function is 44 days."
+    }
+   ],
+   "conclusion": "The cumulative fraction without restoration of normal lung function is 0.85714, 0.77922, 0.54545, 0.36364, 0.27273, 0.18182 and 0.09091 at 22, 32, 39, 44, 50, 58 and 65 days. The median time to restoration of normal lung function is 44 days.",
+   "source": "Homework 4 Problem 3",
+   "lookup": null,
+   "values": {
+    "times": [
+     "22",
+     "39+",
+     "44",
+     "58",
+     "44",
+     "39",
+     "65",
+     "83+",
+     "32",
+     "39",
+     "50",
+     "28+",
+     "22",
+     "39"
+    ],
+    "n": [
+     14,
+     11,
+     10,
+     6,
+     4,
+     3,
+     2
+    ],
+    "d": [
+     2,
+     1,
+     3,
+     2,
+     1,
+     1,
+     1
+    ],
+    "S": [
+     0.8571428571428571,
+     0.7792207792207791,
+     0.5454545454545454,
+     0.3636363636363636,
+     0.2727272727272727,
+     0.1818181818181818,
+     0.0909090909090909
+    ],
+    "median": 44.0
+   },
+   "module": 26,
+   "tolerance": 0.5,
+   "answerName": "Median time to event (days)",
+   "answer": 44
+  },
+  {
+   "id": "s26-marrow-logrank",
+   "title": "Log-rank test: autologous versus allogenic bone marrow transplants",
+   "topic": "s26logrank",
+   "context": "Thirty-three people receive autologous bone marrow transplants and twenty-one receive allogenic transplants, and the month of death or loss to follow-up is recorded for each (Table 11-4). Table 11-6 lists, at every month in which someone in either group dies, the deaths and the number alive at the beginning of the interval in each group.",
+   "unit": "months",
+   "table": {
+    "headers": [
+     "t_i (month)",
+     "d_auto,i",
+     "n_auto,i",
+     "d_allo,i",
+     "n_allo,i",
+     "d_total,i",
+     "n_total,i",
+     "f_i = d_total,i/n_total,i",
+     "e_i = n_auto,i·f_i",
+     "d_auto,i − e_i",
+     "Contribution to s²_UL"
+    ],
+    "rows": [
+     [
+      1,
+      3,
+      33,
+      1,
+      21,
+      4,
+      54,
+      0.074,
+      2.444,
+      0.556,
+      0.897
+     ],
+     [
+      2,
+      2,
+      30,
+      1,
+      20,
+      3,
+      50,
+      0.06,
+      1.8,
+      0.2,
+      0.691
+     ],
+     [
+      3,
+      1,
+      28,
+      1,
+      19,
+      2,
+      47,
+      0.043,
+      1.191,
+      -0.191,
+      0.471
+     ],
+     [
+      4,
+      1,
+      27,
+      1,
+      18,
+      2,
+      45,
+      0.044,
+      1.2,
+      -0.2,
+      0.469
+     ],
+     [
+      5,
+      1,
+      26,
+      0,
+      17,
+      1,
+      43,
+      0.023,
+      0.605,
+      0.395,
+      0.239
+     ],
+     [
+      6,
+      1,
+      25,
+      1,
+      17,
+      2,
+      42,
+      0.048,
+      1.19,
+      -0.19,
+      0.47
+     ],
+     [
+      7,
+      1,
+      24,
+      1,
+      16,
+      2,
+      40,
+      0.05,
+      1.2,
+      -0.2,
+      0.468
+     ],
+     [
+      8,
+      2,
+      23,
+      0,
+      15,
+      2,
+      38,
+      0.053,
+      1.211,
+      0.789,
+      0.465
+     ],
+     [
+      10,
+      1,
+      21,
+      0,
+      15,
+      1,
+      36,
+      0.028,
+      0.583,
+      0.417,
+      0.243
+     ],
+     [
+      12,
+      2,
+      20,
+      1,
+      15,
+      3,
+      35,
+      0.086,
+      1.714,
+      0.286,
+      0.691
+     ],
+     [
+      14,
+      1,
+      18,
+      0,
+      14,
+      1,
+      32,
+      0.031,
+      0.563,
+      0.438,
+      0.246
+     ],
+     [
+      17,
+      1,
+      17,
+      0,
+      14,
+      1,
+      31,
+      0.032,
+      0.548,
+      0.452,
+      0.248
+     ],
+     [
+      24,
+      0,
+      16,
+      1,
+      11,
+      1,
+      27,
+      0.037,
+      0.593,
+      -0.593,
+      0.241
+     ],
+     [
+      27,
+      2,
+      15,
+      0,
+      10,
+      2,
+      25,
+      0.08,
+      1.2,
+      0.8,
+      0.46
+     ],
+     [
+      28,
+      1,
+      13,
+      0,
+      10,
+      1,
+      23,
+      0.043,
+      0.565,
+      0.435,
+      0.246
+     ],
+     [
+      30,
+      2,
+      12,
+      0,
+      10,
+      2,
+      22,
+      0.091,
+      1.091,
+      0.909,
+      0.472
+     ],
+     [
+      36,
+      1,
+      10,
+      0,
+      9,
+      1,
+      19,
+      0.053,
+      0.526,
+      0.474,
+      0.249
+     ],
+     [
+      50,
+      3,
+      6,
+      0,
+      9,
+      3,
+      15,
+      0.2,
+      1.2,
+      1.8,
+      0.617
+     ]
+    ]
+   },
+   "tasks": [
+    "Under the null hypothesis of no difference, compute the fraction of all people at risk who die and the expected number of autologous deaths at each death time.",
+    "Compute U_L, s²_UL and s_UL.",
+    "Test at the 0.05 level whether the two survival curves differ. State the null hypothesis in words, the printed critical value, the decision with a P range and the conclusion."
+   ],
+   "hypotheses": {
+    "null": "H_0:S_{\\text{autologous}}(t)=S_{\\text{allogenic}}(t)",
+    "alternative": "H_A:S_{\\text{autologous}}(t)\\ne S_{\\text{allogenic}}(t)",
+    "nullWords": "The survival curves of people receiving autologous and allogenic bone marrow transplants are the same.",
+    "alternativeWords": "The survival curves of the two transplant groups differ."
+   },
+   "symbols": "\\(t_i\\) (time of interval \\(i\\), every distinct death time in either group), \\(d_{1,i},\\ n_{1,i}\\) (deaths and number at risk in the first group), \\(d_{2,i},\\ n_{2,i}\\) (deaths and number at risk in the second group), \\(d_{\\text{total},i},\\ n_{\\text{total},i}\\) (pooled deaths and number at risk), \\(f_i\\) (fraction of all people at risk who die), \\(e_i\\) (expected deaths in the first group under the null hypothesis), \\(U_L\\) (log-rank statistic, sum of observed minus expected deaths), \\(s_{U_L}\\) (standard error of \\(U_L\\)), \\(z\\) (log-rank test statistic).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:S_{\\text{autologous}}(t)=S_{\\text{allogenic}}(t)"
+     ],
+     "work": [
+      "n_{\\text{autologous}}=33,\\ n_{\\text{allogenic}}=21,\\ \\alpha=0.05"
+     ],
+     "words": "Two survival curves built from censored times are compared, so the procedure is the log-rank test. The null hypothesis is that the survival curves of people receiving autologous and allogenic bone marrow transplants are the same."
+    },
+    {
+     "title": "Pool the two groups at each death time",
+     "general": [
+      "d_{\\text{total},i}=d_{\\text{autologous},i}+d_{\\text{allogenic},i}",
+      "n_{\\text{total},i}=n_{\\text{autologous},i}+n_{\\text{allogenic},i}"
+     ],
+     "work": [
+      "t=1:\\ d_{\\text{total}}=3+1=4,\\ n_{\\text{total}}=33+21=54",
+      "t=24:\\ d_{\\text{total}}=0+1=1,\\ n_{\\text{total}}=16+11=27",
+      "t=50:\\ d_{\\text{total}}=3+0=3,\\ n_{\\text{total}}=6+9=15"
+     ],
+     "words": "Every month with a death in either group is an interval, 18 in all. The deaths and the numbers alive at the beginning of the interval are added across the two groups; the rest of the rows are in the table."
+    },
+    {
+     "title": "Fraction dying and expected autologous deaths",
+     "general": [
+      "f_i=\\frac{d_{\\text{total},i}}{n_{\\text{total},i}}",
+      "e_i=n_{\\text{autologous},i}f_i=n_{\\text{autologous},i}\\left(\\frac{d_{\\text{total},i}}{n_{\\text{total},i}}\\right)"
+     ],
+     "work": [
+      "t=1:\\ f=4/54=0.074,\\ e=33(0.0741)=2.444,\\ d-e=3-2.444=0.556",
+      "t=2:\\ f=3/50=0.060,\\ e=30(0.0600)=1.800,\\ d-e=2-1.800=0.200",
+      "t=3:\\ f=2/47=0.043,\\ e=28(0.0426)=1.191,\\ d-e=1-1.191=-0.191",
+      "t=4:\\ f=2/45=0.044,\\ e=27(0.0444)=1.200,\\ d-e=1-1.200=-0.200",
+      "t=5:\\ f=1/43=0.023,\\ e=26(0.0233)=0.605,\\ d-e=1-0.605=0.395",
+      "t=6:\\ f=2/42=0.048,\\ e=25(0.0476)=1.190,\\ d-e=1-1.190=-0.190",
+      "t=7:\\ f=2/40=0.050,\\ e=24(0.0500)=1.200,\\ d-e=1-1.200=-0.200",
+      "t=8:\\ f=2/38=0.053,\\ e=23(0.0526)=1.211,\\ d-e=2-1.211=0.789",
+      "t=10:\\ f=1/36=0.028,\\ e=21(0.0278)=0.583,\\ d-e=1-0.583=0.417",
+      "t=12:\\ f=3/35=0.086,\\ e=20(0.0857)=1.714,\\ d-e=2-1.714=0.286",
+      "t=14:\\ f=1/32=0.031,\\ e=18(0.0312)=0.562,\\ d-e=1-0.562=0.438",
+      "t=17:\\ f=1/31=0.032,\\ e=17(0.0323)=0.548,\\ d-e=1-0.548=0.452",
+      "t=24:\\ f=1/27=0.037,\\ e=16(0.0370)=0.593,\\ d-e=0-0.593=-0.593",
+      "t=27:\\ f=2/25=0.080,\\ e=15(0.0800)=1.200,\\ d-e=2-1.200=0.800",
+      "t=28:\\ f=1/23=0.043,\\ e=13(0.0435)=0.565,\\ d-e=1-0.565=0.435",
+      "t=30:\\ f=2/22=0.091,\\ e=12(0.0909)=1.091,\\ d-e=2-1.091=0.909",
+      "t=36:\\ f=1/19=0.053,\\ e=10(0.0526)=0.526,\\ d-e=1-0.526=0.474",
+      "t=50:\\ f=3/15=0.200,\\ e=6(0.2000)=1.200,\\ d-e=3-1.200=1.800"
+     ],
+     "words": "If the null hypothesis is true, the same fraction of people dies in both groups at each death time, so the pooled fraction \\(f_i\\) times the autologous number at risk gives the expected autologous deaths \\(e_i\\). Each observed-minus-expected difference is recorded."
+    },
+    {
+     "title": "Sum the observed minus expected deaths",
+     "general": [
+      "U_L=\\sum\\left(d_{\\text{autologous},i}-e_{\\text{autologous},i}\\right)"
+     ],
+     "work": [
+      "U_L=0.556+0.200-0.191-\\cdots+0.474+1.800=6.575",
+      "\\sum d_{\\text{autologous},i}=26,\\quad\\sum e_i=19.425"
+     ],
+     "words": "The autologous group has 26 observed deaths against about 19.4 expected under the null hypothesis, so \\(U_L\\) is positive: more autologous deaths occur than equal survival would predict."
+    },
+    {
+     "title": "Standard error of U_L",
+     "general": [
+      "s_{U_L}=\\sqrt{\\sum\\frac{n_{\\text{autologous},i}\\cdot n_{\\text{allogenic},i}\\cdot d_{\\text{total},i}\\left(n_{\\text{total},i}-d_{\\text{total},i}\\right)}{n_{\\text{total},i}^{2}\\left(n_{\\text{total},i}-1\\right)}}"
+     ],
+     "work": [
+      "t=1:\\ \\frac{33\\cdot21\\cdot4(54-4)}{54^2(54-1)}=0.897",
+      "t=2:\\ \\frac{30\\cdot20\\cdot3(50-3)}{50^2(50-1)}=0.691",
+      "t=3:\\ \\frac{28\\cdot19\\cdot2(47-2)}{47^2(47-1)}=0.471",
+      "t=4:\\ \\frac{27\\cdot18\\cdot2(45-2)}{45^2(45-1)}=0.469",
+      "t=5:\\ \\frac{26\\cdot17\\cdot1(43-1)}{43^2(43-1)}=0.239",
+      "t=6:\\ \\frac{25\\cdot17\\cdot2(42-2)}{42^2(42-1)}=0.470",
+      "t=7:\\ \\frac{24\\cdot16\\cdot2(40-2)}{40^2(40-1)}=0.468",
+      "t=8:\\ \\frac{23\\cdot15\\cdot2(38-2)}{38^2(38-1)}=0.465",
+      "t=10:\\ \\frac{21\\cdot15\\cdot1(36-1)}{36^2(36-1)}=0.243",
+      "t=12:\\ \\frac{20\\cdot15\\cdot3(35-3)}{35^2(35-1)}=0.691",
+      "t=14:\\ \\frac{18\\cdot14\\cdot1(32-1)}{32^2(32-1)}=0.246",
+      "t=17:\\ \\frac{17\\cdot14\\cdot1(31-1)}{31^2(31-1)}=0.248",
+      "t=24:\\ \\frac{16\\cdot11\\cdot1(27-1)}{27^2(27-1)}=0.241",
+      "t=27:\\ \\frac{15\\cdot10\\cdot2(25-2)}{25^2(25-1)}=0.460",
+      "t=28:\\ \\frac{13\\cdot10\\cdot1(23-1)}{23^2(23-1)}=0.246",
+      "t=30:\\ \\frac{12\\cdot10\\cdot2(22-2)}{22^2(22-1)}=0.472",
+      "t=36:\\ \\frac{10\\cdot9\\cdot1(19-1)}{19^2(19-1)}=0.249",
+      "t=50:\\ \\frac{6\\cdot9\\cdot3(15-3)}{15^2(15-1)}=0.617",
+      "s^2_{U_L}=7.884,\\quad s_{U_L}=\\sqrt{7.884}=2.808"
+     ],
+     "words": "Each interval with an observed death contributes a term to the variance of \\(U_L\\). The contributions add to \\(s^2_{U_L}=7.884\\), and its square root is the standard error 2.808."
+    },
+    {
+     "title": "Compute the log-rank z",
+     "general": [
+      "z=\\frac{|U_L|-\\frac12}{s_{U_L}}"
+     ],
+     "work": [
+      "z=\\frac{6.575-0.500}{2.808}=2.163"
+     ],
+     "words": "The continuity correction subtracts one half from \\(|U_L|\\) before dividing by the standard error."
+    },
+    {
+     "title": "Read the critical value",
+     "general": [
+      "z_{\\text{critical}}=t_\\alpha(\\nu\\to\\infty)"
+     ],
+     "work": [
+      "z_{0.05}=1.9600"
+     ],
+     "words": "Open t_table.pdf, PDF page 2. In the infinity row and the two-tailed 0.05 column, the printed value is 1.9600.",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "∞",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Decision and P range",
+     "general": [
+      "z>z_\\alpha\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "z=2.163>z_{0.05}=1.9600\\Rightarrow\\text{reject }H_0",
+      "t_{0.05}(\\infty)=1.9600<2.163<t_{0.02}(\\infty)=2.3263\\Rightarrow0.02<P<0.05"
+     ],
+     "words": "The statistic exceeds 1.9600, so the null hypothesis is rejected. In the infinity row it lies between the 0.05 and 0.02 columns, so 0.02 < P < 0.05."
+    }
+   ],
+   "conclusion": "U_L = 6.575, s_UL = 2.808 and z = 2.163, which is larger than the critical value 1.9600, so the null hypothesis is rejected (0.02 < P < 0.05). The survival curves differ: people receiving allogenic bone marrow transplants survive longer than people receiving autologous transplants.",
+   "source": "Session 26 pages 24-31",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "∞",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "printedRows": [
+     [
+      1,
+      3,
+      33,
+      1,
+      21
+     ],
+     [
+      2,
+      2,
+      30,
+      1,
+      20
+     ],
+     [
+      3,
+      1,
+      28,
+      1,
+      19
+     ],
+     [
+      4,
+      1,
+      27,
+      1,
+      18
+     ],
+     [
+      5,
+      1,
+      26,
+      0,
+      17
+     ],
+     [
+      6,
+      1,
+      25,
+      1,
+      17
+     ],
+     [
+      7,
+      1,
+      24,
+      1,
+      16
+     ],
+     [
+      8,
+      2,
+      23,
+      0,
+      15
+     ],
+     [
+      10,
+      1,
+      21,
+      0,
+      15
+     ],
+     [
+      12,
+      2,
+      20,
+      1,
+      15
+     ],
+     [
+      14,
+      1,
+      18,
+      0,
+      14
+     ],
+     [
+      17,
+      1,
+      17,
+      0,
+      14
+     ],
+     [
+      24,
+      0,
+      16,
+      1,
+      11
+     ],
+     [
+      27,
+      2,
+      15,
+      0,
+      10
+     ],
+     [
+      28,
+      1,
+      13,
+      0,
+      10
+     ],
+     [
+      30,
+      2,
+      12,
+      0,
+      10
+     ],
+     [
+      36,
+      1,
+      10,
+      0,
+      9
+     ],
+     [
+      50,
+      3,
+      6,
+      0,
+      9
+     ]
+    ],
+    "autologous": [
+     "1",
+     "1",
+     "1",
+     "2",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "8",
+     "10",
+     "12",
+     "12",
+     "14",
+     "17",
+     "20+",
+     "27",
+     "27",
+     "28",
+     "30",
+     "30",
+     "36",
+     "38+",
+     "40+",
+     "45+",
+     "50",
+     "50",
+     "50",
+     "63+",
+     "132+",
+     "132+"
+    ],
+    "allogenic": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "6",
+     "7",
+     "12",
+     "15+",
+     "20+",
+     "21+",
+     "24",
+     "30+",
+     "60+",
+     "85+",
+     "85+",
+     "86+",
+     "87+",
+     "90+",
+     "100+",
+     "119+",
+     "132+"
+    ],
+    "UL": 6.5748715161241105,
+    "s2UL": 7.883642011578473,
+    "sUL": 2.8077824010379566,
+    "z": 2.163583443602469,
+    "zSlide": 2.1634615384615388,
+    "expectedAutologous": 19.42512848387589,
+    "critical": 1.96,
+    "Prange": "0.02 < P < 0.05",
+    "exactRiskSets": {
+     "UL": 6.572261461901153,
+     "s2UL": 7.884195106707968,
+     "z": 2.1625780060783697,
+     "E1": 19.427738538098847,
+     "chi": 5.478634171145838
+    }
+   },
+   "module": 26,
+   "tolerance": 0.011,
+   "answerName": "Log-rank z",
+   "answer": 2.163
+  },
+  {
+   "id": "s26-marrow-routput",
+   "title": "Reading survfit and survdiff output for the bone marrow transplant data",
+   "topic": "s26routput",
+   "context": "The bone marrow transplant data are entered with one row per person: Time (months to the event), Event (1 = death, 0 = lost to follow-up) and Group (1 = autologous, 2 = allogenic). The fit is Fit <- survfit(Surv(Time, Event) ~ Group, data = Data, conf.type = \"plain\", type = \"kaplan-meier\"). The table holds summary(Fit) for Group = 1. The log-rank test survdiff(Surv(Time, Event) ~ Group, data = Data, rho = 0) prints N = 33 and 21, Observed 26 and 8, Expected 19.4 and 14.6, (O−E)^2/E 2.22 and 2.96, (O−E)^2/V 5.48 and 5.48, and Chisq = 5.5 on 1 degrees of freedom, p = 0.02.",
+   "unit": "months",
+   "table": {
+    "headers": [
+     "time",
+     "n.risk",
+     "n.event",
+     "survival",
+     "std.err",
+     "lower 95% CI",
+     "upper 95% CI"
+    ],
+    "rows": [
+     [
+      "1",
+      33,
+      3,
+      0.909,
+      0.05,
+      0.81101,
+      1
+     ],
+     [
+      "2",
+      30,
+      2,
+      0.848,
+      0.0624,
+      0.72615,
+      0.971
+     ],
+     [
+      "3",
+      28,
+      1,
+      0.818,
+      0.0671,
+      0.68659,
+      0.95
+     ],
+     [
+      "4",
+      27,
+      1,
+      0.788,
+      0.0712,
+      0.6484,
+      0.927
+     ],
+     [
+      "5",
+      26,
+      1,
+      0.758,
+      0.0746,
+      0.61136,
+      0.904
+     ],
+     [
+      "6",
+      25,
+      1,
+      0.727,
+      0.0775,
+      0.57532,
+      0.879
+     ],
+     [
+      "7",
+      24,
+      1,
+      0.697,
+      0.08,
+      0.54017,
+      0.854
+     ],
+     [
+      "8",
+      23,
+      2,
+      0.636,
+      0.0837,
+      0.47224,
+      0.8
+     ],
+     [
+      "10",
+      21,
+      1,
+      0.606,
+      0.0851,
+      0.43935,
+      0.773
+     ],
+     [
+      "12",
+      20,
+      2,
+      0.545,
+      0.0867,
+      0.37557,
+      0.715
+     ],
+     [
+      "14",
+      18,
+      1,
+      0.515,
+      0.087,
+      0.34464,
+      0.686
+     ],
+     [
+      "17",
+      17,
+      1,
+      0.485,
+      0.087,
+      0.31433,
+      0.655
+     ],
+     [
+      "27",
+      15,
+      2,
+      0.42,
+      0.0866,
+      0.25051,
+      0.59
+     ],
+     [
+      "28",
+      13,
+      1,
+      0.388,
+      0.0857,
+      0.21983,
+      0.556
+     ],
+     [
+      "30",
+      12,
+      2,
+      0.323,
+      0.0827,
+      0.16106,
+      0.485
+     ],
+     [
+      "36",
+      10,
+      1,
+      0.291,
+      0.0805,
+      0.13306,
+      0.449
+     ],
+     [
+      "50",
+      6,
+      3,
+      0.145,
+      0.0717,
+      0.00483,
+      0.286
+     ]
+    ]
+   },
+   "tasks": [
+    "Explain what n.risk, n.event, survival and std.err in the summary table are in the notation of the survival table.",
+    "Find the median survival time of the autologous group from the summary table.",
+    "Read the survdiff output and state the decision of the log-rank test at the 0.05 level."
+   ],
+   "hypotheses": {
+    "null": "H_0:S_{\\text{autologous}}(t)=S_{\\text{allogenic}}(t)",
+    "alternative": "H_A:S_{\\text{autologous}}(t)\\ne S_{\\text{allogenic}}(t)",
+    "nullWords": "The survival curves of people receiving autologous and allogenic bone marrow transplants are the same.",
+    "alternativeWords": "The survival curves of the two transplant groups differ."
+   },
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)), \\(s_{\\hat S(t_j)}\\) (standard error of \\(\\hat S(t_j)\\)), \\(z_\\alpha\\) (two-tailed critical value from the infinity row of the t table), \\(S(t_j)\\) (true survival function), \\(O\\) (observed deaths in a group), \\(E\\) (expected deaths in a group under the null hypothesis), \\(\\chi^2\\) (log-rank chi-square printed by survdiff).",
+   "steps": [
+    {
+     "title": "Match the output columns to the survival table",
+     "general": [
+      "\\text{n.risk}=n_i,\\ \\text{n.event}=d_i,\\ \\text{survival}=\\hat S(t_i),\\ \\text{std.err}=s_{\\hat S(t_i)}"
+     ],
+     "work": [
+      "t=1:\\ n_1=33,\\ d_1=3,\\ \\hat S=\\frac{33-3}{33}=0.909",
+      "s_{\\hat S(1)}=0.909\\sqrt{\\frac{3}{33(30)}}=0.0500"
+     ],
+     "words": "Each row of summary(Fit) is one interval of the survival table, so the printed survival is the Kaplan-Meier product-limit estimate and std.err is its standard error from the same formula as in the lecture. Months with only censored people, such as 20, do not appear as rows."
+    },
+    {
+     "title": "Plain confidence limits",
+     "general": [
+      "\\hat S(t_j)\\pm z_\\alpha\\cdot s_{\\hat S(t_j)}"
+     ],
+     "work": [
+      "t=1:\\ 0.909\\pm1.96(0.0500)=(0.811,\\ 1.007)\\to(0.811,\\ 1.000)",
+      "t=50:\\ 0.145\\pm1.96(0.0717)=(0.005,\\ 0.286)"
+     ],
+     "words": "The option conf.type = \"plain\" gives the lecture interval, the estimate plus or minus 1.96 standard errors, truncated at 1."
+    },
+    {
+     "title": "Median survival time of the autologous group",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed }t_j\\text{ with }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [
+      "\\hat S(14)=0.515>0.5",
+      "\\hat S(17)=0.485\\le0.5\\Rightarrow t_{\\text{median}}=17\\ \\text{months}"
+     ],
+     "words": "The survival column first falls to 0.5 or below in the row for 17 months, the row highlighted on the slide. The allogenic curve stays at 0.606 after 24 months, so its median is not reached."
+    },
+    {
+     "title": "State the log-rank hypotheses",
+     "general": [
+      "H_0:S_{\\text{autologous}}(t)=S_{\\text{allogenic}}(t)"
+     ],
+     "work": [
+      "\\text{rho}=0\\Rightarrow\\text{log-rank test}"
+     ],
+     "words": "The argument rho = 0 makes survdiff run the log-rank test. The null hypothesis is that the survival curves of people receiving autologous and allogenic bone marrow transplants are the same."
+    },
+    {
+     "title": "Read observed and expected deaths",
+     "general": [
+      "\\sum O=\\sum E=\\text{total deaths}"
+     ],
+     "work": [
+      "O_1=26,\\ E_1=19.4",
+      "O_2=8,\\ E_2=14.6",
+      "26+8=19.4+14.6=34"
+     ],
+     "words": "The autologous group has 26 deaths against 19.4 expected under the null hypothesis, and the allogenic group has 8 against 14.6. Observed minus expected for group 1 is \\(U_L\\), about 6.6."
+    },
+    {
+     "title": "Relate the chi-square to U_L and s_UL",
+     "general": [
+      "\\chi^2=\\frac{(O-E)^2}{V}=\\left(\\frac{U_L}{s_{U_L}}\\right)^2"
+     ],
+     "work": [
+      "\\left(\\frac{6.575}{2.808}\\right)^2=5.48",
+      "\\chi^2=5.5,\\ \\nu=1"
+     ],
+     "words": "The (O−E)^2/V column equals the squared ratio of \\(U_L\\) to its standard error, 5.48, which matches the lecture table. survdiff applies no one-half continuity correction, so its chi-square is slightly larger than \\(z^2=2.163^2=4.68\\)."
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "P<\\alpha\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "p=0.02<0.05\\Rightarrow\\text{reject }H_0"
+     ],
+     "words": "The printed P value 0.02 is below 0.05, so the null hypothesis is rejected, the same decision as the hand log-rank test with z = 2.163."
+    }
+   ],
+   "conclusion": "summary(Fit) reproduces the autologous survival table with its standard errors and plain 95% limits; the autologous median survival time is 17 months, while the allogenic curve never falls to 0.5. survdiff gives Chisq = 5.5 on 1 degree of freedom with p = 0.02, so the survival curves of the two transplant groups differ, with more autologous deaths (26) than expected (19.4).",
+   "source": "Session 26 pages 32-37",
+   "lookup": null,
+   "values": {
+    "autologous": [
+     "1",
+     "1",
+     "1",
+     "2",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "8",
+     "10",
+     "12",
+     "12",
+     "14",
+     "17",
+     "20+",
+     "27",
+     "27",
+     "28",
+     "30",
+     "30",
+     "36",
+     "38+",
+     "40+",
+     "45+",
+     "50",
+     "50",
+     "50",
+     "63+",
+     "132+",
+     "132+"
+    ],
+    "allogenic": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "6",
+     "7",
+     "12",
+     "15+",
+     "20+",
+     "21+",
+     "24",
+     "30+",
+     "60+",
+     "85+",
+     "85+",
+     "86+",
+     "87+",
+     "90+",
+     "100+",
+     "119+",
+     "132+"
+    ],
+    "median": 17.0,
+    "allogenicLast": 0.6060606060606059,
+    "survdiff": {
+     "N": [
+      33,
+      21
+     ],
+     "Observed": [
+      26,
+      8
+     ],
+     "Expected": [
+      19.4,
+      14.6
+     ],
+     "OE2E": [
+      2.22,
+      2.96
+     ],
+     "OE2V": [
+      5.48,
+      5.48
+     ],
+     "Chisq": 5.5,
+     "df": 1,
+     "p": 0.02
+    },
+    "summaryPrinted": [
+     [
+      1,
+      33,
+      3,
+      0.909,
+      0.05,
+      0.81101,
+      1.0
+     ],
+     [
+      2,
+      30,
+      2,
+      0.848,
+      0.0624,
+      0.72615,
+      0.971
+     ],
+     [
+      3,
+      28,
+      1,
+      0.818,
+      0.0671,
+      0.68659,
+      0.95
+     ],
+     [
+      4,
+      27,
+      1,
+      0.788,
+      0.0712,
+      0.6484,
+      0.927
+     ],
+     [
+      5,
+      26,
+      1,
+      0.758,
+      0.0746,
+      0.61136,
+      0.904
+     ],
+     [
+      6,
+      25,
+      1,
+      0.727,
+      0.0775,
+      0.57532,
+      0.879
+     ],
+     [
+      7,
+      24,
+      1,
+      0.697,
+      0.08,
+      0.54017,
+      0.854
+     ],
+     [
+      8,
+      23,
+      2,
+      0.636,
+      0.0837,
+      0.47224,
+      0.8
+     ],
+     [
+      10,
+      21,
+      1,
+      0.606,
+      0.0851,
+      0.43935,
+      0.773
+     ],
+     [
+      12,
+      20,
+      2,
+      0.545,
+      0.0867,
+      0.37557,
+      0.715
+     ],
+     [
+      14,
+      18,
+      1,
+      0.515,
+      0.087,
+      0.34464,
+      0.686
+     ],
+     [
+      17,
+      17,
+      1,
+      0.485,
+      0.087,
+      0.31433,
+      0.655
+     ],
+     [
+      27,
+      15,
+      2,
+      0.42,
+      0.0866,
+      0.25051,
+      0.59
+     ],
+     [
+      28,
+      13,
+      1,
+      0.388,
+      0.0857,
+      0.21983,
+      0.556
+     ],
+     [
+      30,
+      12,
+      2,
+      0.323,
+      0.0827,
+      0.16106,
+      0.485
+     ],
+     [
+      36,
+      10,
+      1,
+      0.291,
+      0.0805,
+      0.13306,
+      0.449
+     ],
+     [
+      50,
+      6,
+      3,
+      0.145,
+      0.0717,
+      0.00483,
+      0.286
+     ]
+    ]
+   },
+   "module": 26,
+   "tolerance": 0.5,
+   "answerName": "Autologous median survival time (months)",
+   "answer": 17
+  },
+  {
+   "id": "s26-orig-gait-km",
+   "title": "Original practice example, days until normal gait returns after knee surgery",
+   "topic": "s26median",
+   "context": "Original practice example. Twelve patients are followed after knee surgery until a normal walking pattern returns. The times in days are 5, 7, 7, 10, 10, 10, 10+, 12, 14, 15+, 18 and 20+, where a plus sign marks a patient lost to follow-up. Two patients reach the event on day 7, three on day 10, and one patient is lost to follow-up on day 10.",
+   "unit": "days",
+   "table": {
+    "headers": [
+     "Patient",
+     "Survival time t_i (days)",
+     "Interval i",
+     "Number without event n_i",
+     "Events d_i",
+     "F_i = (n_i − d_i)/n_i",
+     "Cumulative Ŝ(t_i)",
+     "s_Ŝ(t_i)",
+     "Lower 95% CI",
+     "Upper 95% CI"
+    ],
+    "rows": [
+     [
+      "1",
+      "5",
+      1,
+      12,
+      1,
+      0.917,
+      0.917,
+      0.08,
+      "0.760",
+      "1.000*"
+     ],
+     [
+      "2 and 3",
+      "7",
+      2,
+      11,
+      2,
+      0.818,
+      0.75,
+      0.125,
+      "0.505",
+      "0.995"
+     ],
+     [
+      "4, 5 and 6",
+      "10",
+      3,
+      9,
+      3,
+      0.667,
+      0.5,
+      0.144,
+      "0.217",
+      "0.783"
+     ],
+     [
+      "7",
+      "10+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "8",
+      "12",
+      4,
+      5,
+      1,
+      0.8,
+      0.4,
+      0.146,
+      "0.114",
+      "0.686"
+     ],
+     [
+      "9",
+      "14",
+      5,
+      4,
+      1,
+      0.75,
+      0.3,
+      0.14,
+      "0.026",
+      "0.574"
+     ],
+     [
+      "10",
+      "15+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "11",
+      "18",
+      6,
+      2,
+      1,
+      0.5,
+      0.15,
+      0.127,
+      "0.000*",
+      "0.399"
+     ],
+     [
+      "12",
+      "20+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    ]
+   },
+   "tasks": [
+    "Build the survival table with every interval's n_i, d_i, fraction without the event and cumulative fraction.",
+    "Compute the standard error and the 95% confidence interval at each event time, truncating at 0 and 1.",
+    "Find the median time to normal gait and its 95% confidence interval."
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)), \\(s_{\\hat S(t_j)}\\) (standard error of \\(\\hat S(t_j)\\)), \\(z_\\alpha\\) (two-tailed critical value from the infinity row of the t table), \\(S(t_j)\\) (true survival function).",
+   "steps": [
+    {
+     "title": "Name the procedure and order the times",
+     "general": [
+      "\\hat S(t_j)=\\prod_{i=1}^{m}\\left(\\frac{n_i-d_i}{n_i}\\right),\\quad t_m\\le t_j"
+     ],
+     "work": [
+      "5,\\ 7,\\ 7,\\ 10,\\ 10,\\ 10,\\ 10^{+},\\ 12,\\ 14,\\ 15^{+},\\ 18,\\ 20^{+}"
+     ],
+     "words": "Three patients are lost to follow-up, so the Kaplan-Meier product-limit estimate is used. Tied event times form one interval with \\(d_i\\) larger than 1, and the patient censored on day 10 is still at risk on day 10."
+    },
+    {
+     "title": "Numbers at risk",
+     "general": [
+      "n_i=n_{i-1}-d_{i-1}-(\\text{censored between }t_{i-1}\\text{ and }t_i)"
+     ],
+     "work": [
+      "n_1=12,\\ n_2=12-1=11,\\ n_3=11-2=9",
+      "n_4=9-3-1=5\\quad(10^{+}\\ \\text{leaves})",
+      "n_5=5-1=4,\\ n_6=4-1-1=2\\quad(15^{+}\\ \\text{leaves})"
+     ],
+     "words": "The censored patients leave the count after their censoring time, so the patient lost on day 10 is removed before day 12 and the patient lost on day 15 before day 18."
+    },
+    {
+     "title": "Fraction without the event and cumulative fraction",
+     "general": [
+      "F_i=\\frac{n_i-d_i}{n_i}",
+      "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad\\hat S(t_0)=1"
+     ],
+     "work": [
+      "i=1:\\ t=5,\\ F=\\frac{12-1}{12}=0.917,\\ \\hat S=0.917\\times1.000=0.917",
+      "i=2:\\ t=7,\\ F=\\frac{11-2}{11}=0.818,\\ \\hat S=0.818\\times0.917=0.750",
+      "i=3:\\ t=10,\\ F=\\frac{9-3}{9}=0.667,\\ \\hat S=0.667\\times0.750=0.500",
+      "i=4:\\ t=12,\\ F=\\frac{5-1}{5}=0.800,\\ \\hat S=0.800\\times0.500=0.400",
+      "i=5:\\ t=14,\\ F=\\frac{4-1}{4}=0.750,\\ \\hat S=0.750\\times0.400=0.300",
+      "i=6:\\ t=18,\\ F=\\frac{2-1}{2}=0.500,\\ \\hat S=0.500\\times0.300=0.150"
+     ],
+     "words": "The three events on day 10 make the fraction for that interval 6/9, and the cumulative fraction falls to exactly 0.500."
+    },
+    {
+     "title": "Median time to event",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed }t_j\\text{ with }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [
+      "\\hat S(7)=0.750>0.5",
+      "\\hat S(10)=0.500\\le0.5\\Rightarrow t_{\\text{median}}=10\\ \\text{days}"
+     ],
+     "words": "The rule uses less than or equal to 0.5, so the median is day 10, where the estimate equals 0.500. Taking the first time strictly below 0.5 would wrongly give day 12."
+    },
+    {
+     "title": "Read the critical value",
+     "general": [
+      "z_\\alpha=t_{\\alpha}(\\infty)"
+     ],
+     "work": [
+      "z_{0.05}=1.9600"
+     ],
+     "words": "Open t_table.pdf, PDF page 2. In the infinity row and the two-tailed 0.05 column, the printed value is 1.9600.",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "∞",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Standard errors and 95% confidence intervals",
+     "general": [
+      "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}",
+      "\\hat S(t_j)-z_\\alpha s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha s_{\\hat S(t_j)}"
+     ],
+     "work": [
+      "t=5:\\ s=0.917\\sqrt{0.0076}=0.080,\\ 0.917\\pm1.96(0.080)=(0.760,\\ 1.073)",
+      "t=7:\\ s=0.750\\sqrt{0.0278}=0.125,\\ 0.750\\pm1.96(0.125)=(0.505,\\ 0.995)",
+      "t=10:\\ s=0.500\\sqrt{0.0833}=0.144,\\ 0.500\\pm1.96(0.144)=(0.217,\\ 0.783)",
+      "t=12:\\ s=0.400\\sqrt{0.1333}=0.146,\\ 0.400\\pm1.96(0.146)=(0.114,\\ 0.686)",
+      "t=14:\\ s=0.300\\sqrt{0.2167}=0.140,\\ 0.300\\pm1.96(0.140)=(0.026,\\ 0.574)",
+      "t=18:\\ s=0.150\\sqrt{0.7167}=0.127,\\ 0.150\\pm1.96(0.127)=(-0.099,\\ 0.399)",
+      "t=5:\\ \\text{upper}\\to1.000,\\quad t=18:\\ \\text{lower}\\to0.000"
+     ],
+     "words": "The running sum of \\(d_i/(n_i(n_i-d_i))\\) gives each standard error, and each interval is the estimate plus or minus 1.96 standard errors. The upper limit on day 5 is truncated at 1 and the lower limit on day 18 at 0."
+    },
+    {
+     "title": "95% confidence interval for the median",
+     "general": [
+      "\\text{lower limit: first }t_j\\text{ with lower CI}\\le0.5,\\quad\\text{upper limit: first }t_j\\text{ with upper CI}\\le0.5"
+     ],
+     "work": [
+      "\\text{lower CI}: 0.760,\\ 0.505,\\ 0.217\\le0.5\\Rightarrow10",
+      "\\text{upper CI}: 1.000,\\ 0.995,\\ 0.783,\\ 0.686,\\ 0.574,\\ 0.399\\le0.5\\Rightarrow18",
+      "95\\%\\ \\text{CI for the median}=[10,\\ 18]"
+     ],
+     "words": "The lower confidence curve first reaches 0.5 or below on day 10 (on day 7 it is 0.505, just above 0.5), and the upper curve first does so on day 18."
+    }
+   ],
+   "conclusion": "The cumulative fraction still without normal gait is 0.917, 0.750, 0.500, 0.400, 0.300 and 0.150 on days 5, 7, 10, 12, 14 and 18. The median time to normal gait is 10 days, with a 95% confidence interval of [10, 18] days.",
+   "source": "Original practice example",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "∞",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "times": [
+     "5",
+     "7",
+     "7",
+     "10",
+     "10",
+     "10",
+     "10+",
+     "12",
+     "14",
+     "15+",
+     "18",
+     "20+"
+    ],
+    "S": [
+     0.9166666666666666,
+     0.75,
+     0.5,
+     0.4,
+     0.30000000000000004,
+     0.15000000000000002
+    ],
+    "se": [
+     0.07978559231302818,
+     0.125,
+     0.14433756729740643,
+     0.1460593486680443,
+     0.13964240043768944,
+     0.12698425099200297
+    ],
+    "median": 10.0,
+    "medianCI": [
+     10.0,
+     18.0
+    ]
+   },
+   "module": 26,
+   "tolerance": 0.5,
+   "answerName": "Median time to event (days)",
+   "answer": 10
+  },
+  {
+   "id": "s26-orig-mice-logrank",
+   "title": "Original practice example, weeks to tumor progression in treated and control mice",
+   "topic": "s26logrank",
+   "context": "Original practice example. Fourteen mice with implanted tumors are split into a control group and a group given a new drug, seven in each, and the number of weeks until the tumor progresses is recorded. Mice removed from the study before progression are marked with a plus sign. Control: 2, 3, 3, 5, 6+, 8, 10+. Drug: 4, 6, 7+, 9, 11+, 12+, 12+.",
+   "unit": "weeks",
+   "table": {
+    "headers": [
+     "t_i (month)",
+     "d_ctrl,i",
+     "n_ctrl,i",
+     "d_drug,i",
+     "n_drug,i",
+     "d_total,i",
+     "n_total,i",
+     "f_i = d_total,i/n_total,i",
+     "e_i = n_ctrl,i·f_i",
+     "d_ctrl,i − e_i",
+     "Contribution to s²_UL"
+    ],
+    "rows": [
+     [
+      "2",
+      1,
+      7,
+      0,
+      7,
+      1,
+      14,
+      0.071,
+      0.5,
+      0.5,
+      0.25
+     ],
+     [
+      "3",
+      2,
+      6,
+      0,
+      7,
+      2,
+      13,
+      0.154,
+      0.923,
+      1.077,
+      0.456
+     ],
+     [
+      "4",
+      0,
+      4,
+      1,
+      7,
+      1,
+      11,
+      0.091,
+      0.364,
+      -0.364,
+      0.231
+     ],
+     [
+      "5",
+      1,
+      4,
+      0,
+      6,
+      1,
+      10,
+      0.1,
+      0.4,
+      0.6,
+      0.24
+     ],
+     [
+      "6",
+      0,
+      3,
+      1,
+      6,
+      1,
+      9,
+      0.111,
+      0.333,
+      -0.333,
+      0.222
+     ],
+     [
+      "8",
+      1,
+      2,
+      0,
+      4,
+      1,
+      6,
+      0.167,
+      0.333,
+      0.667,
+      0.222
+     ],
+     [
+      "9",
+      0,
+      1,
+      1,
+      4,
+      1,
+      5,
+      0.2,
+      0.2,
+      -0.2,
+      0.16
+     ]
+    ]
+   },
+   "tasks": [
+    "Find the number at risk in each group and the expected control progressions at every progression time.",
+    "Compute U_L, s_UL and the log-rank z.",
+    "Test at the 0.05 level whether the two survival curves differ, with the printed critical value, decision, P range and conclusion."
+   ],
+   "hypotheses": {
+    "null": "H_0:S_{\\text{control}}(t)=S_{\\text{drug}}(t)",
+    "alternative": "H_A:S_{\\text{control}}(t)\\ne S_{\\text{drug}}(t)",
+    "nullWords": "The curves for time to tumor progression are the same in control and drug-treated mice.",
+    "alternativeWords": "The curves for time to tumor progression differ between control and drug-treated mice."
+   },
+   "symbols": "\\(t_i\\) (time of interval \\(i\\), every distinct death time in either group), \\(d_{1,i},\\ n_{1,i}\\) (deaths and number at risk in the first group), \\(d_{2,i},\\ n_{2,i}\\) (deaths and number at risk in the second group), \\(d_{\\text{total},i},\\ n_{\\text{total},i}\\) (pooled deaths and number at risk), \\(f_i\\) (fraction of all people at risk who die), \\(e_i\\) (expected deaths in the first group under the null hypothesis), \\(U_L\\) (log-rank statistic, sum of observed minus expected deaths), \\(s_{U_L}\\) (standard error of \\(U_L\\)), \\(z\\) (log-rank test statistic).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:S_{\\text{control}}(t)=S_{\\text{drug}}(t)"
+     ],
+     "work": [
+      "n_{\\text{control}}=7,\\ n_{\\text{drug}}=7,\\ \\alpha=0.05"
+     ],
+     "words": "Two curves of time to tumor progression with censored mice are compared, so the procedure is the log-rank test. The null hypothesis is that the curves for time to tumor progression are the same in control and drug-treated mice."
+    },
+    {
+     "title": "Numbers at risk at each progression time",
+     "general": [
+      "n_{\\text{total},i}=n_{\\text{control},i}+n_{\\text{drug},i}",
+      "d_{\\text{total},i}=d_{\\text{control},i}+d_{\\text{drug},i}"
+     ],
+     "work": [
+      "t=2:\\ n_{\\text{total}}=7+7=14,\\ d_{\\text{total}}=1+0=1",
+      "t=3:\\ n_{\\text{total}}=6+7=13,\\ d_{\\text{total}}=2+0=2",
+      "t=4:\\ n_{\\text{total}}=4+7=11,\\ d_{\\text{total}}=0+1=1",
+      "t=5:\\ n_{\\text{total}}=4+6=10,\\ d_{\\text{total}}=1+0=1",
+      "t=6:\\ n_{\\text{total}}=3+6=9,\\ d_{\\text{total}}=0+1=1",
+      "t=8:\\ n_{\\text{total}}=2+4=6,\\ d_{\\text{total}}=1+0=1",
+      "t=9:\\ n_{\\text{total}}=1+4=5,\\ d_{\\text{total}}=0+1=1"
+     ],
+     "words": "Every week with a progression in either group is an interval. The control mouse censored at week 6 is still at risk at week 6, when a drug-treated mouse progresses, and leaves the control count before week 8."
+    },
+    {
+     "title": "Fraction progressing and expected control progressions",
+     "general": [
+      "f_i=\\frac{d_{\\text{total},i}}{n_{\\text{total},i}}",
+      "e_i=n_{\\text{control},i}f_i"
+     ],
+     "work": [
+      "t=2:\\ n_{\\text{ctrl}}=7,\\ n_{\\text{drug}}=7,\\ f=1/14=0.071,\\ e=7(0.0714)=0.500,\\ d-e=0.500",
+      "t=3:\\ n_{\\text{ctrl}}=6,\\ n_{\\text{drug}}=7,\\ f=2/13=0.154,\\ e=6(0.1538)=0.923,\\ d-e=1.077",
+      "t=4:\\ n_{\\text{ctrl}}=4,\\ n_{\\text{drug}}=7,\\ f=1/11=0.091,\\ e=4(0.0909)=0.364,\\ d-e=-0.364",
+      "t=5:\\ n_{\\text{ctrl}}=4,\\ n_{\\text{drug}}=6,\\ f=1/10=0.100,\\ e=4(0.1000)=0.400,\\ d-e=0.600",
+      "t=6:\\ n_{\\text{ctrl}}=3,\\ n_{\\text{drug}}=6,\\ f=1/9=0.111,\\ e=3(0.1111)=0.333,\\ d-e=-0.333",
+      "t=8:\\ n_{\\text{ctrl}}=2,\\ n_{\\text{drug}}=4,\\ f=1/6=0.167,\\ e=2(0.1667)=0.333,\\ d-e=0.667",
+      "t=9:\\ n_{\\text{ctrl}}=1,\\ n_{\\text{drug}}=4,\\ f=1/5=0.200,\\ e=1(0.2000)=0.200,\\ d-e=-0.200"
+     ],
+     "words": "Under the null hypothesis both groups progress at the pooled rate \\(f_i\\), so the expected control progressions are the control number at risk times \\(f_i\\)."
+    },
+    {
+     "title": "Sum the observed minus expected progressions",
+     "general": [
+      "U_L=\\sum\\left(d_{\\text{control},i}-e_{\\text{control},i}\\right)"
+     ],
+     "work": [
+      "U_L=0.500+1.077-0.364+0.600-0.333+0.667-0.200=1.947",
+      "\\sum d_{\\text{control},i}=5,\\quad\\sum e_i=3.053"
+     ],
+     "words": "The control group has 5 progressions against about 3.05 expected, so \\(U_L\\) is positive."
+    },
+    {
+     "title": "Standard error of U_L",
+     "general": [
+      "s_{U_L}=\\sqrt{\\sum\\frac{n_{\\text{control},i}\\cdot n_{\\text{drug},i}\\cdot d_{\\text{total},i}\\left(n_{\\text{total},i}-d_{\\text{total},i}\\right)}{n_{\\text{total},i}^{2}\\left(n_{\\text{total},i}-1\\right)}}"
+     ],
+     "work": [
+      "t=2:\\ \\frac{7\\cdot7\\cdot1(14-1)}{14^2(14-1)}=0.250",
+      "t=3:\\ \\frac{6\\cdot7\\cdot2(13-2)}{13^2(13-1)}=0.456",
+      "t=4:\\ \\frac{4\\cdot7\\cdot1(11-1)}{11^2(11-1)}=0.231",
+      "t=5:\\ \\frac{4\\cdot6\\cdot1(10-1)}{10^2(10-1)}=0.240",
+      "t=6:\\ \\frac{3\\cdot6\\cdot1(9-1)}{9^2(9-1)}=0.222",
+      "t=8:\\ \\frac{2\\cdot4\\cdot1(6-1)}{6^2(6-1)}=0.222",
+      "t=9:\\ \\frac{1\\cdot4\\cdot1(5-1)}{5^2(5-1)}=0.160",
+      "s^2_{U_L}=1.781,\\quad s_{U_L}=1.335"
+     ],
+     "words": "Each progression time contributes one term to the variance of \\(U_L\\), and the square root of the total is the standard error."
+    },
+    {
+     "title": "Compute the log-rank z",
+     "general": [
+      "z=\\frac{|U_L|-\\frac12}{s_{U_L}}"
+     ],
+     "work": [
+      "z=\\frac{1.947-0.500}{1.335}=1.084"
+     ],
+     "words": "One half is subtracted from \\(|U_L|\\) as the continuity correction before dividing by the standard error."
+    },
+    {
+     "title": "Read the critical value",
+     "general": [
+      "z_{\\text{critical}}=t_\\alpha(\\nu\\to\\infty)"
+     ],
+     "work": [
+      "z_{0.05}=1.9600"
+     ],
+     "words": "Open t_table.pdf, PDF page 2. In the infinity row and the two-tailed 0.05 column, the printed value is 1.9600.",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "∞",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Decision and P range",
+     "general": [
+      "z>z_\\alpha\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "z=1.084<1.9600\\Rightarrow\\text{do not reject }H_0",
+      "t_{0.50}(\\infty)=0.6745<1.084<t_{0.20}(\\infty)=1.2816\\Rightarrow0.20<P<0.50"
+     ],
+     "words": "The statistic is below 1.9600, so the null hypothesis is not rejected. In the infinity row it lies between the 0.50 and 0.20 columns, so 0.20 < P < 0.50."
+    }
+   ],
+   "conclusion": "U_L = 1.947, s_UL = 1.335 and z = 1.084, which is less than 1.9600, so the null hypothesis is not rejected (0.20 < P < 0.50). These data do not show a difference in time to tumor progression between control and drug-treated mice.",
+   "source": "Original practice example",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "∞",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "control": [
+     "2",
+     "3",
+     "3",
+     "5",
+     "6+",
+     "8",
+     "10+"
+    ],
+    "drug": [
+     "4",
+     "6",
+     "7+",
+     "9",
+     "11+",
+     "12+",
+     "12+"
+    ],
+    "UL": 1.946620046620047,
+    "s2UL": 1.7814707048972782,
+    "sUL": 1.334717462572989,
+    "z": 1.0838399040882696,
+    "expectedControl": 3.0533799533799537,
+    "critical": 1.96,
+    "Prange": "0.20 < P < 0.50"
+   },
+   "module": 26,
+   "tolerance": 0.006,
+   "answerName": "Log-rank z",
+   "answer": 1.08384
+  }
+ ],
+ "questions": [
+  {
+   "id": "m2-s26-q001",
+   "module": 26,
+   "topic": "s26design",
+   "stem": "Plutonian C enters the study at calendar time 2 and dies at calendar time 9. What survival time enters the survival table for C?",
+   "options": [
+    "\\(9\\)",
+    "\\(2\\)",
+    "\\(7\\)",
+    "\\(11\\)"
+   ],
+   "correct": 2,
+   "why": "Survival time is measured from each Plutonian's own entry into the study, so it is 9 − 2 = 7. Using the calendar time of death gives 9.",
+   "case": "s26-plutonian-timeline",
+   "equations": [
+    "t=9-2=7"
+   ]
+  },
+  {
+   "id": "m2-s26-q002",
+   "module": 26,
+   "topic": "s26design",
+   "stem": "Which feature is the distinguishing feature of a clinical survival study?",
+   "options": [
+    "The study ends, or subjects leave, before the event is observed in every subject, so some times are censored.",
+    "Every subject enters the study at the same calendar time.",
+    "The outcome is measured only once, at the end of the study.",
+    "The outcome is a nominal yes or no variable recorded at a fixed time."
+   ],
+   "correct": 0,
+   "why": "A survival study has a limited duration, so the outcome is not observed in all subjects. This censoring is what separates survival data from ordinary interval data.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-s26-q003",
+   "module": 26,
+   "topic": "s26design",
+   "stem": "In Table 11-1, how many Plutonians are at risk at the beginning of the interval that ends at t = 8?",
+   "options": [
+    "\\(6\\)",
+    "\\(4\\)",
+    "\\(10\\)",
+    "\\(5\\)"
+   ],
+   "correct": 3,
+   "why": "Eight are at risk at 7; two die at 7 and Plutonian I is lost at 7+, so 8 − 2 − 1 = 5 remain. Keeping I in the count gives 6, and the original sample size is 10.",
+   "case": "s26-plutonian-timeline",
+   "equations": [
+    "n_4=8-2-1=5"
+   ]
+  },
+  {
+   "id": "m2-s26-q004",
+   "module": 26,
+   "topic": "s26design",
+   "stem": "Why are survival times with censored observations not compared with an unpaired t test on the observed times?",
+   "options": [
+    "The t test needs at least 30 subjects per group.",
+    "A censored time is only a lower bound on the true time, so averaging it as if it were complete, or dropping it, distorts the comparison.",
+    "Survival times are nominal data.",
+    "The t test can be used only when every subject enters at the same time."
+   ],
+   "correct": 1,
+   "why": "The exact event time of a censored subject is unknown; it is only known to exceed the censoring time. Methods built for complete values cannot use that partial information correctly, so the Kaplan-Meier estimate and the log-rank test are used.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-s26-q005",
+   "module": 26,
+   "topic": "s26km",
+   "stem": "In Table 11-2, what is the fraction surviving the interval that ends at t = 6?",
+   "options": [
+    "\\(0.900\\)",
+    "\\(0.889\\)",
+    "\\(0.800\\)",
+    "\\(0.875\\)"
+   ],
+   "correct": 1,
+   "why": "Nine Plutonians are at risk and one dies, so F = (9 − 1)/9 = 0.889. The value 0.800 is the cumulative survival rate, not the fraction for the interval.",
+   "case": "s26-plutonian-km",
+   "equations": [
+    "F_2=\\frac{9-1}{9}=0.889"
+   ]
+  },
+  {
+   "id": "m2-s26-q006",
+   "module": 26,
+   "topic": "s26km",
+   "stem": "What is the Kaplan-Meier estimate \\(\\hat S(9)\\) for the Plutonians?",
+   "options": [
+    "\\(0.300\\)",
+    "\\(0.400\\)",
+    "\\(0.750\\)",
+    "\\(0.360\\)"
+   ],
+   "correct": 3,
+   "why": "The product of the fractions is 0.900 × 0.889 × 0.750 × 0.800 × 0.750 = 0.360. Dividing the 3 known survivors by the original 10 gives 0.300, and keeping the censored Plutonian I at risk at 8 gives 0.400.",
+   "case": "s26-plutonian-km",
+   "equations": [
+    "\\hat S(9)=0.750\\times0.480=0.360"
+   ]
+  },
+  {
+   "id": "m2-s26-q007",
+   "module": 26,
+   "topic": "s26km",
+   "stem": "What is \\(\\hat S(12)\\) for the Plutonians?",
+   "options": [
+    "\\(0.180\\)",
+    "\\(0.100\\)",
+    "\\(0.500\\)",
+    "\\(0.240\\)"
+   ],
+   "correct": 0,
+   "why": "At 12, two Plutonians are at risk and one dies, so F = 0.500 and Ŝ = 0.500 × 0.360 = 0.180. Forgetting to remove E (11+) gives n = 3 and 0.240.",
+   "case": "s26-plutonian-km",
+   "equations": [
+    "\\hat S(12)=\\frac{2-1}{2}\\times0.360=0.180"
+   ]
+  },
+  {
+   "id": "m2-s26-q008",
+   "module": 26,
+   "topic": "s26km",
+   "stem": "In a survival table, what happens to a subject whose censored time equals a death time, such as 39 and 39+?",
+   "options": [
+    "The censored subject is removed before the deaths at that time are counted.",
+    "The censored subject is counted as a death at that time.",
+    "The deaths at that time are counted first, so the censored subject is included in the number at risk at that time and removed before the next interval.",
+    "The censored subject is dropped from the whole table."
+   ],
+   "correct": 2,
+   "why": "A subject censored at 39 was known to be alive at 39, so it was at risk when the deaths at 39 occurred. It leaves the count only for the next interval.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-s26-q009",
+   "module": 26,
+   "topic": "s26km",
+   "stem": "What does the survival function \\(S(t)\\) give?",
+   "options": [
+    "The probability of dying exactly at time t.",
+    "The cumulative probability of the event by time t, \\(\\Pr(T\\le t)\\).",
+    "The number of subjects alive at time t.",
+    "The probability of surviving beyond time t, \\(\\Pr(T>t)=1-F(t)\\)."
+   ],
+   "correct": 3,
+   "why": "The survival function is one minus the cumulative distribution function of the event time, so it is the probability that the event has not occurred by time t.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-s26-q010",
+   "module": 26,
+   "topic": "s26median",
+   "stem": "What is the median survival time of the Plutonians?",
+   "options": [
+    "\\(7\\)",
+    "\\(8\\)",
+    "\\(9\\)",
+    "\\(7.5\\)"
+   ],
+   "correct": 1,
+   "why": "Ŝ is 0.600 at 7 and first reaches 0.5 or below at 8 (0.480). The median is an observed time, not a value between two steps.",
+   "case": "s26-plutonian-km",
+   "equations": [
+    "\\hat S(8)=0.480\\le0.5"
+   ]
+  },
+  {
+   "id": "m2-s26-q011",
+   "module": 26,
+   "topic": "s26km",
+   "stem": "Why does the Kaplan-Meier curve stay flat at a censored time?",
+   "options": [
+    "No event occurs at a censored time; the censored subject only lowers the number at risk for the next event time.",
+    "Censored subjects are assumed to have died, so the drop is postponed.",
+    "The curve drops at censored times only when two or more subjects are censored.",
+    "Censored times are averaged into the next death time."
+   ],
+   "correct": 0,
+   "why": "The curve changes only by multiplying by a fraction (n − d)/n at a death time. A censored time has no death, so the step function does not move there.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-s26-q012",
+   "module": 26,
+   "topic": "s26ci",
+   "stem": "What is the standard error of \\(\\hat S(t)\\) at t = 7 for the Plutonians?",
+   "options": [
+    "\\(0.024\\)",
+    "\\(0.258\\)",
+    "\\(0.155\\)",
+    "\\(0.122\\)"
+   ],
+   "correct": 2,
+   "why": "s = 0.600 × sqrt(0.011 + 0.014 + 0.042) = 0.600 × sqrt(0.067) = 0.155. Leaving out the factor 0.600 gives 0.258, and 0.024 is the variance.",
+   "case": "s26-plutonian-ci",
+   "equations": [
+    "s=0.600\\sqrt{0.0667}=0.155"
+   ]
+  },
+  {
+   "id": "m2-s26-q013",
+   "module": 26,
+   "topic": "s26ci",
+   "stem": "What is the 95% confidence interval for \\(S(6)\\) for the Plutonians, where \\(\\hat S(6)=0.800\\) and \\(s=0.126\\)?",
+   "options": [
+    "0.552 to 1.048",
+    "0.552 to 1.000",
+    "0.592 to 1.000",
+    "0.769 to 0.831"
+   ],
+   "correct": 1,
+   "why": "0.800 ± 1.96(0.126) gives 0.552 to 1.048, and the upper limit is truncated at 1.000 because a survival function cannot exceed 1. Using 1.645 gives 0.592.",
+   "case": "s26-plutonian-ci",
+   "equations": [
+    "0.800\\pm1.96(0.1265)=(0.552,\\ 1.048)\\to(0.552,\\ 1.000)"
+   ]
+  },
+  {
+   "id": "m2-s26-q014",
+   "module": 26,
+   "topic": "s26ci",
+   "stem": "What lower 95% confidence limit does Table 11-3 report at t = 12, where \\(\\hat S=0.180\\) and \\(s=0.151\\)?",
+   "options": [
+    "\\(-0.115\\)",
+    "\\(0.029\\)",
+    "\\(0.000\\)",
+    "\\(0.475\\)"
+   ],
+   "correct": 2,
+   "why": "0.180 − 1.96(0.151) = −0.115, which is truncated at 0 because a survival function cannot go below 0. Subtracting one standard error gives 0.029.",
+   "case": "s26-plutonian-ci",
+   "equations": [
+    "0.180-1.96(0.151)=-0.115\\to0"
+   ]
+  },
+  {
+   "id": "m2-s26-q015",
+   "module": 26,
+   "topic": "s26ci",
+   "stem": "What is the 95% confidence interval for the median survival time of the Plutonians?",
+   "options": [
+    "[7, 12]",
+    "[6, 12]",
+    "[7, 9]",
+    "[8, 12]"
+   ],
+   "correct": 0,
+   "why": "The lower confidence curve first reaches 0.5 or below at 7 (0.296) and the upper curve first does so at 12 (0.475).",
+   "case": "s26-plutonian-ci",
+   "equations": []
+  },
+  {
+   "id": "m2-s26-q016",
+   "module": 26,
+   "topic": "s26ci",
+   "stem": "Why do the confidence interval curves of a Kaplan-Meier curve usually widen at later times?",
+   "options": [
+    "The critical value z grows with time.",
+    "Censored subjects are added back into the later intervals.",
+    "The survival function increases at later times.",
+    "Fewer subjects remain at risk, so each estimate is based on less information and its standard error grows relative to the estimate."
+   ],
+   "correct": 3,
+   "why": "The running sum of d/(n(n − d)) grows faster when n is small, so later estimates have larger relative standard errors and wider intervals.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-s26-q017",
+   "module": 26,
+   "topic": "s26median",
+   "stem": "In the Homework 4 lung function data, how many patients are without the event at the beginning of the interval at 39 days?",
+   "options": [
+    "\\(9\\)",
+    "\\(11\\)",
+    "\\(10\\)",
+    "\\(14\\)"
+   ],
+   "correct": 2,
+   "why": "Fourteen start; two have the event at 22, one is lost at 28+ and one has the event at 32, leaving 10. The patient censored at 39+ is still at risk at 39, so removing that patient early gives 9.",
+   "case": "s26-hw4-lung",
+   "equations": [
+    "n_3=11-1=10"
+   ]
+  },
+  {
+   "id": "m2-s26-q018",
+   "module": 26,
+   "topic": "s26median",
+   "stem": "In the Homework 4 data, what is the cumulative fraction without the event at 44 days?",
+   "options": [
+    "\\(0.545\\)",
+    "\\(0.667\\)",
+    "\\(0.286\\)",
+    "\\(0.364\\)"
+   ],
+   "correct": 3,
+   "why": "F = (6 − 2)/6 = 0.667 is multiplied by 0.545 from the row above, giving 0.364. Dividing the 4 patients known to be event-free after 44 days by the original 14 gives 0.286.",
+   "case": "s26-hw4-lung",
+   "equations": [
+    "\\hat S(44)=0.66667\\times0.54545=0.36364"
+   ]
+  },
+  {
+   "id": "m2-s26-q019",
+   "module": 26,
+   "topic": "s26median",
+   "stem": "What is the median time to restoration of normal lung function in the Homework 4 data?",
+   "options": [
+    "\\(39\\ \\text{days}\\)",
+    "\\(44\\ \\text{days}\\)",
+    "\\(50\\ \\text{days}\\)",
+    "\\(41.5\\ \\text{days}\\)"
+   ],
+   "correct": 1,
+   "why": "Ŝ is 0.545 at 39 days and first falls to 0.5 or below at 44 days (0.364).",
+   "case": "s26-hw4-lung",
+   "equations": [
+    "\\hat S(44)=0.364\\le0.5"
+   ]
+  },
+  {
+   "id": "m2-s26-q020",
+   "module": 26,
+   "topic": "s26median",
+   "stem": "Below the left ventricular assist device curves, the device row reads 68, 38, 22, 11, 5 and 1 at 0, 6, 12, 18, 24 and 30 months. What do these numbers give?",
+   "options": [
+    "The number of device patients still at risk, alive and under follow-up, at each time.",
+    "The number of device patients who died by each time.",
+    "The number of censored device patients at each time.",
+    "The percent surviving at each time."
+   ],
+   "correct": 0,
+   "why": "The numbers at risk count the patients still being followed at each time; they fall through both deaths and censoring and show how much data supports each part of the curve.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-s26-q021",
+   "module": 26,
+   "topic": "s26median",
+   "stem": "What do the small crosses on a published Kaplan-Meier curve mark?",
+   "options": [
+    "Deaths.",
+    "The median survival time.",
+    "The confidence limits.",
+    "Censored patients, lost to follow-up or still alive at the end of the study."
+   ],
+   "correct": 3,
+   "why": "The figure captions state that crosses depict censored patients. Deaths appear as drops in the step function.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-s26-q022",
+   "module": 26,
+   "topic": "s26median",
+   "stem": "In the circulating tumor cell study, the median progression-free survival is about 7.0 months with fewer than 5 cells and about 2.7 months with 5 or more. What does this show?",
+   "options": [
+    "Half of the patients with 5 or more circulating tumor cells progress by about 2.7 months, so a high count goes with faster progression.",
+    "Patients with 5 or more cells live 4.3 months longer.",
+    "Half of all patients progress by 4.85 months.",
+    "The two curves are proven to be the same."
+   ],
+   "correct": 0,
+   "why": "The median is where each curve crosses 50%. The group with many circulating tumor cells crosses much earlier; a formal comparison would use the log-rank test.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-s26-q023",
+   "module": 26,
+   "topic": "s26logrank",
+   "stem": "In Table 11-6, what is the expected number of autologous deaths at month 1?",
+   "options": [
+    "\\(0.074\\)",
+    "\\(1.556\\)",
+    "\\(2.444\\)",
+    "\\(0.556\\)"
+   ],
+   "correct": 2,
+   "why": "Under the null hypothesis f = 4/54 = 0.074 of all people at risk die, so e = 33 × 4/54 = 2.444. The value 1.556 uses the allogenic number at risk, and 0.556 is observed minus expected.",
+   "case": "s26-marrow-logrank",
+   "equations": [
+    "e_1=33\\left(\\frac{4}{54}\\right)=2.444"
+   ]
+  },
+  {
+   "id": "m2-s26-q024",
+   "module": 26,
+   "topic": "s26logrank",
+   "stem": "What is \\(U_L\\) for the bone marrow transplant data?",
+   "options": [
+    "\\(19.425\\)",
+    "\\(6.575\\)",
+    "\\(26\\)",
+    "\\(7.884\\)"
+   ],
+   "correct": 1,
+   "why": "U_L adds the observed minus expected autologous deaths: 26 observed minus 19.425 expected gives 6.575. The value 7.884 is the variance of U_L.",
+   "case": "s26-marrow-logrank",
+   "equations": [
+    "U_L=\\sum(d_{\\text{autologous},i}-e_i)=6.575"
+   ]
+  },
+  {
+   "id": "m2-s26-q025",
+   "module": 26,
+   "topic": "s26logrank",
+   "stem": "The variance contributions in Table 11-6 add to 7.884. What is \\(s_{U_L}\\)?",
+   "options": [
+    "\\(7.884\\)",
+    "\\(2.808\\)",
+    "\\(62.157\\)",
+    "\\(0.356\\)"
+   ],
+   "correct": 1,
+   "why": "The standard error is the square root of the summed contributions, sqrt(7.884) = 2.808. Using 7.884 itself confuses the variance with the standard error.",
+   "case": "s26-marrow-logrank",
+   "equations": [
+    "s_{U_L}=\\sqrt{7.884}=2.808"
+   ]
+  },
+  {
+   "id": "m2-s26-q026",
+   "module": 26,
+   "topic": "s26logrank",
+   "stem": "What is the log-rank z for the bone marrow transplant data?",
+   "options": [
+    "\\(2.342\\)",
+    "\\(0.771\\)",
+    "\\(1.985\\)",
+    "\\(2.163\\)"
+   ],
+   "correct": 3,
+   "why": "z = (6.575 − 0.5)/2.808 = 2.163. Forgetting the one-half continuity correction gives 2.342, and dividing by the variance 7.884 gives 0.771.",
+   "case": "s26-marrow-logrank",
+   "equations": [
+    "z=\\frac{6.575-0.5}{2.808}=2.163"
+   ]
+  },
+  {
+   "id": "m2-s26-q027",
+   "module": 26,
+   "topic": "s26logrank",
+   "stem": "What is the null hypothesis of the log-rank test for the transplant data?",
+   "options": [
+    "The survival curves of people receiving autologous and allogenic bone marrow transplants are the same.",
+    "The mean survival times of the two groups are equal.",
+    "The proportion of people censored is the same in the two groups.",
+    "The median survival time of each group equals 12 months."
+   ],
+   "correct": 0,
+   "why": "The log-rank test compares whole survival curves. Under the null hypothesis the same fraction of people at risk dies in each group at every death time.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-s26-q028",
+   "module": 26,
+   "topic": "s26logrank",
+   "stem": "In the log-rank test, how is the expected number of deaths in the first group found at each death time?",
+   "options": [
+    "Half of the total deaths are assigned to each group.",
+    "The first group's deaths are divided by its original sample size.",
+    "The pooled fraction of all people at risk who die, \\(d_{\\text{total},i}/n_{\\text{total},i}\\), is multiplied by the number at risk in the first group.",
+    "The pooled fraction is multiplied by the original sample size of the first group."
+   ],
+   "correct": 2,
+   "why": "If the curves are the same, both groups die at the pooled rate at that time, so the first group's expected deaths are its current number at risk times that rate.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-s26-q029",
+   "module": 26,
+   "topic": "s26logrank",
+   "stem": "In the log-rank decision for the transplant data, how is z compared and what P range results?",
+   "options": [
+    "z = 2.163 exceeds 1.9600 from the infinity row, and it lies below 2.3263, so 0.02 < P < 0.05.",
+    "z = 2.163 is compared with the chi-square value 3.841, so P > 0.05.",
+    "z = 2.163 is below 2.5758, so the null hypothesis is not rejected.",
+    "z = 2.163 exceeds 1.9600, so P < 0.01."
+   ],
+   "correct": 0,
+   "why": "The critical value is t_0.05 with infinite degrees of freedom, 1.9600. The next printed column, 0.02, holds 2.3263, which brackets P between 0.02 and 0.05.",
+   "case": "s26-marrow-logrank",
+   "equations": [
+    "1.9600<2.163<2.3263"
+   ]
+  },
+  {
+   "id": "m2-s26-q030",
+   "module": 26,
+   "topic": "s26routput",
+   "stem": "In summary(Fit) for the autologous group, survival is 0.515 at 14 months and 0.485 at 17 months. What is the autologous median survival time?",
+   "options": [
+    "\\(14\\ \\text{months}\\)",
+    "\\(17\\ \\text{months}\\)",
+    "\\(27\\ \\text{months}\\)",
+    "\\(15.5\\ \\text{months}\\)"
+   ],
+   "correct": 1,
+   "why": "The median is the first observed time with survival at or below 0.5, which is 17 months (0.485).",
+   "case": "s26-marrow-routput",
+   "equations": [
+    "\\hat S(17)=0.485\\le0.5"
+   ]
+  },
+  {
+   "id": "m2-s26-q031",
+   "module": 26,
+   "topic": "s26routput",
+   "stem": "From the lecture values \\(U_L=6.575\\) and \\(s_{U_L}=2.808\\), what chi-square without continuity correction matches the survdiff (O−E)^2/V column?",
+   "options": [
+    "\\(4.68\\)",
+    "\\(2.34\\)",
+    "\\(2.22\\)",
+    "\\(5.48\\)"
+   ],
+   "correct": 3,
+   "why": "(6.575/2.808)^2 = 5.48, the value survdiff prints. Squaring the continuity-corrected z = 2.163 gives 4.68, and 2.22 is the (O−E)^2/E term for Group 1.",
+   "case": "s26-marrow-routput",
+   "equations": [
+    "\\left(\\frac{6.575}{2.808}\\right)^2=5.48"
+   ]
+  },
+  {
+   "id": "m2-s26-q032",
+   "module": 26,
+   "topic": "s26routput",
+   "stem": "survdiff reports 26 observed deaths and 19.4 expected for Group 1, and 8 observed deaths for Group 2. What expected count does it give for Group 2?",
+   "options": [
+    "\\(19.4\\)",
+    "\\(8\\)",
+    "\\(14.6\\)",
+    "\\(21\\)"
+   ],
+   "correct": 2,
+   "why": "Under the null hypothesis the expected deaths add to the 34 observed deaths, so Group 2 expects 34 − 19.4 = 14.6.",
+   "case": "s26-marrow-routput",
+   "equations": [
+    "E_2=34-19.4=14.6"
+   ]
+  },
+  {
+   "id": "m2-s26-q033",
+   "module": 26,
+   "topic": "s26routput",
+   "stem": "In survfit(Surv(Time, Event) ~ Group, ...), what does a 0 in the Event column mean?",
+   "options": [
+    "The person died at time 0.",
+    "The person belongs to Group 0.",
+    "The person was lost to follow-up, so the time is censored.",
+    "The time is missing and the row is dropped."
+   ],
+   "correct": 2,
+   "why": "Event is coded 1 for the event (death) and 0 for lost to follow-up, so a 0 plays the role of the plus sign in a survival table.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-s26-q034",
+   "module": 26,
+   "topic": "s26routput",
+   "stem": "What does the argument rho = 0 select in survdiff(Surv(Time, Event) ~ Group, data = Data, rho = 0)?",
+   "options": [
+    "The log-rank test comparing the survival curves of the groups.",
+    "A Kaplan-Meier curve with no confidence interval.",
+    "A test that ignores censored observations.",
+    "The median survival time of each group."
+   ],
+   "correct": 0,
+   "why": "survdiff compares survival curves, and rho = 0 gives the log-rank test, whose output lists observed and expected deaths and a chi-square on 1 degree of freedom.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-s26-q035",
+   "module": 26,
+   "topic": "s26routput",
+   "stem": "What confidence limits does conf.type = \"plain\" produce in summary(Fit)?",
+   "options": [
+    "Limits based on the log of the survival estimate.",
+    "The estimate plus or minus 1.96 standard errors, truncated at 0 and 1, the same intervals as the lecture formula.",
+    "Limits from the t table with n − 1 degrees of freedom.",
+    "The minimum and maximum observed survival times."
+   ],
+   "correct": 1,
+   "why": "With the plain option, survfit uses Ŝ ± 1.96 × std.err, so at 1 month the autologous limits are 0.811 and 1.000, matching the hand formula.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-s26-q036",
+   "module": 26,
+   "topic": "s26median",
+   "stem": "In the original gait example, Ŝ is 0.750 on day 7, exactly 0.500 on day 10 and 0.400 on day 12. What is the median time to normal gait?",
+   "options": [
+    "\\(12\\ \\text{days}\\)",
+    "\\(7\\ \\text{days}\\)",
+    "\\(11\\ \\text{days}\\)",
+    "\\(10\\ \\text{days}\\)"
+   ],
+   "correct": 3,
+   "why": "The rule is the smallest observed time with Ŝ ≤ 0.5, and Ŝ equals 0.500 on day 10. Requiring a value strictly below 0.5 gives day 12.",
+   "case": "s26-orig-gait-km",
+   "equations": [
+    "\\hat S(10)=0.500\\le0.5"
+   ]
+  },
+  {
+   "id": "m2-s26-q037",
+   "module": 26,
+   "topic": "s26km",
+   "stem": "In the original gait example, 9 patients are at risk on day 10, 3 reach the event and 1 is censored on day 10, and \\(\\hat S(7)=0.750\\). What is \\(\\hat S(10)\\)?",
+   "options": [
+    "\\(0.500\\)",
+    "\\(0.417\\)",
+    "\\(0.667\\)",
+    "\\(0.469\\)"
+   ],
+   "correct": 0,
+   "why": "F = (9 − 3)/9 = 0.667, and 0.667 × 0.750 = 0.500. Removing the patient censored on day 10 before counting gives n = 8 and 0.469, and 5/12 = 0.417 divides by the original sample size.",
+   "case": "s26-orig-gait-km",
+   "equations": [
+    "\\hat S(10)=\\frac{9-3}{9}\\times0.750=0.500"
+   ]
+  },
+  {
+   "id": "m2-s26-q038",
+   "module": 26,
+   "topic": "s26logrank",
+   "stem": "In the original mouse example, at week 3 the control group has 6 at risk with 2 progressions and the drug group has 7 at risk with none. What is the expected number of control progressions?",
+   "options": [
+    "\\(0.857\\)",
+    "\\(1.000\\)",
+    "\\(1.077\\)",
+    "\\(0.923\\)"
+   ],
+   "correct": 3,
+   "why": "f = 2/13, and e = 6 × 2/13 = 0.923. Using 14 mice in the denominator gives 0.857, and 1.077 is observed minus expected.",
+   "case": "s26-orig-mice-logrank",
+   "equations": [
+    "e=6\\left(\\frac{2}{13}\\right)=0.923"
+   ]
+  },
+  {
+   "id": "m2-s26-q039",
+   "module": 26,
+   "topic": "s26logrank",
+   "stem": "In the original mouse example, \\(U_L=1.947\\) and \\(s^2_{U_L}=1.781\\). What is the log-rank z?",
+   "options": [
+    "\\(1.458\\)",
+    "\\(0.812\\)",
+    "\\(1.084\\)",
+    "\\(2.127\\)"
+   ],
+   "correct": 2,
+   "why": "s_UL = sqrt(1.781) = 1.335, and z = (1.947 − 0.5)/1.335 = 1.084, below 1.96. Leaving out the one-half gives 1.458, and dividing by the variance gives 0.812.",
+   "case": "s26-orig-mice-logrank",
+   "equations": [
+    "z=\\frac{1.947-0.5}{1.335}=1.084"
+   ]
+  },
+  {
+   "id": "m2-s26-q040",
+   "module": 26,
+   "topic": "s26design",
+   "stem": "Cancer patients receive a new medication or the standard treatment, and the question is whether the new medication prolongs survival time. Which procedure fits?",
+   "options": [
+    "The unpaired t test on survival times.",
+    "The log-rank test, comparing the two survival curves.",
+    "The chi-square test on the proportion who died.",
+    "The Kruskal-Wallis test."
+   ],
+   "correct": 1,
+   "why": "The outcome is time to death in two groups of different patients, with censoring expected, so the two survival curves are compared with the log-rank test.",
+   "case": null,
+   "equations": []
+  }
+ ],
+ "sourceNotes": [
+  {
+   "page": 1,
+   "text": "All slide numbers were recomputed in Python. Table 11-2 (F = 0.900, 0.889, 0.750, 0.800, 0.750, 0.500; Ŝ = 0.900, 0.800, 0.600, 0.480, 0.360, 0.180), the t = 7 standard error 0.600 sqrt(0.011 + 0.014 + 0.042) = 0.155, every Table 11-3 column (d/(n(n − d)) = 0.011, 0.014, 0.042, 0.050, 0.083, 0.500; s = 0.095, 0.126, 0.155, 0.164, 0.161, 0.151; limits 0.714-1.000*, 0.552-1.000*, 0.296-0.904, 0.159-0.801, 0.044-0.676, 0.000*-0.475), the median 8 and its 95% CI [7, 12] all agree with the slides."
+  },
+  {
+   "page": 2,
+   "text": "This page is the outline of the Week 15 discussion section (R tour with surv(), survfit() and survdiff(), an HIV survival analysis in R, and a Homework 4 overview). It sits inside the Session 26 lecture file and has no lecture content of its own. The R function is Surv() with a capital S, as on page 33; the outline writes surv()."
+  },
+  {
+   "page": 25,
+   "text": "Table 11-5 multiplies rounded fractions, so several cumulative values differ in the third decimal from the exact product: autologous 0.817, 0.787, 0.757, 0.605, 0.514, 0.484 at months 3, 4, 5, 10, 14, 17 are exactly 0.818, 0.788, 0.758, 0.606, 0.515, 0.485 (summary(Fit) on page 34 prints the exact values, for example 0.485 at 17); allogenic 0.904, 0.809, 0.666, 0.605 at months 2, 4, 12, 24 are exactly 0.905, 0.810, 0.667, 0.606. No median or decision changes."
+  },
+  {
+   "page": 29,
+   "text": "Table 11-6 lists e = 0.572 at month 28, but 13 × 1/23 = 0.565; the slide multiplied the rounded fraction 0.044 by 13. The same row's observed minus expected, 0.435, is computed from 0.565, and the printed total U_L = 6.575 is reproduced exactly from the printed n and d columns (6.5749). The case table shows 0.565. The printed d − e column itself adds to 6.577 because of rounding."
+  },
+  {
+   "page": 29,
+   "text": "Two numbers at risk in Table 11-6 disagree with Table 11-4. At month 17 the allogenic count is printed as 14, but the allogenic patient lost at 15+ has left, so 13 are at risk (Table 11-5 has 14 at 17 only because no allogenic death occurs there). At month 24 the autologous count is printed as 16, but the autologous patient lost at 20+ has left, so 15 are at risk (Table 11-5 itself gives 15 at month 27 with no event in between). With the exact risk sets U_L = 6.572, s²_UL = 7.884, s_UL = 2.808 and z = 2.163, against the slide's 6.575, 7.884, 2.808 and 2.163; the decision (z > 1.96, 0.02 < P < 0.05) is unchanged. The case follows the printed Table 11-6 rows, which reproduce the slide's totals."
+  },
+  {
+   "page": 31,
+   "text": "Recomputed from the printed Table 11-6 rows: U_L = 6.5749, s²_UL = 7.8836, s_UL = 2.8078 and z = (6.575 − 0.5)/2.808 = 2.1635, matching 6.575, 7.884, 2.808 and 2.163. The critical value z_0.05 = t_0.05(∞) = 1.9600 is the printed infinity-row value of t_table.pdf page 2; the slide writes 1.96. The slide states only z > z_0.05; the printed 0.02 column (2.3263) places P between 0.02 and 0.05."
+  },
+  {
+   "page": 37,
+   "text": "The survdiff output agrees with an independent computation from the Table 11-4 data using the exact risk sets: expected autologous deaths 19.43 (printed 19.4) and allogenic 14.57 (14.6), (O − E)^2/E = 2.22 and 2.96 (2.22 and 2.96), and (O − E)^2/V = U_L²/s²_UL = 5.48 (5.48), whose chi-square P with 1 degree of freedom is 0.019 (printed p = 0.02). survdiff has no continuity correction, so 5.48 exceeds z² = 2.163² = 4.68; the lecture values give (6.575/2.808)² = 5.48."
+  },
+  {
+   "page": 34,
+   "text": "The summary(Fit) table for Group 1 was recomputed: every survival, std.err and plain 95% limit matches the Kaplan-Meier estimate with the lecture standard error formula and z = 1.959964, truncated at 1 (for example 0.909, 0.0500, 0.81101, 1.000 at month 1 and 0.145, 0.0717, 0.00483, 0.286 at month 50)."
+  },
+  {
+   "page": 23,
+   "text": "The time axis of the circulating tumor cell figure is in weeks from baseline, while the medians are labeled in months (about 7.0 and 2.7 months, near 30 and 12 weeks on the axis). The labels are reported as printed."
+  },
+  {
+   "page": 3,
+   "text": "The characteristics list numbers two different items as 3 (\"Not everyone enters trial at the same time\" and \"Some people leave trial\"); the second should be 4."
+  },
+  {
+   "page": 1,
+   "text": "Homework 4 Problem 3 (case s26-hw4-lung) was recomputed by hand rules in Python. The solution's table is correct except for rounding in the cumulative column: 0.54545 × 0.66667 = 0.36364 (solution prints 0.36363) and 0.18182 × 0.5 = 0.09091 (solution prints 0.09098). The median time to event, 44 days, is unchanged. The two original practice examples (days to normal gait after knee surgery and weeks to tumor progression in mice) use invented illustrative data and are labeled as original."
+  }
+ ]
+}

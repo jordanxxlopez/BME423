@@ -1,0 +1,3154 @@
+{
+ "cases": [
+  {
+   "id": "n25-cochlear-strategy-choose",
+   "title": "Word recognition with three cochlear implant coding strategies",
+   "topic": "s25choose",
+   "context": "Researchers interested in cochlear implants (electronic devices that stimulate the hearing nerve in people with severe hearing loss) did a study to evaluate three sound coding strategies (the rules the implant uses to turn sound into electrical pulses). Adult implant users were randomly assigned to strategy A, B or C and used it for three months. Word recognition was then measured as the percentage of words repeated correctly from a list played in quiet (% correct). Five users had strategy A, six different users had strategy B and six different users had strategy C. Scores bunch up near the top of the scale.",
+   "unit": "% correct",
+   "table": {
+    "headers": [
+     "Strategy A (% correct)",
+     "Rank",
+     "Strategy B (% correct)",
+     "Rank",
+     "Strategy C (% correct)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      47,
+      4,
+      65,
+      8,
+      88,
+      14
+     ],
+     [
+      32,
+      1,
+      41,
+      3,
+      60,
+      7
+     ],
+     [
+      87,
+      13,
+      86,
+      12,
+      93,
+      16
+     ],
+     [
+      36,
+      2,
+      52,
+      6,
+      66,
+      9
+     ],
+     [
+      49,
+      5,
+      79,
+      11,
+      94,
+      17
+     ],
+     [
+      "",
+      "",
+      68,
+      10,
+      92,
+      15
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Name the statistical test that should be used and give the reason.",
+    "(ii) State the null hypothesis in words.",
+    "(iii) Is there a difference in word recognition among the three strategies? Use a significance level of α = 0.05 for your inference. (Note: If a difference exists, do not identify which groups are different.) Make sure to show your intermediate calculations."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{word recognition distributions are the same with the three strategies}",
+    "alternative": "H_A:\\text{the word recognition distributions differ}",
+    "nullWords": "There is no difference in word recognition scores among the three sound coding strategies.",
+    "alternativeWords": "Word recognition scores differ among the three sound coding strategies."
+   },
+   "symbols": "\\(k\\) (number of treatment groups), \\(n_t\\) (number of observations in group \\(t\\)), \\(N\\) (total number of observations), \\(R_{ts}\\) (rank of observation \\(s\\) in group \\(t\\)), \\(R_t\\) (rank sum of group \\(t\\)), \\(\\bar R_t\\) (mean rank of group \\(t\\)), \\(\\bar R\\) (mean of all ranks), \\(D\\) (sum of weighted squared differences), \\(H\\) (Kruskal-Wallis statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "Choose the statistical test",
+     "general": [
+      "\\text{3 or more groups of different individuals, not Normal}\\Rightarrow\\text{Kruskal-Wallis }H",
+      "\\text{3 or more treatments in the same subjects, not Normal}\\Rightarrow\\text{Friedman }\\chi_r^2"
+     ],
+     "work": [
+      "k=3\\ \\text{groups of different implant users}",
+      "\\text{not Normally distributed}\\Rightarrow\\text{Kruskal-Wallis test}"
+     ],
+     "words": "There are three groups, so a two-group test such as the Mann-Whitney rank-sum test does not apply. Each implant user is tested with only one strategy, so the groups are made of different individuals and the Friedman test and repeated measures analysis of variance do not apply. Percentages that bunch up near 100% are not Normally distributed, so one-way analysis of variance is not appropriate. Its rank-based analog, the Kruskal-Wallis test, is used."
+    },
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{word recognition distributions are the same with the three strategies}",
+      "H_A:\\text{the word recognition distributions differ}"
+     ],
+     "work": [
+      "k=3,\\quad n_1=5,\\ n_2=6,\\ n_3=6",
+      "\\alpha=0.05"
+     ],
+     "words": "The three groups are made of different implant users and the scores are not Normally distributed, so the statistical test is the Kruskal-Wallis test. The null hypothesis is that there is no difference in word recognition scores among the three sound coding strategies."
+    },
+    {
+     "title": "Rank all observations together",
+     "general": [
+      "\\text{rank }1=\\text{smallest},\\ \\dots,\\ \\text{rank }N=\\text{largest}",
+      "N=\\sum_{t=1}^{k}n_t=n_1+n_2+\\cdots+n_k"
+     ],
+     "work": [
+      "N=5+6+6=17",
+      "32\\to1,\\ 36\\to2,\\ 41\\to3,\\ \\dots,\\ 93\\to16,\\ 94\\to17"
+     ],
+     "words": "All 17 scores are ranked in one list regardless of group, from 32 (rank 1, strategy A) to 94 (rank 17, strategy C). No two values are equal, so there are no tied ranks."
+    },
+    {
+     "title": "Rank sums and mean ranks",
+     "general": [
+      "R_t=\\sum_{s=1}^{n_t}R_{ts}",
+      "\\bar R_t=\\frac{1}{n_t}\\sum_{s=1}^{n_t}R_{ts}"
+     ],
+     "work": [
+      "R_1=25,\\quad \\bar R_1=\\frac{25}{5}=5",
+      "R_2=50,\\quad \\bar R_2=\\frac{50}{6}=8.3333",
+      "R_3=78,\\quad \\bar R_3=\\frac{78}{6}=13",
+      "\\text{check}\\ 25+50+78=153=\\frac{17(18)}{2}"
+     ],
+     "words": "The ranks in each group are added and divided by the group size. The rank sums 25, 50 and 78 add to 153, which is 17(18)/2, so no rank is missing."
+    },
+    {
+     "title": "Mean of all ranks",
+     "general": [
+      "\\bar R=\\frac{1+2+3+\\cdots+N}{N}=\\frac{N+1}{2}"
+     ],
+     "work": [
+      "\\bar R=\\frac{17+1}{2}=9"
+     ],
+     "words": "The overall mean rank is (N + 1)/2 = 9, the value every group mean rank would be near if there were no difference among the groups."
+    },
+    {
+     "title": "Sum of weighted squared differences D",
+     "general": [
+      "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+     ],
+     "work": [
+      "D=5(5-9)^2+6(8.3333-9)^2+6(13-9)^2=178.6667"
+     ],
+     "words": "Each group's squared distance from 9 is weighted by its size n_t, and the weighted squares add to D = 178.6667."
+    },
+    {
+     "title": "Kruskal-Wallis statistic H",
+     "general": [
+      "H=\\frac{D}{N(N+1)/12}"
+     ],
+     "work": [
+      "H=\\frac{178.6667}{17(18)/12}=\\frac{178.6667}{25.5}=7.0065"
+     ],
+     "words": "D is divided by N(N + 1)/12 = 25.5, which gives H = 7.0065."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties}\\Rightarrow CF=1,\\ H\\ \\text{unchanged}"
+     ],
+     "words": "No two scores are tied, so the correction factor equals 1 and H stays 7.0065."
+    },
+    {
+     "title": "Degrees of freedom and critical value",
+     "general": [
+      "H\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+     ],
+     "work": [
+      "\\nu=3-1=2",
+      "\\chi^2_{0.05}(2)=5.991",
+      "\\chi^2_{0.025}(2)=7.378,\\quad \\chi^2_{0.01}(2)=9.210"
+     ],
+     "words": "There are k = 3 groups, so ν = 2. Chi_Squared_Table2.pdf, row 2, prints 5.991 in the 0.050 column, 7.378 in the 0.025 column and 9.210 in the 0.010 column.",
+     "tableLookup": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "2",
+      "column": "0.050",
+      "value": 5.991,
+      "actualDf": 2,
+      "approximation": false,
+      "otherColumns": {
+       "0.025": 7.378,
+       "0.010": 9.21,
+       "0.005": 10.597
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "H>\\chi^2_{\\alpha}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "H=7.0065>\\chi^2_{0.05}(2)=5.991\\Rightarrow\\text{reject }H_0",
+      "5.991<7.0065<7.378\\Rightarrow0.025<P<0.05"
+     ],
+     "words": "H = 7.0065 is larger than 5.991, so the null hypothesis is rejected. The printed columns that bracket 7.0065 give 0.025 < P < 0.05."
+    }
+   ],
+   "conclusion": "H = 7.0065 is larger than the critical value 5.991 (ν = 2), so the null hypothesis is rejected (0.025 < P < 0.05). There is a difference in word recognition scores among the three sound coding strategies.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "2",
+    "column": "0.050",
+    "value": 5.991,
+    "actualDf": 2,
+    "approximation": false,
+    "otherColumns": {
+     "0.025": 7.378,
+     "0.010": 9.21,
+     "0.005": 10.597
+    }
+   },
+   "values": {
+    "groups": [
+     [
+      47,
+      32,
+      87,
+      36,
+      49
+     ],
+     [
+      65,
+      41,
+      86,
+      52,
+      79,
+      68
+     ],
+     [
+      88,
+      60,
+      93,
+      66,
+      94,
+      92
+     ]
+    ],
+    "n": [
+     5,
+     6,
+     6
+    ],
+    "N": 17,
+    "Rt": [
+     25.0,
+     50.0,
+     78.0
+    ],
+    "meanRanks": [
+     5.0,
+     8.333333333333334,
+     13.0
+    ],
+    "Rbar": 9.0,
+    "D": 178.66666666666666,
+    "H": 7.006535947712418,
+    "tieSum": 0,
+    "CF": 1.0,
+    "Hcorrected": 7.006535947712418,
+    "nu": 2,
+    "critical": 5.991,
+    "Prange": "0.025 < P < 0.05"
+   },
+   "module": 25,
+   "tolerance": 0.035,
+   "answerName": "Kruskal-Wallis H",
+   "answer": 7.0065
+  },
+  {
+   "id": "n25-dbs-tapping-choose",
+   "title": "Finger tapping at three deep brain stimulation settings",
+   "topic": "s25choose",
+   "context": "In a study looking at Parkinson's disease (a movement disorder caused by the loss of dopamine-producing neurons), five patients with deep brain stimulation (DBS, an implanted device that sends electrical pulses to a deep brain nucleus) were each tested with the stimulator off, at a low amplitude and at a high amplitude, in random order on one morning with a rest period between settings. In each setting the patient tapped the index finger as fast as possible for 10 seconds (s), and the number of taps was counted (taps/10 s). With only five patients, the counts are not assumed to be Normally distributed.",
+   "unit": "taps/10 s",
+   "table": {
+    "headers": [
+     "Patient",
+     "Stimulation off (taps/10 s)",
+     "Rank",
+     "Low amplitude (taps/10 s)",
+     "Rank",
+     "High amplitude (taps/10 s)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      1,
+      28,
+      1,
+      35,
+      2,
+      40,
+      3
+     ],
+     [
+      2,
+      25,
+      1,
+      28,
+      2,
+      31,
+      3
+     ],
+     [
+      3,
+      24,
+      1,
+      34,
+      3,
+      27,
+      2
+     ],
+     [
+      4,
+      24,
+      1,
+      27,
+      2,
+      29,
+      3
+     ],
+     [
+      5,
+      34,
+      2,
+      30,
+      1,
+      38,
+      3
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Name the statistical test that should be used and give the reason.",
+    "(ii) Is there a difference in finger tapping rate among the three settings? Make sure to show your intermediate calculations.",
+    "(iii) Provide your result in a single complete sentence that would convey your conclusion in a way that could be understood by a non-expert in statistics or medicine (e.g., a typical reader of a local newspaper)."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{tapping rate is the same at the three settings}",
+    "alternative": "H_A:\\text{tapping rate differs among the settings}",
+    "nullWords": "There is no difference in finger tapping rate among the three stimulation settings.",
+    "alternativeWords": "Finger tapping rate differs among the three stimulation settings."
+   },
+   "symbols": "\\(k\\) (number of treatments, the observations per subject), \\(n\\) (number of subjects), \\(R_{ts}\\) (rank of treatment \\(t\\) within subject \\(s\\)), \\(R_t\\) (rank sum of treatment \\(t\\)), \\(S\\) (sum of squared differences), \\(\\chi_r^2\\) (Friedman statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "Choose the statistical test",
+     "general": [
+      "\\text{3 or more groups of different individuals, not Normal}\\Rightarrow\\text{Kruskal-Wallis }H",
+      "\\text{3 or more treatments in the same subjects, not Normal}\\Rightarrow\\text{Friedman }\\chi_r^2"
+     ],
+     "work": [
+      "k=3\\ \\text{treatments in the same 5 patients}",
+      "\\text{not Normally distributed}\\Rightarrow\\text{Friedman test}"
+     ],
+     "words": "There are three settings, so the Wilcoxon signed-rank test, which handles two measurements per subject, does not apply. The same five patients are tested under all three settings, so the Kruskal-Wallis test, which needs groups of different individuals, does not apply. With five patients the tap counts cannot be assumed Normally distributed, so repeated measures analysis of variance is not appropriate. Its rank-based analog, the Friedman test, is used."
+    },
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{tapping rate is the same at the three settings}",
+      "H_A:\\text{tapping rate differs among the settings}"
+     ],
+     "work": [
+      "k=3\\ \\text{treatments},\\quad n=5\\ \\text{subjects}",
+      "\\alpha=0.05"
+     ],
+     "words": "The same five patients are tested at all three settings and the counts are not assumed Normal, so the statistical test is the Friedman test. The null hypothesis is that there is no difference in finger tapping rate among the three stimulation settings."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "\\text{ranks }1,\\dots,k\\ \\text{within each subject}"
+     ],
+     "work": [
+      "\\text{patient }1:\\ 28\\to1,\\ 35\\to2,\\ 40\\to3",
+      "\\text{patient }5:\\ 34\\to2,\\ 30\\to1,\\ 38\\to3"
+     ],
+     "words": "Each patient's three values are ranked from 1 (fewest taps) to 3 (most taps) within that patient. No patient has two equal values."
+    },
+    {
+     "title": "Rank sum for each treatment",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\sum_t R_t=\\frac{nk(k+1)}{2}"
+     ],
+     "work": [
+      "R_1=6,\\quad R_2=10,\\quad R_3=14",
+      "\\text{check}\\ 6+10+14=30=\\frac{5\\cdot3(3+1)}{2}",
+      "\\text{expected under }H_0:\\ \\frac{5(3+1)}{2}=10"
+     ],
+     "words": "The ranks are added down each column. The rank sums 6, 10 and 14 add to 30 = 5(3)(4)/2, while 10 is expected for each under the null hypothesis."
+    },
+    {
+     "title": "Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [
+      "\\sum R_t^2=36+100+196=332",
+      "\\chi_r^2=\\frac{12}{5\\cdot3(3+1)}(332)-3\\cdot5(3+1)=66.4-60=6.4"
+     ],
+     "words": "The squared rank sums add to 332, and the computing form gives 66.4 - 60 = 6.4."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties within any subject}\\Rightarrow CF=1"
+     ],
+     "words": "No patient has tied values, so no correction is needed."
+    },
+    {
+     "title": "Critical value from the Friedman table",
+     "general": [
+      "k=3,\\ n\\le15\\Rightarrow\\text{Friedman table (Table 10-14)}"
+     ],
+     "work": [
+      "n=5,\\ k=3:\\ 5.20\\ (P=.093),\\ 6.40\\ (P=.039),\\ 8.40\\ (P=.008)"
+     ],
+     "words": "Because k = 3 and n = 5 is at most 15, the exact Friedman table applies. Friedman_ChiSquared_Table.pdf, k = 3 treatments, row n = 5, prints 5.20 with P = .093, 6.40 with P = .039 and 8.40 with P = .008. The first value has P = .093, which is above 0.05, so the 0.05-level critical value is 6.40 (P = .039).",
+     "tableLookup": {
+      "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+      "page": 1,
+      "row": "n = 5",
+      "column": "k = 3 treatments, chi_r^2 with P = .039",
+      "value": 6.4,
+      "pValue": 0.039,
+      "printed": [
+       [
+        5.2,
+        0.093
+       ],
+       [
+        6.4,
+        0.039
+       ],
+       [
+        8.4,
+        0.008
+       ]
+      ],
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "\\chi_r^2\\ge\\text{critical value}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "\\chi_r^2=6.4>5.20\\ (P=.093)",
+      "\\chi_r^2=6.4=6.40\\ (P=.039)\\Rightarrow\\text{reject }H_0,\\ P=0.039"
+     ],
+     "words": "χ²_r = 6.4 equals the printed value 6.40, so the null hypothesis is rejected with P = 0.039."
+    }
+   ],
+   "conclusion": "χ²_r = 6.4 reaches the critical value 6.40 for k = 3, n = 5 (P = .039), so the null hypothesis is rejected (P = 0.039). There is a difference in finger tapping rate among the three stimulation settings. In plain words, how fast these patients could tap a finger changed with the setting of their brain stimulator.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+    "page": 1,
+    "row": "n = 5",
+    "column": "k = 3 treatments, chi_r^2 with P = .039",
+    "value": 6.4,
+    "pValue": 0.039,
+    "printed": [
+     [
+      5.2,
+      0.093
+     ],
+     [
+      6.4,
+      0.039
+     ],
+     [
+      8.4,
+      0.008
+     ]
+    ],
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "matrix": [
+     [
+      28,
+      35,
+      40
+     ],
+     [
+      25,
+      28,
+      31
+     ],
+     [
+      24,
+      34,
+      27
+     ],
+     [
+      24,
+      27,
+      29
+     ],
+     [
+      34,
+      30,
+      38
+     ]
+    ],
+    "n": 5,
+    "k": 3,
+    "Rt": [
+     6.0,
+     10.0,
+     14.0
+    ],
+    "sumRt2": 332.0,
+    "chi2r": 6.400000000000006,
+    "tieSum": 0,
+    "CF": 1.0,
+    "chi2rCorrected": 6.400000000000006,
+    "Prange": "P = 0.039"
+   },
+   "module": 25,
+   "tolerance": 0.032,
+   "answerName": "Friedman statistic χ²_r",
+   "answer": 6.4
+  },
+  {
+   "id": "n25-sleep-spindle-age-kw",
+   "title": "Sleep spindle density in young adults, older adults and mild cognitive impairment",
+   "topic": "s25kw",
+   "context": "In a study looking at sleep and memory, overnight polysomnography (a sleep recording of brain waves, eye movements and muscle tone) was done in six young adults, seven different healthy older adults and five different older adults with mild cognitive impairment (MCI, memory problems greater than expected for age but without dementia). Sleep spindle density (the number of brief 11 to 16 Hz bursts in the electroencephalogram, EEG, per minute of stage N2 sleep) was measured in spindles per minute (spindles/min). Spindle density is not assumed to be Normally distributed in such small groups.",
+   "unit": "spindles/min",
+   "table": {
+    "headers": [
+     "Young adults (spindles/min)",
+     "Rank",
+     "Healthy older adults (spindles/min)",
+     "Rank",
+     "Older adults with MCI (spindles/min)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      5.3,
+      14,
+      4,
+      9,
+      2.1,
+      4
+     ],
+     [
+      4.7,
+      12,
+      1.4,
+      1,
+      3.8,
+      8
+     ],
+     [
+      6.5,
+      18,
+      4.5,
+      11,
+      1.7,
+      2
+     ],
+     [
+      5,
+      13,
+      3.5,
+      7,
+      3.4,
+      6
+     ],
+     [
+      6.3,
+      17,
+      5.6,
+      15,
+      2,
+      3
+     ],
+     [
+      5.7,
+      16,
+      3.3,
+      5,
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      4.1,
+      10,
+      "",
+      ""
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank all 18 values together and find each group's rank sum and mean rank.",
+    "(ii) Do these data support the hypothesis that there is a difference in spindle density across these three groups? Note: you still need to “test” the null hypothesis, even though the question was phrased using an alternative hypothesis. (Note: If a difference exists, do not identify which groups are different.)"
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{spindle density distributions are the same in the three groups}",
+    "alternative": "H_A:\\text{the spindle density distributions differ}",
+    "nullWords": "There is no difference in sleep spindle density among young adults, healthy older adults and older adults with MCI.",
+    "alternativeWords": "Sleep spindle density differs among the three groups."
+   },
+   "symbols": "\\(k\\) (number of treatment groups), \\(n_t\\) (number of observations in group \\(t\\)), \\(N\\) (total number of observations), \\(R_{ts}\\) (rank of observation \\(s\\) in group \\(t\\)), \\(R_t\\) (rank sum of group \\(t\\)), \\(\\bar R_t\\) (mean rank of group \\(t\\)), \\(\\bar R\\) (mean of all ranks), \\(D\\) (sum of weighted squared differences), \\(H\\) (Kruskal-Wallis statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{spindle density distributions are the same in the three groups}",
+      "H_A:\\text{the spindle density distributions differ}"
+     ],
+     "work": [
+      "k=3,\\quad n_1=6,\\ n_2=7,\\ n_3=5",
+      "\\alpha=0.05"
+     ],
+     "words": "There are three groups made of different people and spindle density is not assumed Normal, so the procedure is the Kruskal-Wallis test. The null hypothesis is that there is no difference in sleep spindle density among young adults, healthy older adults and older adults with MCI."
+    },
+    {
+     "title": "Rank all observations together",
+     "general": [
+      "\\text{rank }1=\\text{smallest},\\ \\dots,\\ \\text{rank }N=\\text{largest}",
+      "N=\\sum_{t=1}^{k}n_t=n_1+n_2+\\cdots+n_k"
+     ],
+     "work": [
+      "N=6+7+5=18",
+      "1.4\\to1,\\ 1.7\\to2,\\ 2\\to3,\\ \\dots,\\ 6.3\\to17,\\ 6.5\\to18"
+     ],
+     "words": "All 18 spindle densities are ranked in one list regardless of group, from 1.4 (rank 1, healthy older adults) to 6.5 (rank 18, young adults). No two values are equal, so there are no tied ranks."
+    },
+    {
+     "title": "Rank sums and mean ranks",
+     "general": [
+      "R_t=\\sum_{s=1}^{n_t}R_{ts}",
+      "\\bar R_t=\\frac{1}{n_t}\\sum_{s=1}^{n_t}R_{ts}"
+     ],
+     "work": [
+      "R_1=90,\\quad \\bar R_1=\\frac{90}{6}=15",
+      "R_2=58,\\quad \\bar R_2=\\frac{58}{7}=8.2857",
+      "R_3=23,\\quad \\bar R_3=\\frac{23}{5}=4.6",
+      "\\text{check}\\ 90+58+23=171=\\frac{18(19)}{2}"
+     ],
+     "words": "The ranks in each group are added and divided by the group size. The rank sums 90, 58 and 23 add to 171, which is 18(19)/2, so no rank is missing."
+    },
+    {
+     "title": "Mean of all ranks",
+     "general": [
+      "\\bar R=\\frac{1+2+3+\\cdots+N}{N}=\\frac{N+1}{2}"
+     ],
+     "work": [
+      "\\bar R=\\frac{18+1}{2}=9.5"
+     ],
+     "words": "The overall mean rank is (N + 1)/2 = 9.5, the value every group mean rank would be near if there were no difference among the groups."
+    },
+    {
+     "title": "Sum of weighted squared differences D",
+     "general": [
+      "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+     ],
+     "work": [
+      "D=6(15-9.5)^2+7(8.2857-9.5)^2+5(4.6-9.5)^2=311.8714"
+     ],
+     "words": "Each group's squared distance from 9.5 is weighted by its size n_t, and the weighted squares add to D = 311.8714."
+    },
+    {
+     "title": "Kruskal-Wallis statistic H",
+     "general": [
+      "H=\\frac{D}{N(N+1)/12}"
+     ],
+     "work": [
+      "H=\\frac{311.8714}{18(19)/12}=\\frac{311.8714}{28.5}=10.9429"
+     ],
+     "words": "D is divided by N(N + 1)/12 = 28.5, which gives H = 10.9429."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties}\\Rightarrow CF=1,\\ H\\ \\text{unchanged}"
+     ],
+     "words": "No two spindle densities are tied, so the correction factor equals 1 and H stays 10.9429."
+    },
+    {
+     "title": "Degrees of freedom and critical value",
+     "general": [
+      "H\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+     ],
+     "work": [
+      "\\nu=3-1=2",
+      "\\chi^2_{0.05}(2)=5.991",
+      "\\chi^2_{0.025}(2)=7.378,\\quad \\chi^2_{0.01}(2)=9.210"
+     ],
+     "words": "There are k = 3 groups, so ν = 2. Chi_Squared_Table2.pdf, row 2, prints 5.991 in the 0.050 column, 7.378 in the 0.025 column, 9.210 in the 0.010 column and 10.597 in the 0.005 column.",
+     "tableLookup": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "2",
+      "column": "0.050",
+      "value": 5.991,
+      "actualDf": 2,
+      "approximation": false,
+      "otherColumns": {
+       "0.025": 7.378,
+       "0.010": 9.21,
+       "0.005": 10.597
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "H>\\chi^2_{\\alpha}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "H=10.9429>\\chi^2_{0.05}(2)=5.991\\Rightarrow\\text{reject }H_0",
+      "10.9429>10.597\\Rightarrow P<0.005"
+     ],
+     "words": "H = 10.9429 is larger than 5.991, so the null hypothesis is rejected. The printed columns that bracket 10.9429 give P < 0.005."
+    }
+   ],
+   "conclusion": "H = 10.9429 is larger than the critical value 5.991 (ν = 2), so the null hypothesis is rejected (P < 0.005). There is a difference in sleep spindle density among young adults, healthy older adults and older adults with MCI.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "2",
+    "column": "0.050",
+    "value": 5.991,
+    "actualDf": 2,
+    "approximation": false,
+    "otherColumns": {
+     "0.025": 7.378,
+     "0.010": 9.21,
+     "0.005": 10.597
+    }
+   },
+   "values": {
+    "groups": [
+     [
+      5.3,
+      4.7,
+      6.5,
+      5,
+      6.3,
+      5.7
+     ],
+     [
+      4,
+      1.4,
+      4.5,
+      3.5,
+      5.6,
+      3.3,
+      4.1
+     ],
+     [
+      2.1,
+      3.8,
+      1.7,
+      3.4,
+      2
+     ]
+    ],
+    "n": [
+     6,
+     7,
+     5
+    ],
+    "N": 18,
+    "Rt": [
+     90.0,
+     58.0,
+     23.0
+    ],
+    "meanRanks": [
+     15.0,
+     8.285714285714286,
+     4.6
+    ],
+    "Rbar": 9.5,
+    "D": 311.87142857142857,
+    "H": 10.942857142857143,
+    "tieSum": 0,
+    "CF": 1.0,
+    "Hcorrected": 10.942857142857143,
+    "nu": 2,
+    "critical": 5.991,
+    "Prange": "P < 0.005"
+   },
+   "module": 25,
+   "tolerance": 0.0547,
+   "answerName": "Kruskal-Wallis H",
+   "answer": 10.9429
+  },
+  {
+   "id": "n25-saccade-distractor-kw",
+   "title": "Saccade latency under four distractor conditions",
+   "topic": "s25kw",
+   "context": "Researchers interested in visual attention did a study to evaluate how a distracting stimulus affects eye movements. Twenty-one volunteers were randomly assigned to one of four conditions, no distractor, a distractor near the target, a distractor far from the target, or a flashing distractor, and made saccades (quick jumps of the eyes) to a target that appeared on a screen. The median saccade latency (time from target onset to the start of the eye movement) of each volunteer was recorded in milliseconds (ms). Latency distributions are skewed, so they are not assumed to be Normally distributed.",
+   "unit": "ms",
+   "table": {
+    "headers": [
+     "No distractor (ms)",
+     "Rank",
+     "Near distractor (ms)",
+     "Rank",
+     "Far distractor (ms)",
+     "Rank",
+     "Flashing distractor (ms)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      285,
+      15,
+      237,
+      7,
+      242,
+      9,
+      268,
+      11
+     ],
+     [
+      224,
+      6,
+      201,
+      4,
+      310,
+      21,
+      200,
+      3
+     ],
+     [
+      305,
+      20,
+      286,
+      16,
+      186,
+      1,
+      289,
+      17
+     ],
+     [
+      273,
+      12,
+      214,
+      5,
+      277,
+      13,
+      256,
+      10
+     ],
+     [
+      298,
+      19,
+      241,
+      8,
+      189,
+      2,
+      284,
+      14
+     ],
+     [
+      "",
+      "",
+      "",
+      "",
+      290,
+      18,
+      "",
+      ""
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank all 21 latencies together and compute D and the Kruskal-Wallis statistic H.",
+    "(ii) Is there a difference in saccade latency among the four distractor conditions? Use a significance level of α = 0.05 for your inference. (Note: If a difference exists, do not identify which groups are different.)"
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{latency distributions are the same in the four conditions}",
+    "alternative": "H_A:\\text{the latency distributions differ}",
+    "nullWords": "There is no difference in saccade latency among the four distractor conditions.",
+    "alternativeWords": "Saccade latency differs among the four distractor conditions."
+   },
+   "symbols": "\\(k\\) (number of treatment groups), \\(n_t\\) (number of observations in group \\(t\\)), \\(N\\) (total number of observations), \\(R_{ts}\\) (rank of observation \\(s\\) in group \\(t\\)), \\(R_t\\) (rank sum of group \\(t\\)), \\(\\bar R_t\\) (mean rank of group \\(t\\)), \\(\\bar R\\) (mean of all ranks), \\(D\\) (sum of weighted squared differences), \\(H\\) (Kruskal-Wallis statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{latency distributions are the same in the four conditions}",
+      "H_A:\\text{the latency distributions differ}"
+     ],
+     "work": [
+      "k=4,\\quad n_1=5,\\ n_2=5,\\ n_3=6,\\ n_4=5",
+      "\\alpha=0.05"
+     ],
+     "words": "There are four groups made of different volunteers and the latencies are skewed, so the procedure is the Kruskal-Wallis test. The null hypothesis is that there is no difference in saccade latency among the four distractor conditions."
+    },
+    {
+     "title": "Rank all observations together",
+     "general": [
+      "\\text{rank }1=\\text{smallest},\\ \\dots,\\ \\text{rank }N=\\text{largest}",
+      "N=\\sum_{t=1}^{k}n_t=n_1+n_2+\\cdots+n_k"
+     ],
+     "work": [
+      "N=5+5+6+5=21",
+      "186\\to1,\\ 189\\to2,\\ 200\\to3,\\ \\dots,\\ 305\\to20,\\ 310\\to21"
+     ],
+     "words": "All 21 latencies are ranked in one list regardless of group, from 186 (rank 1, far distractor) to 310 (rank 21, far distractor). No two values are equal, so there are no tied ranks."
+    },
+    {
+     "title": "Rank sums and mean ranks",
+     "general": [
+      "R_t=\\sum_{s=1}^{n_t}R_{ts}",
+      "\\bar R_t=\\frac{1}{n_t}\\sum_{s=1}^{n_t}R_{ts}"
+     ],
+     "work": [
+      "R_1=72,\\quad \\bar R_1=\\frac{72}{5}=14.4",
+      "R_2=40,\\quad \\bar R_2=\\frac{40}{5}=8",
+      "R_3=64,\\quad \\bar R_3=\\frac{64}{6}=10.6667",
+      "R_4=55,\\quad \\bar R_4=\\frac{55}{5}=11",
+      "\\text{check}\\ 72+40+64+55=231=\\frac{21(22)}{2}"
+     ],
+     "words": "The ranks in each group are added and divided by the group size. The rank sums 72, 40, 64 and 55 add to 231, which is 21(22)/2, so no rank is missing."
+    },
+    {
+     "title": "Mean of all ranks",
+     "general": [
+      "\\bar R=\\frac{1+2+3+\\cdots+N}{N}=\\frac{N+1}{2}"
+     ],
+     "work": [
+      "\\bar R=\\frac{21+1}{2}=11"
+     ],
+     "words": "The overall mean rank is (N + 1)/2 = 11, the value every group mean rank would be near if there were no difference among the groups."
+    },
+    {
+     "title": "Sum of weighted squared differences D",
+     "general": [
+      "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+     ],
+     "work": [
+      "D=5(14.4-11)^2+5(8-11)^2+6(10.6667-11)^2+5(11-11)^2=103.4667"
+     ],
+     "words": "Each group's squared distance from 11 is weighted by its size n_t, and the weighted squares add to D = 103.4667."
+    },
+    {
+     "title": "Kruskal-Wallis statistic H",
+     "general": [
+      "H=\\frac{D}{N(N+1)/12}"
+     ],
+     "work": [
+      "H=\\frac{103.4667}{21(22)/12}=\\frac{103.4667}{38.5}=2.6874"
+     ],
+     "words": "D is divided by N(N + 1)/12 = 38.5, which gives H = 2.6874."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties}\\Rightarrow CF=1,\\ H\\ \\text{unchanged}"
+     ],
+     "words": "No two latencies are tied, so the correction factor equals 1 and H stays 2.6874."
+    },
+    {
+     "title": "Degrees of freedom and critical value",
+     "general": [
+      "H\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+     ],
+     "work": [
+      "\\nu=4-1=3",
+      "\\chi^2_{0.05}(3)=7.815",
+      "\\chi^2_{0.025}(3)=9.348,\\quad \\chi^2_{0.01}(3)=11.345"
+     ],
+     "words": "There are k = 4 groups, so ν = 3. Chi_Squared_Table2.pdf, row 3, prints 6.251 in the 0.100 column, 7.815 in the 0.050 column, 9.348 in the 0.025 column and 11.345 in the 0.010 column.",
+     "tableLookup": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "3",
+      "column": "0.050",
+      "value": 7.815,
+      "actualDf": 3,
+      "approximation": false,
+      "otherColumns": {
+       "0.025": 9.348,
+       "0.010": 11.345,
+       "0.005": 12.838
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "H>\\chi^2_{\\alpha}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "H=2.6874<\\chi^2_{0.05}(3)=7.815\\Rightarrow\\text{do not reject }H_0",
+      "2.6874<6.251\\Rightarrow P>0.10"
+     ],
+     "words": "H = 2.6874 is smaller than 7.815, so the null hypothesis is not rejected. It is also below 6.251 in the 0.100 column, so P > 0.10."
+    }
+   ],
+   "conclusion": "H = 2.6874 is smaller than the critical value 7.815 (ν = 3), so the null hypothesis is not rejected (P > 0.10). There is no evidence of a difference in saccade latency among the four distractor conditions.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "3",
+    "column": "0.050",
+    "value": 7.815,
+    "actualDf": 3,
+    "approximation": false,
+    "otherColumns": {
+     "0.025": 9.348,
+     "0.010": 11.345,
+     "0.005": 12.838
+    }
+   },
+   "values": {
+    "groups": [
+     [
+      285,
+      224,
+      305,
+      273,
+      298
+     ],
+     [
+      237,
+      201,
+      286,
+      214,
+      241
+     ],
+     [
+      242,
+      310,
+      186,
+      277,
+      189,
+      290
+     ],
+     [
+      268,
+      200,
+      289,
+      256,
+      284
+     ]
+    ],
+    "n": [
+     5,
+     5,
+     6,
+     5
+    ],
+    "N": 21,
+    "Rt": [
+     72.0,
+     40.0,
+     64.0,
+     55.0
+    ],
+    "meanRanks": [
+     14.4,
+     8.0,
+     10.666666666666666,
+     11.0
+    ],
+    "Rbar": 11.0,
+    "D": 103.46666666666668,
+    "H": 2.6874458874458877,
+    "tieSum": 0,
+    "CF": 1.0,
+    "Hcorrected": 2.6874458874458877,
+    "nu": 3,
+    "critical": 7.815,
+    "Prange": "P > 0.10"
+   },
+   "module": 25,
+   "tolerance": 0.0134,
+   "answerName": "Kruskal-Wallis H",
+   "answer": 2.6874
+  },
+  {
+   "id": "n25-tbi-outcome-kwties",
+   "title": "Six-month outcome after severe traumatic brain injury with three treatments",
+   "topic": "s25kwties",
+   "context": "In a clinical trial on severe traumatic brain injury (TBI, damage to the brain from a blow to the head), patients were randomized into three groups, standard intensive care, therapeutic cooling (lowering body temperature to 33 to 35 degrees Celsius for two days) or decompressive surgery (removing part of the skull to relieve swelling). Six months later each patient was rated on the Glasgow Outcome Scale (GOS, 1 = death, 2 = vegetative state, 3 = severe disability, 4 = moderate disability, 5 = good recovery). Six patients received standard care, seven different patients received cooling and six different patients received surgery.",
+   "unit": "GOS (1-5)",
+   "table": {
+    "headers": [
+     "Standard care, GOS (1-5)",
+     "Rank",
+     "Cooling, GOS (1-5)",
+     "Rank",
+     "Surgery, GOS (1-5)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      3,
+      9.5,
+      2,
+      4,
+      2,
+      4
+     ],
+     [
+      4,
+      15,
+      3,
+      9.5,
+      3,
+      9.5
+     ],
+     [
+      2,
+      4,
+      3,
+      9.5,
+      1,
+      1
+     ],
+     [
+      5,
+      18.5,
+      4,
+      15,
+      4,
+      15
+     ],
+     [
+      3,
+      9.5,
+      5,
+      18.5,
+      3,
+      9.5
+     ],
+     [
+      4,
+      15,
+      2,
+      4,
+      2,
+      4
+     ],
+     [
+      "",
+      "",
+      4,
+      15,
+      "",
+      ""
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank all 19 GOS ratings together, using average ranks for ties, and compute H and the correction factor for ties.",
+    "(ii) Do these data support the hypothesis that there is a difference in outcome across these three treatment groups? Note: you still need to “test” the null hypothesis, even though the question was phrased using an alternative hypothesis."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{GOS distributions are the same in the three treatment groups}",
+    "alternative": "H_A:\\text{the GOS distributions differ}",
+    "nullWords": "There is no difference in Glasgow Outcome Scale ratings among the three treatment groups.",
+    "alternativeWords": "Glasgow Outcome Scale ratings differ among the three treatment groups."
+   },
+   "symbols": "\\(k\\) (number of treatment groups), \\(n_t\\) (number of observations in group \\(t\\)), \\(N\\) (total number of observations), \\(R_{ts}\\) (rank of observation \\(s\\) in group \\(t\\)), \\(R_t\\) (rank sum of group \\(t\\)), \\(\\bar R_t\\) (mean rank of group \\(t\\)), \\(\\bar R\\) (mean of all ranks), \\(D\\) (sum of weighted squared differences), \\(H\\) (Kruskal-Wallis statistic), \\(\\nu\\) (degrees of freedom), \\(\\tau_i\\) (number of tied observations in the \\(i\\)th set of ties), \\(CF\\) (correction factor).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{GOS distributions are the same in the three treatment groups}",
+      "H_A:\\text{the GOS distributions differ}"
+     ],
+     "work": [
+      "k=3,\\quad n_1=6,\\ n_2=7,\\ n_3=6",
+      "\\alpha=0.05"
+     ],
+     "words": "The Glasgow Outcome Scale is ordinal and the three groups are made of different patients, so the statistical test is the Kruskal-Wallis test. The null hypothesis is that there is no difference in Glasgow Outcome Scale ratings among the three treatment groups."
+    },
+    {
+     "title": "Rank all observations together",
+     "general": [
+      "\\text{rank }1=\\text{smallest},\\ \\dots,\\ \\text{rank }N=\\text{largest}",
+      "N=\\sum_{t=1}^{k}n_t=n_1+n_2+\\cdots+n_k"
+     ],
+     "work": [
+      "N=6+7+6=19",
+      "1\\to1,\\ 2,2,2,2,2\\to4,\\ 3,3,3,3,3,3\\to9.5,\\ 4,4,4,4,4\\to15,\\ 5,5\\to18.5"
+     ],
+     "words": "All 19 ratings are ranked together regardless of group. Tied values share the average of the positions they occupy. The five values of 2 fill positions 2 to 6 and share rank 4. The six values of 3 fill positions 7 to 12 and share rank 9.5. The five values of 4 fill positions 13 to 17 and share rank 15. The two values of 5 fill positions 18 to 19 and share rank 18.5."
+    },
+    {
+     "title": "Rank sums and mean ranks",
+     "general": [
+      "R_t=\\sum_{s=1}^{n_t}R_{ts}",
+      "\\bar R_t=\\frac{1}{n_t}\\sum_{s=1}^{n_t}R_{ts}"
+     ],
+     "work": [
+      "R_1=71.5,\\quad \\bar R_1=\\frac{71.5}{6}=11.9167",
+      "R_2=75.5,\\quad \\bar R_2=\\frac{75.5}{7}=10.7857",
+      "R_3=43,\\quad \\bar R_3=\\frac{43}{6}=7.1667",
+      "\\text{check}\\ 71.5+75.5+43=190=\\frac{19(20)}{2}"
+     ],
+     "words": "The midranks in each group are added and divided by the group size. The rank sums 71.5, 75.5 and 43 add to 190, which is 19(20)/2, so no rank is missing."
+    },
+    {
+     "title": "Mean of all ranks",
+     "general": [
+      "\\bar R=\\frac{1+2+3+\\cdots+N}{N}=\\frac{N+1}{2}"
+     ],
+     "work": [
+      "\\bar R=\\frac{19+1}{2}=10"
+     ],
+     "words": "The overall mean rank is (N + 1)/2 = 10, the value every group mean rank would be near if there were no difference among the groups."
+    },
+    {
+     "title": "Sum of weighted squared differences D",
+     "general": [
+      "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+     ],
+     "work": [
+      "D=6(11.9167-10)^2+7(10.7857-10)^2+6(7.1667-10)^2=74.5298"
+     ],
+     "words": "Each group's squared distance from 10 is weighted by its size n_t, and the weighted squares add to D = 74.5298."
+    },
+    {
+     "title": "Kruskal-Wallis statistic H",
+     "general": [
+      "H=\\frac{D}{N(N+1)/12}"
+     ],
+     "work": [
+      "H=\\frac{74.5298}{19(20)/12}=\\frac{74.5298}{31.6667}=2.3536"
+     ],
+     "words": "D is divided by N(N + 1)/12 = 31.6667, which gives the uncorrected H = 2.3536."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}",
+      "H_{\\text{corrected}}=\\frac{H}{CF}"
+     ],
+     "work": [
+      "\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)=(5-1)(5)(5+1)+(6-1)(6)(6+1)+(5-1)(5)(5+1)+(2-1)(2)(2+1)=456",
+      "CF=1-\\frac{456}{19(19^2-1)}=1-\\frac{456}{6840}=0.93333",
+      "H_{\\text{corrected}}=\\frac{2.3536}{0.93333}=2.5217"
+     ],
+     "words": "There are four sets of tied values (five values of 2, six values of 3, five values of 4 and two values of 5). Each set adds (τ - 1)τ(τ + 1), so the sum is 120 + 210 + 120 + 6 = 456. Then CF = 1 - 456/6840 = 0.93333 and the corrected H is 2.3536/0.93333 = 2.5217."
+    },
+    {
+     "title": "Degrees of freedom and critical value",
+     "general": [
+      "H\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+     ],
+     "work": [
+      "\\nu=3-1=2",
+      "\\chi^2_{0.05}(2)=5.991",
+      "\\chi^2_{0.025}(2)=7.378,\\quad \\chi^2_{0.01}(2)=9.210"
+     ],
+     "words": "There are k = 3 groups, so ν = 2. Chi_Squared_Table2.pdf, row 2, prints 4.605 in the 0.100 column, 5.991 in the 0.050 column, 7.378 in the 0.025 column and 9.210 in the 0.010 column.",
+     "tableLookup": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "2",
+      "column": "0.050",
+      "value": 5.991,
+      "actualDf": 2,
+      "approximation": false,
+      "otherColumns": {
+       "0.025": 7.378,
+       "0.010": 9.21,
+       "0.005": 10.597
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "H>\\chi^2_{\\alpha}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "H_{\\text{corrected}}=2.5217<\\chi^2_{0.05}(2)=5.991\\Rightarrow\\text{do not reject }H_0",
+      "2.5217<4.605\\Rightarrow P>0.10",
+      "\\text{uncorrected }H=2.3536<5.991"
+     ],
+     "words": "The corrected H = 2.5217 is smaller than 5.991, so the null hypothesis is not rejected. It is also below 4.605 in the 0.100 column, so P > 0.10. The uncorrected H = 2.3536 leads to the same decision."
+    }
+   ],
+   "conclusion": "The corrected H = 2.5217 is smaller than the critical value 5.991 (ν = 2), so the null hypothesis is not rejected (P > 0.10). There is no evidence of a difference in six-month Glasgow Outcome Scale ratings among the three treatment groups.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "2",
+    "column": "0.050",
+    "value": 5.991,
+    "actualDf": 2,
+    "approximation": false,
+    "otherColumns": {
+     "0.025": 7.378,
+     "0.010": 9.21,
+     "0.005": 10.597
+    }
+   },
+   "values": {
+    "groups": [
+     [
+      3,
+      4,
+      2,
+      5,
+      3,
+      4
+     ],
+     [
+      2,
+      3,
+      3,
+      4,
+      5,
+      2,
+      4
+     ],
+     [
+      2,
+      3,
+      1,
+      4,
+      3,
+      2
+     ]
+    ],
+    "n": [
+     6,
+     7,
+     6
+    ],
+    "N": 19,
+    "Rt": [
+     71.5,
+     75.5,
+     43.0
+    ],
+    "meanRanks": [
+     11.916666666666666,
+     10.785714285714286,
+     7.166666666666667
+    ],
+    "Rbar": 10.0,
+    "D": 74.5297619047619,
+    "H": 2.353571428571428,
+    "tieSum": 456,
+    "CF": 0.9333333333333333,
+    "Hcorrected": 2.5216836734693873,
+    "nu": 2,
+    "critical": 5.991,
+    "Prange": "P > 0.10"
+   },
+   "module": 25,
+   "tolerance": 0.0126,
+   "answerName": "Corrected Kruskal-Wallis H",
+   "answer": 2.5217
+  },
+  {
+   "id": "n25-mouse-nest-genotype-kwties",
+   "title": "Nest-building scores in wild-type, heterozygous and knockout mice",
+   "topic": "s25kwties",
+   "context": "Researchers interested in a gene linked to autism did a study of nest building (a natural behavior that depends on the frontal cortex and hippocampus) in mice. Seven wild-type mice (normal littermates), seven different heterozygous mice (one copy of the gene removed) and seven different knockout mice (both copies removed) were each given a cotton nestlet overnight. The next morning the nest was scored on a 1 to 5 rating scale (1 = nestlet untouched, 5 = a complete nest with walls). The scores are ordinal with many ties.",
+   "unit": "nest score (1-5)",
+   "table": {
+    "headers": [
+     "Wild-type, score (1-5)",
+     "Rank",
+     "Heterozygous, score (1-5)",
+     "Rank",
+     "Knockout, score (1-5)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      4,
+      18,
+      3,
+      12,
+      1,
+      2
+     ],
+     [
+      5,
+      21,
+      2,
+      6,
+      2,
+      6
+     ],
+     [
+      3,
+      12,
+      4,
+      18,
+      3,
+      12
+     ],
+     [
+      4,
+      18,
+      3,
+      12,
+      1,
+      2
+     ],
+     [
+      2,
+      6,
+      3,
+      12,
+      3,
+      12
+     ],
+     [
+      4,
+      18,
+      2,
+      6,
+      2,
+      6
+     ],
+     [
+      3,
+      12,
+      4,
+      18,
+      1,
+      2
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank all 21 nest scores together, using average ranks for ties, and find the rank sums and mean ranks.",
+    "(ii) Compute H, the correction factor for ties and the corrected H.",
+    "(iii) Is there a difference in nest-building score among the three genotypes? Give the critical value, the decision and a P range. (Note: If a difference exists, do not identify which groups are different.)"
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{nest score distributions are the same in the three genotypes}",
+    "alternative": "H_A:\\text{the nest score distributions differ}",
+    "nullWords": "There is no difference in nest-building scores among wild-type, heterozygous and knockout mice.",
+    "alternativeWords": "Nest-building scores differ among the three genotypes."
+   },
+   "symbols": "\\(k\\) (number of treatment groups), \\(n_t\\) (number of observations in group \\(t\\)), \\(N\\) (total number of observations), \\(R_{ts}\\) (rank of observation \\(s\\) in group \\(t\\)), \\(R_t\\) (rank sum of group \\(t\\)), \\(\\bar R_t\\) (mean rank of group \\(t\\)), \\(\\bar R\\) (mean of all ranks), \\(D\\) (sum of weighted squared differences), \\(H\\) (Kruskal-Wallis statistic), \\(\\nu\\) (degrees of freedom), \\(\\tau_i\\) (number of tied observations in the \\(i\\)th set of ties), \\(CF\\) (correction factor).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{nest score distributions are the same in the three genotypes}",
+      "H_A:\\text{the nest score distributions differ}"
+     ],
+     "work": [
+      "k=3,\\quad n_1=7,\\ n_2=7,\\ n_3=7",
+      "\\alpha=0.05"
+     ],
+     "words": "The nest score is ordinal and the three groups are made of different mice, so the statistical test is the Kruskal-Wallis test. The null hypothesis is that there is no difference in nest-building scores among wild-type, heterozygous and knockout mice."
+    },
+    {
+     "title": "Rank all observations together",
+     "general": [
+      "\\text{rank }1=\\text{smallest},\\ \\dots,\\ \\text{rank }N=\\text{largest}",
+      "N=\\sum_{t=1}^{k}n_t=n_1+n_2+\\cdots+n_k"
+     ],
+     "work": [
+      "N=7+7+7=21",
+      "1,1,1\\to2,\\ 2,2,2,2,2\\to6,\\ 3,3,3,3,3,3,3\\to12,\\ 4,4,4,4,4\\to18,\\ 5\\to21"
+     ],
+     "words": "All 21 nest scores are ranked together regardless of group. Tied values share the average of the positions they occupy. The three values of 1 fill positions 1 to 3 and share rank 2. The five values of 2 fill positions 4 to 8 and share rank 6. The seven values of 3 fill positions 9 to 15 and share rank 12. The five values of 4 fill positions 16 to 20 and share rank 18."
+    },
+    {
+     "title": "Rank sums and mean ranks",
+     "general": [
+      "R_t=\\sum_{s=1}^{n_t}R_{ts}",
+      "\\bar R_t=\\frac{1}{n_t}\\sum_{s=1}^{n_t}R_{ts}"
+     ],
+     "work": [
+      "R_1=105,\\quad \\bar R_1=\\frac{105}{7}=15",
+      "R_2=84,\\quad \\bar R_2=\\frac{84}{7}=12",
+      "R_3=42,\\quad \\bar R_3=\\frac{42}{7}=6",
+      "\\text{check}\\ 105+84+42=231=\\frac{21(22)}{2}"
+     ],
+     "words": "The midranks in each group are added and divided by the group size. The rank sums 105, 84 and 42 add to 231, which is 21(22)/2, so no rank is missing."
+    },
+    {
+     "title": "Mean of all ranks",
+     "general": [
+      "\\bar R=\\frac{1+2+3+\\cdots+N}{N}=\\frac{N+1}{2}"
+     ],
+     "work": [
+      "\\bar R=\\frac{21+1}{2}=11"
+     ],
+     "words": "The overall mean rank is (N + 1)/2 = 11, the value every group mean rank would be near if there were no difference among the groups."
+    },
+    {
+     "title": "Sum of weighted squared differences D",
+     "general": [
+      "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+     ],
+     "work": [
+      "D=7(15-11)^2+7(12-11)^2+7(6-11)^2=294"
+     ],
+     "words": "Each group's squared distance from 11 is weighted by its size n_t, and the weighted squares add to D = 294."
+    },
+    {
+     "title": "Kruskal-Wallis statistic H",
+     "general": [
+      "H=\\frac{D}{N(N+1)/12}"
+     ],
+     "work": [
+      "H=\\frac{294}{21(22)/12}=\\frac{294}{38.5}=7.6364"
+     ],
+     "words": "D is divided by N(N + 1)/12 = 38.5, which gives the uncorrected H = 7.6364."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}",
+      "H_{\\text{corrected}}=\\frac{H}{CF}"
+     ],
+     "work": [
+      "\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)=(3-1)(3)(3+1)+(5-1)(5)(5+1)+(7-1)(7)(7+1)+(5-1)(5)(5+1)=600",
+      "CF=1-\\frac{600}{21(21^2-1)}=1-\\frac{600}{9240}=0.93506",
+      "H_{\\text{corrected}}=\\frac{7.6364}{0.93506}=8.1667"
+     ],
+     "words": "There are four sets of tied values (three values of 1, five values of 2, seven values of 3 and five values of 4). Each set adds (τ - 1)τ(τ + 1), so the sum is 24 + 120 + 336 + 120 = 600. Then CF = 1 - 600/9240 = 0.93506 and the corrected H is 7.6364/0.93506 = 8.1667."
+    },
+    {
+     "title": "Degrees of freedom and critical value",
+     "general": [
+      "H\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+     ],
+     "work": [
+      "\\nu=3-1=2",
+      "\\chi^2_{0.05}(2)=5.991",
+      "\\chi^2_{0.025}(2)=7.378,\\quad \\chi^2_{0.01}(2)=9.210"
+     ],
+     "words": "There are k = 3 groups, so ν = 2. Chi_Squared_Table2.pdf, row 2, prints 5.991 in the 0.050 column, 7.378 in the 0.025 column and 9.210 in the 0.010 column.",
+     "tableLookup": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "2",
+      "column": "0.050",
+      "value": 5.991,
+      "actualDf": 2,
+      "approximation": false,
+      "otherColumns": {
+       "0.025": 7.378,
+       "0.010": 9.21,
+       "0.005": 10.597
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "H>\\chi^2_{\\alpha}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "H_{\\text{corrected}}=8.1667>\\chi^2_{0.05}(2)=5.991\\Rightarrow\\text{reject }H_0",
+      "7.378<8.1667<9.210\\Rightarrow0.01<P<0.025",
+      "\\text{uncorrected }H=7.6364>5.991"
+     ],
+     "words": "The corrected H = 8.1667 is larger than 5.991, so the null hypothesis is rejected. The printed columns that bracket 8.1667 give 0.01 < P < 0.025. The uncorrected H = 7.6364 leads to the same decision."
+    }
+   ],
+   "conclusion": "The corrected H = 8.1667 is larger than the critical value 5.991 (ν = 2), so the null hypothesis is rejected (0.01 < P < 0.025). There is a difference in nest-building scores among wild-type, heterozygous and knockout mice.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "2",
+    "column": "0.050",
+    "value": 5.991,
+    "actualDf": 2,
+    "approximation": false,
+    "otherColumns": {
+     "0.025": 7.378,
+     "0.010": 9.21,
+     "0.005": 10.597
+    }
+   },
+   "values": {
+    "groups": [
+     [
+      4,
+      5,
+      3,
+      4,
+      2,
+      4,
+      3
+     ],
+     [
+      3,
+      2,
+      4,
+      3,
+      3,
+      2,
+      4
+     ],
+     [
+      1,
+      2,
+      3,
+      1,
+      3,
+      2,
+      1
+     ]
+    ],
+    "n": [
+     7,
+     7,
+     7
+    ],
+    "N": 21,
+    "Rt": [
+     105.0,
+     84.0,
+     42.0
+    ],
+    "meanRanks": [
+     15.0,
+     12.0,
+     6.0
+    ],
+    "Rbar": 11.0,
+    "D": 294.0,
+    "H": 7.636363636363637,
+    "tieSum": 600,
+    "CF": 0.935064935064935,
+    "Hcorrected": 8.166666666666668,
+    "nu": 2,
+    "critical": 5.991,
+    "Prange": "0.01 < P < 0.025"
+   },
+   "module": 25,
+   "tolerance": 0.0408,
+   "answerName": "Corrected Kruskal-Wallis H",
+   "answer": 8.1667
+  },
+  {
+   "id": "n25-hearing-aid-srt-friedman",
+   "title": "Speech reception threshold with three hearing aid noise-reduction settings",
+   "topic": "s25friedtable",
+   "context": "In a study looking at hearing aids, eleven adults with mild to moderate hearing loss were each tested with three noise-reduction settings of their own hearing aids, off, moderate and strong, in random order in one visit. The speech reception threshold (SRT, the signal-to-noise ratio at which half of the sentences are repeated correctly) was measured in decibels of signal-to-noise ratio (dB SNR). Lower values mean better hearing in noise. The SRTs are not assumed to be Normally distributed.",
+   "unit": "dB SNR",
+   "table": {
+    "headers": [
+     "Listener",
+     "Noise reduction off (dB SNR)",
+     "Rank",
+     "Moderate (dB SNR)",
+     "Rank",
+     "Strong (dB SNR)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      1,
+      -2.2,
+      2,
+      -0.7,
+      3,
+      -3.1,
+      1
+     ],
+     [
+      2,
+      3.5,
+      3,
+      2.9,
+      2,
+      2.1,
+      1
+     ],
+     [
+      3,
+      2.5,
+      3,
+      2.2,
+      2,
+      0.9,
+      1
+     ],
+     [
+      4,
+      -1.7,
+      3,
+      -3.4,
+      1,
+      -2.1,
+      2
+     ],
+     [
+      5,
+      0.6,
+      3,
+      -1,
+      1,
+      -0.2,
+      2
+     ],
+     [
+      6,
+      -0.9,
+      3,
+      -2.8,
+      1,
+      -1.7,
+      2
+     ],
+     [
+      7,
+      1.8,
+      3,
+      0.5,
+      1,
+      0.8,
+      2
+     ],
+     [
+      8,
+      -1.6,
+      3,
+      -2.8,
+      2,
+      -3,
+      1
+     ],
+     [
+      9,
+      0.6,
+      3,
+      -0.2,
+      2,
+      -0.7,
+      1
+     ],
+     [
+      10,
+      -3.7,
+      1,
+      -2,
+      3,
+      -2.4,
+      2
+     ],
+     [
+      11,
+      2.7,
+      2,
+      4,
+      3,
+      2.1,
+      1
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank each listener's three SRTs and compute the rank sums.",
+    "(ii) Compute the Friedman statistic.",
+    "(iii) Are there differences in SRT between the three noise-reduction settings? You can assume there were no carry-over effects between treatment conditions. Give the decision and a P range."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{SRT is the same with the three settings}",
+    "alternative": "H_A:\\text{SRT differs among the settings}",
+    "nullWords": "There is no difference in SRT among the three noise-reduction settings.",
+    "alternativeWords": "SRT differs among the three noise-reduction settings."
+   },
+   "symbols": "\\(k\\) (number of treatments, the observations per subject), \\(n\\) (number of subjects), \\(R_{ts}\\) (rank of treatment \\(t\\) within subject \\(s\\)), \\(R_t\\) (rank sum of treatment \\(t\\)), \\(S\\) (sum of squared differences), \\(\\chi_r^2\\) (Friedman statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{SRT is the same with the three settings}",
+      "H_A:\\text{SRT differs among the settings}"
+     ],
+     "work": [
+      "k=3\\ \\text{treatments},\\quad n=11\\ \\text{subjects}",
+      "\\alpha=0.05"
+     ],
+     "words": "The same eleven listeners are tested with all three settings and the SRTs are not assumed Normal, so the statistical test is the Friedman test. The null hypothesis is that there is no difference in SRT among the three noise-reduction settings."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "\\text{ranks }1,\\dots,k\\ \\text{within each subject}"
+     ],
+     "work": [
+      "\\text{listener }1:\\ -2.2\\to2,\\ -0.7\\to3,\\ -3.1\\to1",
+      "\\text{listener }11:\\ 2.7\\to2,\\ 4\\to3,\\ 2.1\\to1"
+     ],
+     "words": "Each listener's three values are ranked from 1 (lowest SRT) to 3 (highest SRT) within that listener. No listener has two equal values."
+    },
+    {
+     "title": "Rank sum for each treatment",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\sum_t R_t=\\frac{nk(k+1)}{2}"
+     ],
+     "work": [
+      "R_1=29,\\quad R_2=21,\\quad R_3=16",
+      "\\text{check}\\ 29+21+16=66=\\frac{11\\cdot3(3+1)}{2}",
+      "\\text{expected under }H_0:\\ \\frac{11(3+1)}{2}=22"
+     ],
+     "words": "The ranks are added down each column. The rank sums 29, 21 and 16 add to 66 = 11(3)(4)/2, while 22 is expected for each under the null hypothesis."
+    },
+    {
+     "title": "Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [
+      "\\sum R_t^2=841+441+256=1538",
+      "\\chi_r^2=\\frac{12}{11\\cdot3(3+1)}(1538)-3\\cdot11(3+1)=139.8182-132=7.8182"
+     ],
+     "words": "The squared rank sums add to 1538, and the computing form gives 139.8182 - 132 = 7.8182."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties within any subject}\\Rightarrow CF=1"
+     ],
+     "words": "No listener has tied values, so no correction is needed."
+    },
+    {
+     "title": "Critical value from the Friedman table",
+     "general": [
+      "k=3,\\ n\\le15\\Rightarrow\\text{Friedman table (Table 10-14)}"
+     ],
+     "work": [
+      "n=11,\\ k=3:\\ 6.54\\ (P=.043),\\ 8.91\\ (P=.011)"
+     ],
+     "words": "Because k = 3 and n = 11 is at most 15, the exact Friedman table applies. Friedman_ChiSquared_Table.pdf, k = 3 treatments, row n = 11, prints 6.54 with P = .043 and 8.91 with P = .011.",
+     "tableLookup": {
+      "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+      "page": 1,
+      "row": "n = 11",
+      "column": "k = 3 treatments, chi_r^2 with P = .043",
+      "value": 6.54,
+      "pValue": 0.043,
+      "printed": [
+       [
+        6.54,
+        0.043
+       ],
+       [
+        8.91,
+        0.011
+       ]
+      ],
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "\\chi_r^2\\ge\\text{critical value}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "\\chi_r^2=7.8182>6.54\\ (P=.043)\\Rightarrow\\text{reject }H_0",
+      "6.54<7.8182<8.91\\Rightarrow0.011<P<0.043"
+     ],
+     "words": "χ²_r = 7.8182 exceeds 6.54 but not 8.91, so the null hypothesis is rejected with 0.011 < P < 0.043."
+    }
+   ],
+   "conclusion": "χ²_r = 7.8182 exceeds the critical value 6.54 for k = 3, n = 11 (P = .043), so the null hypothesis is rejected (0.011 < P < 0.043). There is a difference in SRT among the three noise-reduction settings.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+    "page": 1,
+    "row": "n = 11",
+    "column": "k = 3 treatments, chi_r^2 with P = .043",
+    "value": 6.54,
+    "pValue": 0.043,
+    "printed": [
+     [
+      6.54,
+      0.043
+     ],
+     [
+      8.91,
+      0.011
+     ]
+    ],
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "matrix": [
+     [
+      -2.2,
+      -0.7,
+      -3.1
+     ],
+     [
+      3.5,
+      2.9,
+      2.1
+     ],
+     [
+      2.5,
+      2.2,
+      0.9
+     ],
+     [
+      -1.7,
+      -3.4,
+      -2.1
+     ],
+     [
+      0.6,
+      -1,
+      -0.2
+     ],
+     [
+      -0.9,
+      -2.8,
+      -1.7
+     ],
+     [
+      1.8,
+      0.5,
+      0.8
+     ],
+     [
+      -1.6,
+      -2.8,
+      -3
+     ],
+     [
+      0.6,
+      -0.2,
+      -0.7
+     ],
+     [
+      -3.7,
+      -2,
+      -2.4
+     ],
+     [
+      2.7,
+      4,
+      2.1
+     ]
+    ],
+    "n": 11,
+    "k": 3,
+    "Rt": [
+     29.0,
+     21.0,
+     16.0
+    ],
+    "sumRt2": 1538.0,
+    "chi2r": 7.818181818181813,
+    "tieSum": 0,
+    "CF": 1.0,
+    "chi2rCorrected": 7.818181818181813,
+    "Prange": "0.011 < P < 0.043"
+   },
+   "module": 25,
+   "tolerance": 0.0391,
+   "answerName": "Friedman statistic χ²_r",
+   "answer": 7.8182
+  },
+  {
+   "id": "n25-stroop-time-of-day-friedk4",
+   "title": "Stroop interference at four times of day (k = 4)",
+   "topic": "s25friedtable",
+   "context": "Researchers interested in circadian rhythms (daily cycles in body and brain function) did a study to evaluate cognitive control across the day. Eight university students each completed the Stroop task (naming the ink color of color words, such as the word RED printed in blue) at 8 a.m., noon, 4 p.m. and 8 p.m., on four different days in random order. The Stroop interference effect (the extra time needed to name the color when word and color conflict) was recorded in milliseconds (ms). Interference scores are not assumed to be Normally distributed.",
+   "unit": "ms",
+   "table": {
+    "headers": [
+     "Student",
+     "8 a.m. (ms)",
+     "Rank",
+     "Noon (ms)",
+     "Rank",
+     "4 p.m. (ms)",
+     "Rank",
+     "8 p.m. (ms)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      1,
+      175,
+      3,
+      162,
+      2,
+      152,
+      1,
+      197,
+      4
+     ],
+     [
+      2,
+      149,
+      1,
+      174,
+      2,
+      191,
+      3,
+      209,
+      4
+     ],
+     [
+      3,
+      162,
+      4,
+      136,
+      2,
+      153,
+      3,
+      129,
+      1
+     ],
+     [
+      4,
+      186,
+      3,
+      144,
+      1,
+      211,
+      4,
+      172,
+      2
+     ],
+     [
+      5,
+      124,
+      3,
+      126,
+      4,
+      108,
+      2,
+      93,
+      1
+     ],
+     [
+      6,
+      97,
+      3,
+      67,
+      1,
+      114,
+      4,
+      74,
+      2
+     ],
+     [
+      7,
+      178,
+      4,
+      122,
+      1,
+      155,
+      3,
+      143,
+      2
+     ],
+     [
+      8,
+      146,
+      4,
+      132,
+      3,
+      113,
+      2,
+      105,
+      1
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank within each student and compute R_t and χ²_r.",
+    "(ii) Use the k = 4 part of the Friedman table to test whether there is a difference in Stroop interference across the four times of day."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{Stroop interference is the same at the four times}",
+    "alternative": "H_A:\\text{Stroop interference differs among the times}",
+    "nullWords": "There is no difference in Stroop interference among the four times of day.",
+    "alternativeWords": "Stroop interference differs among the four times of day."
+   },
+   "symbols": "\\(k\\) (number of treatments, the observations per subject), \\(n\\) (number of subjects), \\(R_{ts}\\) (rank of treatment \\(t\\) within subject \\(s\\)), \\(R_t\\) (rank sum of treatment \\(t\\)), \\(S\\) (sum of squared differences), \\(\\chi_r^2\\) (Friedman statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{Stroop interference is the same at the four times}",
+      "H_A:\\text{Stroop interference differs among the times}"
+     ],
+     "work": [
+      "k=4\\ \\text{treatments},\\quad n=8\\ \\text{subjects}",
+      "\\alpha=0.05"
+     ],
+     "words": "The same eight students are tested at all four times and the interference scores are not assumed Normal, so the statistical test is the Friedman test. The null hypothesis is that there is no difference in Stroop interference among the four times of day."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "\\text{ranks }1,\\dots,k\\ \\text{within each subject}"
+     ],
+     "work": [
+      "\\text{student }1:\\ 175\\to3,\\ 162\\to2,\\ 152\\to1,\\ 197\\to4",
+      "\\text{student }8:\\ 146\\to4,\\ 132\\to3,\\ 113\\to2,\\ 105\\to1"
+     ],
+     "words": "Each student's four values are ranked from 1 (least interference) to 4 (most interference) within that student. No student has two equal values."
+    },
+    {
+     "title": "Rank sum for each treatment",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\sum_t R_t=\\frac{nk(k+1)}{2}"
+     ],
+     "work": [
+      "R_1=25,\\quad R_2=16,\\quad R_3=22,\\quad R_4=17",
+      "\\text{check}\\ 25+16+22+17=80=\\frac{8\\cdot4(4+1)}{2}",
+      "\\text{expected under }H_0:\\ \\frac{8(4+1)}{2}=20"
+     ],
+     "words": "The ranks are added down each column. The rank sums 25, 16, 22 and 17 add to 80 = 8(4)(5)/2, while 20 is expected for each under the null hypothesis."
+    },
+    {
+     "title": "Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [
+      "\\sum R_t^2=625+256+484+289=1654",
+      "\\chi_r^2=\\frac{12}{8\\cdot4(4+1)}(1654)-3\\cdot8(4+1)=124.05-120=4.05"
+     ],
+     "words": "The squared rank sums add to 1654, and the computing form gives 124.05 - 120 = 4.05."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties within any subject}\\Rightarrow CF=1"
+     ],
+     "words": "No student has tied values, so no correction is needed."
+    },
+    {
+     "title": "Critical value from the Friedman table (k = 4)",
+     "general": [
+      "k=4,\\ n\\le8\\Rightarrow\\text{Friedman table (Table 10-14)}"
+     ],
+     "work": [
+      "n=8,\\ k=4:\\ 7.65\\ (P=.049),\\ 10.35\\ (P=.010)"
+     ],
+     "words": "Because k = 4 and n = 8 is at most 8, the exact Friedman table applies. Its k = 4 part, row n = 8, prints 7.65 with P = .049 and 10.35 with P = .010. The class file Friedman_ChiSquared_Table.pdf shows these χ²_r values, but its P column for k = 4 is cut off at the right edge, so the P values are read from the complete copy of the same Table 10-14.",
+     "tableLookup": {
+      "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+      "page": 1,
+      "row": "n = 8",
+      "column": "k = 4 treatments, chi_r^2 (P column cropped; P = .049 from Session 25 page 11)",
+      "value": 7.65,
+      "pValue": 0.049,
+      "printed": [
+       [
+        7.65,
+        0.049
+       ],
+       [
+        10.35,
+        0.01
+       ]
+      ],
+      "actualDf": null,
+      "approximation": false,
+      "pSource": {
+       "path": "sources/session25.pdf",
+       "page": 11
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "\\chi_r^2\\ge\\text{critical value}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "\\chi_r^2=4.05<7.65\\ (P=.049)\\Rightarrow\\text{do not reject }H_0,\\ P>0.049"
+     ],
+     "words": "χ²_r = 4.05 is smaller than 7.65 (P = .049), so the null hypothesis is not rejected and P > 0.049."
+    }
+   ],
+   "conclusion": "χ²_r = 4.05 is smaller than the critical value 7.65 for k = 4, n = 8 (P = .049), so the null hypothesis is not rejected (P > 0.049). There is no evidence of a difference in Stroop interference across the four times of day.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/session25.pdf",
+    "page": 11,
+    "row": "n = 8",
+    "column": "k = 4 treatments, chi_r^2 with P = .049",
+    "value": 7.65,
+    "pValue": 0.049,
+    "printed": [
+     [
+      7.65,
+      0.049
+     ],
+     [
+      10.35,
+      0.01
+     ]
+    ],
+    "actualDf": null,
+    "approximation": false,
+    "note": "The class file Friedman_ChiSquared_Table.pdf is cropped on the right, so its k = 4 P column is not visible; the k = 4 values and P are read from the same Table 10-14 printed on Session 25 page 11. The chi_r^2 values 7.65 and 10.35 are also visible in the class file."
+   },
+   "values": {
+    "matrix": [
+     [
+      175,
+      162,
+      152,
+      197
+     ],
+     [
+      149,
+      174,
+      191,
+      209
+     ],
+     [
+      162,
+      136,
+      153,
+      129
+     ],
+     [
+      186,
+      144,
+      211,
+      172
+     ],
+     [
+      124,
+      126,
+      108,
+      93
+     ],
+     [
+      97,
+      67,
+      114,
+      74
+     ],
+     [
+      178,
+      122,
+      155,
+      143
+     ],
+     [
+      146,
+      132,
+      113,
+      105
+     ]
+    ],
+    "n": 8,
+    "k": 4,
+    "Rt": [
+     25.0,
+     16.0,
+     22.0,
+     17.0
+    ],
+    "sumRt2": 1654.0,
+    "chi2r": 4.049999999999997,
+    "tieSum": 0,
+    "CF": 1.0,
+    "chi2rCorrected": 4.049999999999997,
+    "Prange": "P > 0.049"
+   },
+   "module": 25,
+   "tolerance": 0.0203,
+   "answerName": "Friedman statistic χ²_r",
+   "answer": 4.05
+  },
+  {
+   "id": "n25-migraine-acute-friedchi",
+   "title": "Two-hour migraine pain with four acute medications (k = 4, n = 10, ties)",
+   "topic": "s25friedchi",
+   "context": "In a clinical trial on migraine (recurring headaches often with nausea and sensitivity to light), ten patients each treated four separate attacks with four study medications, placebo, medication A, medication B and the combination of A and B, in random order. Two hours after taking the medication the patient rated headache pain on a 0 to 10 numeric rating scale (NRS) (0 = no pain, 10 = worst pain imaginable). Several patients gave the same rating to two medications.",
+   "unit": "NRS (0-10)",
+   "table": {
+    "headers": [
+     "Patient",
+     "Placebo, NRS (0-10)",
+     "Rank",
+     "Medication A, NRS (0-10)",
+     "Rank",
+     "Medication B, NRS (0-10)",
+     "Rank",
+     "A and B, NRS (0-10)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      1,
+      6,
+      4,
+      4,
+      2.5,
+      4,
+      2.5,
+      3,
+      1
+     ],
+     [
+      2,
+      7,
+      4,
+      5,
+      1.5,
+      6,
+      3,
+      5,
+      1.5
+     ],
+     [
+      3,
+      5,
+      3.5,
+      5,
+      3.5,
+      3,
+      1,
+      4,
+      2
+     ],
+     [
+      4,
+      8,
+      4,
+      6,
+      2.5,
+      5,
+      1,
+      6,
+      2.5
+     ],
+     [
+      5,
+      6,
+      4,
+      4,
+      2,
+      5,
+      3,
+      3,
+      1
+     ],
+     [
+      6,
+      5,
+      2.5,
+      7,
+      4,
+      4,
+      1,
+      5,
+      2.5
+     ],
+     [
+      7,
+      4,
+      2.5,
+      3,
+      1,
+      4,
+      2.5,
+      5,
+      4
+     ],
+     [
+      8,
+      6,
+      4,
+      5,
+      2.5,
+      3,
+      1,
+      5,
+      2.5
+     ],
+     [
+      9,
+      4,
+      3.5,
+      4,
+      3.5,
+      2,
+      1,
+      3,
+      2
+     ],
+     [
+      10,
+      7,
+      4,
+      5,
+      2.5,
+      5,
+      2.5,
+      4,
+      1
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank within each patient, using average ranks for ties, and compute the rank sums and χ²_r.",
+    "(ii) Compute the correction factor for ties and the corrected χ²_r.",
+    "(iii) Decide which table gives the critical value, and test whether there are differences in pain at two hours between the four medications. You can assume there were no carry-over effects between treatment conditions."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{two-hour pain is the same with the four medications}",
+    "alternative": "H_A:\\text{two-hour pain differs among the medications}",
+    "nullWords": "There is no difference in two-hour pain ratings among placebo, medication A, medication B and the combination.",
+    "alternativeWords": "Two-hour pain ratings differ among the four medications."
+   },
+   "symbols": "\\(k\\) (number of treatments, the observations per subject), \\(n\\) (number of subjects), \\(R_{ts}\\) (rank of treatment \\(t\\) within subject \\(s\\)), \\(R_t\\) (rank sum of treatment \\(t\\)), \\(S\\) (sum of squared differences), \\(\\chi_r^2\\) (Friedman statistic), \\(\\nu\\) (degrees of freedom), \\(\\tau_{ij}\\) (number of tied ranks in the \\(i\\)th set of ties within subject \\(j\\)), \\(CF\\) (correction factor).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{two-hour pain is the same with the four medications}",
+      "H_A:\\text{two-hour pain differs among the medications}"
+     ],
+     "work": [
+      "k=4\\ \\text{treatments},\\quad n=10\\ \\text{subjects}",
+      "\\alpha=0.05"
+     ],
+     "words": "The same ten patients rate pain after all four medications and the rating is ordinal, so the statistical test is the Friedman test. The null hypothesis is that there is no difference in two-hour pain ratings among placebo, medication A, medication B and the combination."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "\\text{ranks }1,\\dots,k\\ \\text{within each subject}"
+     ],
+     "work": [
+      "\\text{patient }1:\\ (6,4,4,3)\\to(4,2.5,2.5,1)",
+      "\\text{patient }2:\\ (7,5,6,5)\\to(4,1.5,3,1.5)",
+      "\\text{patient }3:\\ (5,5,3,4)\\to(3.5,3.5,1,2)",
+      "\\text{patient }4:\\ (8,6,5,6)\\to(4,2.5,1,2.5)"
+     ],
+     "words": "Each patient's four values are ranked from 1 (least pain) to 4 (most pain) within that patient. Patients 1, 2, 3, 4, 6, 7, 8, 9 and 10 have tied values, which share the average of the positions they occupy."
+    },
+    {
+     "title": "Rank sum for each treatment",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\sum_t R_t=\\frac{nk(k+1)}{2}"
+     ],
+     "work": [
+      "R_1=36,\\quad R_2=25.5,\\quad R_3=18.5,\\quad R_4=20",
+      "\\text{check}\\ 36+25.5+18.5+20=100=\\frac{10\\cdot4(4+1)}{2}",
+      "\\text{expected under }H_0:\\ \\frac{10(4+1)}{2}=25"
+     ],
+     "words": "The ranks are added down each column. The rank sums 36, 25.5, 18.5 and 20 add to 100 = 10(4)(5)/2, while 25 is expected for each under the null hypothesis."
+    },
+    {
+     "title": "Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [
+      "\\sum R_t^2=1296+650.25+342.25+400=2688.5",
+      "\\chi_r^2=\\frac{12}{10\\cdot4(4+1)}(2688.5)-3\\cdot10(4+1)=161.31-150=11.31"
+     ],
+     "words": "The squared rank sums add to 2688.5, and the computing form gives 161.31 - 150 = 11.31, the uncorrected statistic."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)}",
+      "\\chi^2_{r,\\text{corrected}}=\\frac{\\chi_r^2}{CF}"
+     ],
+     "work": [
+      "\\sum\\sum(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)=9(2-1)(2)(2+1)=54",
+      "CF=1-\\frac{54}{10\\cdot4(4^2-1)}=1-\\frac{54}{600}=0.91",
+      "\\chi^2_{r,\\text{corrected}}=\\frac{11.31}{0.91}=12.4286"
+     ],
+     "words": "Only ties inside the same patient count. There are nine ties of two values, each contributing (2 - 1)(2)(2 + 1) = 6, so the double sum is 54. With nk(k² - 1) = 10(4)(15) = 600, CF = 1 - 54/600 = 0.91, and the corrected statistic is 11.31/0.91 = 12.4286."
+    },
+    {
+     "title": "Critical value from the chi-square table",
+     "general": [
+      "k=4,\\ n>8\\Rightarrow\\chi_r^2\\sim\\chi^2(\\nu),\\ \\nu=k-1"
+     ],
+     "work": [
+      "\\nu=4-1=3",
+      "\\chi^2_{0.05}(3)=7.815",
+      "\\chi^2_{0.025}(3)=9.348,\\quad \\chi^2_{0.01}(3)=11.345"
+     ],
+     "words": "Because k = 4 and n = 10 is more than 8, the Friedman table has no row, and χ²_r is compared with the chi-square distribution with ν = k - 1 = 3. Chi_Squared_Table2.pdf, row 3, prints 7.815 in the 0.050 column, 9.348 in the 0.025 column, 11.345 in the 0.010 column and 12.838 in the 0.005 column.",
+     "tableLookup": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "3",
+      "column": "0.050",
+      "value": 7.815,
+      "actualDf": 3,
+      "approximation": false,
+      "otherColumns": {
+       "0.025": 9.348,
+       "0.010": 11.345,
+       "0.005": 12.838
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "\\chi_r^2\\ge\\text{critical value}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "\\chi^2_{r,\\text{corrected}}=12.4286>\\chi^2_{0.05}(3)=7.815\\Rightarrow\\text{reject }H_0",
+      "11.345<12.4286<12.838\\Rightarrow0.005<P<0.01",
+      "\\text{uncorrected }11.31>7.815"
+     ],
+     "words": "The corrected χ²_r = 12.4286 is larger than 7.815, so the null hypothesis is rejected. The printed columns that bracket 12.4286 give 0.005 < P < 0.01. The uncorrected 11.31 leads to the same decision, but the correction moves P into a lower bracket."
+    }
+   ],
+   "conclusion": "The corrected χ²_r = 12.4286 exceeds the chi-square critical value 7.815 (ν = 3), so the null hypothesis is rejected (0.005 < P < 0.01). There is a difference in two-hour pain ratings among the four medications.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "3",
+    "column": "0.050",
+    "value": 7.815,
+    "actualDf": 3,
+    "approximation": false,
+    "otherColumns": {
+     "0.025": 9.348,
+     "0.010": 11.345,
+     "0.005": 12.838
+    }
+   },
+   "values": {
+    "matrix": [
+     [
+      6,
+      4,
+      4,
+      3
+     ],
+     [
+      7,
+      5,
+      6,
+      5
+     ],
+     [
+      5,
+      5,
+      3,
+      4
+     ],
+     [
+      8,
+      6,
+      5,
+      6
+     ],
+     [
+      6,
+      4,
+      5,
+      3
+     ],
+     [
+      5,
+      7,
+      4,
+      5
+     ],
+     [
+      4,
+      3,
+      4,
+      5
+     ],
+     [
+      6,
+      5,
+      3,
+      5
+     ],
+     [
+      4,
+      4,
+      2,
+      3
+     ],
+     [
+      7,
+      5,
+      5,
+      4
+     ]
+    ],
+    "n": 10,
+    "k": 4,
+    "Rt": [
+     36.0,
+     25.5,
+     18.5,
+     20.0
+    ],
+    "sumRt2": 2688.5,
+    "chi2r": 11.310000000000002,
+    "tieSum": 54,
+    "CF": 0.91,
+    "chi2rCorrected": 12.42857142857143,
+    "Prange": "0.005 < P < 0.01",
+    "nu": 3,
+    "critical": 7.815
+   },
+   "module": 25,
+   "tolerance": 0.0621,
+   "answerName": "Corrected Friedman statistic χ²_r",
+   "answer": 12.4286
+  },
+  {
+   "id": "n25-low-vision-print-size-friedchi",
+   "title": "Reading speed at six print sizes in macular degeneration (k = 6)",
+   "topic": "s25friedchi",
+   "context": "In a study looking at low vision (vision loss that glasses cannot correct), five adults with macular degeneration (damage to the central part of the retina) each read short passages printed at six sizes, 10, 12, 14, 16, 20 and 24 points (pt), in random order. Reading speed was recorded in words per minute (wpm). Reading speeds are not assumed to be Normally distributed.",
+   "unit": "wpm",
+   "table": {
+    "headers": [
+     "Reader",
+     "10 pt (wpm)",
+     "Rank",
+     "12 pt (wpm)",
+     "Rank",
+     "14 pt (wpm)",
+     "Rank",
+     "16 pt (wpm)",
+     "Rank",
+     "20 pt (wpm)",
+     "Rank",
+     "24 pt (wpm)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      1,
+      74,
+      1,
+      83,
+      2,
+      100,
+      5,
+      111,
+      6,
+      96,
+      4,
+      88,
+      3
+     ],
+     [
+      2,
+      91,
+      1,
+      111,
+      3,
+      98,
+      2,
+      134,
+      5,
+      123,
+      4,
+      139,
+      6
+     ],
+     [
+      3,
+      81,
+      1,
+      83,
+      2,
+      97,
+      5,
+      91,
+      3,
+      95,
+      4,
+      101,
+      6
+     ],
+     [
+      4,
+      62,
+      1,
+      85,
+      3,
+      94,
+      4,
+      74,
+      2,
+      109,
+      6,
+      102,
+      5
+     ],
+     [
+      5,
+      87,
+      3,
+      80,
+      2,
+      78,
+      1,
+      91,
+      4,
+      114,
+      6,
+      97,
+      5
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank within each reader and compute the rank sums and χ²_r.",
+    "(ii) Decide which table gives the critical value.",
+    "(iii) Is there a difference in reading speed across the six print sizes? Give the decision and a P range."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{reading speed is the same at the six print sizes}",
+    "alternative": "H_A:\\text{reading speed differs among the print sizes}",
+    "nullWords": "There is no difference in reading speed among the six print sizes.",
+    "alternativeWords": "Reading speed differs among the six print sizes."
+   },
+   "symbols": "\\(k\\) (number of treatments, the observations per subject), \\(n\\) (number of subjects), \\(R_{ts}\\) (rank of treatment \\(t\\) within subject \\(s\\)), \\(R_t\\) (rank sum of treatment \\(t\\)), \\(S\\) (sum of squared differences), \\(\\chi_r^2\\) (Friedman statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{reading speed is the same at the six print sizes}",
+      "H_A:\\text{reading speed differs among the print sizes}"
+     ],
+     "work": [
+      "k=6\\ \\text{treatments},\\quad n=5\\ \\text{subjects}",
+      "\\alpha=0.05"
+     ],
+     "words": "The same five readers read at all six print sizes and reading speed is not assumed Normal, so the statistical test is the Friedman test. The null hypothesis is that there is no difference in reading speed among the six print sizes."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "\\text{ranks }1,\\dots,k\\ \\text{within each subject}"
+     ],
+     "work": [
+      "\\text{reader }1:\\ 74\\to1,\\ 83\\to2,\\ 100\\to5,\\ 111\\to6,\\ 96\\to4,\\ 88\\to3",
+      "\\text{reader }5:\\ 87\\to3,\\ 80\\to2,\\ 78\\to1,\\ 91\\to4,\\ 114\\to6,\\ 97\\to5"
+     ],
+     "words": "Each reader's six values are ranked from 1 (slowest) to 6 (fastest) within that reader. No reader has two equal values."
+    },
+    {
+     "title": "Rank sum for each treatment",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\sum_t R_t=\\frac{nk(k+1)}{2}"
+     ],
+     "work": [
+      "R_1=7,\\quad R_2=12,\\quad R_3=17,\\quad R_4=20,\\quad R_5=24,\\quad R_6=25",
+      "\\text{check}\\ 7+12+17+20+24+25=105=\\frac{5\\cdot6(6+1)}{2}",
+      "\\text{expected under }H_0:\\ \\frac{5(6+1)}{2}=17.5"
+     ],
+     "words": "The ranks are added down each column. The rank sums 7, 12, 17, 20, 24 and 25 add to 105 = 5(6)(7)/2, while 17.5 is expected for each under the null hypothesis."
+    },
+    {
+     "title": "Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [
+      "\\sum R_t^2=49+144+289+400+576+625=2083",
+      "\\chi_r^2=\\frac{12}{5\\cdot6(6+1)}(2083)-3\\cdot5(6+1)=119.0286-105=14.0286"
+     ],
+     "words": "The squared rank sums add to 2083, and the computing form gives 119.0286 - 105 = 14.0286."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties within any subject}\\Rightarrow CF=1"
+     ],
+     "words": "No reader has tied values, so no correction is needed."
+    },
+    {
+     "title": "Critical value from the chi-square table",
+     "general": [
+      "k\\ge5\\Rightarrow\\chi_r^2\\sim\\chi^2(\\nu),\\ \\nu=k-1"
+     ],
+     "work": [
+      "\\nu=6-1=5",
+      "\\chi^2_{0.05}(5)=11.070",
+      "\\chi^2_{0.025}(5)=12.833,\\quad \\chi^2_{0.01}(5)=15.086"
+     ],
+     "words": "Because k = 6, the Friedman table has no entry, and χ²_r is compared with the chi-square distribution with ν = k - 1 = 5. Chi_Squared_Table2.pdf, row 5, prints 11.070 in the 0.050 column, 12.833 in the 0.025 column and 15.086 in the 0.010 column.",
+     "tableLookup": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "5",
+      "column": "0.050",
+      "value": 11.07,
+      "actualDf": 5,
+      "approximation": false,
+      "otherColumns": {
+       "0.025": 12.833,
+       "0.010": 15.086,
+       "0.005": 16.75
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "\\chi_r^2\\ge\\text{critical value}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "\\chi_r^2=14.0286>\\chi^2_{0.05}(5)=11.070\\Rightarrow\\text{reject }H_0",
+      "12.833<14.0286<15.086\\Rightarrow0.01<P<0.025"
+     ],
+     "words": "χ²_r = 14.0286 is larger than 11.070, so the null hypothesis is rejected. The printed columns that bracket 14.0286 give 0.01 < P < 0.025."
+    }
+   ],
+   "conclusion": "χ²_r = 14.0286 exceeds the chi-square critical value 11.070 (ν = 5), so the null hypothesis is rejected (0.01 < P < 0.025). There is a difference in reading speed across the six print sizes.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "5",
+    "column": "0.050",
+    "value": 11.07,
+    "actualDf": 5,
+    "approximation": false,
+    "otherColumns": {
+     "0.025": 12.833,
+     "0.010": 15.086,
+     "0.005": 16.75
+    }
+   },
+   "values": {
+    "matrix": [
+     [
+      74,
+      83,
+      100,
+      111,
+      96,
+      88
+     ],
+     [
+      91,
+      111,
+      98,
+      134,
+      123,
+      139
+     ],
+     [
+      81,
+      83,
+      97,
+      91,
+      95,
+      101
+     ],
+     [
+      62,
+      85,
+      94,
+      74,
+      109,
+      102
+     ],
+     [
+      87,
+      80,
+      78,
+      91,
+      114,
+      97
+     ]
+    ],
+    "n": 5,
+    "k": 6,
+    "Rt": [
+     7.0,
+     12.0,
+     17.0,
+     20.0,
+     24.0,
+     25.0
+    ],
+    "sumRt2": 2083.0,
+    "chi2r": 14.028571428571425,
+    "tieSum": 0,
+    "CF": 1.0,
+    "chi2rCorrected": 14.028571428571425,
+    "Prange": "0.01 < P < 0.025",
+    "nu": 5,
+    "critical": 11.07
+   },
+   "module": 25,
+   "tolerance": 0.0701,
+   "answerName": "Friedman statistic χ²_r",
+   "answer": 14.0286
+  }
+ ],
+ "questions": [
+  {
+   "id": "m2-n25-qa01",
+   "module": 25,
+   "topic": "s25choose",
+   "stem": "In the cochlear implant study, D = 178.6667 with N = 17 scores. What is the Kruskal-Wallis statistic H?",
+   "options": [
+    "\\(7.8824\\)",
+    "\\(178.6667\\)",
+    "\\(7.0065\\)",
+    "\\(1.2723\\)"
+   ],
+   "correct": 2,
+   "why": "H = D/(N(N + 1)/12) = 178.6667/25.5 = 7.0065. Dividing by N(N - 1)/12 gives 7.8824, leaving D undivided gives 178.6667, and leaving out the group sizes n_t in D gives 1.2723.",
+   "case": "n25-cochlear-strategy-choose",
+   "equations": [
+    "H=\\frac{D}{N(N+1)/12}=\\frac{178.6667}{17(18)/12}=7.0065"
+   ]
+  },
+  {
+   "id": "m2-n25-qa02",
+   "module": 25,
+   "topic": "s25choose",
+   "stem": "In the deep brain stimulation study (k = 3, n = 5), \\(\\chi_r^2=6.4\\). The Friedman table row n = 5 prints 5.20 (P = .093), 6.40 (P = .039) and 8.40 (P = .008). Which P goes with the result?",
+   "options": [
+    "P = 0.039",
+    "P = 0.093",
+    "P = 0.008",
+    "0.039 < P < 0.093"
+   ],
+   "correct": 0,
+   "why": "The statistic reaches the printed value 6.40 exactly, so P = 0.039. The value 5.20 has P = .093, which is above 0.05, and 8.40 is not reached.",
+   "case": "n25-dbs-tapping-choose",
+   "equations": [
+    "\\chi_r^2=6.4=6.40\\ (P=.039)"
+   ]
+  },
+  {
+   "id": "m2-n25-qa03",
+   "module": 25,
+   "topic": "s25kw",
+   "stem": "In the sleep spindle study, the six young adults hold ranks 12, 13, 14, 16, 17 and 18 out of 18. What is their mean rank \\(\\bar R_1\\)?",
+   "options": [
+    "\\(9.5\\)",
+    "\\(15\\)",
+    "\\(90\\)",
+    "\\(3.5\\)"
+   ],
+   "correct": 1,
+   "why": "The rank sum is 90 and dividing by n_1 = 6 gives 15. The overall mean rank (N + 1)/2 is 9.5, 90 is the rank sum itself, and 3.5 comes from ranking the six values only within their own group.",
+   "case": "n25-sleep-spindle-age-kw",
+   "equations": [
+    "\\bar R_1=\\frac{90}{6}=15"
+   ]
+  },
+  {
+   "id": "m2-n25-qa04",
+   "module": 25,
+   "topic": "s25kwties",
+   "stem": "For the nest-building scores, the uncorrected H is 7.6364 and the correction factor is CF = 0.93506. What is the corrected H?",
+   "options": [
+    "\\(7.6364\\)",
+    "\\(7.1405\\)",
+    "\\(5.991\\)",
+    "\\(8.1667\\)"
+   ],
+   "correct": 3,
+   "why": "The corrected H is H/CF = 7.6364/0.93506 = 8.1667. Leaving H unchanged ignores the ties, multiplying by CF moves H the wrong way, and 5.991 is the critical value, not the statistic.",
+   "case": "n25-mouse-nest-genotype-kwties",
+   "equations": [
+    "H_{\\text{corrected}}=\\frac{H}{CF}=\\frac{7.6364}{0.93506}=8.1667"
+   ]
+  },
+  {
+   "id": "m2-n25-qa05",
+   "module": 25,
+   "topic": "s25friedtable",
+   "stem": "In the hearing aid study (k = 3, n = 11), \\(\\chi_r^2=7.8182\\). The Friedman table row n = 11 prints 6.54 (P = .043) and 8.91 (P = .011). Which P statement is correct?",
+   "options": [
+    "0.01 < P < 0.025",
+    "P < 0.011",
+    "0.011 < P < 0.043",
+    "P > 0.043"
+   ],
+   "correct": 2,
+   "why": "The statistic lies between the printed values 6.54 and 8.91, so 0.011 < P < 0.043. The range 0.01 < P < 0.025 comes from the chi-square table, which is not used when k = 3 and n is at most 15.",
+   "case": "n25-hearing-aid-srt-friedman",
+   "equations": [
+    "6.54<7.8182<8.91\\Rightarrow0.011<P<0.043"
+   ]
+  },
+  {
+   "id": "m2-n25-qa06",
+   "module": 25,
+   "topic": "s25friedchi",
+   "stem": "In the migraine study (k = 4, n = 10), the uncorrected \\(\\chi_r^2\\) is 11.31 and CF = 0.91. What is the corrected statistic and the result?",
+   "options": [
+    "\\(11.31\\), reject \\(H_0\\) (0.01 < P < 0.025, chi-square table with \\(\\nu=3\\))",
+    "\\(12.4286\\), reject \\(H_0\\) (0.005 < P < 0.01, chi-square table with \\(\\nu=3\\))",
+    "\\(10.2921\\), reject \\(H_0\\) (0.01 < P < 0.025, chi-square table with \\(\\nu=3\\))",
+    "\\(12.4286\\), reject \\(H_0\\) (P < 0.010, Friedman table row n = 8 under k = 4)"
+   ],
+   "correct": 1,
+   "why": "Dividing by CF gives 11.31/0.91 = 12.4286. Because k = 4 and n = 10 is more than 8, the chi-square table with ν = 3 applies, and 12.4286 lies between 11.345 and 12.838.",
+   "case": "n25-migraine-acute-friedchi",
+   "equations": [
+    "\\chi^2_{r,\\text{corrected}}=\\frac{11.31}{0.91}=12.4286",
+    "11.345<12.4286<12.838"
+   ]
+  },
+  {
+   "id": "m2-n25-qa07",
+   "module": 25,
+   "topic": "s25choose",
+   "stem": "Twelve listeners each rate the pleasantness of the same melody played at three tempos on a 1 to 7 scale. Which test compares the three tempos?",
+   "options": [
+    "Kruskal-Wallis test",
+    "Repeated measures analysis of variance",
+    "Wilcoxon signed-rank test",
+    "Friedman test"
+   ],
+   "correct": 3,
+   "why": "The ratings are ordinal and the same listeners hear all three tempos, so the rank test for three or more treatments in the same subjects is the Friedman test.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-n25-qa08",
+   "module": 25,
+   "topic": "s25kw",
+   "stem": "In a Kruskal-Wallis test of reaction times from three groups of different participants with N observations in all, which value is each group mean rank expected to be near if there is no difference among the groups?",
+   "options": [
+    "\\((N+1)/2\\)",
+    "\\(N/2\\)",
+    "\\(n_t(N+1)/2\\)",
+    "\\((k+1)/2\\)"
+   ],
+   "correct": 0,
+   "why": "The ranks 1 to N have mean (N + 1)/2, so under the null hypothesis every group mean rank is near that value. The value n_t(N + 1)/2 is the expected rank sum, not the mean rank.",
+   "case": null,
+   "equations": [
+    "\\bar R=\\frac{N+1}{2}"
+   ]
+  },
+  {
+   "id": "m2-n25-qa09",
+   "module": 25,
+   "topic": "s25friedtable",
+   "stem": "A study of tremor ratings has the same 10 patients rated under 4 medication doses. Where does the critical value for \\(\\chi_r^2\\) come from?",
+   "options": [
+    "The Friedman table, k = 3 part, row n = 10",
+    "The Friedman table, k = 4 part, row n = 8",
+    "The chi-square table with \\(\\nu=3\\)",
+    "The chi-square table with \\(\\nu=9\\)"
+   ],
+   "correct": 2,
+   "why": "The Friedman table covers k = 4 only up to n = 8, so with n = 10 the statistic is compared with chi-square at ν = k - 1 = 3.",
+   "case": null,
+   "equations": [
+    "k=4,\\ n>8\\Rightarrow\\chi_r^2\\sim\\chi^2(k-1)"
+   ]
+  },
+  {
+   "id": "m2-n25-qa10",
+   "module": 25,
+   "topic": "s25kwties",
+   "stem": "Pain ratings from three groups of different patients contain many ties. What does the correction for ties do to the Kruskal-Wallis statistic?",
+   "options": [
+    "H is multiplied by CF, so H gets smaller",
+    "H is divided by CF, which is less than 1, so H gets slightly larger",
+    "The degrees of freedom change from k - 1 to N - 1",
+    "Nothing, because ties only matter within the same group"
+   ],
+   "correct": 1,
+   "why": "Ties shrink the variability of the ranks, so H is divided by CF = 1 - Σ(τ - 1)τ(τ + 1)/(N(N² - 1)), which is below 1 and makes H larger.",
+   "case": null,
+   "equations": [
+    "H_{\\text{corrected}}=\\frac{H}{CF}"
+   ]
+  }
+ ],
+ "notes": [
+  "All data are invented for practice. Critical values are the printed ones. Chi_Squared_Table2.pdf page 1 rows 2, 3 and 5 (ν = 5 for k = 6 readers, 9.236, 11.070, 12.833, 15.086, 16.750). Friedman_ChiSquared_Table.pdf page 1, k = 3 rows n = 5 (5.20 P = .093, 6.40 P = .039, 8.40 P = .008) and n = 11 (6.54 P = .043, 8.91 P = .011), and k = 4 row n = 8 (7.65 P = .049, 10.35 P = .010).",
+  "Friedman k = 4 rows use the chi_r^2 values visible in sources/tables/Friedman_ChiSquared_Table.pdf, whose k = 4 P column is cropped on the right. The P values come from the same Table 10-14 on sources/session25.pdf page 11, recorded exactly as in the lecture case s25-orig-lactate-friedk4 (step tableLookup on the class file with pSource, case lookup on page 11 with a note). The solution words call it the complete copy of Table 10-14.",
+  "s25choose has one Kruskal-Wallis design and one Friedman design. Each starts with an added step 'Choose the statistical test' that rules out the Mann-Whitney and Wilcoxon tests (two groups or two measurements), the other rank test (different individuals versus same subjects) and the parametric analog (one-way or repeated measures analysis of variance, because the data are not Normal). The Friedman-design choose case uses the values keys and step layout of the Friedman lecture cases, so it has 8 steps, while the Kruskal-Wallis lecture choose case s25-mood-kw has 9. The check script compares step counts with the ref case that has the same values keys.",
+  "A Friedman table result counts as reaching a printed value when it is at or above it (as in the ref FEV1 and mood cases). The 0.05-level cutoff is the smallest printed value whose P is at most 0.05, so in rows whose first printed P is above .05 (k = 3, n = 5, 6, 7 and k = 4, n = 3, 4, 7) the first value is not the cutoff. A statistic equal to a printed value gets that printed P. Chi-square P ranges use the printed columns of Chi_Squared_Table2.pdf, and a non-rejecting chi-square result is placed against the 0.100 column (P > 0.10 or 0.05 < P < 0.10). The friedchi cases that use the chi-square table carry the extra values keys nu and critical, as s25-orig-sleep-friedchi does.",
+  "Outcome mix. Do not reject: n25-saccade-distractor-kw (P > 0.10), n25-tbi-outcome-kwties (P > 0.10) and n25-stroop-time-of-day-friedk4 (P > 0.049). n25-dbs-tapping-choose lands exactly on the printed 6.40 in row n = 5, whose first printed value 5.20 has P = .093, so P = 0.039. Chi-square approximation: n25-migraine-acute-friedchi (k = 4, n = 10, with ties inside nine patients, the correction moves P from 0.01 < P < 0.025 to 0.005 < P < 0.01) and n25-low-vision-print-size-friedchi (k = 6, ν = 5).",
+  "Quiz. Six numeric questions are tied to cases and recomputed by the check script, and four are conceptual. m2-n25-qa05 and m2-n25-qa06 use the chi-square P range as a distractor for a case that must use the Friedman table, and the reverse.",
+  "Wording. context and tasks keep the course phrases with their punctuation, including the curly quotes in 'Note: you still need to “test” the null hypothesis, even though the question was phrased using an alternative hypothesis.' and '(Note: If a difference exists, do not identify which groups are different.)'. words, conclusion and the hypotheses in words contain no colons or semicolons. As in the ref cases, the tables show the ranks next to the data because the cases are worked solutions."
+ ]
+}

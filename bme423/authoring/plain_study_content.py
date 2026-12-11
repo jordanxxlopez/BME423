@@ -19,6 +19,7 @@ TIERS = {
     "out": "Not on the midterm",
     "m2": "Module II · Homework 3",
     "m2b": "Module II · after Homework 3",
+    "m2c": "Module II · Homework 4",
 }
 
 LECTURES = [

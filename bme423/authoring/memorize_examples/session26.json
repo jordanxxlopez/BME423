@@ -1,0 +1,873 @@
+{
+ "examples": [
+  {
+   "title": "Survival table and Kaplan-Meier curve",
+   "source": "Homework 4 Problem 3",
+   "prompt": "Fourteen patients with small-airway dysfunction were treated, and the time in days until normal lung function returned was recorded. A plus sign marks a patient lost to follow-up. Construct the survival table, draw the Kaplan-Meier curve and find the median time to the event.",
+   "table": {
+    "headers": [
+     "Patient",
+     "Time to event (days)"
+    ],
+    "rows": [
+     [
+      "1",
+      "22"
+     ],
+     [
+      "2",
+      "39+"
+     ],
+     [
+      "3",
+      "44"
+     ],
+     [
+      "4",
+      "58"
+     ],
+     [
+      "5",
+      "44"
+     ],
+     [
+      "6",
+      "39"
+     ],
+     [
+      "7",
+      "65"
+     ],
+     [
+      "8",
+      "83+"
+     ],
+     [
+      "9",
+      "32"
+     ],
+     [
+      "10",
+      "39"
+     ],
+     [
+      "11",
+      "50"
+     ],
+     [
+      "12",
+      "28+"
+     ],
+     [
+      "13",
+      "22"
+     ],
+     [
+      "14",
+      "39"
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "say": "The 14 times are put in order. Patients 12, 2 and 8 were lost to follow-up, so their times carry a plus sign, and 39+ goes after the three events at 39.",
+     "work": [
+      "22,\\ 22,\\ 28^+,\\ 32,\\ 39,\\ 39,\\ 39,\\ 39^+,\\ 44,\\ 44,\\ 50,\\ 58,\\ 65,\\ 83^+"
+     ]
+    },
+    {
+     "say": "Seven different times have at least one event, so there are seven intervals. The censored times 28, 39 and 83 get no interval number.",
+     "work": [
+      "i=1,\\dots,7\\quad\\text{at}\\quad t_i=22,\\ 32,\\ 39,\\ 44,\\ 50,\\ 58,\\ 65"
+     ]
+    },
+    {
+     "say": "All 14 are at risk at 22. Each later count removes the events of the interval before and anyone censored in between, like patient 12 at 28 and patient 2 at 39.",
+     "work": [
+      "n_1=14",
+      "n_2=14-2-1=11",
+      "n_3=11-1=10",
+      "n_4=10-3-1=6",
+      "n_5=6-2=4",
+      "n_6=4-1=3",
+      "n_7=3-1=2"
+     ]
+    },
+    {
+     "say": "Two patients regained lung function at 22 days, three at 39 days and two at 44 days. Every other interval has one event.",
+     "work": [
+      "d_1=2,\\quad d_2=1,\\quad d_3=3,\\quad d_4=2,\\quad d_5=1,\\quad d_6=1,\\quad d_7=1"
+     ]
+    },
+    {
+     "say": "Each fraction is the share of the people at risk who got through that interval without the event.",
+     "work": [
+      "F_i=\\frac{n_i-d_i}{n_i}",
+      "F_1=\\frac{14-2}{14}=0.85714",
+      "F_2=\\frac{11-1}{11}=0.90909",
+      "F_3=\\frac{10-3}{10}=0.70000",
+      "F_4=\\frac{6-2}{6}=0.66667",
+      "F_5=\\frac{4-1}{4}=0.75000",
+      "F_6=\\frac{3-1}{3}=0.66667",
+      "F_7=\\frac{2-1}{2}=0.50000"
+     ]
+    },
+    {
+     "say": "Each cumulative value is the fraction for that interval times the cumulative value before it, starting from 1.",
+     "work": [
+      "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad \\hat S(t_0)=1",
+      "\\hat S(22)=0.85714(1.00000)=0.85714",
+      "\\hat S(32)=0.90909(0.85714)=0.77922",
+      "\\hat S(39)=0.70000(0.77922)=0.54545",
+      "\\hat S(44)=0.66667(0.54545)=0.36364",
+      "\\hat S(50)=0.75000(0.36364)=0.27273",
+      "\\hat S(58)=0.66667(0.27273)=0.18182",
+      "\\hat S(65)=0.50000(0.18182)=0.09091"
+     ]
+    },
+    {
+     "say": "The curve starts at 1 and drops at each event time to the cumulative value. Plus marks show the censored times at 28, 39 and 83 days.",
+     "work": [
+      "\\text{flat at }1\\text{ until }22,\\ \\text{then }0.85714\\text{ until }32,\\ \\text{then }0.77922\\text{ until }39",
+      "\\text{then }0.54545\\text{ until }44,\\ \\text{then }0.36364\\text{ until }50,\\ \\text{then }0.27273\\text{ until }58",
+      "\\text{then }0.18182\\text{ until }65,\\ \\text{then }0.09091\\text{ to }83"
+     ]
+    },
+    {
+     "say": "The cumulative value is still above 0.5 at 39 days and first falls to 0.5 or below at 44 days. So the median time to return of normal lung function is 44 days.",
+     "work": [
+      "\\hat S(39)=0.54545>0.5",
+      "\\hat S(44)=0.36364\\le0.5",
+      "t_{\\text{median}}=44\\ \\text{days}"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Standard error and 95% confidence interval of the survival",
+   "source": "Session 26 example (pages 14 and 15)",
+   "prompt": "Ten Plutonians began work in a smoky workplace. The survival table is below, with plus signs for censored times. Find the standard error of the estimated survival at time 7 and its 95 percent confidence interval.",
+   "table": {
+    "headers": [
+     "Plutonian",
+     "t_i",
+     "n_i",
+     "d_i",
+     "F_i",
+     "Cumulative survival"
+    ],
+    "rows": [
+     [
+      "J",
+      "2",
+      "10",
+      "1",
+      "0.900",
+      "0.900"
+     ],
+     [
+      "H",
+      "6",
+      "9",
+      "1",
+      "0.889",
+      "0.800"
+     ],
+     [
+      "A and C",
+      "7",
+      "8",
+      "2",
+      "0.750",
+      "0.600"
+     ],
+     [
+      "I",
+      "7+",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "F",
+      "8",
+      "5",
+      "1",
+      "0.800",
+      "0.480"
+     ],
+     [
+      "G",
+      "9",
+      "4",
+      "1",
+      "0.750",
+      "0.360"
+     ],
+     [
+      "E",
+      "11+",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "B",
+      "12",
+      "2",
+      "1",
+      "0.500",
+      "0.180"
+     ],
+     [
+      "D",
+      "12+",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "say": "Two Plutonians died at time 7, and the survival table gives a cumulative survival of 0.600 there.",
+     "work": [
+      "\\hat S(7)=0.600"
+     ]
+    },
+    {
+     "say": "The death times up to and including 7 are 2, 6 and 7, so there are three terms.",
+     "work": [
+      "\\frac{d_i}{n_i(n_i-d_i)}",
+      "t=2\\quad \\frac{1}{10(10-1)}=0.01111",
+      "t=6\\quad \\frac{1}{9(9-1)}=0.01389",
+      "t=7\\quad \\frac{2}{8(8-2)}=0.04167"
+     ]
+    },
+    {
+     "say": "The three terms add to 0.06667, and the square root of that times 0.600 gives a standard error of 0.155.",
+     "work": [
+      "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}",
+      "s_{\\hat S(7)}=0.600\\sqrt{0.01111+0.01389+0.04167}=0.600\\sqrt{0.06667}=0.1549"
+     ]
+    },
+    {
+     "say": "A 95 percent interval uses the 0.05 column of the infinity row, which prints 1.9600.",
+     "work": [
+      "z_{0.05}=t_{0.05}(\\infty)=1.9600\\quad (\\text{row }\\infty,\\ \\text{column }0.05)"
+     ]
+    },
+    {
+     "say": "The limits are 0.600 minus and plus 1.960 times 0.1549.",
+     "work": [
+      "\\hat S(t_j)-z_\\alpha s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha s_{\\hat S(t_j)}",
+      "0.600-1.960(0.1549)=0.2964,\\quad 0.600+1.960(0.1549)=0.9036"
+     ]
+    },
+    {
+     "say": "Both limits lie between 0 and 1, so neither one needs to be truncated.",
+     "work": [
+      "0<0.2964,\\quad 0.9036<1"
+     ]
+    },
+    {
+     "say": "With 95 percent confidence, the probability that a Plutonian in the smoky workplace survives past time 7 is between 0.296 and 0.904.",
+     "work": [
+      "0.296<S(7)<0.904"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "95% confidence interval for the median survival time",
+   "source": "Session 26 example (pages 13 to 17)",
+   "prompt": "For the same ten Plutonians, find the median survival time and its 95 percent confidence interval.",
+   "table": {
+    "headers": [
+     "Plutonian",
+     "t_i",
+     "n_i",
+     "d_i",
+     "F_i",
+     "Cumulative survival"
+    ],
+    "rows": [
+     [
+      "J",
+      "2",
+      "10",
+      "1",
+      "0.900",
+      "0.900"
+     ],
+     [
+      "H",
+      "6",
+      "9",
+      "1",
+      "0.889",
+      "0.800"
+     ],
+     [
+      "A and C",
+      "7",
+      "8",
+      "2",
+      "0.750",
+      "0.600"
+     ],
+     [
+      "I",
+      "7+",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "F",
+      "8",
+      "5",
+      "1",
+      "0.800",
+      "0.480"
+     ],
+     [
+      "G",
+      "9",
+      "4",
+      "1",
+      "0.750",
+      "0.360"
+     ],
+     [
+      "E",
+      "11+",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "B",
+      "12",
+      "2",
+      "1",
+      "0.500",
+      "0.180"
+     ],
+     [
+      "D",
+      "12+",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "say": "The cumulative survival is 0.600 at time 7 and first falls to 0.5 or below at time 8, where it is 0.480. So the median survival time is 8.",
+     "work": [
+      "\\hat S(7)=0.600>0.5",
+      "\\hat S(8)=0.480\\le0.5",
+      "t_{\\text{median}}=8"
+     ]
+    },
+    {
+     "say": "The standard error at each death time is found as before, and the 95 percent limits use 1.960 from the infinity row. Two upper limits and one lower limit leave the range from 0 to 1 and are truncated.",
+     "work": [
+      "\\hat S(t_j)\\pm1.960\\,s_{\\hat S(t_j)}",
+      "t=2\\quad 0.900-1.960(0.09487)=0.7141,\\quad 0.900+1.960(0.09487)=1.0859,\\quad \\text{upper set to }1",
+      "t=6\\quad 0.800-1.960(0.12649)=0.5521,\\quad 0.800+1.960(0.12649)=1.0479,\\quad \\text{upper set to }1",
+      "t=7\\quad 0.600-1.960(0.15492)=0.2964,\\quad 0.600+1.960(0.15492)=0.9036",
+      "t=8\\quad 0.480-1.960(0.16395)=0.1587,\\quad 0.480+1.960(0.16395)=0.8013",
+      "t=9\\quad 0.360-1.960(0.16100)=0.0444,\\quad 0.360+1.960(0.16100)=0.6756",
+      "t=12\\quad 0.180-1.960(0.15060)=-0.1152,\\quad 0.180+1.960(0.15060)=0.4752,\\quad \\text{lower set to }0"
+     ]
+    },
+    {
+     "say": "The lower curve is 0.5521 at time 6 and drops to 0.2964 at time 7. So the lower limit of the median is 7.",
+     "work": [
+      "0.5521>0.5",
+      "0.2964\\le0.5",
+      "\\text{lower limit}\\ 7"
+     ]
+    },
+    {
+     "say": "The upper curve is 0.6756 at time 9 and drops to 0.4752 at time 12. So the upper limit of the median is 12.",
+     "work": [
+      "0.6756>0.5",
+      "0.4752\\le0.5",
+      "\\text{upper limit}\\ 12"
+     ]
+    },
+    {
+     "say": "The median survival time of Plutonians in the smoky workplace is 8, with a 95 percent confidence interval from 7 to 12.",
+     "work": [
+      "t_{\\text{median}}=8,\\quad 95\\%\\ \\text{CI}\\ [7,\\ 12]"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Log-rank test",
+   "source": "Session 26 example (pages 24 to 31)",
+   "prompt": "Thirty-three people received autologous bone marrow transplants and 21 received allogenic transplants. The table gives the month of each death or loss to follow-up, with a plus sign for a loss. Do the two survival curves differ?",
+   "table": {
+    "headers": [
+     "Autologous month",
+     "Deaths or lost",
+     "Allogenic month",
+     "Deaths or lost"
+    ],
+    "rows": [
+     [
+      "1",
+      "3",
+      "1",
+      "1"
+     ],
+     [
+      "2",
+      "2",
+      "2",
+      "1"
+     ],
+     [
+      "3",
+      "1",
+      "3",
+      "1"
+     ],
+     [
+      "4",
+      "1",
+      "4",
+      "1"
+     ],
+     [
+      "5",
+      "1",
+      "6",
+      "1"
+     ],
+     [
+      "6",
+      "1",
+      "7",
+      "1"
+     ],
+     [
+      "7",
+      "1",
+      "12",
+      "1"
+     ],
+     [
+      "8",
+      "2",
+      "15+",
+      "1"
+     ],
+     [
+      "10",
+      "1",
+      "20+",
+      "1"
+     ],
+     [
+      "12",
+      "2",
+      "21+",
+      "1"
+     ],
+     [
+      "14",
+      "1",
+      "24",
+      "1"
+     ],
+     [
+      "17",
+      "1",
+      "30+",
+      "1"
+     ],
+     [
+      "20+",
+      "1",
+      "60+",
+      "1"
+     ],
+     [
+      "27",
+      "2",
+      "85+",
+      "2"
+     ],
+     [
+      "28",
+      "1",
+      "86+",
+      "1"
+     ],
+     [
+      "30",
+      "2",
+      "87+",
+      "1"
+     ],
+     [
+      "36",
+      "1",
+      "90+",
+      "1"
+     ],
+     [
+      "38+",
+      "1",
+      "100+",
+      "1"
+     ],
+     [
+      "40+",
+      "1",
+      "119+",
+      "1"
+     ],
+     [
+      "45+",
+      "1",
+      "132+",
+      "1"
+     ],
+     [
+      "50",
+      "3",
+      "",
+      ""
+     ],
+     [
+      "63+",
+      "1",
+      "",
+      ""
+     ],
+     [
+      "132+",
+      "2",
+      "",
+      ""
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "say": "The test is the log-rank test, because two survival curves are compared from times to death that include people lost to follow-up.",
+     "work": []
+    },
+    {
+     "say": "The null hypothesis is that people with autologous and allogenic transplants have the same survival curve.",
+     "work": [
+      "H_0\\!:\\ S_{\\text{autologous}}(t)=S_{\\text{allogenic}}(t)"
+     ]
+    },
+    {
+     "say": "There are 18 months with at least one death. Each number at risk drops by the deaths and losses before that month, so the allogenic group has 13 at 17 months after the loss at 15.",
+     "work": [
+      "A=\\text{autologous},\\quad B=\\text{allogenic}",
+      "t=1\\quad d_A=3,\\ n_A=33,\\quad d_B=1,\\ n_B=21,\\quad d=4,\\ n=54",
+      "t=2\\quad d_A=2,\\ n_A=30,\\quad d_B=1,\\ n_B=20,\\quad d=3,\\ n=50",
+      "t=3\\quad d_A=1,\\ n_A=28,\\quad d_B=1,\\ n_B=19,\\quad d=2,\\ n=47",
+      "t=4\\quad d_A=1,\\ n_A=27,\\quad d_B=1,\\ n_B=18,\\quad d=2,\\ n=45",
+      "t=5\\quad d_A=1,\\ n_A=26,\\quad d_B=0,\\ n_B=17,\\quad d=1,\\ n=43",
+      "t=6\\quad d_A=1,\\ n_A=25,\\quad d_B=1,\\ n_B=17,\\quad d=2,\\ n=42",
+      "t=7\\quad d_A=1,\\ n_A=24,\\quad d_B=1,\\ n_B=16,\\quad d=2,\\ n=40",
+      "t=8\\quad d_A=2,\\ n_A=23,\\quad d_B=0,\\ n_B=15,\\quad d=2,\\ n=38",
+      "t=10\\quad d_A=1,\\ n_A=21,\\quad d_B=0,\\ n_B=15,\\quad d=1,\\ n=36",
+      "t=12\\quad d_A=2,\\ n_A=20,\\quad d_B=1,\\ n_B=15,\\quad d=3,\\ n=35",
+      "t=14\\quad d_A=1,\\ n_A=18,\\quad d_B=0,\\ n_B=14,\\quad d=1,\\ n=32",
+      "t=17\\quad d_A=1,\\ n_A=17,\\quad d_B=0,\\ n_B=13,\\quad d=1,\\ n=30",
+      "t=24\\quad d_A=0,\\ n_A=15,\\quad d_B=1,\\ n_B=11,\\quad d=1,\\ n=26",
+      "t=27\\quad d_A=2,\\ n_A=15,\\quad d_B=0,\\ n_B=10,\\quad d=2,\\ n=25",
+      "t=28\\quad d_A=1,\\ n_A=13,\\quad d_B=0,\\ n_B=10,\\quad d=1,\\ n=23",
+      "t=30\\quad d_A=2,\\ n_A=12,\\quad d_B=0,\\ n_B=10,\\quad d=2,\\ n=22",
+      "t=36\\quad d_A=1,\\ n_A=10,\\quad d_B=0,\\ n_B=9,\\quad d=1,\\ n=19",
+      "t=50\\quad d_A=3,\\ n_A=6,\\quad d_B=0,\\ n_B=9,\\quad d=3,\\ n=15"
+     ]
+    },
+    {
+     "say": "Each fraction is the total deaths at that month divided by the total number at risk.",
+     "work": [
+      "f_i=\\frac{d_{\\text{total},i}}{n_{\\text{total},i}}",
+      "t=1\\quad f=\\frac{4}{54}=0.0741",
+      "t=2\\quad f=\\frac{3}{50}=0.0600",
+      "t=3\\quad f=\\frac{2}{47}=0.0426",
+      "t=4\\quad f=\\frac{2}{45}=0.0444",
+      "t=5\\quad f=\\frac{1}{43}=0.0233",
+      "t=6\\quad f=\\frac{2}{42}=0.0476",
+      "t=7\\quad f=\\frac{2}{40}=0.0500",
+      "t=8\\quad f=\\frac{2}{38}=0.0526",
+      "t=10\\quad f=\\frac{1}{36}=0.0278",
+      "t=12\\quad f=\\frac{3}{35}=0.0857",
+      "t=14\\quad f=\\frac{1}{32}=0.0312",
+      "t=17\\quad f=\\frac{1}{30}=0.0333",
+      "t=24\\quad f=\\frac{1}{26}=0.0385",
+      "t=27\\quad f=\\frac{2}{25}=0.0800",
+      "t=28\\quad f=\\frac{1}{23}=0.0435",
+      "t=30\\quad f=\\frac{2}{22}=0.0909",
+      "t=36\\quad f=\\frac{1}{19}=0.0526",
+      "t=50\\quad f=\\frac{3}{15}=0.2000"
+     ]
+    },
+    {
+     "say": "The expected autologous deaths are the autologous number at risk times each fraction.",
+     "work": [
+      "e_i=n_{\\text{autologous},i}\\,f_i",
+      "t=1\\quad e=\\frac{33(4)}{54}=2.4444",
+      "t=2\\quad e=\\frac{30(3)}{50}=1.8000",
+      "t=3\\quad e=\\frac{28(2)}{47}=1.1915",
+      "t=4\\quad e=\\frac{27(2)}{45}=1.2000",
+      "t=5\\quad e=\\frac{26(1)}{43}=0.6047",
+      "t=6\\quad e=\\frac{25(2)}{42}=1.1905",
+      "t=7\\quad e=\\frac{24(2)}{40}=1.2000",
+      "t=8\\quad e=\\frac{23(2)}{38}=1.2105",
+      "t=10\\quad e=\\frac{21(1)}{36}=0.5833",
+      "t=12\\quad e=\\frac{20(3)}{35}=1.7143",
+      "t=14\\quad e=\\frac{18(1)}{32}=0.5625",
+      "t=17\\quad e=\\frac{17(1)}{30}=0.5667",
+      "t=24\\quad e=\\frac{15(1)}{26}=0.5769",
+      "t=27\\quad e=\\frac{15(2)}{25}=1.2000",
+      "t=28\\quad e=\\frac{13(1)}{23}=0.5652",
+      "t=30\\quad e=\\frac{12(2)}{22}=1.0909",
+      "t=36\\quad e=\\frac{10(1)}{19}=0.5263",
+      "t=50\\quad e=\\frac{6(3)}{15}=1.2000"
+     ]
+    },
+    {
+     "say": "The observed minus expected autologous deaths add up to 6.572. The autologous group had about 6.6 more deaths than equal survival would give.",
+     "work": [
+      "U_L=\\sum\\left(d_{\\text{autologous},i}-e_i\\right)",
+      "t=1\\quad 3-2.4444=0.5556",
+      "t=2\\quad 2-1.8000=0.2000",
+      "t=3\\quad 1-1.1915=-0.1915",
+      "t=4\\quad 1-1.2000=-0.2000",
+      "t=5\\quad 1-0.6047=0.3953",
+      "t=6\\quad 1-1.1905=-0.1905",
+      "t=7\\quad 1-1.2000=-0.2000",
+      "t=8\\quad 2-1.2105=0.7895",
+      "t=10\\quad 1-0.5833=0.4167",
+      "t=12\\quad 2-1.7143=0.2857",
+      "t=14\\quad 1-0.5625=0.4375",
+      "t=17\\quad 1-0.5667=0.4333",
+      "t=24\\quad 0-0.5769=-0.5769",
+      "t=27\\quad 2-1.2000=0.8000",
+      "t=28\\quad 1-0.5652=0.4348",
+      "t=30\\quad 2-1.0909=0.9091",
+      "t=36\\quad 1-0.5263=0.4737",
+      "t=50\\quad 3-1.2000=1.8000",
+      "U_L=6.5723"
+     ]
+    },
+    {
+     "say": "Each month adds its contribution to the variance, and the 18 contributions add to 7.884. Its square root is 2.808.",
+     "work": [
+      "s_{U_L}=\\sqrt{\\sum\\frac{n_{\\text{autologous},i}\\,n_{\\text{allogenic},i}\\,d_{\\text{total},i}\\left(n_{\\text{total},i}-d_{\\text{total},i}\\right)}{n_{\\text{total},i}^2\\left(n_{\\text{total},i}-1\\right)}}",
+      "t=1\\quad \\frac{33(21)(4)(54-4)}{54^2(54-1)}=0.8968",
+      "t=2\\quad 0.6906",
+      "t=3\\quad 0.4712",
+      "t=4\\quad 0.4691",
+      "t=5\\quad 0.2390",
+      "t=6\\quad 0.4701",
+      "t=7\\quad 0.4677",
+      "t=8\\quad 0.4649",
+      "t=10\\quad 0.2431",
+      "t=12\\quad 0.6915",
+      "t=14\\quad 0.2461",
+      "t=17\\quad 0.2456",
+      "t=24\\quad 0.2441",
+      "t=27\\quad 0.4600",
+      "t=28\\quad 0.2457",
+      "t=30\\quad 0.4723",
+      "t=36\\quad 0.2493",
+      "t=50\\quad 0.6171",
+      "s_{U_L}^2=7.8842,\\quad s_{U_L}=\\sqrt{7.8842}=2.8079"
+     ]
+    },
+    {
+     "say": "Taking one half off the size of U L and dividing by 2.808 gives a z of 2.163.",
+     "work": [
+      "z=\\frac{|U_L|-\\frac12}{s_{U_L}}",
+      "z=\\frac{6.5723-0.5}{2.8079}=2.163"
+     ]
+    },
+    {
+     "say": "The infinity row of the two-tailed t table prints 1.9600 at 0.05 and 2.3263 at 0.02.",
+     "work": [
+      "z_{0.05}=t_{0.05}(\\infty)=1.9600\\quad (\\text{row }\\infty,\\ \\text{column }0.05)",
+      "z_{0.02}=t_{0.02}(\\infty)=2.3263\\quad (\\text{row }\\infty,\\ \\text{column }0.02)"
+     ]
+    },
+    {
+     "say": "z of 2.163 is above 1.960, so the null hypothesis is rejected. It is below 2.326, so P lies between 0.02 and 0.05.",
+     "work": [
+      "z=2.163>1.9600",
+      "1.9600<2.163<2.3263",
+      "0.02<P<0.05"
+     ]
+    },
+    {
+     "say": "Survival differs between the two kinds of transplant, with P below 0.05. People who received allogenic transplants survived longer than those who received autologous transplants.",
+     "work": [
+      "P<0.05"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Reading R survival output",
+   "source": "Session 26 example (pages 34 and 37)",
+   "prompt": "The bone marrow data were fitted in R with survfit(Surv(Time, Event) ~ Group). Part of summary(Fit) for the autologous group and the survdiff output are below. Read the first row, the median survival time and the log-rank result.",
+   "table": {
+    "headers": [
+     "time",
+     "n.risk",
+     "n.event",
+     "survival",
+     "std.err",
+     "lower 95% CI",
+     "upper 95% CI"
+    ],
+    "rows": [
+     [
+      "1",
+      "33",
+      "3",
+      "0.909",
+      "0.0500",
+      "0.81101",
+      "1.000"
+     ],
+     [
+      "2",
+      "30",
+      "2",
+      "0.848",
+      "0.0624",
+      "0.72615",
+      "0.971"
+     ],
+     [
+      "12",
+      "20",
+      "2",
+      "0.545",
+      "0.0867",
+      "0.37557",
+      "0.715"
+     ],
+     [
+      "14",
+      "18",
+      "1",
+      "0.515",
+      "0.0870",
+      "0.34464",
+      "0.686"
+     ],
+     [
+      "17",
+      "17",
+      "1",
+      "0.485",
+      "0.0870",
+      "0.31433",
+      "0.655"
+     ],
+     [
+      "27",
+      "15",
+      "2",
+      "0.420",
+      "0.0866",
+      "0.25051",
+      "0.590"
+     ],
+     [
+      "survdiff",
+      "N",
+      "Observed",
+      "Expected",
+      "(O-E)^2/E",
+      "(O-E)^2/V",
+      ""
+     ],
+     [
+      "Group 1",
+      "33",
+      "26",
+      "19.4",
+      "2.22",
+      "5.48",
+      ""
+     ],
+     [
+      "Group 2",
+      "21",
+      "8",
+      "14.6",
+      "2.96",
+      "5.48",
+      ""
+     ],
+     [
+      "Chisq 5.5 on 1 df, p 0.02",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "say": "At month 1, 33 autologous patients were at risk and 3 died, so the survival is 30 over 33. The standard error and plain 95 percent limits follow the hand formulas, and the upper limit is truncated at 1.",
+     "work": [
+      "\\hat S(1)=\\frac{33-3}{33}=0.9091",
+      "s_{\\hat S(1)}=0.9091\\sqrt{\\frac{3}{33(33-3)}}=0.0500",
+      "0.9091-1.960(0.0500)=0.8110,\\quad 0.9091+1.960(0.0500)=1.0072,\\quad \\text{upper set to }1"
+     ]
+    },
+    {
+     "say": "The survival is 0.515 at 14 months and first falls to 0.5 or below at 17 months, where it is 0.485. So the median survival time of the autologous group is 17 months.",
+     "work": [
+      "\\hat S(14)=0.515>0.5",
+      "\\hat S(17)=0.485\\le0.5",
+      "t_{\\text{median}}=17\\ \\text{months}"
+     ]
+    },
+    {
+     "say": "The autologous group had 26 deaths against 19.4 expected, and the allogenic group had 8 against 14.6. The autologous group died more often than equal survival would give.",
+     "work": [
+      "26-19.4=6.6",
+      "8-14.6=-6.6"
+     ]
+    },
+    {
+     "say": "The chi-square is 5.5 with 1 degree of freedom and P of 0.02, so the two survival curves differ. The value 5.48 is U L squared over its variance, with no continuity correction.",
+     "work": [
+      "P=0.02<0.05",
+      "\\frac{6.5723^2}{7.8842}=5.479"
+     ]
+    }
+   ]
+  }
+ ]
+}

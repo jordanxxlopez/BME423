@@ -1,0 +1,2977 @@
+{
+ "cases": [
+  {
+   "id": "p25-diabetic-ulcer-dressing-choose",
+   "title": "Days to wound closure with three dressings for diabetic foot ulcers",
+   "topic": "s25choose",
+   "context": "In a clinical trial, adults with a diabetic foot ulcer (an open sore on the foot caused by poor blood flow and nerve damage from diabetes) were randomized into three groups. Each group was treated with one type of dressing, plain gauze, hydrocolloid (a gel-forming dressing that keeps the wound moist) or silver alginate (a seaweed-based dressing that releases silver to limit bacteria), and the time until the wound was fully closed was recorded in days. Six patients completed the gauze arm, seven different patients the hydrocolloid arm and seven different patients the silver alginate arm. Healing times are skewed to the right.",
+   "unit": "days",
+   "table": {
+    "headers": [
+     "Gauze, days to closure",
+     "Rank",
+     "Hydrocolloid, days to closure",
+     "Rank",
+     "Silver alginate, days to closure",
+     "Rank"
+    ],
+    "rows": [
+     [
+      38,
+      16,
+      22,
+      5,
+      24,
+      6
+     ],
+     [
+      34,
+      14,
+      37,
+      15,
+      18,
+      2
+     ],
+     [
+      29,
+      10,
+      33,
+      13,
+      19,
+      3
+     ],
+     [
+      41,
+      17,
+      25,
+      7,
+      30,
+      11
+     ],
+     [
+      46,
+      19,
+      27,
+      8,
+      21,
+      4
+     ],
+     [
+      52,
+      20,
+      31,
+      12,
+      15,
+      1
+     ],
+     [
+      "",
+      "",
+      43,
+      18,
+      28,
+      9
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Name the statistical test that should be used and give the reason.",
+    "(ii) Do these data support the hypothesis that there is a difference in the time to wound closure across these three dressing groups? You cannot assume that the healing times are Normally distributed. Note: you still need to “test” the null hypothesis, even though the question was phrased using an alternative hypothesis. (Note: If a difference exists, do not identify which groups are different.) Make sure to show your intermediate calculations."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{time to closure distributions are the same with the three dressings}",
+    "alternative": "H_A:\\text{the time to closure distributions differ}",
+    "nullWords": "There is no difference in the time to wound closure among the three dressing groups.",
+    "alternativeWords": "The time to wound closure differs among the three dressing groups."
+   },
+   "symbols": "\\(k\\) (number of treatment groups), \\(n_t\\) (number of observations in group \\(t\\)), \\(N\\) (total number of observations), \\(R_{ts}\\) (rank of observation \\(s\\) in group \\(t\\)), \\(R_t\\) (rank sum of group \\(t\\)), \\(\\bar R_t\\) (mean rank of group \\(t\\)), \\(\\bar R\\) (mean of all ranks), \\(D\\) (sum of weighted squared differences), \\(H\\) (Kruskal-Wallis statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "Choose the statistical test",
+     "general": [
+      "\\text{3 or more groups of different individuals, not Normal}\\Rightarrow\\text{Kruskal-Wallis }H",
+      "\\text{3 or more treatments in the same subjects, not Normal}\\Rightarrow\\text{Friedman }\\chi_r^2"
+     ],
+     "work": [
+      "k=3\\ \\text{groups of different patients}",
+      "\\text{not Normally distributed}\\Rightarrow\\text{Kruskal-Wallis test}"
+     ],
+     "words": "There are three groups, so a two-group test such as the Mann-Whitney rank-sum test does not apply. Each patient receives only one dressing, so the groups are made of different individuals and the design is not repeated measures, which rules out the Friedman test and repeated measures analysis of variance. The healing times are skewed and cannot be assumed Normally distributed, so one-way analysis of variance is not appropriate. Its rank-based analog, the Kruskal-Wallis test, is used."
+    },
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{time to closure distributions are the same with the three dressings}",
+      "H_A:\\text{the time to closure distributions differ}"
+     ],
+     "work": [
+      "k=3,\\quad n_1=6,\\ n_2=7,\\ n_3=7",
+      "\\alpha=0.05"
+     ],
+     "words": "There are three groups made of different patients and the healing times are not assumed Normally distributed, so the procedure is the Kruskal-Wallis test. The null hypothesis is that there is no difference in the time to wound closure among the three dressing groups."
+    },
+    {
+     "title": "Rank all observations together",
+     "general": [
+      "\\text{rank }1=\\text{smallest},\\ \\dots,\\ \\text{rank }N=\\text{largest}",
+      "N=\\sum_{t=1}^{k}n_t=n_1+n_2+\\cdots+n_k"
+     ],
+     "work": [
+      "N=6+7+7=20",
+      "15\\to1,\\ 18\\to2,\\ 19\\to3,\\ \\dots,\\ 46\\to19,\\ 52\\to20"
+     ],
+     "words": "All 20 healing times are ranked in one list regardless of group, from 15 (rank 1, silver alginate) to 52 (rank 20, gauze). No two values are equal, so there are no tied ranks."
+    },
+    {
+     "title": "Rank sums and mean ranks",
+     "general": [
+      "R_t=\\sum_{s=1}^{n_t}R_{ts}",
+      "\\bar R_t=\\frac{1}{n_t}\\sum_{s=1}^{n_t}R_{ts}"
+     ],
+     "work": [
+      "R_1=96,\\quad \\bar R_1=\\frac{96}{6}=16",
+      "R_2=78,\\quad \\bar R_2=\\frac{78}{7}=11.1429",
+      "R_3=36,\\quad \\bar R_3=\\frac{36}{7}=5.1429",
+      "\\text{check}\\ 96+78+36=210=\\frac{20(21)}{2}"
+     ],
+     "words": "The ranks in each group are added and divided by the group size. The rank sums 96, 78 and 36 add to 210, which is 20(21)/2, so no rank is missing."
+    },
+    {
+     "title": "Mean of all ranks",
+     "general": [
+      "\\bar R=\\frac{1+2+3+\\cdots+N}{N}=\\frac{N+1}{2}"
+     ],
+     "work": [
+      "\\bar R=\\frac{20+1}{2}=10.5"
+     ],
+     "words": "The overall mean rank is (N + 1)/2 = 10.5, the value every group mean rank would be near if there were no difference among the groups."
+    },
+    {
+     "title": "Sum of weighted squared differences D",
+     "general": [
+      "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+     ],
+     "work": [
+      "D=6(16-10.5)^2+7(11.1429-10.5)^2+7(5.1429-10.5)^2=385.2857"
+     ],
+     "words": "Each group's squared distance from 10.5 is weighted by its size n_t, and the weighted squares add to D = 385.2857."
+    },
+    {
+     "title": "Kruskal-Wallis statistic H",
+     "general": [
+      "H=\\frac{D}{N(N+1)/12}"
+     ],
+     "work": [
+      "H=\\frac{385.2857}{20(21)/12}=\\frac{385.2857}{35}=11.0082"
+     ],
+     "words": "D is divided by N(N + 1)/12 = 35, which gives H = 11.0082."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties}\\Rightarrow CF=1,\\ H\\ \\text{unchanged}"
+     ],
+     "words": "No two healing times are tied, so the correction factor equals 1 and H stays 11.0082."
+    },
+    {
+     "title": "Degrees of freedom and critical value",
+     "general": [
+      "H\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+     ],
+     "work": [
+      "\\nu=3-1=2",
+      "\\chi^2_{0.05}(2)=5.991",
+      "\\chi^2_{0.025}(2)=7.378,\\quad \\chi^2_{0.01}(2)=9.210"
+     ],
+     "words": "There are k = 3 groups, so ν = 2. Chi_Squared_Table2.pdf, row 2, prints 5.991 in the 0.050 column, 7.378 in the 0.025 column, 9.210 in the 0.010 column and 10.597 in the 0.005 column.",
+     "tableLookup": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "2",
+      "column": "0.050",
+      "value": 5.991,
+      "actualDf": 2,
+      "approximation": false,
+      "otherColumns": {
+       "0.025": 7.378,
+       "0.010": 9.21,
+       "0.005": 10.597
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "H>\\chi^2_{\\alpha}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "H=11.0082>\\chi^2_{0.05}(2)=5.991\\Rightarrow\\text{reject }H_0",
+      "11.0082>10.597\\Rightarrow P<0.005"
+     ],
+     "words": "H = 11.0082 is larger than 5.991, so the null hypothesis is rejected. The printed columns that bracket 11.0082 give P < 0.005."
+    }
+   ],
+   "conclusion": "H = 11.0082 is larger than the critical value 5.991 (ν = 2), so the null hypothesis is rejected (P < 0.005). There is a difference in the time to wound closure among the three dressing groups. The test does not identify which dressings differ.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "2",
+    "column": "0.050",
+    "value": 5.991,
+    "actualDf": 2,
+    "approximation": false,
+    "otherColumns": {
+     "0.025": 7.378,
+     "0.010": 9.21,
+     "0.005": 10.597
+    }
+   },
+   "values": {
+    "groups": [
+     [
+      38,
+      34,
+      29,
+      41,
+      46,
+      52
+     ],
+     [
+      22,
+      37,
+      33,
+      25,
+      27,
+      31,
+      43
+     ],
+     [
+      24,
+      18,
+      19,
+      30,
+      21,
+      15,
+      28
+     ]
+    ],
+    "n": [
+     6,
+     7,
+     7
+    ],
+    "N": 20,
+    "Rt": [
+     96.0,
+     78.0,
+     36.0
+    ],
+    "meanRanks": [
+     16.0,
+     11.142857142857142,
+     5.142857142857143
+    ],
+    "Rbar": 10.5,
+    "D": 385.2857142857142,
+    "H": 11.00816326530612,
+    "tieSum": 0,
+    "CF": 1.0,
+    "Hcorrected": 11.00816326530612,
+    "nu": 2,
+    "critical": 5.991,
+    "Prange": "P < 0.005"
+   },
+   "module": 25,
+   "tolerance": 0.055,
+   "answerName": "Kruskal-Wallis H",
+   "answer": 11.0082
+  },
+  {
+   "id": "p25-cpap-mask-ahi-choose",
+   "title": "Residual apnea index with three CPAP masks in the same patients",
+   "topic": "s25choose",
+   "context": "In a study looking at obstructive sleep apnea (repeated collapse of the upper airway during sleep), nine patients who use continuous positive airway pressure (CPAP, a machine that keeps the airway open with pressurized air) each slept for one week with each of three mask types, a nasal mask, nasal pillows (small cushions that sit in the nostrils) and a full-face mask, in random order. At the end of each week the residual apnea-hypopnea index (AHI, the number of breathing pauses and shallow-breathing events per hour of sleep that remain on treatment) was downloaded from the machine in events per hour (events/h). The residual AHI values are small and skewed.",
+   "unit": "events/h",
+   "table": {
+    "headers": [
+     "Patient",
+     "Nasal mask, AHI (events/h)",
+     "Rank",
+     "Nasal pillows, AHI (events/h)",
+     "Rank",
+     "Full-face mask, AHI (events/h)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      1,
+      4.2,
+      2,
+      3.4,
+      1,
+      4.4,
+      3
+     ],
+     [
+      2,
+      5.5,
+      3,
+      4.5,
+      2,
+      4.1,
+      1
+     ],
+     [
+      3,
+      4,
+      2,
+      4.9,
+      3,
+      3.3,
+      1
+     ],
+     [
+      4,
+      3.5,
+      3,
+      2.1,
+      1,
+      2.6,
+      2
+     ],
+     [
+      5,
+      4.2,
+      3,
+      3.2,
+      1,
+      3.6,
+      2
+     ],
+     [
+      6,
+      4.7,
+      3,
+      3.6,
+      2,
+      2.4,
+      1
+     ],
+     [
+      7,
+      1.8,
+      1,
+      2.4,
+      2,
+      2.9,
+      3
+     ],
+     [
+      8,
+      4.5,
+      3,
+      4.3,
+      2,
+      2.7,
+      1
+     ],
+     [
+      9,
+      3.1,
+      2,
+      2.2,
+      1,
+      4.1,
+      3
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Name the statistical test that should be used and give the reason.",
+    "(ii) Are there differences in residual AHI between the nasal mask, nasal pillows and full-face mask? You cannot assume that the residual AHI values are Normally distributed. You can assume there were no carry-over effects between treatment conditions. (Note: If a difference exists, do not identify which groups are different.) Make sure to show your intermediate calculations."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{residual AHI is the same with the three masks}",
+    "alternative": "H_A:\\text{residual AHI differs among the masks}",
+    "nullWords": "There is no difference in residual AHI among the nasal mask, nasal pillows and full-face mask.",
+    "alternativeWords": "Residual AHI differs among the three mask types."
+   },
+   "symbols": "\\(k\\) (number of treatments, the observations per subject), \\(n\\) (number of subjects), \\(R_{ts}\\) (rank of treatment \\(t\\) within subject \\(s\\)), \\(R_t\\) (rank sum of treatment \\(t\\)), \\(S\\) (sum of squared differences), \\(\\chi_r^2\\) (Friedman statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "Choose the statistical test",
+     "general": [
+      "\\text{3 or more groups of different individuals, not Normal}\\Rightarrow\\text{Kruskal-Wallis }H",
+      "\\text{3 or more treatments in the same subjects, not Normal}\\Rightarrow\\text{Friedman }\\chi_r^2"
+     ],
+     "work": [
+      "k=3\\ \\text{treatments in the same 9 patients}",
+      "\\text{not Normally distributed}\\Rightarrow\\text{Friedman test}"
+     ],
+     "words": "There are three mask types, so the Wilcoxon signed-rank test, which handles two measurements per subject, does not apply. The same nine patients use all three masks, so the observations are repeated measures in the same subjects and the Kruskal-Wallis test, which needs groups of different individuals, does not apply. The residual AHI values are skewed and cannot be assumed Normally distributed, so repeated measures analysis of variance is not appropriate. Its rank-based analog, the Friedman test, is used."
+    },
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{residual AHI is the same with the three masks}",
+      "H_A:\\text{residual AHI differs among the masks}"
+     ],
+     "work": [
+      "k=3\\ \\text{treatments},\\quad n=9\\ \\text{subjects}",
+      "\\alpha=0.05"
+     ],
+     "words": "The same nine patients are measured with all three masks and the residual AHI is not assumed Normal, so the procedure is the Friedman test. The null hypothesis is that there is no difference in residual AHI among the nasal mask, nasal pillows and full-face mask."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "\\text{ranks }1,\\dots,k\\ \\text{within each subject}"
+     ],
+     "work": [
+      "\\text{patient }1:\\ 4.2\\to2,\\ 3.4\\to1,\\ 4.4\\to3",
+      "\\text{patient }9:\\ 3.1\\to2,\\ 2.2\\to1,\\ 4.1\\to3"
+     ],
+     "words": "Each patient's three values are ranked from 1 (lowest AHI) to 3 (highest AHI) within that patient. No patient has two equal values."
+    },
+    {
+     "title": "Rank sum for each treatment",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\sum_t R_t=\\frac{nk(k+1)}{2}"
+     ],
+     "work": [
+      "R_1=22,\\quad R_2=15,\\quad R_3=17",
+      "\\text{check}\\ 22+15+17=54=\\frac{9\\cdot3(3+1)}{2}",
+      "\\text{expected under }H_0:\\ \\frac{9(3+1)}{2}=18"
+     ],
+     "words": "The ranks are added down each column. The rank sums 22, 15 and 17 add to 54 = 9(3)(4)/2, while 18 is expected for each under the null hypothesis."
+    },
+    {
+     "title": "Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [
+      "\\sum R_t^2=484+225+289=998",
+      "\\chi_r^2=\\frac{12}{9\\cdot3(3+1)}(998)-3\\cdot9(3+1)=110.8889-108=2.8889"
+     ],
+     "words": "The squared rank sums add to 998, and the computing form gives 110.8889 - 108 = 2.8889."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties within any subject}\\Rightarrow CF=1"
+     ],
+     "words": "No patient has tied values, so no correction is needed."
+    },
+    {
+     "title": "Critical value from the Friedman table",
+     "general": [
+      "k=3,\\ n\\le15\\Rightarrow\\text{Friedman table (Table 10-14)}"
+     ],
+     "work": [
+      "n=9,\\ k=3:\\ 6.22\\ (P=.048),\\ 8.67\\ (P=.010)"
+     ],
+     "words": "Because k = 3 and n = 9 is at most 15, the exact Friedman table applies. Friedman_ChiSquared_Table.pdf, k = 3 treatments, row n = 9, prints 6.22 with P = .048 and 8.67 with P = .010.",
+     "tableLookup": {
+      "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+      "page": 1,
+      "row": "n = 9",
+      "column": "k = 3 treatments, chi_r^2 with P = .048",
+      "value": 6.22,
+      "pValue": 0.048,
+      "printed": [
+       [
+        6.22,
+        0.048
+       ],
+       [
+        8.67,
+        0.01
+       ]
+      ],
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "\\chi_r^2\\ge\\text{critical value}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "\\chi_r^2=2.8889<6.22\\ (P=.048)\\Rightarrow\\text{do not reject }H_0,\\ P>0.048"
+     ],
+     "words": "χ²_r = 2.8889 is smaller than 6.22 (P = .048), so the null hypothesis is not rejected and P > 0.048."
+    }
+   ],
+   "conclusion": "χ²_r = 2.8889 is smaller than the critical value 6.22 for k = 3, n = 9 (P = .048), so the null hypothesis is not rejected (P > 0.048). There is no evidence of a difference in residual AHI among the three mask types.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+    "page": 1,
+    "row": "n = 9",
+    "column": "k = 3 treatments, chi_r^2 with P = .048",
+    "value": 6.22,
+    "pValue": 0.048,
+    "printed": [
+     [
+      6.22,
+      0.048
+     ],
+     [
+      8.67,
+      0.01
+     ]
+    ],
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "matrix": [
+     [
+      4.2,
+      3.4,
+      4.4
+     ],
+     [
+      5.5,
+      4.5,
+      4.1
+     ],
+     [
+      4,
+      4.9,
+      3.3
+     ],
+     [
+      3.5,
+      2.1,
+      2.6
+     ],
+     [
+      4.2,
+      3.2,
+      3.6
+     ],
+     [
+      4.7,
+      3.6,
+      2.4
+     ],
+     [
+      1.8,
+      2.4,
+      2.9
+     ],
+     [
+      4.5,
+      4.3,
+      2.7
+     ],
+     [
+      3.1,
+      2.2,
+      4.1
+     ]
+    ],
+    "n": 9,
+    "k": 3,
+    "Rt": [
+     22.0,
+     15.0,
+     17.0
+    ],
+    "sumRt2": 998.0,
+    "chi2r": 2.8888888888888857,
+    "tieSum": 0,
+    "CF": 1.0,
+    "chi2rCorrected": 2.8888888888888857,
+    "Prange": "P > 0.048"
+   },
+   "module": 25,
+   "tolerance": 0.0144,
+   "answerName": "Friedman statistic χ²_r",
+   "answer": 2.8889
+  },
+  {
+   "id": "p25-hernia-repair-crp-kw",
+   "title": "C-reactive protein after three types of hernia repair",
+   "topic": "s25kw",
+   "context": "A study was reported concerning inflammation after inguinal hernia repair (surgery to close a weak spot in the groin wall). Sixteen patients were randomly assigned to open repair, laparoscopic repair (done through small cuts with a camera) or robotic repair, and C-reactive protein (CRP, a blood protein that rises with inflammation) was measured 48 hours after surgery in milligrams per liter (mg/L). Five patients had open repair, six different patients had laparoscopic repair and five different patients had robotic repair. CRP values are skewed toward high values.",
+   "unit": "mg/L",
+   "table": {
+    "headers": [
+     "Open, CRP (mg/L)",
+     "Rank",
+     "Laparoscopic, CRP (mg/L)",
+     "Rank",
+     "Robotic, CRP (mg/L)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      61,
+      9,
+      39,
+      4,
+      33,
+      3
+     ],
+     [
+      102,
+      14,
+      52,
+      7,
+      59,
+      8
+     ],
+     [
+      153,
+      16,
+      48,
+      6,
+      19,
+      1
+     ],
+     [
+      84,
+      12,
+      96,
+      13,
+      41,
+      5
+     ],
+     [
+      129,
+      15,
+      77,
+      11,
+      27,
+      2
+     ],
+     [
+      "",
+      "",
+      66,
+      10,
+      "",
+      ""
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank all 16 CRP values together and find each group's rank sum and mean rank.",
+    "(ii) Do these data support the hypothesis that there is a difference in CRP across these three surgery groups? You cannot assume that the CRP values are Normally distributed. Note: you still need to “test” the null hypothesis, even though the question was phrased using an alternative hypothesis. Make sure to show your intermediate calculations."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{CRP distributions are the same after the three types of repair}",
+    "alternative": "H_A:\\text{the CRP distributions differ}",
+    "nullWords": "There is no difference in CRP 48 hours after surgery among the open, laparoscopic and robotic repair groups.",
+    "alternativeWords": "CRP 48 hours after surgery differs among the three repair groups."
+   },
+   "symbols": "\\(k\\) (number of treatment groups), \\(n_t\\) (number of observations in group \\(t\\)), \\(N\\) (total number of observations), \\(R_{ts}\\) (rank of observation \\(s\\) in group \\(t\\)), \\(R_t\\) (rank sum of group \\(t\\)), \\(\\bar R_t\\) (mean rank of group \\(t\\)), \\(\\bar R\\) (mean of all ranks), \\(D\\) (sum of weighted squared differences), \\(H\\) (Kruskal-Wallis statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{CRP distributions are the same after the three types of repair}",
+      "H_A:\\text{the CRP distributions differ}"
+     ],
+     "work": [
+      "k=3,\\quad n_1=5,\\ n_2=6,\\ n_3=5",
+      "\\alpha=0.05"
+     ],
+     "words": "There are three groups made of different patients and the CRP values are skewed, so they are not assumed Normally distributed and the procedure is the Kruskal-Wallis test. The null hypothesis is that there is no difference in CRP 48 hours after surgery among the open, laparoscopic and robotic repair groups."
+    },
+    {
+     "title": "Rank all observations together",
+     "general": [
+      "\\text{rank }1=\\text{smallest},\\ \\dots,\\ \\text{rank }N=\\text{largest}",
+      "N=\\sum_{t=1}^{k}n_t=n_1+n_2+\\cdots+n_k"
+     ],
+     "work": [
+      "N=5+6+5=16",
+      "19\\to1,\\ 27\\to2,\\ 33\\to3,\\ \\dots,\\ 129\\to15,\\ 153\\to16"
+     ],
+     "words": "All 16 CRP values are ranked in one list regardless of group, from 19 (rank 1, robotic) to 153 (rank 16, open). No two values are equal, so there are no tied ranks."
+    },
+    {
+     "title": "Rank sums and mean ranks",
+     "general": [
+      "R_t=\\sum_{s=1}^{n_t}R_{ts}",
+      "\\bar R_t=\\frac{1}{n_t}\\sum_{s=1}^{n_t}R_{ts}"
+     ],
+     "work": [
+      "R_1=66,\\quad \\bar R_1=\\frac{66}{5}=13.2",
+      "R_2=51,\\quad \\bar R_2=\\frac{51}{6}=8.5",
+      "R_3=19,\\quad \\bar R_3=\\frac{19}{5}=3.8",
+      "\\text{check}\\ 66+51+19=136=\\frac{16(17)}{2}"
+     ],
+     "words": "The ranks in each group are added and divided by the group size. The rank sums 66, 51 and 19 add to 136, which is 16(17)/2, so no rank is missing."
+    },
+    {
+     "title": "Mean of all ranks",
+     "general": [
+      "\\bar R=\\frac{1+2+3+\\cdots+N}{N}=\\frac{N+1}{2}"
+     ],
+     "work": [
+      "\\bar R=\\frac{16+1}{2}=8.5"
+     ],
+     "words": "The overall mean rank is (N + 1)/2 = 8.5, the value every group mean rank would be near if there were no difference among the groups."
+    },
+    {
+     "title": "Sum of weighted squared differences D",
+     "general": [
+      "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+     ],
+     "work": [
+      "D=5(13.2-8.5)^2+6(8.5-8.5)^2+5(3.8-8.5)^2=220.9"
+     ],
+     "words": "Each group's squared distance from 8.5 is weighted by its size n_t, and the weighted squares add to D = 220.9."
+    },
+    {
+     "title": "Kruskal-Wallis statistic H",
+     "general": [
+      "H=\\frac{D}{N(N+1)/12}"
+     ],
+     "work": [
+      "H=\\frac{220.9}{16(17)/12}=\\frac{220.9}{22.6667}=9.7456"
+     ],
+     "words": "D is divided by N(N + 1)/12 = 22.6667, which gives H = 9.7456."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties}\\Rightarrow CF=1,\\ H\\ \\text{unchanged}"
+     ],
+     "words": "No two CRP values are tied, so the correction factor equals 1 and H stays 9.7456."
+    },
+    {
+     "title": "Degrees of freedom and critical value",
+     "general": [
+      "H\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+     ],
+     "work": [
+      "\\nu=3-1=2",
+      "\\chi^2_{0.05}(2)=5.991",
+      "\\chi^2_{0.025}(2)=7.378,\\quad \\chi^2_{0.01}(2)=9.210"
+     ],
+     "words": "There are k = 3 groups, so ν = 2. Chi_Squared_Table2.pdf, row 2, prints 5.991 in the 0.050 column, 7.378 in the 0.025 column, 9.210 in the 0.010 column and 10.597 in the 0.005 column.",
+     "tableLookup": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "2",
+      "column": "0.050",
+      "value": 5.991,
+      "actualDf": 2,
+      "approximation": false,
+      "otherColumns": {
+       "0.025": 7.378,
+       "0.010": 9.21,
+       "0.005": 10.597
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "H>\\chi^2_{\\alpha}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "H=9.7456>\\chi^2_{0.05}(2)=5.991\\Rightarrow\\text{reject }H_0",
+      "9.210<9.7456<10.597\\Rightarrow0.005<P<0.01"
+     ],
+     "words": "H = 9.7456 is larger than 5.991, so the null hypothesis is rejected. The printed columns that bracket 9.7456 give 0.005 < P < 0.01."
+    }
+   ],
+   "conclusion": "H = 9.7456 is larger than the critical value 5.991 (ν = 2), so the null hypothesis is rejected (0.005 < P < 0.01). There is a difference in CRP 48 hours after surgery among the three types of hernia repair.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "2",
+    "column": "0.050",
+    "value": 5.991,
+    "actualDf": 2,
+    "approximation": false,
+    "otherColumns": {
+     "0.025": 7.378,
+     "0.010": 9.21,
+     "0.005": 10.597
+    }
+   },
+   "values": {
+    "groups": [
+     [
+      61,
+      102,
+      153,
+      84,
+      129
+     ],
+     [
+      39,
+      52,
+      48,
+      96,
+      77,
+      66
+     ],
+     [
+      33,
+      59,
+      19,
+      41,
+      27
+     ]
+    ],
+    "n": [
+     5,
+     6,
+     5
+    ],
+    "N": 16,
+    "Rt": [
+     66.0,
+     51.0,
+     19.0
+    ],
+    "meanRanks": [
+     13.2,
+     8.5,
+     3.8
+    ],
+    "Rbar": 8.5,
+    "D": 220.89999999999998,
+    "H": 9.745588235294116,
+    "tieSum": 0,
+    "CF": 1.0,
+    "Hcorrected": 9.745588235294116,
+    "nu": 2,
+    "critical": 5.991,
+    "Prange": "0.005 < P < 0.01"
+   },
+   "module": 25,
+   "tolerance": 0.0487,
+   "answerName": "Kruskal-Wallis H",
+   "answer": 9.7456
+  },
+  {
+   "id": "p25-catheter-coating-cfu-kw",
+   "title": "Bacterial attachment to four urinary catheter materials",
+   "topic": "s25kw",
+   "context": "In a laboratory test of urinary catheter materials, 20 catheter segments were divided into four groups of five, uncoated, silver alloy coated, antibiotic coated and hydrophilic coated (a slippery water-attracting surface). Each segment was soaked for 72 hours in urine inoculated with Escherichia coli (E. coli, a common cause of urinary tract infection), and the bacteria attached to the surface were counted as colony-forming units (CFU, the number of colonies that grow on a culture plate) per centimeter of catheter (CFU/cm). The counts are strongly skewed.",
+   "unit": "CFU/cm",
+   "table": {
+    "headers": [
+     "Uncoated (CFU/cm)",
+     "Rank",
+     "Silver alloy (CFU/cm)",
+     "Rank",
+     "Antibiotic (CFU/cm)",
+     "Rank",
+     "Hydrophilic (CFU/cm)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      264,
+      20,
+      39,
+      7,
+      22,
+      3,
+      241,
+      18
+     ],
+     [
+      168,
+      14,
+      21,
+      2,
+      47,
+      10,
+      170,
+      15
+     ],
+     [
+      147,
+      13,
+      37,
+      5,
+      221,
+      17,
+      20,
+      1
+     ],
+     [
+      261,
+      19,
+      33,
+      4,
+      85,
+      11,
+      38,
+      6
+     ],
+     [
+      113,
+      12,
+      45,
+      9,
+      212,
+      16,
+      44,
+      8
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank all 20 counts together and find each group's rank sum and mean rank.",
+    "(ii) Is there a difference in bacterial attachment among the four catheter materials? You cannot assume that the counts are Normally distributed. (Note: If a difference exists, do not identify which groups are different.) Use a significance level of α = 0.05 for your inference."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{count distributions are the same for the four materials}",
+    "alternative": "H_A:\\text{the count distributions differ}",
+    "nullWords": "There is no difference in bacterial attachment among the four catheter materials.",
+    "alternativeWords": "Bacterial attachment differs among the four catheter materials."
+   },
+   "symbols": "\\(k\\) (number of treatment groups), \\(n_t\\) (number of observations in group \\(t\\)), \\(N\\) (total number of observations), \\(R_{ts}\\) (rank of observation \\(s\\) in group \\(t\\)), \\(R_t\\) (rank sum of group \\(t\\)), \\(\\bar R_t\\) (mean rank of group \\(t\\)), \\(\\bar R\\) (mean of all ranks), \\(D\\) (sum of weighted squared differences), \\(H\\) (Kruskal-Wallis statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{count distributions are the same for the four materials}",
+      "H_A:\\text{the count distributions differ}"
+     ],
+     "work": [
+      "k=4,\\quad n_1=5,\\ n_2=5,\\ n_3=5,\\ n_4=5",
+      "\\alpha=0.05"
+     ],
+     "words": "There are four groups made of different catheter segments and the counts are strongly skewed, so the procedure is the Kruskal-Wallis test. The null hypothesis is that there is no difference in bacterial attachment among the four catheter materials."
+    },
+    {
+     "title": "Rank all observations together",
+     "general": [
+      "\\text{rank }1=\\text{smallest},\\ \\dots,\\ \\text{rank }N=\\text{largest}",
+      "N=\\sum_{t=1}^{k}n_t=n_1+n_2+\\cdots+n_k"
+     ],
+     "work": [
+      "N=5+5+5+5=20",
+      "20\\to1,\\ 21\\to2,\\ 22\\to3,\\ \\dots,\\ 261\\to19,\\ 264\\to20"
+     ],
+     "words": "All 20 counts are ranked in one list regardless of group, from 20 (rank 1, hydrophilic) to 264 (rank 20, uncoated). No two values are equal, so there are no tied ranks."
+    },
+    {
+     "title": "Rank sums and mean ranks",
+     "general": [
+      "R_t=\\sum_{s=1}^{n_t}R_{ts}",
+      "\\bar R_t=\\frac{1}{n_t}\\sum_{s=1}^{n_t}R_{ts}"
+     ],
+     "work": [
+      "R_1=78,\\quad \\bar R_1=\\frac{78}{5}=15.6",
+      "R_2=27,\\quad \\bar R_2=\\frac{27}{5}=5.4",
+      "R_3=57,\\quad \\bar R_3=\\frac{57}{5}=11.4",
+      "R_4=48,\\quad \\bar R_4=\\frac{48}{5}=9.6",
+      "\\text{check}\\ 78+27+57+48=210=\\frac{20(21)}{2}"
+     ],
+     "words": "The ranks in each group are added and divided by the group size. The rank sums 78, 27, 57 and 48 add to 210, which is 20(21)/2, so no rank is missing."
+    },
+    {
+     "title": "Mean of all ranks",
+     "general": [
+      "\\bar R=\\frac{1+2+3+\\cdots+N}{N}=\\frac{N+1}{2}"
+     ],
+     "work": [
+      "\\bar R=\\frac{20+1}{2}=10.5"
+     ],
+     "words": "The overall mean rank is (N + 1)/2 = 10.5, the value every group mean rank would be near if there were no difference among the groups."
+    },
+    {
+     "title": "Sum of weighted squared differences D",
+     "general": [
+      "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+     ],
+     "work": [
+      "D=5(15.6-10.5)^2+5(5.4-10.5)^2+5(11.4-10.5)^2+5(9.6-10.5)^2=268.2"
+     ],
+     "words": "Each group's squared distance from 10.5 is weighted by its size n_t, and the weighted squares add to D = 268.2."
+    },
+    {
+     "title": "Kruskal-Wallis statistic H",
+     "general": [
+      "H=\\frac{D}{N(N+1)/12}"
+     ],
+     "work": [
+      "H=\\frac{268.2}{20(21)/12}=\\frac{268.2}{35}=7.6629"
+     ],
+     "words": "D is divided by N(N + 1)/12 = 35, which gives H = 7.6629."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties}\\Rightarrow CF=1,\\ H\\ \\text{unchanged}"
+     ],
+     "words": "No two counts are tied, so the correction factor equals 1 and H stays 7.6629."
+    },
+    {
+     "title": "Degrees of freedom and critical value",
+     "general": [
+      "H\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+     ],
+     "work": [
+      "\\nu=4-1=3",
+      "\\chi^2_{0.05}(3)=7.815",
+      "\\chi^2_{0.025}(3)=9.348,\\quad \\chi^2_{0.01}(3)=11.345"
+     ],
+     "words": "There are k = 4 groups, so ν = 3. Chi_Squared_Table2.pdf, row 3, prints 6.251 in the 0.100 column, 7.815 in the 0.050 column, 9.348 in the 0.025 column and 11.345 in the 0.010 column.",
+     "tableLookup": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "3",
+      "column": "0.050",
+      "value": 7.815,
+      "actualDf": 3,
+      "approximation": false,
+      "otherColumns": {
+       "0.025": 9.348,
+       "0.010": 11.345,
+       "0.005": 12.838
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "H>\\chi^2_{\\alpha}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "H=7.6629<\\chi^2_{0.05}(3)=7.815\\Rightarrow\\text{do not reject }H_0",
+      "6.251<7.6629<7.815\\Rightarrow0.05<P<0.10"
+     ],
+     "words": "H = 7.6629 is smaller than 7.815, so the null hypothesis is not rejected. It is larger than 6.251 in the 0.100 column, so 0.05 < P < 0.10. The result is close to the cutoff but does not reach it."
+    }
+   ],
+   "conclusion": "H = 7.6629 is smaller than the critical value 7.815 (ν = 3), so the null hypothesis is not rejected (0.05 < P < 0.10). There is no evidence of a difference in bacterial attachment among the four catheter materials.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "3",
+    "column": "0.050",
+    "value": 7.815,
+    "actualDf": 3,
+    "approximation": false,
+    "otherColumns": {
+     "0.025": 9.348,
+     "0.010": 11.345,
+     "0.005": 12.838
+    }
+   },
+   "values": {
+    "groups": [
+     [
+      264,
+      168,
+      147,
+      261,
+      113
+     ],
+     [
+      39,
+      21,
+      37,
+      33,
+      45
+     ],
+     [
+      22,
+      47,
+      221,
+      85,
+      212
+     ],
+     [
+      241,
+      170,
+      20,
+      38,
+      44
+     ]
+    ],
+    "n": [
+     5,
+     5,
+     5,
+     5
+    ],
+    "N": 20,
+    "Rt": [
+     78.0,
+     27.0,
+     57.0,
+     48.0
+    ],
+    "meanRanks": [
+     15.6,
+     5.4,
+     11.4,
+     9.6
+    ],
+    "Rbar": 10.5,
+    "D": 268.2,
+    "H": 7.662857142857143,
+    "tieSum": 0,
+    "CF": 1.0,
+    "Hcorrected": 7.662857142857143,
+    "nu": 3,
+    "critical": 7.815,
+    "Prange": "0.05 < P < 0.10"
+   },
+   "module": 25,
+   "tolerance": 0.0383,
+   "answerName": "Kruskal-Wallis H",
+   "answer": 7.6629
+  },
+  {
+   "id": "p25-mucositis-mouthwash-kwties",
+   "title": "Oral mucositis grade with three mouth rinses during radiation",
+   "topic": "s25kwties",
+   "context": "In a clinical trial, patients receiving radiation for head and neck cancer were randomly assigned to one of three mouth rinses, a plain saline rinse, mouthwash A or mouthwash B, used four times a day. After three weeks of radiation, oral mucositis (painful inflammation and sores of the lining of the mouth) was graded on the World Health Organization (WHO) scale from 0 (none) to 4 (cannot eat by mouth). Seven patients used saline, six different patients used mouthwash A and seven different patients used mouthwash B. The grades are ordinal and contain many tied values.",
+   "unit": "WHO grade (0-4)",
+   "table": {
+    "headers": [
+     "Saline, grade (0-4)",
+     "Rank",
+     "Mouthwash A, grade (0-4)",
+     "Rank",
+     "Mouthwash B, grade (0-4)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      3,
+      18,
+      2,
+      14,
+      1,
+      8
+     ],
+     [
+      2,
+      14,
+      1,
+      8,
+      0,
+      2.5
+     ],
+     [
+      3,
+      18,
+      1,
+      8,
+      2,
+      14
+     ],
+     [
+      4,
+      20,
+      2,
+      14,
+      1,
+      8
+     ],
+     [
+      2,
+      14,
+      0,
+      2.5,
+      0,
+      2.5
+     ],
+     [
+      3,
+      18,
+      1,
+      8,
+      1,
+      8
+     ],
+     [
+      1,
+      8,
+      "",
+      "",
+      0,
+      2.5
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank all 20 grades together, using average ranks for ties, and find each group's rank sum and mean rank.",
+    "(ii) Compute H and the correction factor for ties.",
+    "(iii) Do these data support the hypothesis that there is a difference in mucositis grade across these three rinse groups? Note: you still need to “test” the null hypothesis, even though the question was phrased using an alternative hypothesis. (Note: If a difference exists, do not identify which groups are different.)"
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{mucositis grade distributions are the same with the three rinses}",
+    "alternative": "H_A:\\text{the mucositis grade distributions differ}",
+    "nullWords": "There is no difference in mucositis grade among the three rinse groups.",
+    "alternativeWords": "Mucositis grade differs among the three rinse groups."
+   },
+   "symbols": "\\(k\\) (number of treatment groups), \\(n_t\\) (number of observations in group \\(t\\)), \\(N\\) (total number of observations), \\(R_{ts}\\) (rank of observation \\(s\\) in group \\(t\\)), \\(R_t\\) (rank sum of group \\(t\\)), \\(\\bar R_t\\) (mean rank of group \\(t\\)), \\(\\bar R\\) (mean of all ranks), \\(D\\) (sum of weighted squared differences), \\(H\\) (Kruskal-Wallis statistic), \\(\\nu\\) (degrees of freedom), \\(\\tau_i\\) (number of tied observations in the \\(i\\)th set of ties), \\(CF\\) (correction factor).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{mucositis grade distributions are the same with the three rinses}",
+      "H_A:\\text{the mucositis grade distributions differ}"
+     ],
+     "work": [
+      "k=3,\\quad n_1=7,\\ n_2=6,\\ n_3=7",
+      "\\alpha=0.05"
+     ],
+     "words": "The mucositis grade is ordinal and the three groups are made of different patients, so the statistical test is the Kruskal-Wallis test. The null hypothesis is that there is no difference in mucositis grade among the three rinse groups."
+    },
+    {
+     "title": "Rank all observations together",
+     "general": [
+      "\\text{rank }1=\\text{smallest},\\ \\dots,\\ \\text{rank }N=\\text{largest}",
+      "N=\\sum_{t=1}^{k}n_t=n_1+n_2+\\cdots+n_k"
+     ],
+     "work": [
+      "N=7+6+7=20",
+      "0,0,0,0\\to2.5,\\ 1,1,1,1,1,1,1\\to8,\\ 2,2,2,2,2\\to14,\\ 3,3,3\\to18,\\ 4\\to20"
+     ],
+     "words": "All 20 grades are ranked together regardless of group. Tied values share the average of the positions they occupy. The four values of 0 fill positions 1 to 4 and share rank 2.5. The seven values of 1 fill positions 5 to 11 and share rank 8. The five values of 2 fill positions 12 to 16 and share rank 14. The three values of 3 fill positions 17 to 19 and share rank 18."
+    },
+    {
+     "title": "Rank sums and mean ranks",
+     "general": [
+      "R_t=\\sum_{s=1}^{n_t}R_{ts}",
+      "\\bar R_t=\\frac{1}{n_t}\\sum_{s=1}^{n_t}R_{ts}"
+     ],
+     "work": [
+      "R_1=110,\\quad \\bar R_1=\\frac{110}{7}=15.7143",
+      "R_2=54.5,\\quad \\bar R_2=\\frac{54.5}{6}=9.0833",
+      "R_3=45.5,\\quad \\bar R_3=\\frac{45.5}{7}=6.5",
+      "\\text{check}\\ 110+54.5+45.5=210=\\frac{20(21)}{2}"
+     ],
+     "words": "The midranks in each group are added and divided by the group size. The rank sums 110, 54.5 and 45.5 add to 210, which is 20(21)/2, so no rank is missing."
+    },
+    {
+     "title": "Mean of all ranks",
+     "general": [
+      "\\bar R=\\frac{1+2+3+\\cdots+N}{N}=\\frac{N+1}{2}"
+     ],
+     "work": [
+      "\\bar R=\\frac{20+1}{2}=10.5"
+     ],
+     "words": "The overall mean rank is (N + 1)/2 = 10.5, the value every group mean rank would be near if there were no difference among the groups."
+    },
+    {
+     "title": "Sum of weighted squared differences D",
+     "general": [
+      "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+     ],
+     "work": [
+      "D=7(15.7143-10.5)^2+6(9.0833-10.5)^2+7(6.5-10.5)^2=314.3631"
+     ],
+     "words": "Each group's squared distance from 10.5 is weighted by its size n_t, and the weighted squares add to D = 314.3631."
+    },
+    {
+     "title": "Kruskal-Wallis statistic H",
+     "general": [
+      "H=\\frac{D}{N(N+1)/12}"
+     ],
+     "work": [
+      "H=\\frac{314.3631}{20(21)/12}=\\frac{314.3631}{35}=8.9818"
+     ],
+     "words": "D is divided by N(N + 1)/12 = 35, which gives the uncorrected H = 8.9818."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}",
+      "H_{\\text{corrected}}=\\frac{H}{CF}"
+     ],
+     "work": [
+      "\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)=(4-1)(4)(4+1)+(7-1)(7)(7+1)+(5-1)(5)(5+1)+(3-1)(3)(3+1)=540",
+      "CF=1-\\frac{540}{20(20^2-1)}=1-\\frac{540}{7980}=0.93233",
+      "H_{\\text{corrected}}=\\frac{8.9818}{0.93233}=9.6337"
+     ],
+     "words": "There are four sets of tied values (four values of 0, seven values of 1, five values of 2 and three values of 3). Each set adds (τ - 1)τ(τ + 1), so the sum is 60 + 336 + 120 + 24 = 540. Then CF = 1 - 540/7980 = 0.93233 and the corrected H is 8.9818/0.93233 = 9.6337."
+    },
+    {
+     "title": "Degrees of freedom and critical value",
+     "general": [
+      "H\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+     ],
+     "work": [
+      "\\nu=3-1=2",
+      "\\chi^2_{0.05}(2)=5.991",
+      "\\chi^2_{0.025}(2)=7.378,\\quad \\chi^2_{0.01}(2)=9.210"
+     ],
+     "words": "There are k = 3 groups, so ν = 2. Chi_Squared_Table2.pdf, row 2, prints 5.991 in the 0.050 column, 7.378 in the 0.025 column, 9.210 in the 0.010 column and 10.597 in the 0.005 column.",
+     "tableLookup": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "2",
+      "column": "0.050",
+      "value": 5.991,
+      "actualDf": 2,
+      "approximation": false,
+      "otherColumns": {
+       "0.025": 7.378,
+       "0.010": 9.21,
+       "0.005": 10.597
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "H>\\chi^2_{\\alpha}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "H_{\\text{corrected}}=9.6337>\\chi^2_{0.05}(2)=5.991\\Rightarrow\\text{reject }H_0",
+      "9.210<9.6337<10.597\\Rightarrow0.005<P<0.01",
+      "\\text{uncorrected }H=8.9818>5.991"
+     ],
+     "words": "The corrected H = 9.6337 is larger than 5.991, so the null hypothesis is rejected. The printed columns that bracket 9.6337 give 0.005 < P < 0.01. Without the correction, H = 8.9818 would give 0.01 < P < 0.025, so the correction moves P into a lower bracket but does not change the decision."
+    }
+   ],
+   "conclusion": "The corrected H = 9.6337 is larger than the critical value 5.991 (ν = 2), so the null hypothesis is rejected (0.005 < P < 0.01). There is a difference in mucositis grade among the three rinse groups.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "2",
+    "column": "0.050",
+    "value": 5.991,
+    "actualDf": 2,
+    "approximation": false,
+    "otherColumns": {
+     "0.025": 7.378,
+     "0.010": 9.21,
+     "0.005": 10.597
+    }
+   },
+   "values": {
+    "groups": [
+     [
+      3,
+      2,
+      3,
+      4,
+      2,
+      3,
+      1
+     ],
+     [
+      2,
+      1,
+      1,
+      2,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      2,
+      1,
+      0,
+      1,
+      0
+     ]
+    ],
+    "n": [
+     7,
+     6,
+     7
+    ],
+    "N": 20,
+    "Rt": [
+     110.0,
+     54.5,
+     45.5
+    ],
+    "meanRanks": [
+     15.714285714285714,
+     9.083333333333334,
+     6.5
+    ],
+    "Rbar": 10.5,
+    "D": 314.3630952380952,
+    "H": 8.981802721088433,
+    "tieSum": 540,
+    "CF": 0.9323308270676691,
+    "Hcorrected": 9.633707757296465,
+    "nu": 2,
+    "critical": 5.991,
+    "Prange": "0.005 < P < 0.01"
+   },
+   "module": 25,
+   "tolerance": 0.0482,
+   "answerName": "Corrected Kruskal-Wallis H",
+   "answer": 9.6337
+  },
+  {
+   "id": "p25-apgar-anesthesia-kwties",
+   "title": "Five-minute Apgar score after three types of anesthesia for cesarean delivery",
+   "topic": "s25kwties",
+   "context": "A study was reported concerning newborns delivered by planned cesarean section. The records of 18 deliveries were reviewed, six done under general anesthesia, six different deliveries under spinal anesthesia and six different deliveries under epidural anesthesia. The Apgar score (a 0 to 10 rating of a newborn's heart rate, breathing, muscle tone, reflexes and color) was recorded 5 minutes after birth. Apgar scores are ordinal whole numbers with many ties.",
+   "unit": "Apgar score (0-10)",
+   "table": {
+    "headers": [
+     "General, Apgar (0-10)",
+     "Rank",
+     "Spinal, Apgar (0-10)",
+     "Rank",
+     "Epidural, Apgar (0-10)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      9,
+      9.5,
+      8,
+      3.5,
+      9,
+      9.5
+     ],
+     [
+      8,
+      3.5,
+      9,
+      9.5,
+      10,
+      16
+     ],
+     [
+      9,
+      9.5,
+      9,
+      9.5,
+      8,
+      3.5
+     ],
+     [
+      10,
+      16,
+      10,
+      16,
+      9,
+      9.5
+     ],
+     [
+      7,
+      1,
+      8,
+      3.5,
+      10,
+      16
+     ],
+     [
+      9,
+      9.5,
+      9,
+      9.5,
+      10,
+      16
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank all 18 Apgar scores together, using average ranks for ties, and compute H with the correction factor for ties.",
+    "(ii) Based on the recorded data, is there a difference in the 5-minute Apgar score among the three types of anesthesia? Please state how you reached your conclusions."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{Apgar score distributions are the same for the three types of anesthesia}",
+    "alternative": "H_A:\\text{the Apgar score distributions differ}",
+    "nullWords": "There is no difference in 5-minute Apgar scores among the general, spinal and epidural anesthesia groups.",
+    "alternativeWords": "Five-minute Apgar scores differ among the three anesthesia groups."
+   },
+   "symbols": "\\(k\\) (number of treatment groups), \\(n_t\\) (number of observations in group \\(t\\)), \\(N\\) (total number of observations), \\(R_{ts}\\) (rank of observation \\(s\\) in group \\(t\\)), \\(R_t\\) (rank sum of group \\(t\\)), \\(\\bar R_t\\) (mean rank of group \\(t\\)), \\(\\bar R\\) (mean of all ranks), \\(D\\) (sum of weighted squared differences), \\(H\\) (Kruskal-Wallis statistic), \\(\\nu\\) (degrees of freedom), \\(\\tau_i\\) (number of tied observations in the \\(i\\)th set of ties), \\(CF\\) (correction factor).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{Apgar score distributions are the same for the three types of anesthesia}",
+      "H_A:\\text{the Apgar score distributions differ}"
+     ],
+     "work": [
+      "k=3,\\quad n_1=6,\\ n_2=6,\\ n_3=6",
+      "\\alpha=0.05"
+     ],
+     "words": "The Apgar score is ordinal and the three groups are made of different deliveries, so the statistical test is the Kruskal-Wallis test. The null hypothesis is that there is no difference in 5-minute Apgar scores among the general, spinal and epidural anesthesia groups."
+    },
+    {
+     "title": "Rank all observations together",
+     "general": [
+      "\\text{rank }1=\\text{smallest},\\ \\dots,\\ \\text{rank }N=\\text{largest}",
+      "N=\\sum_{t=1}^{k}n_t=n_1+n_2+\\cdots+n_k"
+     ],
+     "work": [
+      "N=6+6+6=18",
+      "7\\to1,\\ 8,8,8,8\\to3.5,\\ 9,9,9,9,9,9,9,9\\to9.5,\\ 10,10,10,10,10\\to16"
+     ],
+     "words": "All 18 Apgar scores are ranked together regardless of group. Tied values share the average of the positions they occupy. The four values of 8 fill positions 2 to 5 and share rank 3.5. The eight values of 9 fill positions 6 to 13 and share rank 9.5. The five values of 10 fill positions 14 to 18 and share rank 16."
+    },
+    {
+     "title": "Rank sums and mean ranks",
+     "general": [
+      "R_t=\\sum_{s=1}^{n_t}R_{ts}",
+      "\\bar R_t=\\frac{1}{n_t}\\sum_{s=1}^{n_t}R_{ts}"
+     ],
+     "work": [
+      "R_1=49,\\quad \\bar R_1=\\frac{49}{6}=8.1667",
+      "R_2=51.5,\\quad \\bar R_2=\\frac{51.5}{6}=8.5833",
+      "R_3=70.5,\\quad \\bar R_3=\\frac{70.5}{6}=11.75",
+      "\\text{check}\\ 49+51.5+70.5=171=\\frac{18(19)}{2}"
+     ],
+     "words": "The midranks in each group are added and divided by the group size. The rank sums 49, 51.5 and 70.5 add to 171, which is 18(19)/2, so no rank is missing."
+    },
+    {
+     "title": "Mean of all ranks",
+     "general": [
+      "\\bar R=\\frac{1+2+3+\\cdots+N}{N}=\\frac{N+1}{2}"
+     ],
+     "work": [
+      "\\bar R=\\frac{18+1}{2}=9.5"
+     ],
+     "words": "The overall mean rank is (N + 1)/2 = 9.5, the value every group mean rank would be near if there were no difference among the groups."
+    },
+    {
+     "title": "Sum of weighted squared differences D",
+     "general": [
+      "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+     ],
+     "work": [
+      "D=6(8.1667-9.5)^2+6(8.5833-9.5)^2+6(11.75-9.5)^2=46.0833"
+     ],
+     "words": "Each group's squared distance from 9.5 is weighted by its size n_t, and the weighted squares add to D = 46.0833."
+    },
+    {
+     "title": "Kruskal-Wallis statistic H",
+     "general": [
+      "H=\\frac{D}{N(N+1)/12}"
+     ],
+     "work": [
+      "H=\\frac{46.0833}{18(19)/12}=\\frac{46.0833}{28.5}=1.617"
+     ],
+     "words": "D is divided by N(N + 1)/12 = 28.5, which gives the uncorrected H = 1.617."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}",
+      "H_{\\text{corrected}}=\\frac{H}{CF}"
+     ],
+     "work": [
+      "\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)=(4-1)(4)(4+1)+(8-1)(8)(8+1)+(5-1)(5)(5+1)=684",
+      "CF=1-\\frac{684}{18(18^2-1)}=1-\\frac{684}{5814}=0.88235",
+      "H_{\\text{corrected}}=\\frac{1.617}{0.88235}=1.8326"
+     ],
+     "words": "There are three sets of tied values (four values of 8, eight values of 9 and five values of 10). Each set adds (τ - 1)τ(τ + 1), so the sum is 60 + 504 + 120 = 684. Then CF = 1 - 684/5814 = 0.88235 and the corrected H is 1.617/0.88235 = 1.8326."
+    },
+    {
+     "title": "Degrees of freedom and critical value",
+     "general": [
+      "H\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+     ],
+     "work": [
+      "\\nu=3-1=2",
+      "\\chi^2_{0.05}(2)=5.991",
+      "\\chi^2_{0.025}(2)=7.378,\\quad \\chi^2_{0.01}(2)=9.210"
+     ],
+     "words": "There are k = 3 groups, so ν = 2. Chi_Squared_Table2.pdf, row 2, prints 4.605 in the 0.100 column, 5.991 in the 0.050 column, 7.378 in the 0.025 column and 9.210 in the 0.010 column.",
+     "tableLookup": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "2",
+      "column": "0.050",
+      "value": 5.991,
+      "actualDf": 2,
+      "approximation": false,
+      "otherColumns": {
+       "0.025": 7.378,
+       "0.010": 9.21,
+       "0.005": 10.597
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "H>\\chi^2_{\\alpha}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "H_{\\text{corrected}}=1.8326<\\chi^2_{0.05}(2)=5.991\\Rightarrow\\text{do not reject }H_0",
+      "1.8326<4.605\\Rightarrow P>0.10",
+      "\\text{uncorrected }H=1.617<5.991"
+     ],
+     "words": "The corrected H = 1.8326 is smaller than 5.991, so the null hypothesis is not rejected. It is also below 4.605 in the 0.100 column, so P > 0.10. The uncorrected H = 1.617 leads to the same decision."
+    }
+   ],
+   "conclusion": "The corrected H = 1.8326 is smaller than the critical value 5.991 (ν = 2), so the null hypothesis is not rejected (P > 0.10). There is no evidence of a difference in 5-minute Apgar scores among the three types of anesthesia.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "2",
+    "column": "0.050",
+    "value": 5.991,
+    "actualDf": 2,
+    "approximation": false,
+    "otherColumns": {
+     "0.025": 7.378,
+     "0.010": 9.21,
+     "0.005": 10.597
+    }
+   },
+   "values": {
+    "groups": [
+     [
+      9,
+      8,
+      9,
+      10,
+      7,
+      9
+     ],
+     [
+      8,
+      9,
+      9,
+      10,
+      8,
+      9
+     ],
+     [
+      9,
+      10,
+      8,
+      9,
+      10,
+      10
+     ]
+    ],
+    "n": [
+     6,
+     6,
+     6
+    ],
+    "N": 18,
+    "Rt": [
+     49.0,
+     51.5,
+     70.5
+    ],
+    "meanRanks": [
+     8.166666666666666,
+     8.583333333333334,
+     11.75
+    ],
+    "Rbar": 9.5,
+    "D": 46.083333333333336,
+    "H": 1.6169590643274854,
+    "tieSum": 684,
+    "CF": 0.8823529411764706,
+    "Hcorrected": 1.8325536062378167,
+    "nu": 2,
+    "critical": 5.991,
+    "Prange": "P > 0.10"
+   },
+   "module": 25,
+   "tolerance": 0.0092,
+   "answerName": "Corrected Kruskal-Wallis H",
+   "answer": 1.8326
+  },
+  {
+   "id": "p25-running-shoe-pressure-friedman",
+   "title": "Forefoot plantar pressure in three shoes for diabetic neuropathy",
+   "topic": "s25friedtable",
+   "context": "Researchers interested in preventing foot ulcers did a study to evaluate footwear for people with diabetic neuropathy (nerve damage that causes loss of feeling in the feet). Ten patients each walked a 10-meter walkway in three shoes, a standard trainer, a cushioned shoe and a rocker-sole shoe (a shoe with a curved sole that rolls the foot forward), in random order on the same day. Peak plantar pressure (the highest pressure under the forefoot during a step) was measured with an in-shoe pressure sensor in kilopascals (kPa).",
+   "unit": "kPa",
+   "table": {
+    "headers": [
+     "Patient",
+     "Standard trainer (kPa)",
+     "Rank",
+     "Cushioned shoe (kPa)",
+     "Rank",
+     "Rocker-sole shoe (kPa)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      1,
+      212,
+      3,
+      188,
+      2,
+      175,
+      1
+     ],
+     [
+      2,
+      236,
+      2,
+      231,
+      1,
+      240,
+      3
+     ],
+     [
+      3,
+      198,
+      3,
+      176,
+      2,
+      169,
+      1
+     ],
+     [
+      4,
+      225,
+      3,
+      202,
+      1,
+      214,
+      2
+     ],
+     [
+      5,
+      189,
+      2,
+      191,
+      3,
+      160,
+      1
+     ],
+     [
+      6,
+      254,
+      3,
+      230,
+      2,
+      221,
+      1
+     ],
+     [
+      7,
+      207,
+      3,
+      199,
+      2,
+      181,
+      1
+     ],
+     [
+      8,
+      220,
+      2,
+      215,
+      1,
+      226,
+      3
+     ],
+     [
+      9,
+      219,
+      3,
+      196,
+      2,
+      190,
+      1
+     ],
+     [
+      10,
+      241,
+      3,
+      228,
+      2,
+      205,
+      1
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank each patient's three pressures and compute the rank sums.",
+    "(ii) Compute the Friedman statistic.",
+    "(iii) Are there differences in peak plantar pressure between the standard trainer, cushioned shoe and rocker-sole shoe? You cannot assume that the pressures are Normally distributed. You can assume there were no carry-over effects between treatment conditions."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{peak plantar pressure is the same in the three shoes}",
+    "alternative": "H_A:\\text{peak plantar pressure differs among the shoes}",
+    "nullWords": "There is no difference in peak plantar pressure among the standard trainer, the cushioned shoe and the rocker-sole shoe.",
+    "alternativeWords": "Peak plantar pressure differs among the three shoes."
+   },
+   "symbols": "\\(k\\) (number of treatments, the observations per subject), \\(n\\) (number of subjects), \\(R_{ts}\\) (rank of treatment \\(t\\) within subject \\(s\\)), \\(R_t\\) (rank sum of treatment \\(t\\)), \\(S\\) (sum of squared differences), \\(\\chi_r^2\\) (Friedman statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{peak plantar pressure is the same in the three shoes}",
+      "H_A:\\text{peak plantar pressure differs among the shoes}"
+     ],
+     "work": [
+      "k=3\\ \\text{treatments},\\quad n=10\\ \\text{subjects}",
+      "\\alpha=0.05"
+     ],
+     "words": "The same ten patients are measured in all three shoes and the pressures are not assumed Normal, so the procedure is the Friedman test. The null hypothesis is that there is no difference in peak plantar pressure among the standard trainer, the cushioned shoe and the rocker-sole shoe."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "\\text{ranks }1,\\dots,k\\ \\text{within each subject}"
+     ],
+     "work": [
+      "\\text{patient }1:\\ 212\\to3,\\ 188\\to2,\\ 175\\to1",
+      "\\text{patient }10:\\ 241\\to3,\\ 228\\to2,\\ 205\\to1"
+     ],
+     "words": "Each patient's three values are ranked from 1 (lowest pressure) to 3 (highest pressure) within that patient. No patient has two equal values."
+    },
+    {
+     "title": "Rank sum for each treatment",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\sum_t R_t=\\frac{nk(k+1)}{2}"
+     ],
+     "work": [
+      "R_1=27,\\quad R_2=18,\\quad R_3=15",
+      "\\text{check}\\ 27+18+15=60=\\frac{10\\cdot3(3+1)}{2}",
+      "\\text{expected under }H_0:\\ \\frac{10(3+1)}{2}=20"
+     ],
+     "words": "The ranks are added down each column. The rank sums 27, 18 and 15 add to 60 = 10(3)(4)/2, while 20 is expected for each under the null hypothesis."
+    },
+    {
+     "title": "Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [
+      "\\sum R_t^2=729+324+225=1278",
+      "\\chi_r^2=\\frac{12}{10\\cdot3(3+1)}(1278)-3\\cdot10(3+1)=127.8-120=7.8"
+     ],
+     "words": "The squared rank sums add to 1278, and the computing form gives 127.8 - 120 = 7.8."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties within any subject}\\Rightarrow CF=1"
+     ],
+     "words": "No patient has tied values, so no correction is needed."
+    },
+    {
+     "title": "Critical value from the Friedman table",
+     "general": [
+      "k=3,\\ n\\le15\\Rightarrow\\text{Friedman table (Table 10-14)}"
+     ],
+     "work": [
+      "n=10,\\ k=3:\\ 6.20\\ (P=.046),\\ 8.60\\ (P=.012)"
+     ],
+     "words": "Because k = 3 and n = 10 is at most 15, the exact Friedman table applies. Friedman_ChiSquared_Table.pdf, k = 3 treatments, row n = 10, prints 6.20 with P = .046 and 8.60 with P = .012.",
+     "tableLookup": {
+      "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+      "page": 1,
+      "row": "n = 10",
+      "column": "k = 3 treatments, chi_r^2 with P = .046",
+      "value": 6.2,
+      "pValue": 0.046,
+      "printed": [
+       [
+        6.2,
+        0.046
+       ],
+       [
+        8.6,
+        0.012
+       ]
+      ],
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "\\chi_r^2\\ge\\text{critical value}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "\\chi_r^2=7.8>6.20\\ (P=.046)\\Rightarrow\\text{reject }H_0",
+      "6.20<7.8<8.60\\Rightarrow0.012<P<0.046"
+     ],
+     "words": "χ²_r = 7.8 exceeds 6.20 but not 8.60, so the null hypothesis is rejected with 0.012 < P < 0.046."
+    }
+   ],
+   "conclusion": "χ²_r = 7.8 exceeds the critical value 6.20 for k = 3, n = 10 (P = .046), so the null hypothesis is rejected (0.012 < P < 0.046). There is a difference in peak plantar pressure among the three shoes. The test does not identify which shoes differ.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+    "page": 1,
+    "row": "n = 10",
+    "column": "k = 3 treatments, chi_r^2 with P = .046",
+    "value": 6.2,
+    "pValue": 0.046,
+    "printed": [
+     [
+      6.2,
+      0.046
+     ],
+     [
+      8.6,
+      0.012
+     ]
+    ],
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "matrix": [
+     [
+      212,
+      188,
+      175
+     ],
+     [
+      236,
+      231,
+      240
+     ],
+     [
+      198,
+      176,
+      169
+     ],
+     [
+      225,
+      202,
+      214
+     ],
+     [
+      189,
+      191,
+      160
+     ],
+     [
+      254,
+      230,
+      221
+     ],
+     [
+      207,
+      199,
+      181
+     ],
+     [
+      220,
+      215,
+      226
+     ],
+     [
+      219,
+      196,
+      190
+     ],
+     [
+      241,
+      228,
+      205
+     ]
+    ],
+    "n": 10,
+    "k": 3,
+    "Rt": [
+     27.0,
+     18.0,
+     15.0
+    ],
+    "sumRt2": 1278.0,
+    "chi2r": 7.800000000000011,
+    "tieSum": 0,
+    "CF": 1.0,
+    "chi2rCorrected": 7.800000000000011,
+    "Prange": "0.012 < P < 0.046"
+   },
+   "module": 25,
+   "tolerance": 0.039,
+   "answerName": "Friedman statistic χ²_r",
+   "answer": 7.8
+  },
+  {
+   "id": "p25-inhaler-flow-friedk4",
+   "title": "Peak inspiratory flow through four dry powder inhalers (k = 4)",
+   "topic": "s25friedtable",
+   "context": "In a study looking at chronic obstructive pulmonary disease (COPD, a long-term lung disease that limits airflow), six patients each inhaled as hard as they could through four different dry powder inhalers (devices that deliver a powdered drug when the patient breathes in), labeled A to D, in random order. The peak inspiratory flow (the fastest airflow reached while breathing in) through each device was measured in liters per minute (L/min). With only six patients, the flows are not assumed to be Normally distributed.",
+   "unit": "L/min",
+   "table": {
+    "headers": [
+     "Patient",
+     "Inhaler A (L/min)",
+     "Rank",
+     "Inhaler B (L/min)",
+     "Rank",
+     "Inhaler C (L/min)",
+     "Rank",
+     "Inhaler D (L/min)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      1,
+      50,
+      2,
+      46,
+      1,
+      64,
+      4,
+      53,
+      3
+     ],
+     [
+      2,
+      50,
+      1,
+      64,
+      3,
+      68,
+      4,
+      58,
+      2
+     ],
+     [
+      3,
+      52,
+      1,
+      57,
+      2,
+      67,
+      4,
+      60,
+      3
+     ],
+     [
+      4,
+      45,
+      1,
+      55,
+      3,
+      58,
+      4,
+      48,
+      2
+     ],
+     [
+      5,
+      49,
+      1,
+      62,
+      3,
+      65,
+      4,
+      55,
+      2
+     ],
+     [
+      6,
+      56,
+      1,
+      58,
+      3,
+      59,
+      4,
+      57,
+      2
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank each patient's four flows and compute the rank sums and the Friedman statistic.",
+    "(ii) Are there differences in peak inspiratory flow between inhalers A, B, C and D? You can assume there were no carry-over effects between treatment conditions. Please state how you reached your conclusions."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{peak inspiratory flow is the same through the four inhalers}",
+    "alternative": "H_A:\\text{peak inspiratory flow differs among the inhalers}",
+    "nullWords": "There is no difference in peak inspiratory flow among the four inhalers.",
+    "alternativeWords": "Peak inspiratory flow differs among the four inhalers."
+   },
+   "symbols": "\\(k\\) (number of treatments, the observations per subject), \\(n\\) (number of subjects), \\(R_{ts}\\) (rank of treatment \\(t\\) within subject \\(s\\)), \\(R_t\\) (rank sum of treatment \\(t\\)), \\(S\\) (sum of squared differences), \\(\\chi_r^2\\) (Friedman statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{peak inspiratory flow is the same through the four inhalers}",
+      "H_A:\\text{peak inspiratory flow differs among the inhalers}"
+     ],
+     "work": [
+      "k=4\\ \\text{treatments},\\quad n=6\\ \\text{subjects}",
+      "\\alpha=0.05"
+     ],
+     "words": "The same six patients use all four inhalers and the flows are not assumed Normal, so the statistical test is the Friedman test. The null hypothesis is that there is no difference in peak inspiratory flow among the four inhalers."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "\\text{ranks }1,\\dots,k\\ \\text{within each subject}"
+     ],
+     "work": [
+      "\\text{patient }1:\\ 50\\to2,\\ 46\\to1,\\ 64\\to4,\\ 53\\to3",
+      "\\text{patient }6:\\ 56\\to1,\\ 58\\to3,\\ 59\\to4,\\ 57\\to2"
+     ],
+     "words": "Each patient's four values are ranked from 1 (lowest flow) to 4 (highest flow) within that patient. No patient has two equal values."
+    },
+    {
+     "title": "Rank sum for each treatment",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\sum_t R_t=\\frac{nk(k+1)}{2}"
+     ],
+     "work": [
+      "R_1=7,\\quad R_2=15,\\quad R_3=24,\\quad R_4=14",
+      "\\text{check}\\ 7+15+24+14=60=\\frac{6\\cdot4(4+1)}{2}",
+      "\\text{expected under }H_0:\\ \\frac{6(4+1)}{2}=15"
+     ],
+     "words": "The ranks are added down each column. The rank sums 7, 15, 24 and 14 add to 60 = 6(4)(5)/2, while 15 is expected for each under the null hypothesis."
+    },
+    {
+     "title": "Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [
+      "\\sum R_t^2=49+225+576+196=1046",
+      "\\chi_r^2=\\frac{12}{6\\cdot4(4+1)}(1046)-3\\cdot6(4+1)=104.6-90=14.6"
+     ],
+     "words": "The squared rank sums add to 1046, and the computing form gives 104.6 - 90 = 14.6."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties within any subject}\\Rightarrow CF=1"
+     ],
+     "words": "No patient has tied values, so no correction is needed."
+    },
+    {
+     "title": "Critical value from the Friedman table (k = 4)",
+     "general": [
+      "k=4,\\ n\\le8\\Rightarrow\\text{Friedman table (Table 10-14)}"
+     ],
+     "work": [
+      "n=6,\\ k=4:\\ 7.60\\ (P=.043),\\ 10.20\\ (P=.010)"
+     ],
+     "words": "Because k = 4 and n = 6 is at most 8, the exact Friedman table applies. Its k = 4 part, row n = 6, prints 7.60 with P = .043 and 10.20 with P = .010. The class file Friedman_ChiSquared_Table.pdf shows these χ²_r values, but its P column for k = 4 is cut off at the right edge, so the P values are read from the complete copy of the same Table 10-14.",
+     "tableLookup": {
+      "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+      "page": 1,
+      "row": "n = 6",
+      "column": "k = 4 treatments, chi_r^2 (P column cropped; P = .043 from Session 25 page 11)",
+      "value": 7.6,
+      "pValue": 0.043,
+      "printed": [
+       [
+        7.6,
+        0.043
+       ],
+       [
+        10.2,
+        0.01
+       ]
+      ],
+      "actualDf": null,
+      "approximation": false,
+      "pSource": {
+       "path": "sources/session25.pdf",
+       "page": 11
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "\\chi_r^2\\ge\\text{critical value}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "\\chi_r^2=14.6>7.60\\ (P=.043)\\Rightarrow\\text{reject }H_0",
+      "\\chi_r^2=14.6>10.20\\ (P=.010)\\Rightarrow P<0.010"
+     ],
+     "words": "χ²_r = 14.6 exceeds 7.60 and also the larger printed value 10.20, so the null hypothesis is rejected with P < 0.010."
+    }
+   ],
+   "conclusion": "χ²_r = 14.6 exceeds the critical value 7.60 for k = 4, n = 6 (P = .043), so the null hypothesis is rejected (P < 0.010). There is a difference in peak inspiratory flow among the four inhalers.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/session25.pdf",
+    "page": 11,
+    "row": "n = 6",
+    "column": "k = 4 treatments, chi_r^2 with P = .043",
+    "value": 7.6,
+    "pValue": 0.043,
+    "printed": [
+     [
+      7.6,
+      0.043
+     ],
+     [
+      10.2,
+      0.01
+     ]
+    ],
+    "actualDf": null,
+    "approximation": false,
+    "note": "The class file Friedman_ChiSquared_Table.pdf is cropped on the right, so its k = 4 P column is not visible; the k = 4 values and P are read from the same Table 10-14 printed on Session 25 page 11. The chi_r^2 values 7.60 and 10.20 are also visible in the class file."
+   },
+   "values": {
+    "matrix": [
+     [
+      50,
+      46,
+      64,
+      53
+     ],
+     [
+      50,
+      64,
+      68,
+      58
+     ],
+     [
+      52,
+      57,
+      67,
+      60
+     ],
+     [
+      45,
+      55,
+      58,
+      48
+     ],
+     [
+      49,
+      62,
+      65,
+      55
+     ],
+     [
+      56,
+      58,
+      59,
+      57
+     ]
+    ],
+    "n": 6,
+    "k": 4,
+    "Rt": [
+     7.0,
+     15.0,
+     24.0,
+     14.0
+    ],
+    "sumRt2": 1046.0,
+    "chi2r": 14.600000000000009,
+    "tieSum": 0,
+    "CF": 1.0,
+    "chi2rCorrected": 14.600000000000009,
+    "Prange": "P < 0.010"
+   },
+   "module": 25,
+   "tolerance": 0.073,
+   "answerName": "Friedman statistic χ²_r",
+   "answer": 14.6
+  },
+  {
+   "id": "p25-dialysis-membrane-friedchi",
+   "title": "Beta-2 microglobulin removal with five dialyzer membranes (k = 5)",
+   "topic": "s25friedchi",
+   "context": "A study was reported concerning hemodialysis (removal of waste from the blood by a machine when the kidneys fail). Seven patients were each dialyzed for one week with each of five dialyzer membranes, labeled 1 to 5, in random order. The reduction ratio of beta-2 microglobulin (β2M, a middle-sized protein that builds up in kidney failure) was measured as the percentage drop in its blood level over one session (%).",
+   "unit": "%",
+   "table": {
+    "headers": [
+     "Patient",
+     "Membrane 1 (%)",
+     "Rank",
+     "Membrane 2 (%)",
+     "Rank",
+     "Membrane 3 (%)",
+     "Rank",
+     "Membrane 4 (%)",
+     "Rank",
+     "Membrane 5 (%)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      1,
+      67,
+      1,
+      77,
+      5,
+      74,
+      4,
+      70,
+      2,
+      72,
+      3
+     ],
+     [
+      2,
+      48,
+      1,
+      58,
+      3,
+      61,
+      4,
+      50,
+      2,
+      63,
+      5
+     ],
+     [
+      3,
+      60,
+      2,
+      62,
+      3,
+      68,
+      5,
+      59,
+      1,
+      66,
+      4
+     ],
+     [
+      4,
+      69,
+      3,
+      60,
+      1,
+      74,
+      5,
+      72,
+      4,
+      63,
+      2
+     ],
+     [
+      5,
+      64,
+      3,
+      70,
+      5,
+      66,
+      4,
+      61,
+      2,
+      55,
+      1
+     ],
+     [
+      6,
+      61,
+      3,
+      68,
+      5,
+      64,
+      4,
+      53,
+      1,
+      57,
+      2
+     ],
+     [
+      7,
+      55,
+      1,
+      70,
+      5,
+      66,
+      4,
+      61,
+      3,
+      58,
+      2
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank each patient's five reduction ratios and compute the rank sums and the Friedman statistic.",
+    "(ii) Decide which table gives the critical value.",
+    "(iii) Is there a difference in β2M reduction ratio among the five membranes? You cannot assume that the reduction ratios are Normally distributed. You can assume there were no carry-over effects between treatment conditions. (Note: If a difference exists, do not identify which groups are different.)"
+   ],
+   "hypotheses": {
+    "null": "H_0:\\beta_2\\text{M reduction ratio is the same with the five membranes}",
+    "alternative": "H_A:\\beta_2\\text{M reduction ratio differs among the membranes}",
+    "nullWords": "There is no difference in β2M reduction ratio among the five dialyzer membranes.",
+    "alternativeWords": "The β2M reduction ratio differs among the five dialyzer membranes."
+   },
+   "symbols": "\\(k\\) (number of treatments, the observations per subject), \\(n\\) (number of subjects), \\(R_{ts}\\) (rank of treatment \\(t\\) within subject \\(s\\)), \\(R_t\\) (rank sum of treatment \\(t\\)), \\(S\\) (sum of squared differences), \\(\\chi_r^2\\) (Friedman statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\beta_2\\text{M reduction ratio is the same with the five membranes}",
+      "H_A:\\beta_2\\text{M reduction ratio differs among the membranes}"
+     ],
+     "work": [
+      "k=5\\ \\text{treatments},\\quad n=7\\ \\text{subjects}",
+      "\\alpha=0.05"
+     ],
+     "words": "The same seven patients are dialyzed with all five membranes and the reduction ratios are not assumed Normal, so the statistical test is the Friedman test. The null hypothesis is that there is no difference in β2M reduction ratio among the five dialyzer membranes."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "\\text{ranks }1,\\dots,k\\ \\text{within each subject}"
+     ],
+     "work": [
+      "\\text{patient }1:\\ 67\\to1,\\ 77\\to5,\\ 74\\to4,\\ 70\\to2,\\ 72\\to3",
+      "\\text{patient }7:\\ 55\\to1,\\ 70\\to5,\\ 66\\to4,\\ 61\\to3,\\ 58\\to2"
+     ],
+     "words": "Each patient's five values are ranked from 1 (lowest reduction ratio) to 5 (highest reduction ratio) within that patient. No patient has two equal values."
+    },
+    {
+     "title": "Rank sum for each treatment",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\sum_t R_t=\\frac{nk(k+1)}{2}"
+     ],
+     "work": [
+      "R_1=14,\\quad R_2=27,\\quad R_3=30,\\quad R_4=15,\\quad R_5=19",
+      "\\text{check}\\ 14+27+30+15+19=105=\\frac{7\\cdot5(5+1)}{2}",
+      "\\text{expected under }H_0:\\ \\frac{7(5+1)}{2}=21"
+     ],
+     "words": "The ranks are added down each column. The rank sums 14, 27, 30, 15 and 19 add to 105 = 7(5)(6)/2, while 21 is expected for each under the null hypothesis."
+    },
+    {
+     "title": "Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [
+      "\\sum R_t^2=196+729+900+225+361=2411",
+      "\\chi_r^2=\\frac{12}{7\\cdot5(5+1)}(2411)-3\\cdot7(5+1)=137.7714-126=11.7714"
+     ],
+     "words": "The squared rank sums add to 2411, and the computing form gives 137.7714 - 126 = 11.7714."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties within any subject}\\Rightarrow CF=1"
+     ],
+     "words": "No patient has tied values, so no correction is needed."
+    },
+    {
+     "title": "Critical value from the chi-square table",
+     "general": [
+      "k\\ge5\\Rightarrow\\chi_r^2\\sim\\chi^2(\\nu),\\ \\nu=k-1"
+     ],
+     "work": [
+      "\\nu=5-1=4",
+      "\\chi^2_{0.05}(4)=9.488",
+      "\\chi^2_{0.025}(4)=11.143,\\quad \\chi^2_{0.01}(4)=13.277"
+     ],
+     "words": "Because k = 5, the Friedman table has no entry, and χ²_r is compared with the chi-square distribution with ν = k - 1 = 4. Chi_Squared_Table2.pdf, row 4, prints 9.488 in the 0.050 column, 11.143 in the 0.025 column and 13.277 in the 0.010 column.",
+     "tableLookup": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "4",
+      "column": "0.050",
+      "value": 9.488,
+      "actualDf": 4,
+      "approximation": false,
+      "otherColumns": {
+       "0.025": 11.143,
+       "0.010": 13.277,
+       "0.005": 14.86
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "\\chi_r^2\\ge\\text{critical value}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "\\chi_r^2=11.7714>\\chi^2_{0.05}(4)=9.488\\Rightarrow\\text{reject }H_0",
+      "11.143<11.7714<13.277\\Rightarrow0.01<P<0.025"
+     ],
+     "words": "χ²_r = 11.7714 is larger than 9.488, so the null hypothesis is rejected. The printed columns that bracket 11.7714 give 0.01 < P < 0.025."
+    }
+   ],
+   "conclusion": "χ²_r = 11.7714 exceeds the chi-square critical value 9.488 (ν = 4), so the null hypothesis is rejected (0.01 < P < 0.025). There is a difference in β2M reduction ratio among the five dialyzer membranes.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "4",
+    "column": "0.050",
+    "value": 9.488,
+    "actualDf": 4,
+    "approximation": false,
+    "otherColumns": {
+     "0.025": 11.143,
+     "0.010": 13.277,
+     "0.005": 14.86
+    }
+   },
+   "values": {
+    "matrix": [
+     [
+      67,
+      77,
+      74,
+      70,
+      72
+     ],
+     [
+      48,
+      58,
+      61,
+      50,
+      63
+     ],
+     [
+      60,
+      62,
+      68,
+      59,
+      66
+     ],
+     [
+      69,
+      60,
+      74,
+      72,
+      63
+     ],
+     [
+      64,
+      70,
+      66,
+      61,
+      55
+     ],
+     [
+      61,
+      68,
+      64,
+      53,
+      57
+     ],
+     [
+      55,
+      70,
+      66,
+      61,
+      58
+     ]
+    ],
+    "n": 7,
+    "k": 5,
+    "Rt": [
+     14.0,
+     27.0,
+     30.0,
+     15.0,
+     19.0
+    ],
+    "sumRt2": 2411.0,
+    "chi2r": 11.771428571428572,
+    "tieSum": 0,
+    "CF": 1.0,
+    "chi2rCorrected": 11.771428571428572,
+    "Prange": "0.01 < P < 0.025",
+    "nu": 4,
+    "critical": 9.488
+   },
+   "module": 25,
+   "tolerance": 0.0589,
+   "answerName": "Friedman statistic χ²_r",
+   "answer": 11.7714
+  },
+  {
+   "id": "p25-antiemetic-nausea-friedties",
+   "title": "Nausea scores with three antiemetic regimens, ties within patients",
+   "topic": "s25friedchi",
+   "context": "In a clinical trial, twelve patients receiving the same chemotherapy every three weeks were given a different antiemetic (anti-nausea) regimen with each of three cycles, regimen A, regimen B and regimen C, in random order. On the day after each cycle the patient rated nausea on a 0 to 10 scale (0 = no nausea, 10 = worst nausea imaginable). Several patients gave the same rating to two regimens.",
+   "unit": "nausea score (0-10)",
+   "table": {
+    "headers": [
+     "Patient",
+     "Regimen A (0-10)",
+     "Rank",
+     "Regimen B (0-10)",
+     "Rank",
+     "Regimen C (0-10)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      1,
+      6,
+      3,
+      4,
+      2,
+      3,
+      1
+     ],
+     [
+      2,
+      7,
+      3,
+      5,
+      1.5,
+      5,
+      1.5
+     ],
+     [
+      3,
+      5,
+      2.5,
+      5,
+      2.5,
+      3,
+      1
+     ],
+     [
+      4,
+      8,
+      3,
+      6,
+      2,
+      4,
+      1
+     ],
+     [
+      5,
+      6,
+      2.5,
+      6,
+      2.5,
+      5,
+      1
+     ],
+     [
+      6,
+      5,
+      3,
+      4,
+      1.5,
+      4,
+      1.5
+     ],
+     [
+      7,
+      4,
+      2,
+      3,
+      1,
+      5,
+      3
+     ],
+     [
+      8,
+      6,
+      2.5,
+      6,
+      2.5,
+      5,
+      1
+     ],
+     [
+      9,
+      6,
+      3,
+      5,
+      2,
+      2,
+      1
+     ],
+     [
+      10,
+      4,
+      2.5,
+      4,
+      2.5,
+      3,
+      1
+     ],
+     [
+      11,
+      5,
+      1.5,
+      5,
+      1.5,
+      6,
+      3
+     ],
+     [
+      12,
+      3,
+      1.5,
+      5,
+      3,
+      3,
+      1.5
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank within each patient, using average ranks for ties, and compute the rank sums and χ²_r.",
+    "(ii) Compute the correction factor for ties and the corrected χ²_r.",
+    "(iii) Are there differences in nausea score between regimens A, B and C? You can assume there were no carry-over effects between treatment conditions."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{nausea scores are the same with the three regimens}",
+    "alternative": "H_A:\\text{nausea scores differ among the regimens}",
+    "nullWords": "There is no difference in the patients' nausea scores across the three antiemetic regimens.",
+    "alternativeWords": "The patients' nausea scores differ across the three antiemetic regimens."
+   },
+   "symbols": "\\(k\\) (number of treatments, the observations per subject), \\(n\\) (number of subjects), \\(R_{ts}\\) (rank of treatment \\(t\\) within subject \\(s\\)), \\(R_t\\) (rank sum of treatment \\(t\\)), \\(S\\) (sum of squared differences), \\(\\chi_r^2\\) (Friedman statistic), \\(\\nu\\) (degrees of freedom), \\(\\tau_{ij}\\) (number of tied ranks in the \\(i\\)th set of ties within subject \\(j\\)), \\(CF\\) (correction factor).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{nausea scores are the same with the three regimens}",
+      "H_A:\\text{nausea scores differ among the regimens}"
+     ],
+     "work": [
+      "k=3\\ \\text{treatments},\\quad n=12\\ \\text{subjects}",
+      "\\alpha=0.05"
+     ],
+     "words": "The same twelve patients receive all three regimens and the nausea rating is ordinal, so the statistical test is the Friedman test. The null hypothesis is that there is no difference in the patients' nausea scores across the three antiemetic regimens."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "\\text{ranks }1,\\dots,k\\ \\text{within each subject}"
+     ],
+     "work": [
+      "\\text{patient }1:\\ 6\\to3,\\ 4\\to2,\\ 3\\to1",
+      "\\text{patient }2:\\ (7,5,5)\\to(3,1.5,1.5)",
+      "\\text{patient }3:\\ (5,5,3)\\to(2.5,2.5,1)",
+      "\\text{patient }5:\\ (6,6,5)\\to(2.5,2.5,1)"
+     ],
+     "words": "Each patient's three values are ranked from 1 (least nausea) to 3 (most nausea) within that patient. Patients 2, 3, 5, 6, 8, 10, 11 and 12 have tied values, which share the average of the positions they occupy."
+    },
+    {
+     "title": "Rank sum for each treatment",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\sum_t R_t=\\frac{nk(k+1)}{2}"
+     ],
+     "work": [
+      "R_1=30,\\quad R_2=24.5,\\quad R_3=17.5",
+      "\\text{check}\\ 30+24.5+17.5=72=\\frac{12\\cdot3(3+1)}{2}",
+      "\\text{expected under }H_0:\\ \\frac{12(3+1)}{2}=24"
+     ],
+     "words": "The ranks are added down each column. The rank sums 30, 24.5 and 17.5 add to 72 = 12(3)(4)/2, while 24 is expected for each under the null hypothesis."
+    },
+    {
+     "title": "Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [
+      "\\sum R_t^2=900+600.25+306.25=1806.5",
+      "\\chi_r^2=\\frac{12}{12\\cdot3(3+1)}(1806.5)-3\\cdot12(3+1)=150.5417-144=6.5417"
+     ],
+     "words": "The squared rank sums add to 1806.5, and the computing form gives 150.5417 - 144 = 6.5417, the uncorrected statistic."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)}",
+      "\\chi^2_{r,\\text{corrected}}=\\frac{\\chi_r^2}{CF}"
+     ],
+     "work": [
+      "\\sum\\sum(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)=8(2-1)(2)(2+1)=48",
+      "CF=1-\\frac{48}{12\\cdot3(3^2-1)}=1-\\frac{48}{288}=0.83333",
+      "\\chi^2_{r,\\text{corrected}}=\\frac{6.5417}{0.83333}=7.85"
+     ],
+     "words": "Only ties inside the same patient count. There are eight ties of two values, each contributing (2 - 1)(2)(2 + 1) = 6, so the double sum is 48. With nk(k² - 1) = 12(3)(8) = 288, CF = 1 - 48/288 = 0.83333, and the corrected statistic is 6.5417/0.83333 = 7.85."
+    },
+    {
+     "title": "Critical value from the Friedman table",
+     "general": [
+      "k=3,\\ n\\le15\\Rightarrow\\text{Friedman table (Table 10-14)}"
+     ],
+     "work": [
+      "n=12,\\ k=3:\\ 6.17\\ (P=.050),\\ 8.67\\ (P=.011)"
+     ],
+     "words": "Because k = 3 and n = 12 is at most 15, the exact Friedman table applies. Friedman_ChiSquared_Table.pdf, k = 3 treatments, row n = 12, prints 6.17 with P = .050 and 8.67 with P = .011.",
+     "tableLookup": {
+      "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+      "page": 1,
+      "row": "n = 12",
+      "column": "k = 3 treatments, chi_r^2 with P = .050",
+      "value": 6.17,
+      "pValue": 0.05,
+      "printed": [
+       [
+        6.17,
+        0.05
+       ],
+       [
+        8.67,
+        0.011
+       ]
+      ],
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "\\chi_r^2\\ge\\text{critical value}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "\\chi^2_{r,\\text{corrected}}=7.85>6.17\\ (P=.050)\\Rightarrow\\text{reject }H_0",
+      "6.17<7.85<8.67\\Rightarrow0.011<P<0.050",
+      "\\text{uncorrected }6.5417>6.17"
+     ],
+     "words": "The corrected χ²_r = 7.85 exceeds 6.17 but not 8.67, so the null hypothesis is rejected with 0.011 < P < 0.050. The uncorrected 6.5417 leads to the same decision and the same P range."
+    }
+   ],
+   "conclusion": "The corrected χ²_r = 7.85 exceeds the critical value 6.17 for k = 3, n = 12 (P = .050), so the null hypothesis is rejected (0.011 < P < 0.050). There is a difference in nausea scores across the three antiemetic regimens.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+    "page": 1,
+    "row": "n = 12",
+    "column": "k = 3 treatments, chi_r^2 with P = .050",
+    "value": 6.17,
+    "pValue": 0.05,
+    "printed": [
+     [
+      6.17,
+      0.05
+     ],
+     [
+      8.67,
+      0.011
+     ]
+    ],
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "matrix": [
+     [
+      6,
+      4,
+      3
+     ],
+     [
+      7,
+      5,
+      5
+     ],
+     [
+      5,
+      5,
+      3
+     ],
+     [
+      8,
+      6,
+      4
+     ],
+     [
+      6,
+      6,
+      5
+     ],
+     [
+      5,
+      4,
+      4
+     ],
+     [
+      4,
+      3,
+      5
+     ],
+     [
+      6,
+      6,
+      5
+     ],
+     [
+      6,
+      5,
+      2
+     ],
+     [
+      4,
+      4,
+      3
+     ],
+     [
+      5,
+      5,
+      6
+     ],
+     [
+      3,
+      5,
+      3
+     ]
+    ],
+    "n": 12,
+    "k": 3,
+    "Rt": [
+     30.0,
+     24.5,
+     17.5
+    ],
+    "sumRt2": 1806.5,
+    "chi2r": 6.541666666666657,
+    "tieSum": 48,
+    "CF": 0.8333333333333334,
+    "chi2rCorrected": 7.849999999999988,
+    "Prange": "0.011 < P < 0.050"
+   },
+   "module": 25,
+   "tolerance": 0.0393,
+   "answerName": "Corrected Friedman statistic χ²_r",
+   "answer": 7.85
+  }
+ ],
+ "questions": [],
+ "notes": [
+  "All data are invented for practice. No real study is cited and no drug or device effect is stated as fact. Critical values are the printed ones. Chi_Squared_Table2.pdf page 1 rows 2 (4.605, 5.991, 7.378, 9.210, 10.597), 3 (6.251, 7.815, 9.348, 11.345, 12.838) and 4 (7.779, 9.488, 11.143, 13.277, 14.860). Friedman_ChiSquared_Table.pdf page 1, k = 3 rows n = 9 (6.22 P = .048, 8.67 P = .010), n = 10 (6.20 P = .046, 8.60 P = .012) and n = 12 (6.17 P = .050, 8.67 P = .011), and k = 4 row n = 6 (7.60 P = .043, 10.20 P = .010).",
+  "Friedman k = 4 rows use the chi_r^2 values visible in sources/tables/Friedman_ChiSquared_Table.pdf, whose k = 4 P column is cropped on the right. The P values come from the same Table 10-14 on sources/session25.pdf page 11, recorded exactly as in the lecture case s25-orig-lactate-friedk4 (step tableLookup on the class file with pSource, case lookup on page 11 with a note). The solution words call it the complete copy of Table 10-14.",
+  "s25choose has one Kruskal-Wallis design and one Friedman design. Each starts with an added step 'Choose the statistical test' that rules out the Mann-Whitney and Wilcoxon tests (two groups or two measurements), the other rank test (different individuals versus same subjects) and the parametric analog (one-way or repeated measures analysis of variance, because the data are not Normal). The Friedman-design choose case uses the values keys and step layout of the Friedman lecture cases, so it has 8 steps, while the Kruskal-Wallis lecture choose case s25-mood-kw has 9. The check script compares step counts with the ref case that has the same values keys.",
+  "A Friedman table result counts as reaching a printed value when it is at or above it (as in the ref FEV1 and mood cases). The 0.05-level cutoff is the smallest printed value whose P is at most 0.05, so in rows whose first printed P is above .05 (k = 3, n = 5, 6, 7 and k = 4, n = 3, 4, 7) the first value is not the cutoff. A statistic equal to a printed value gets that printed P. Chi-square P ranges use the printed columns of Chi_Squared_Table2.pdf, and a non-rejecting chi-square result is placed against the 0.100 column (P > 0.10 or 0.05 < P < 0.10). The friedchi cases that use the chi-square table carry the extra values keys nu and critical, as s25-orig-sleep-friedchi does.",
+  "Outcome mix. Do not reject: p25-cpap-mask-ahi-choose (P > 0.048), p25-catheter-coating-cfu-kw (H = 7.6629 against 7.815, 0.05 < P < 0.10, close to the cutoff) and p25-apgar-anesthesia-kwties (P > 0.10). Ties: p25-mucositis-mouthwash-kwties (correction moves P from 0.01 < P < 0.025 to 0.005 < P < 0.01), p25-apgar-anesthesia-kwties, and p25-antiemetic-nausea-friedties (eight within-patient pairs, CF = 0.83333, row n = 12 whose 0.05-level value 6.17 has P = .050 exactly). Chi-square approximation: p25-dialysis-membrane-friedchi (k = 5, ν = 4). Unequal group sizes in p25-diabetic-ulcer-dressing-choose, p25-hernia-repair-crp-kw and p25-mucositis-mouthwash-kwties, and k = 4 groups in p25-catheter-coating-cfu-kw.",
+  "Wording. context and tasks keep the course phrases with their punctuation, including the curly quotes in 'Note: you still need to “test” the null hypothesis, even though the question was phrased using an alternative hypothesis.' and '(Note: If a difference exists, do not identify which groups are different.)'. words, conclusion and the hypotheses in words contain no colons or semicolons. As in the ref cases, the tables show the ranks next to the data because the cases are worked solutions.",
+  "Printed-table discrepancy (for the reviewer, not stated in the case). Friedman table k = 3, row n = 12 prints 6.17 with P = .050. The value it stands for, 6.1667, has exact permutation P = 0.0510, slightly above .050. p25-antiemetic-nausea-friedties quotes the entry as printed. Its corrected statistic 7.85 is well above 6.17, so the small difference does not change the decision. The check script records this entry and verifies every other printed P used against the exact distribution."
+ ]
+}

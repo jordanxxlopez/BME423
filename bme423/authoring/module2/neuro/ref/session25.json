@@ -1,0 +1,2554 @@
+{
+ "session": 25,
+ "methods": [
+  {
+   "id": "s25choose",
+   "title": "Three or more groups or treatments, data not Normal → choose Kruskal-Wallis or Friedman",
+   "trigger": "A question compares three or more treatments on ordinal data, or on interval data that are not Normally distributed, and the design (different individuals or the same subjects) decides the test.",
+   "pages": [
+    1,
+    2,
+    16,
+    17,
+    18
+   ],
+   "formula": [
+    "\\text{different individuals}\\Rightarrow H,\\quad \\text{same subjects}\\Rightarrow\\chi_r^2",
+    "H=\\frac{D}{N(N+1)/12}=\\frac{12}{N(N+1)}\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2",
+    "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+   ],
+   "example": "s25-mood-kw",
+   "shortcut": "Three or more groups of different individuals use Kruskal-Wallis, the analog of one-way ANOVA. Three or more treatments in the same subjects use Friedman, the analog of repeated-measures ANOVA. Two groups use Mann-Whitney or Wilcoxon instead.",
+   "paragraphs": [
+    "The ordinal row of the summary table holds the rank tests. Kruskal-Wallis is used for three or more treatment groups made of different individuals, and Friedman is used for multiple treatments given to the same individuals.",
+    "The same scientific question can lead to either test depending on the design. In the mood lecture exercises, three separate groups of eight people lead to Kruskal-Wallis, and eight people who each complete all three regimens lead to Friedman.",
+    "With only two observations per subject the Friedman table does not apply, so the Wilcoxon signed-rank test is used; two groups of different individuals use the Mann-Whitney rank-sum test."
+   ],
+   "symbols": "\\(H\\) (Kruskal-Wallis statistic), \\(\\chi_r^2\\) (Friedman statistic), \\(N\\) (total number of observations), \\(n\\) (number of subjects), \\(k\\) (number of treatments), \\(R_t\\) (rank sum), \\(\\bar R_t\\) (mean rank)."
+  },
+  {
+   "id": "s25kw",
+   "title": "Three or more groups of different individuals, not Normal → Kruskal-Wallis H with the chi-square table",
+   "trigger": "Three or more independent groups are compared on ranked or non-Normal data, and the question asks for H, its degrees of freedom or the decision.",
+   "pages": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    16,
+    17,
+    18
+   ],
+   "formula": [
+    "\\bar R_t=\\frac{1}{n_t}\\sum_{s=1}^{n_t}R_{ts}",
+    "\\bar R=\\frac{1+2+3+\\cdots+N}{N}=\\frac{N+1}{2}",
+    "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2",
+    "H=\\frac{D}{N(N+1)/12}=\\frac{12}{N(N+1)}\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2",
+    "H\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+   ],
+   "example": "s25-snap-kw",
+   "shortcut": "All N values are ranked together and each mean rank is found, then H = 12 Σ n_t (R̄_t - (N+1)/2)² / (N(N+1)). H is compared with the chi-square table at ν = k - 1 (5.991 for three groups at 0.05).",
+   "paragraphs": [
+    "All observations are ranked together regardless of group. Each group's mean rank \\(\\bar R_t\\) is compared with the overall mean rank \\((N+1)/2\\), and the squared differences weighted by group size add up to \\(D\\).",
+    "Dividing \\(D\\) by \\(N(N+1)/12\\) gives the Kruskal-Wallis statistic \\(H\\), which follows approximately the chi-square distribution with \\(\\nu=k-1\\) degrees of freedom. A value of \\(H\\) above the printed critical value rejects the null hypothesis that the groups have the same distribution.",
+    "The P range comes from the printed chi-square columns that bracket \\(H\\). For \\(\\nu=2\\) those columns are 5.991 (0.050), 7.378 (0.025) and 9.210 (0.010)."
+   ],
+   "symbols": "\\(k\\) (number of treatment groups), \\(n_t\\) (number of observations in group \\(t\\)), \\(N\\) (total number of observations), \\(R_{ts}\\) (rank of observation \\(s\\) in group \\(t\\)), \\(R_t\\) (rank sum of group \\(t\\)), \\(\\bar R_t\\) (mean rank of group \\(t\\)), \\(\\bar R\\) (mean of all ranks), \\(D\\) (sum of weighted squared differences), \\(H\\) (Kruskal-Wallis statistic), \\(\\nu\\) (degrees of freedom)."
+  },
+  {
+   "id": "s25kwties",
+   "title": "Tied observations across the groups → correction factor for H",
+   "trigger": "Kruskal-Wallis data contain repeated values, so midranks are used and H must be divided by the correction factor.",
+   "pages": [
+    5
+   ],
+   "formula": [
+    "H=\\frac{D}{N(N+1)/12}=\\frac{12}{N(N+1)}\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2",
+    "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)},\\quad H_{\\text{corrected}}=\\frac{H}{CF}"
+   ],
+   "example": "s25-orig-pain-kwties",
+   "shortcut": "Each set of τ tied values contributes (τ - 1)τ(τ + 1): 6 for a pair, 24 for three, 60 for four. CF = 1 - sum/(N(N² - 1)), and H is divided by CF.",
+   "paragraphs": [
+    "Tied observations receive the average of the ranks they would have occupied. Ties shrink the variability of the ranks, so \\(H\\) computed from the usual formula is slightly too small.",
+    "The correction factor is \\(1-\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)/(N(N^2-1))\\), where \\(\\tau_i\\) counts the tied observations in the \\(i\\)th set of ties across all groups. The corrected statistic is \\(H/CF\\), which is compared with the same chi-square critical value.",
+    "When there are no ties the correction factor equals 1 and no correction is needed. With many ties the correction can move \\(H\\) across the critical value."
+   ],
+   "symbols": "\\(k\\) (number of treatment groups), \\(n_t\\) (number of observations in group \\(t\\)), \\(N\\) (total number of observations), \\(R_{ts}\\) (rank of observation \\(s\\) in group \\(t\\)), \\(R_t\\) (rank sum of group \\(t\\)), \\(\\bar R_t\\) (mean rank of group \\(t\\)), \\(\\bar R\\) (mean of all ranks), \\(D\\) (sum of weighted squared differences), \\(H\\) (Kruskal-Wallis statistic), \\(\\nu\\) (degrees of freedom), \\(\\tau_i\\) (number of tied observations in the \\(i\\)th set of ties), \\(CF\\) (correction factor)."
+  },
+  {
+   "id": "s25friedtable",
+   "title": "Same subjects, three or four treatments, few subjects → Friedman χ²_r with the Friedman table",
+   "trigger": "The same subjects are measured under k = 3 treatments with n at most 15, or k = 4 treatments with n at most 8, and the data are ordinal or not Normal.",
+   "pages": [
+    9,
+    10,
+    11,
+    14,
+    15,
+    19,
+    20,
+    21
+   ],
+   "formula": [
+    "R_t=\\sum_{s=1}^{n}R_{ts}",
+    "n\\left(\\frac{1+2+3+\\cdots+k}{k}\\right)=n\\left(\\frac{k+1}{2}\\right)",
+    "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)",
+    "k=3,\\ n\\le15\\ \\text{or}\\ k=4,\\ n\\le8"
+   ],
+   "example": "s25-fev1-friedman",
+   "shortcut": "Ranks 1 to k are given within each subject and each treatment's ranks are added, then χ²_r = 12 ΣR_t²/(nk(k + 1)) - 3n(k + 1). The row n under k in Table 10-14 gives the critical value and its printed P.",
+   "paragraphs": [
+    "Each subject's observations are ranked from 1 to \\(k\\) against each other, which removes the differences between individuals. The ranks of each treatment are added over the \\(n\\) subjects to give \\(R_t\\), and under the null hypothesis each rank sum is close to \\(n(k+1)/2\\).",
+    "The Friedman statistic \\(\\chi_r^2=\\frac{12}{nk(k+1)}\\sum R_t^2-3n(k+1)\\) measures how far the rank sums spread from that value. For \\(k=3\\) with \\(n\\le15\\) and \\(k=4\\) with \\(n\\le8\\), its exact critical values are read from Table 10-14, where each value is printed with its probability \\(P\\).",
+    "A statistic at or above a printed value rejects the null hypothesis with the printed P, for example \\(P=.005\\) for 8.00 at \\(k=3\\), \\(n=4\\)."
+   ],
+   "symbols": "\\(k\\) (number of treatments, the observations per subject), \\(n\\) (number of subjects), \\(R_{ts}\\) (rank of treatment \\(t\\) within subject \\(s\\)), \\(R_t\\) (rank sum of treatment \\(t\\)), \\(S\\) (sum of squared differences), \\(\\chi_r^2\\) (Friedman statistic), \\(\\nu\\) (degrees of freedom)."
+  },
+  {
+   "id": "s25friedchi",
+   "title": "Friedman beyond the table, or ties within subjects → chi-square approximation and correction factor",
+   "trigger": "A Friedman problem has k ≥ 5, or k = 4 with n > 8, or k = 3 with n > 15, or tied values within a subject.",
+   "pages": [
+    12,
+    13
+   ],
+   "formula": [
+    "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)",
+    "\\chi_r^2\\sim\\chi^2(\\nu),\\quad \\nu=k-1\\ \\ (k\\ge5,\\ \\text{or}\\ k=4,\\ n>8,\\ \\text{or}\\ k=3,\\ n>15)",
+    "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)},\\quad \\chi^2_{r,\\text{corrected}}=\\frac{\\chi_r^2}{CF}"
+   ],
+   "example": "s25-orig-sleep-friedchi",
+   "shortcut": "Outside the table, χ²_r is compared with the chi-square table at ν = k - 1 (9.488 for k = 5). With ties inside subjects, (τ - 1)τ(τ + 1) is added over every tie in every subject and χ²_r is divided by 1 - sum/(nk(k² - 1)).",
+   "paragraphs": [
+    "When \\(k\\ge5\\), or \\(k=4\\) with \\(n>8\\), or \\(k=3\\) with \\(n>15\\), the Friedman table has no row, and \\(\\chi_r^2\\) is compared with the regular chi-square distribution with \\(\\nu=k-1\\) degrees of freedom.",
+    "Ties within a subject receive midranks, and the statistic is divided by \\(1-\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)/(nk(k^2-1))\\). Only ties inside the same subject count, because ranks are assigned within subjects.",
+    "The corrected \\(\\chi_r^2\\) is then compared with whichever critical value applies, the Friedman table for small \\(k\\) and \\(n\\) or the chi-square table otherwise."
+   ],
+   "symbols": "\\(k\\) (number of treatments, the observations per subject), \\(n\\) (number of subjects), \\(R_{ts}\\) (rank of treatment \\(t\\) within subject \\(s\\)), \\(R_t\\) (rank sum of treatment \\(t\\)), \\(S\\) (sum of squared differences), \\(\\chi_r^2\\) (Friedman statistic), \\(\\nu\\) (degrees of freedom), \\(\\tau_{ij}\\) (number of tied ranks in the \\(i\\)th set of ties within subject \\(j\\)), \\(CF\\) (correction factor)."
+  }
+ ],
+ "cases": [
+  {
+   "id": "s25-snap-kw",
+   "title": "Prenatal marijuana exposure and SNAP scores at age 10",
+   "topic": "s25kw",
+   "context": "Goldschmidt et al. (Neurotoxicology, 2000) followed children whose mothers used marijuana during pregnancy and measured attention deficit behavior at 10 years with the SNAP score. The children form three groups of different individuals by the mother's average number of joints per day (ADJ).",
+   "unit": "SNAP score",
+   "table": {
+    "headers": [
+     "ADJ = 0 SNAP",
+     "Rank",
+     "0 < ADJ ≤ 0.89 SNAP",
+     "Rank",
+     "ADJ > 0.89 SNAP",
+     "Rank"
+    ],
+    "rows": [
+     [
+      7.79,
+      4,
+      8.84,
+      12,
+      8.65,
+      11
+     ],
+     [
+      9.16,
+      17,
+      9.92,
+      24,
+      10.7,
+      31
+     ],
+     [
+      7.34,
+      2,
+      7.2,
+      1,
+      10.24,
+      28
+     ],
+     [
+      10.28,
+      29,
+      9.25,
+      20,
+      8.62,
+      10
+     ],
+     [
+      9.12,
+      15,
+      9.45,
+      21,
+      9.94,
+      25
+     ],
+     [
+      9.24,
+      19,
+      9.14,
+      16,
+      10.55,
+      30
+     ],
+     [
+      8.4,
+      7,
+      9.99,
+      26,
+      10.13,
+      27
+     ],
+     [
+      8.6,
+      9,
+      9.21,
+      18,
+      9.78,
+      23
+     ],
+     [
+      8.04,
+      5,
+      9.06,
+      14,
+      9.01,
+      13
+     ],
+     [
+      8.45,
+      8,
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      9.51,
+      22,
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      8.15,
+      6,
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      7.69,
+      3,
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "tasks": [
+    "Rank all 31 SNAP scores together and find each group's rank sum and mean rank.",
+    "Compute D and the Kruskal-Wallis statistic H.",
+    "Test at the 0.05 level whether SNAP scores differ among the three exposure groups. State the null hypothesis in words, the critical value, the decision and the conclusion with a P range."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{SNAP score distributions are the same in the three exposure groups}",
+    "alternative": "H_A:\\text{the SNAP score distributions differ}",
+    "nullWords": "There is no difference in SNAP scores among the three prenatal marijuana exposure groups.",
+    "alternativeWords": "SNAP scores differ among the three prenatal marijuana exposure groups."
+   },
+   "symbols": "\\(k\\) (number of treatment groups), \\(n_t\\) (number of observations in group \\(t\\)), \\(N\\) (total number of observations), \\(R_{ts}\\) (rank of observation \\(s\\) in group \\(t\\)), \\(R_t\\) (rank sum of group \\(t\\)), \\(\\bar R_t\\) (mean rank of group \\(t\\)), \\(\\bar R\\) (mean of all ranks), \\(D\\) (sum of weighted squared differences), \\(H\\) (Kruskal-Wallis statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{SNAP score distributions are the same in the three exposure groups}",
+      "H_A:\\text{the SNAP score distributions differ}"
+     ],
+     "work": [
+      "k=3,\\quad n_1=13,\\ n_2=9,\\ n_3=9",
+      "\\alpha=0.05"
+     ],
+     "words": "There are three groups made of different children, and the SNAP scores are analyzed by rank, so the procedure is the Kruskal-Wallis test. The null hypothesis is that there is no difference in SNAP scores among the three prenatal marijuana exposure groups."
+    },
+    {
+     "title": "Rank all observations together",
+     "general": [
+      "\\text{rank }1=\\text{smallest},\\ \\dots,\\ \\text{rank }N=\\text{largest}",
+      "N=\\sum_{t=1}^{k}n_t=n_1+n_2+\\cdots+n_k"
+     ],
+     "work": [
+      "N=13+9+9=31",
+      "7.20\\to1,\\ 7.34\\to2,\\ 7.69\\to3,\\ \\dots,\\ 10.55\\to30,\\ 10.70\\to31"
+     ],
+     "words": "All 31 scores are ranked in one list regardless of group, from 7.20 (rank 1) in the middle group to 10.70 (rank 31) in the highest-exposure group. No two scores are equal, so there are no tied ranks."
+    },
+    {
+     "title": "Rank sums and mean ranks",
+     "general": [
+      "R_t=\\sum_{s=1}^{n_t}R_{ts}",
+      "\\bar R_t=\\frac{1}{n_t}\\sum_{s=1}^{n_t}R_{ts}"
+     ],
+     "work": [
+      "R_1=146,\\quad \\bar R_1=\\frac{146}{13}=11.23",
+      "R_2=152,\\quad \\bar R_2=\\frac{152}{9}=16.89",
+      "R_3=198,\\quad \\bar R_3=\\frac{198}{9}=22.00",
+      "\\text{check}\\ 146+152+198=496=\\frac{31(32)}{2}"
+     ],
+     "words": "The ranks in each group are added and divided by the group size. The rank sums 146, 152 and 198 add to 496, which is 31(32)/2, so no rank is missing."
+    },
+    {
+     "title": "Mean of all ranks",
+     "general": [
+      "\\bar R=\\frac{1+2+3+\\cdots+N}{N}=\\frac{N+1}{2}"
+     ],
+     "work": [
+      "\\bar R=\\frac{31+1}{2}=16"
+     ],
+     "words": "The overall mean rank is (N + 1)/2 = 16, the value every group mean rank would be near if exposure had no effect."
+    },
+    {
+     "title": "Sum of weighted squared differences D",
+     "general": [
+      "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+     ],
+     "work": [
+      "D=13(11.23-16)^2+9(16.89-16)^2+9(22.00-16)^2=626.92"
+     ],
+     "words": "Each group's squared distance from 16 is weighted by its size, with the mean ranks rounded to two decimals as on the slide. Unrounded mean ranks give D = 626.80."
+    },
+    {
+     "title": "Kruskal-Wallis statistic H",
+     "general": [
+      "H=\\frac{D}{N(N+1)/12}"
+     ],
+     "work": [
+      "H=\\frac{626.92}{31(32)/12}=\\frac{626.92}{82.6667}=7.58"
+     ],
+     "words": "D is divided by N(N + 1)/12 = 82.667. The unrounded value of H is 7.5823, which also rounds to 7.58."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties}\\Rightarrow CF=1,\\ H\\ \\text{unchanged}"
+     ],
+     "words": "No two SNAP scores are tied, so the correction factor equals 1 and H stays 7.58."
+    },
+    {
+     "title": "Degrees of freedom and critical value",
+     "general": [
+      "H\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+     ],
+     "work": [
+      "\\nu=3-1=2",
+      "\\chi^2_{0.05}(2)=5.991",
+      "\\chi^2_{0.025}(2)=7.378,\\quad \\chi^2_{0.01}(2)=9.210"
+     ],
+     "words": "There are k = 3 groups, so ν = 2. In Chi_Squared_Table2.pdf, row 2, the printed values are 5.991 in the 0.050 column, 7.378 in the 0.025 column and 9.210 in the 0.010 column.",
+     "tableLookup": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "2",
+      "column": "0.050",
+      "value": 5.991,
+      "actualDf": 2,
+      "approximation": false,
+      "otherColumns": {
+       "0.025": 7.378,
+       "0.010": 9.21,
+       "0.005": 10.597
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "H>\\chi^2_{\\alpha}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "H=7.58>\\chi^2_{0.05}(2)=5.991\\Rightarrow\\text{reject }H_0",
+      "7.378<7.58<9.210\\Rightarrow0.01<P<0.025"
+     ],
+     "words": "H = 7.58 is larger than 5.991, so the null hypothesis is rejected. H also exceeds 7.378 but not 9.210, so the printed columns place P between 0.01 and 0.025; the slide reports P < 0.05."
+    }
+   ],
+   "conclusion": "H = 7.58 is larger than the critical value 5.991 (ν = 2), so the null hypothesis is rejected (0.01 < P < 0.025; the slide states P < 0.05). The three prenatal marijuana exposure groups differ in hyperactivity and attention deficit as measured by the SNAP score.",
+   "source": "Session 25 pages 6-8",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "2",
+    "column": "0.050",
+    "value": 5.991,
+    "actualDf": 2,
+    "approximation": false,
+    "otherColumns": {
+     "0.025": 7.378,
+     "0.010": 9.21,
+     "0.005": 10.597
+    }
+   },
+   "values": {
+    "groups": [
+     [
+      7.79,
+      9.16,
+      7.34,
+      10.28,
+      9.12,
+      9.24,
+      8.4,
+      8.6,
+      8.04,
+      8.45,
+      9.51,
+      8.15,
+      7.69
+     ],
+     [
+      8.84,
+      9.92,
+      7.2,
+      9.25,
+      9.45,
+      9.14,
+      9.99,
+      9.21,
+      9.06
+     ],
+     [
+      8.65,
+      10.7,
+      10.24,
+      8.62,
+      9.94,
+      10.55,
+      10.13,
+      9.78,
+      9.01
+     ]
+    ],
+    "n": [
+     13,
+     9,
+     9
+    ],
+    "N": 31,
+    "Rt": [
+     146.0,
+     152.0,
+     198.0
+    ],
+    "meanRanks": [
+     11.23076923076923,
+     16.88888888888889,
+     22.0
+    ],
+    "Rbar": 16.0,
+    "D": 626.8034188034189,
+    "H": 7.5822994210090995,
+    "tieSum": 0,
+    "CF": 1.0,
+    "Hcorrected": 7.5822994210090995,
+    "nu": 2,
+    "critical": 5.991,
+    "Prange": "0.01 < P < 0.025 (slide: P < 0.05)",
+    "Dunrounded": 626.8034188034189,
+    "Hunrounded": 7.5822994210090995,
+    "Dslide": 626.92
+   },
+   "module": 25,
+   "tolerance": 0.0379,
+   "answerName": "Kruskal-Wallis H",
+   "answer": 7.58
+  },
+  {
+   "id": "s25-mood-kw",
+   "title": "Lecture exercise: mood scores in three exercise groups (Kruskal-Wallis)",
+   "topic": "s25choose",
+   "context": "Three groups of eight depressed individuals follow one of three regimens for a month: no exercise, jogging 20 minutes per day, or jogging 60 minutes per day. Each person then rates mood on a 100-point scale (1 = totally miserable, 100 = ecstatically happy).",
+   "unit": "mood score (1-100)",
+   "table": {
+    "headers": [
+     "No exercise",
+     "Rank",
+     "Jogging 20 min",
+     "Rank",
+     "Jogging 60 min",
+     "Rank"
+    ],
+    "rows": [
+     [
+      23,
+      2,
+      22,
+      1,
+      38,
+      8
+     ],
+     [
+      26,
+      3,
+      27,
+      4,
+      50,
+      14
+     ],
+     [
+      29,
+      5,
+      30,
+      6,
+      56,
+      17
+     ],
+     [
+      37,
+      7,
+      39,
+      9,
+      57,
+      18
+     ],
+     [
+      44,
+      10,
+      46,
+      11,
+      59,
+      20
+     ],
+     [
+      49,
+      13,
+      48,
+      12,
+      60,
+      21
+     ],
+     [
+      51,
+      15,
+      52,
+      16,
+      62,
+      22
+     ],
+     [
+      58,
+      19,
+      65,
+      23,
+      66,
+      24
+     ]
+    ]
+   },
+   "tasks": [
+    "Choose the statistical test and give the reason.",
+    "State the null hypothesis in words.",
+    "Rank the scores, compute the rank sums, mean ranks, D and H, and test at the 0.05 level."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{mood score distributions are the same in the three exercise groups}",
+    "alternative": "H_A:\\text{the mood score distributions differ}",
+    "nullWords": "There is no difference in mood scores among the three exercise groups.",
+    "alternativeWords": "Mood scores differ among the three exercise groups."
+   },
+   "symbols": "\\(k\\) (number of treatment groups), \\(n_t\\) (number of observations in group \\(t\\)), \\(N\\) (total number of observations), \\(R_{ts}\\) (rank of observation \\(s\\) in group \\(t\\)), \\(R_t\\) (rank sum of group \\(t\\)), \\(\\bar R_t\\) (mean rank of group \\(t\\)), \\(\\bar R\\) (mean of all ranks), \\(D\\) (sum of weighted squared differences), \\(H\\) (Kruskal-Wallis statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{mood score distributions are the same in the three exercise groups}",
+      "H_A:\\text{the mood score distributions differ}"
+     ],
+     "work": [
+      "k=3,\\quad n_1=8,\\ n_2=8,\\ n_3=8",
+      "\\alpha=0.05"
+     ],
+     "words": "The mood rating is ordinal and the three groups are made of different individuals, so the statistical test is the Kruskal-Wallis test. The null hypothesis is that there is no difference in mood scores among the three exercise groups."
+    },
+    {
+     "title": "Rank all observations together",
+     "general": [
+      "\\text{rank }1=\\text{smallest},\\ \\dots,\\ \\text{rank }N=\\text{largest}",
+      "N=\\sum_{t=1}^{k}n_t=n_1+n_2+\\cdots+n_k"
+     ],
+     "work": [
+      "N=8+8+8=24",
+      "22\\to1,\\ 23\\to2,\\ 26\\to3,\\ 27\\to4,\\ \\dots,\\ 65\\to23,\\ 66\\to24"
+     ],
+     "words": "All 24 scores are ranked together regardless of group, from 22 (rank 1, jogging 20 minutes) to 66 (rank 24, jogging 60 minutes). No scores are tied."
+    },
+    {
+     "title": "Rank sums and mean ranks",
+     "general": [
+      "R_t=\\sum_{s=1}^{n_t}R_{ts}",
+      "\\bar R_t=\\frac{1}{n_t}\\sum_{s=1}^{n_t}R_{ts}"
+     ],
+     "work": [
+      "R_1=74,\\quad \\bar R_1=\\frac{74}{8}=9.25",
+      "R_2=82,\\quad \\bar R_2=\\frac{82}{8}=10.25",
+      "R_3=144,\\quad \\bar R_3=\\frac{144}{8}=18",
+      "\\text{check}\\ 74+82+144=300=\\frac{24(25)}{2}"
+     ],
+     "words": "Each group has eight people, so each mean rank is its rank sum divided by 8. The rank sums 74, 82 and 144 add to 300 = 24(25)/2."
+    },
+    {
+     "title": "Mean of all ranks",
+     "general": [
+      "\\bar R=\\frac{1+2+3+\\cdots+N}{N}=\\frac{N+1}{2}"
+     ],
+     "work": [
+      "\\bar R=\\frac{24+1}{2}=12.5"
+     ],
+     "words": "The overall mean rank is (24 + 1)/2 = 12.5."
+    },
+    {
+     "title": "Sum of weighted squared differences D",
+     "general": [
+      "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+     ],
+     "work": [
+      "D=8(9.25-12.5)^2+8(10.25-12.5)^2+8(18-12.5)^2=367"
+     ],
+     "words": "All three groups have n_t = 8, so the common factor 8 multiplies the sum of the three squared differences, 10.5625 + 5.0625 + 30.25 = 45.875, giving D = 367."
+    },
+    {
+     "title": "Kruskal-Wallis statistic H",
+     "general": [
+      "H=\\frac{D}{N(N+1)/12}"
+     ],
+     "work": [
+      "H=\\frac{367}{24(25)/12}=\\frac{367}{50}=7.34"
+     ],
+     "words": "Dividing by N(N + 1)/12 = 50 is the same as computing 12D/(N(N + 1)) = 12(367)/600, which gives H = 7.34."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties}\\Rightarrow CF=1,\\ H\\ \\text{unchanged}"
+     ],
+     "words": "No mood scores are tied, so no correction factor is needed."
+    },
+    {
+     "title": "Degrees of freedom and critical value",
+     "general": [
+      "H\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+     ],
+     "work": [
+      "\\nu=3-1=2",
+      "\\chi^2_{0.05}(2)=5.991",
+      "\\chi^2_{0.025}(2)=7.378,\\quad \\chi^2_{0.01}(2)=9.210"
+     ],
+     "words": "There are k = 3 groups, so ν = 2. Chi_Squared_Table2.pdf, row 2, prints 5.991 in the 0.050 column and 7.378 in the 0.025 column.",
+     "tableLookup": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "2",
+      "column": "0.050",
+      "value": 5.991,
+      "actualDf": 2,
+      "approximation": false,
+      "otherColumns": {
+       "0.025": 7.378,
+       "0.010": 9.21,
+       "0.005": 10.597
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "H>\\chi^2_{\\alpha}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "H=7.34>\\chi^2_{0.05}(2)=5.991\\Rightarrow\\text{reject }H_0",
+      "5.991<7.34<7.378\\Rightarrow0.025<P<0.05"
+     ],
+     "words": "H = 7.34 is larger than 5.991 but smaller than 7.378, so the null hypothesis is rejected with 0.025 < P < 0.05. Mood differs among the exercise groups, with the 60-minute group holding the highest ranks."
+    }
+   ],
+   "conclusion": "H = 7.34 exceeds the critical value 5.991 (ν = 2), so the null hypothesis is rejected (P < 0.05; from the printed columns 0.025 < P < 0.05). There is a difference in mood scores among the three exercise groups.",
+   "source": "Session 25 pages 16-18 (lecture exercise)",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "2",
+    "column": "0.050",
+    "value": 5.991,
+    "actualDf": 2,
+    "approximation": false,
+    "otherColumns": {
+     "0.025": 7.378,
+     "0.010": 9.21,
+     "0.005": 10.597
+    }
+   },
+   "values": {
+    "groups": [
+     [
+      23,
+      26,
+      29,
+      37,
+      44,
+      49,
+      51,
+      58
+     ],
+     [
+      22,
+      27,
+      30,
+      39,
+      46,
+      48,
+      52,
+      65
+     ],
+     [
+      38,
+      50,
+      56,
+      57,
+      59,
+      60,
+      62,
+      66
+     ]
+    ],
+    "n": [
+     8,
+     8,
+     8
+    ],
+    "N": 24,
+    "Rt": [
+     74.0,
+     82.0,
+     144.0
+    ],
+    "meanRanks": [
+     9.25,
+     10.25,
+     18.0
+    ],
+    "Rbar": 12.5,
+    "D": 367.0,
+    "H": 7.34,
+    "tieSum": 0,
+    "CF": 1.0,
+    "Hcorrected": 7.34,
+    "nu": 2,
+    "critical": 5.991,
+    "Prange": "0.025 < P < 0.05"
+   },
+   "module": 25,
+   "tolerance": 0.0367,
+   "answerName": "Kruskal-Wallis H",
+   "answer": 7.34
+  },
+  {
+   "id": "s25-orig-pain-kwties",
+   "title": "Original practice example: pain scores under three analgesic regimens (ties)",
+   "topic": "s25kwties",
+   "context": "Original practice example with illustrative data. Eighteen different patients recovering from the same knee operation are divided into three groups of six, each receiving one analgesic regimen (A, B or C). On the second day each patient rates pain on a 0 to 10 scale (0 = no pain, 10 = worst pain). The ratings are ordinal and contain many tied values.",
+   "unit": "pain score (0-10)",
+   "table": {
+    "headers": [
+     "Regimen A",
+     "Rank",
+     "Regimen B",
+     "Rank",
+     "Regimen C",
+     "Rank"
+    ],
+    "rows": [
+     [
+      2,
+      1,
+      4,
+      4.5,
+      5,
+      7
+     ],
+     [
+      3,
+      2,
+      4,
+      4.5,
+      6,
+      9
+     ],
+     [
+      4,
+      4.5,
+      6,
+      9,
+      7,
+      12.5
+     ],
+     [
+      4,
+      4.5,
+      7,
+      12.5,
+      8,
+      16.5
+     ],
+     [
+      6,
+      9,
+      7,
+      12.5,
+      8,
+      16.5
+     ],
+     [
+      7,
+      12.5,
+      8,
+      16.5,
+      8,
+      16.5
+     ]
+    ]
+   },
+   "tasks": [
+    "Choose the statistical test and give the reason.",
+    "Rank all 18 scores with midranks for ties and compute R_t, the mean ranks, D and H.",
+    "Compute the correction factor for ties and the corrected H.",
+    "Test at the 0.05 level and give the conclusion with a P range."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{pain score distributions are the same under the three regimens}",
+    "alternative": "H_A:\\text{the pain score distributions differ}",
+    "nullWords": "There is no difference in pain scores among the three analgesic regimens.",
+    "alternativeWords": "Pain scores differ among the three analgesic regimens."
+   },
+   "symbols": "\\(k\\) (number of treatment groups), \\(n_t\\) (number of observations in group \\(t\\)), \\(N\\) (total number of observations), \\(R_{ts}\\) (rank of observation \\(s\\) in group \\(t\\)), \\(R_t\\) (rank sum of group \\(t\\)), \\(\\bar R_t\\) (mean rank of group \\(t\\)), \\(\\bar R\\) (mean of all ranks), \\(D\\) (sum of weighted squared differences), \\(H\\) (Kruskal-Wallis statistic), \\(\\nu\\) (degrees of freedom), \\(\\tau_i\\) (number of tied observations in the \\(i\\)th set of ties), \\(CF\\) (correction factor).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{pain score distributions are the same under the three regimens}",
+      "H_A:\\text{the pain score distributions differ}"
+     ],
+     "work": [
+      "k=3,\\quad n_1=6,\\ n_2=6,\\ n_3=6",
+      "\\alpha=0.05"
+     ],
+     "words": "The pain rating is ordinal and the three groups are made of different patients, so the statistical test is the Kruskal-Wallis test. The null hypothesis is that there is no difference in pain scores among the three analgesic regimens."
+    },
+    {
+     "title": "Rank all observations together",
+     "general": [
+      "\\text{rank }1=\\text{smallest},\\ \\dots,\\ \\text{rank }N=\\text{largest}",
+      "N=\\sum_{t=1}^{k}n_t=n_1+n_2+\\cdots+n_k"
+     ],
+     "work": [
+      "N=6+6+6=18",
+      "2\\to1,\\ 3\\to2,\\ 4,4,4,4\\to4.5,\\ 5\\to7,\\ 6,6,6\\to9,\\ 7,7,7,7\\to12.5,\\ 8,8,8,8\\to16.5"
+     ],
+     "words": "The 18 scores are ranked together. Tied scores share the average of the positions they occupy: the four 4s fill positions 3 to 6 and get 4.5, the three 6s fill 8 to 10 and get 9, the four 7s fill 11 to 14 and get 12.5, and the four 8s fill 15 to 18 and get 16.5."
+    },
+    {
+     "title": "Rank sums and mean ranks",
+     "general": [
+      "R_t=\\sum_{s=1}^{n_t}R_{ts}",
+      "\\bar R_t=\\frac{1}{n_t}\\sum_{s=1}^{n_t}R_{ts}"
+     ],
+     "work": [
+      "R_1=33.5,\\quad \\bar R_1=\\frac{33.5}{6}=5.5833",
+      "R_2=59.5,\\quad \\bar R_2=\\frac{59.5}{6}=9.9167",
+      "R_3=78,\\quad \\bar R_3=\\frac{78}{6}=13",
+      "\\text{check}\\ 33.5+59.5+78=171=\\frac{18(19)}{2}"
+     ],
+     "words": "The midranks in each group are added and divided by 6. The rank sums 33.5, 59.5 and 78 add to 171 = 18(19)/2."
+    },
+    {
+     "title": "Mean of all ranks",
+     "general": [
+      "\\bar R=\\frac{1+2+3+\\cdots+N}{N}=\\frac{N+1}{2}"
+     ],
+     "work": [
+      "\\bar R=\\frac{18+1}{2}=9.5"
+     ],
+     "words": "The overall mean rank is (18 + 1)/2 = 9.5."
+    },
+    {
+     "title": "Sum of weighted squared differences D",
+     "general": [
+      "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+     ],
+     "work": [
+      "D=6(5.5833-9.5)^2+6(9.9167-9.5)^2+6(13-9.5)^2=166.5833"
+     ],
+     "words": "Each group's squared distance from 9.5 is weighted by 6, giving D = 166.5833."
+    },
+    {
+     "title": "Kruskal-Wallis statistic H",
+     "general": [
+      "H=\\frac{D}{N(N+1)/12}"
+     ],
+     "work": [
+      "H=\\frac{166.5833}{18(19)/12}=\\frac{166.5833}{28.5}=5.845"
+     ],
+     "words": "D is divided by N(N + 1)/12 = 28.5, giving the uncorrected H = 5.845. This value is below the 0.05 cutoff, so the correction matters here."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}",
+      "H_{\\text{corrected}}=\\frac{H}{CF}"
+     ],
+     "work": [
+      "\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)=(4-1)(4)(4+1)+(3-1)(3)(3+1)+(4-1)(4)(4+1)+(4-1)(4)(4+1)=204",
+      "CF=1-\\frac{204}{18(18^2-1)}=1-\\frac{204}{5814}=0.96491",
+      "H_{\\text{corrected}}=\\frac{5.845}{0.96491}=6.0576"
+     ],
+     "words": "There are four sets of ties: four 4s, three 6s, four 7s and four 8s. They contribute 60 + 24 + 60 + 60 = 204, so CF = 1 - 204/5814 = 0.96491 and the corrected H is 5.845/0.96491 = 6.0576. SciPy's kruskal function, which applies this correction, gives the same value."
+    },
+    {
+     "title": "Degrees of freedom and critical value",
+     "general": [
+      "H\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+     ],
+     "work": [
+      "\\nu=3-1=2",
+      "\\chi^2_{0.05}(2)=5.991",
+      "\\chi^2_{0.025}(2)=7.378,\\quad \\chi^2_{0.01}(2)=9.210"
+     ],
+     "words": "There are k = 3 groups, so ν = 2. Chi_Squared_Table2.pdf, row 2, prints 5.991 in the 0.050 column and 7.378 in the 0.025 column.",
+     "tableLookup": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "2",
+      "column": "0.050",
+      "value": 5.991,
+      "actualDf": 2,
+      "approximation": false,
+      "otherColumns": {
+       "0.025": 7.378,
+       "0.010": 9.21,
+       "0.005": 10.597
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "H>\\chi^2_{\\alpha}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "H_{\\text{corrected}}=6.0576>\\chi^2_{0.05}(2)=5.991\\Rightarrow\\text{reject }H_0",
+      "5.991<6.0576<7.378\\Rightarrow0.025<P<0.05",
+      "\\text{uncorrected }H=5.845<5.991"
+     ],
+     "words": "The corrected H = 6.058 exceeds 5.991 but not 7.378, so the null hypothesis is rejected with 0.025 < P < 0.05. Without the correction, H = 5.845 would not have reached the critical value."
+    }
+   ],
+   "conclusion": "The corrected H = 6.058 exceeds the critical value 5.991 (ν = 2), so the null hypothesis is rejected (0.025 < P < 0.05). Pain scores differ among the three analgesic regimens. The uncorrected H = 5.845 falls short of 5.991, so the tie correction changes the decision.",
+   "source": "Original practice example",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "2",
+    "column": "0.050",
+    "value": 5.991,
+    "actualDf": 2,
+    "approximation": false,
+    "otherColumns": {
+     "0.025": 7.378,
+     "0.010": 9.21,
+     "0.005": 10.597
+    }
+   },
+   "values": {
+    "groups": [
+     [
+      2,
+      3,
+      4,
+      4,
+      6,
+      7
+     ],
+     [
+      4,
+      4,
+      6,
+      7,
+      7,
+      8
+     ],
+     [
+      5,
+      6,
+      7,
+      8,
+      8,
+      8
+     ]
+    ],
+    "n": [
+     6,
+     6,
+     6
+    ],
+    "N": 18,
+    "Rt": [
+     33.5,
+     59.5,
+     78.0
+    ],
+    "meanRanks": [
+     5.583333333333333,
+     9.916666666666666,
+     13.0
+    ],
+    "Rbar": 9.5,
+    "D": 166.58333333333334,
+    "H": 5.845029239766082,
+    "tieSum": 204,
+    "CF": 0.9649122807017544,
+    "Hcorrected": 6.057575757575758,
+    "nu": 2,
+    "critical": 5.991,
+    "Prange": "0.025 < P < 0.05"
+   },
+   "module": 25,
+   "tolerance": 0.0303,
+   "answerName": "Corrected Kruskal-Wallis H",
+   "answer": 6.0576
+  },
+  {
+   "id": "s25-fev1-friedman",
+   "title": "FEV1 after bronchial challenge with endotoxin and salbutamol",
+   "topic": "s25friedtable",
+   "context": "Table 10-15 gives the forced expiratory volume in one second (FEV1) of four people measured at baseline with no drug, 1 hour after endotoxin, and 2 hours after endotoxin and salbutamol. The same four people are measured under all three conditions.",
+   "unit": "L",
+   "table": {
+    "headers": [
+     "Subject",
+     "No drug (baseline)",
+     "Rank",
+     "1 h after endotoxin",
+     "Rank",
+     "2 h after endotoxin and salbutamol",
+     "Rank"
+    ],
+    "rows": [
+     [
+      1,
+      3.7,
+      2,
+      3.4,
+      1,
+      4.0,
+      3
+     ],
+     [
+      2,
+      4.0,
+      2,
+      3.7,
+      1,
+      4.4,
+      3
+     ],
+     [
+      3,
+      3.0,
+      2,
+      2.8,
+      1,
+      3.2,
+      3
+     ],
+     [
+      4,
+      3.2,
+      2,
+      2.9,
+      1,
+      3.4,
+      3
+     ]
+    ]
+   },
+   "tasks": [
+    "Rank each person's three FEV1 values and compute the rank sums.",
+    "Compute the Friedman statistic.",
+    "Use the Friedman table to test at the 0.05 level and give the conclusion with its P."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{FEV}_1\\text{ is the same under the three conditions}",
+    "alternative": "H_A:\\text{FEV}_1\\text{ differs among the three conditions}",
+    "nullWords": "There is no difference in FEV1 among baseline, after endotoxin, and after endotoxin and salbutamol.",
+    "alternativeWords": "FEV1 differs among the three treatment conditions."
+   },
+   "symbols": "\\(k\\) (number of treatments, the observations per subject), \\(n\\) (number of subjects), \\(R_{ts}\\) (rank of treatment \\(t\\) within subject \\(s\\)), \\(R_t\\) (rank sum of treatment \\(t\\)), \\(S\\) (sum of squared differences), \\(\\chi_r^2\\) (Friedman statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{FEV}_1\\text{ is the same under the three conditions}",
+      "H_A:\\text{FEV}_1\\text{ differs among the three conditions}"
+     ],
+     "work": [
+      "k=3\\ \\text{treatments},\\quad n=4\\ \\text{subjects}",
+      "\\alpha=0.05"
+     ],
+     "words": "The same four people are measured under three conditions and the analysis uses ranks, so the procedure is the Friedman test. The null hypothesis is that there is no difference in FEV1 among baseline, after endotoxin, and after endotoxin and salbutamol."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "\\text{ranks }1,\\dots,k\\ \\text{within each subject}"
+     ],
+     "work": [
+      "\\text{person }1:\\ 3.4\\to1,\\ 3.7\\to2,\\ 4.0\\to3",
+      "\\text{persons }2\\text{ to }4:\\ \\text{same order}"
+     ],
+     "words": "Each person's three values are ranked only against each other. Every person has the lowest FEV1 after endotoxin, a middle value at baseline and the highest value after salbutamol."
+    },
+    {
+     "title": "Rank sum for each treatment",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\sum_t R_t=\\frac{nk(k+1)}{2}"
+     ],
+     "work": [
+      "R_1=8,\\quad R_2=4,\\quad R_3=12",
+      "\\text{check}\\ 8+4+12=24=\\frac{4\\cdot3(3+1)}{2}",
+      "\\text{expected under }H_0:\\ \\frac{4(3+1)}{2}=8"
+     ],
+     "words": "The ranks are added down each treatment column. The rank sums 8, 4 and 12 add to 24 = 4(3)(4)/2, and each would be near 8 if the conditions had no effect."
+    },
+    {
+     "title": "Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [
+      "\\sum R_t^2=64+16+144=224",
+      "\\chi_r^2=\\frac{12}{4\\cdot3(3+1)}(224)-3\\cdot4(3+1)=56-48=8"
+     ],
+     "words": "The squared rank sums add to 224, and the computing form gives 56 - 48 = 8.0, matching the slide."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties within any subject}\\Rightarrow CF=1"
+     ],
+     "words": "No person has two equal values, so no correction is needed."
+    },
+    {
+     "title": "Critical value from the Friedman table",
+     "general": [
+      "k=3,\\ n\\le15\\Rightarrow\\text{Friedman table (Table 10-14)}"
+     ],
+     "work": [
+      "n=4,\\ k=3:\\ 6.50\\ (P=.042),\\ 8.00\\ (P=.005)"
+     ],
+     "words": "Friedman_ChiSquared_Table.pdf, k = 3 treatments, row n = 4, prints the pairs 6.50 with P = .042 and 8.00 with P = .005. The same values appear on Session 25 page 11.",
+     "tableLookup": {
+      "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+      "page": 1,
+      "row": "n = 4",
+      "column": "k = 3 treatments, chi_r^2 with P = .042",
+      "value": 6.5,
+      "pValue": 0.042,
+      "printed": [
+       [
+        6.5,
+        0.042
+       ],
+       [
+        8.0,
+        0.005
+       ]
+      ],
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "\\chi_r^2\\ge\\text{critical value}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "\\chi_r^2=8.0>6.50\\ (P=.042)",
+      "\\chi_r^2=8.0\\ge8.00\\ (P=.005)\\Rightarrow\\text{reject }H_0,\\ P=0.005"
+     ],
+     "words": "χ²_r = 8.0 exceeds 6.50 and equals the printed 8.00, so the null hypothesis is rejected with P = 0.005. The test shows that the conditions differ but does not isolate which pairs differ."
+    }
+   ],
+   "conclusion": "χ²_r = 8.0 exceeds the critical value 6.50 (P = .042) and reaches 8.00 (P = .005) for k = 3, n = 4, so the null hypothesis is rejected (P = 0.005). There is a difference in FEV1 among the three treatment conditions, so endotoxin, salbutamol or both alter FEV1; which conditions differ is not isolated by this test.",
+   "source": "Session 25 pages 14-15",
+   "lookup": {
+    "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+    "page": 1,
+    "row": "n = 4",
+    "column": "k = 3 treatments, chi_r^2 with P = .042",
+    "value": 6.5,
+    "pValue": 0.042,
+    "printed": [
+     [
+      6.5,
+      0.042
+     ],
+     [
+      8.0,
+      0.005
+     ]
+    ],
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "matrix": [
+     [
+      3.7,
+      3.4,
+      4.0
+     ],
+     [
+      4.0,
+      3.7,
+      4.4
+     ],
+     [
+      3.0,
+      2.8,
+      3.2
+     ],
+     [
+      3.2,
+      2.9,
+      3.4
+     ]
+    ],
+    "n": 4,
+    "k": 3,
+    "Rt": [
+     8.0,
+     4.0,
+     12.0
+    ],
+    "sumRt2": 224.0,
+    "chi2r": 8.0,
+    "tieSum": 0,
+    "CF": 1.0,
+    "chi2rCorrected": 8.0,
+    "Prange": "P = 0.005"
+   },
+   "module": 25,
+   "tolerance": 0.04,
+   "answerName": "Friedman statistic χ²_r",
+   "answer": 8.0
+  },
+  {
+   "id": "s25-mood-friedman",
+   "title": "Lecture exercise: mood under three exercise regimens in the same subjects (Friedman)",
+   "topic": "s25friedtable",
+   "context": "The mood study is repeated with each of eight subjects completing all three regimens: a month of no exercise, a month of jogging 20 minutes every day, and a month of jogging 60 minutes every day. Mood is rated on the same 100-point scale, and no lasting effects carry over between regimens.",
+   "unit": "mood score (1-100)",
+   "table": {
+    "headers": [
+     "Subject",
+     "No exercise",
+     "Rank",
+     "Jogging 20 min",
+     "Rank",
+     "Jogging 60 min",
+     "Rank"
+    ],
+    "rows": [
+     [
+      1,
+      25,
+      1,
+      37,
+      2,
+      61,
+      3
+     ],
+     [
+      2,
+      42,
+      2,
+      41,
+      1,
+      64,
+      3
+     ],
+     [
+      3,
+      19,
+      1,
+      65,
+      3,
+      62,
+      2
+     ],
+     [
+      4,
+      23,
+      1,
+      28,
+      2,
+      47,
+      3
+     ],
+     [
+      5,
+      44,
+      2,
+      42,
+      1,
+      55,
+      3
+     ],
+     [
+      6,
+      16,
+      1,
+      25,
+      2,
+      32,
+      3
+     ],
+     [
+      7,
+      39,
+      1,
+      61,
+      3,
+      58,
+      2
+     ],
+     [
+      8,
+      27,
+      1,
+      43,
+      2,
+      65,
+      3
+     ]
+    ]
+   },
+   "tasks": [
+    "Choose the statistical test and give the reason.",
+    "State the null hypothesis in words.",
+    "Rank within each subject, compute R_t and χ²_r, and test at the 0.05 level with the appropriate table."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{mood scores are the same under the three exercise conditions}",
+    "alternative": "H_A:\\text{mood scores differ among the conditions}",
+    "nullWords": "There is no difference in the subjects' mood scores across the three exercise conditions.",
+    "alternativeWords": "The subjects' mood scores differ across the three exercise conditions."
+   },
+   "symbols": "\\(k\\) (number of treatments, the observations per subject), \\(n\\) (number of subjects), \\(R_{ts}\\) (rank of treatment \\(t\\) within subject \\(s\\)), \\(R_t\\) (rank sum of treatment \\(t\\)), \\(S\\) (sum of squared differences), \\(\\chi_r^2\\) (Friedman statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{mood scores are the same under the three exercise conditions}",
+      "H_A:\\text{mood scores differ among the conditions}"
+     ],
+     "work": [
+      "k=3\\ \\text{treatments},\\quad n=8\\ \\text{subjects}",
+      "\\alpha=0.05"
+     ],
+     "words": "The statistical test is the Friedman test, because there are three observations in the same subjects and the data are ordinal. The null hypothesis is that there is no difference in the subjects' mood scores across the three exercise conditions."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "\\text{ranks }1,\\dots,k\\ \\text{within each subject}"
+     ],
+     "work": [
+      "\\text{subject }1:\\ 25\\to1,\\ 37\\to2,\\ 61\\to3",
+      "\\text{subject }3:\\ 19\\to1,\\ 65\\to3,\\ 62\\to2",
+      "\\text{subject }7:\\ 39\\to1,\\ 61\\to3,\\ 58\\to2"
+     ],
+     "words": "Each subject's three scores are ranked only within that subject, from 1 for the lowest mood to 3 for the highest. No subject has two equal scores."
+    },
+    {
+     "title": "Rank sum for each treatment",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\sum_t R_t=\\frac{nk(k+1)}{2}"
+     ],
+     "work": [
+      "R_1=10,\\quad R_2=16,\\quad R_3=22",
+      "\\text{check}\\ 10+16+22=48=\\frac{8\\cdot3(3+1)}{2}",
+      "\\text{expected under }H_0:\\ \\frac{8(3+1)}{2}=16"
+     ],
+     "words": "The ranks are added down each column. The rank sums 10, 16 and 22 add to 48 = 8(3)(4)/2, while 16 is expected for each under the null hypothesis."
+    },
+    {
+     "title": "Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [
+      "\\sum R_t^2=100+256+484=840",
+      "\\chi_r^2=\\frac{12}{8\\cdot3(3+1)}(840)-3\\cdot8(3+1)=105-96=9"
+     ],
+     "words": "The squared rank sums 100, 256 and 484 add to 840, and the computing form gives 105 - 96 = 9."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties within any subject}\\Rightarrow CF=1"
+     ],
+     "words": "There are no ties within any subject, so the statistic needs no correction."
+    },
+    {
+     "title": "Critical value from the Friedman table",
+     "general": [
+      "k=3,\\ n\\le15\\Rightarrow\\text{Friedman table (Table 10-14)}"
+     ],
+     "work": [
+      "n=8,\\ k=3:\\ 6.25\\ (P=.047),\\ 9.00\\ (P=.010)"
+     ],
+     "words": "Friedman_ChiSquared_Table.pdf, k = 3 treatments, row n = 8, prints 6.25 with P = .047 and 9.00 with P = .010.",
+     "tableLookup": {
+      "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+      "page": 1,
+      "row": "n = 8",
+      "column": "k = 3 treatments, chi_r^2 with P = .047",
+      "value": 6.25,
+      "pValue": 0.047,
+      "printed": [
+       [
+        6.25,
+        0.047
+       ],
+       [
+        9.0,
+        0.01
+       ]
+      ],
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "\\chi_r^2\\ge\\text{critical value}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "\\chi_r^2=9>6.25\\ (P=.047)",
+      "\\chi_r^2=9=9.00\\ (P=.010)\\Rightarrow\\text{reject }H_0,\\ P=0.01"
+     ],
+     "words": "χ²_r = 9 equals the printed critical value 9.00, so the null hypothesis is rejected with P = 0.01."
+    }
+   ],
+   "conclusion": "χ²_r = 9 equals the critical value 9.00 for k = 3, n = 8 (P = .010), so the null hypothesis is rejected (P = 0.01). There is a difference in the subjects' mood scores across the three exercise regimens.",
+   "source": "Session 25 pages 19-21 (lecture exercise)",
+   "lookup": {
+    "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+    "page": 1,
+    "row": "n = 8",
+    "column": "k = 3 treatments, chi_r^2 with P = .047",
+    "value": 6.25,
+    "pValue": 0.047,
+    "printed": [
+     [
+      6.25,
+      0.047
+     ],
+     [
+      9.0,
+      0.01
+     ]
+    ],
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "matrix": [
+     [
+      25,
+      37,
+      61
+     ],
+     [
+      42,
+      41,
+      64
+     ],
+     [
+      19,
+      65,
+      62
+     ],
+     [
+      23,
+      28,
+      47
+     ],
+     [
+      44,
+      42,
+      55
+     ],
+     [
+      16,
+      25,
+      32
+     ],
+     [
+      39,
+      61,
+      58
+     ],
+     [
+      27,
+      43,
+      65
+     ]
+    ],
+    "n": 8,
+    "k": 3,
+    "Rt": [
+     10.0,
+     16.0,
+     22.0
+    ],
+    "sumRt2": 840.0,
+    "chi2r": 9.0,
+    "tieSum": 0,
+    "CF": 1.0,
+    "chi2rCorrected": 9.0,
+    "Prange": "P = 0.01"
+   },
+   "module": 25,
+   "tolerance": 0.045,
+   "answerName": "Friedman statistic χ²_r",
+   "answer": 9.0
+  },
+  {
+   "id": "s25-orig-itch-friedties",
+   "title": "Original practice example: itch scores with three creams, ties within subjects",
+   "topic": "s25friedchi",
+   "context": "Original practice example with illustrative data. Eight patients with chronic eczema each use three creams (a vehicle cream with no active ingredient, cream B and cream C) for one week each, in separate weeks with no carry-over. After each week the patient rates itch on a 0 to 10 scale (0 = no itch, 10 = worst itch). Several patients give the same score to two creams.",
+   "unit": "itch score (0-10)",
+   "table": {
+    "headers": [
+     "Subject",
+     "Vehicle cream",
+     "Rank",
+     "Cream B",
+     "Rank",
+     "Cream C",
+     "Rank"
+    ],
+    "rows": [
+     [
+      1,
+      9,
+      3,
+      8,
+      2,
+      6,
+      1
+     ],
+     [
+      2,
+      7,
+      3,
+      6,
+      2,
+      4,
+      1
+     ],
+     [
+      3,
+      5,
+      2.5,
+      4,
+      1,
+      5,
+      2.5
+     ],
+     [
+      4,
+      7,
+      3,
+      5,
+      1.5,
+      5,
+      1.5
+     ],
+     [
+      5,
+      4,
+      2.5,
+      3,
+      1,
+      4,
+      2.5
+     ],
+     [
+      6,
+      8,
+      3,
+      6,
+      1,
+      7,
+      2
+     ],
+     [
+      7,
+      8,
+      3,
+      5,
+      1,
+      6,
+      2
+     ],
+     [
+      8,
+      4,
+      1.5,
+      5,
+      3,
+      4,
+      1.5
+     ]
+    ]
+   },
+   "tasks": [
+    "Choose the statistical test and give the reason.",
+    "Rank within each patient with midranks for ties and compute R_t and χ²_r.",
+    "Compute the correction factor for ties and the corrected χ²_r.",
+    "Test at the 0.05 level with the appropriate table."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{itch scores are the same with the three creams}",
+    "alternative": "H_A:\\text{itch scores differ among the creams}",
+    "nullWords": "There is no difference in the patients' itch scores across the three creams.",
+    "alternativeWords": "The patients' itch scores differ across the three creams."
+   },
+   "symbols": "\\(k\\) (number of treatments, the observations per subject), \\(n\\) (number of subjects), \\(R_{ts}\\) (rank of treatment \\(t\\) within subject \\(s\\)), \\(R_t\\) (rank sum of treatment \\(t\\)), \\(S\\) (sum of squared differences), \\(\\chi_r^2\\) (Friedman statistic), \\(\\nu\\) (degrees of freedom), \\(\\tau_{ij}\\) (number of tied ranks in the \\(i\\)th set of ties within subject \\(j\\)), \\(CF\\) (correction factor).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{itch scores are the same with the three creams}",
+      "H_A:\\text{itch scores differ among the creams}"
+     ],
+     "work": [
+      "k=3\\ \\text{treatments},\\quad n=8\\ \\text{subjects}",
+      "\\alpha=0.05"
+     ],
+     "words": "The same eight patients receive all three creams and the itch rating is ordinal, so the statistical test is the Friedman test. The null hypothesis is that there is no difference in the patients' itch scores across the three creams."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "\\text{ranks }1,\\dots,k\\ \\text{within each subject}"
+     ],
+     "work": [
+      "\\text{patient }3:\\ (5,4,5)\\to(2.5,1,2.5)",
+      "\\text{patient }4:\\ (7,5,5)\\to(3,1.5,1.5)",
+      "\\text{patient }5:\\ (4,3,4)\\to(2.5,1,2.5)",
+      "\\text{patient }8:\\ (4,5,4)\\to(1.5,3,1.5)"
+     ],
+     "words": "Each patient's three scores are ranked within that patient. Patients 3, 4, 5 and 8 each have two equal scores, which share the average of the two positions (1.5 or 2.5)."
+    },
+    {
+     "title": "Rank sum for each treatment",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\sum_t R_t=\\frac{nk(k+1)}{2}"
+     ],
+     "work": [
+      "R_1=21.5,\\quad R_2=12.5,\\quad R_3=14",
+      "\\text{check}\\ 21.5+12.5+14=48=\\frac{8\\cdot3(3+1)}{2}",
+      "\\text{expected under }H_0:\\ \\frac{8(3+1)}{2}=16"
+     ],
+     "words": "The ranks are added down each column. The rank sums 21.5, 12.5 and 14 add to 48 = 8(3)(4)/2; the vehicle cream holds the highest itch ranks."
+    },
+    {
+     "title": "Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [
+      "\\sum R_t^2=462.2+156.2+196=814.5",
+      "\\chi_r^2=\\frac{12}{8\\cdot3(3+1)}(814.5)-3\\cdot8(3+1)=101.8125-96=5.8125"
+     ],
+     "words": "The squared rank sums 462.25, 156.25 and 196 add to 814.5, and the computing form gives 101.8125 - 96 = 5.8125. This uncorrected value is below the n = 8 critical value 6.25."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)}",
+      "\\chi^2_{r,\\text{corrected}}=\\frac{\\chi_r^2}{CF}"
+     ],
+     "work": [
+      "\\sum\\sum(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)=(2-1)(2)(2+1)+(2-1)(2)(2+1)+(2-1)(2)(2+1)+(2-1)(2)(2+1)=24",
+      "CF=1-\\frac{24}{8\\cdot3(3^2-1)}=1-\\frac{24}{192}=0.875",
+      "\\chi^2_{r,\\text{corrected}}=\\frac{5.8125}{0.875}=6.6429"
+     ],
+     "words": "Four patients each have one tie between 2 values, so each contributes (2 - 1)(2)(2 + 1) = 6 and the double sum is 24. With nk(k² - 1) = 8(3)(8) = 192, CF = 1 - 24/192 = 0.875, and the corrected statistic is 5.8125/0.875 = 6.6429."
+    },
+    {
+     "title": "Critical value from the Friedman table",
+     "general": [
+      "k=3,\\ n\\le15\\Rightarrow\\text{Friedman table (Table 10-14)}"
+     ],
+     "work": [
+      "n=8,\\ k=3:\\ 6.25\\ (P=.047),\\ 9.00\\ (P=.010)"
+     ],
+     "words": "Friedman_ChiSquared_Table.pdf, k = 3 treatments, row n = 8, prints 6.25 with P = .047 and 9.00 with P = .010.",
+     "tableLookup": {
+      "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+      "page": 1,
+      "row": "n = 8",
+      "column": "k = 3 treatments, chi_r^2 with P = .047",
+      "value": 6.25,
+      "pValue": 0.047,
+      "printed": [
+       [
+        6.25,
+        0.047
+       ],
+       [
+        9.0,
+        0.01
+       ]
+      ],
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "\\chi_r^2\\ge\\text{critical value}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "\\chi^2_{r,\\text{corrected}}=6.6429>6.25\\ (P=.047)\\Rightarrow\\text{reject }H_0",
+      "6.25<6.6429<9.00\\Rightarrow0.010<P<0.047",
+      "\\text{uncorrected }5.8125<6.25"
+     ],
+     "words": "The corrected χ²_r = 6.643 exceeds 6.25 but not 9.00, so the null hypothesis is rejected with 0.010 < P < 0.047. The uncorrected 5.8125 would not have reached 6.25, so the tie correction changes the decision."
+    }
+   ],
+   "conclusion": "The corrected χ²_r = 6.643 exceeds the critical value 6.25 for k = 3, n = 8 (P = .047) but not 9.00 (P = .010), so the null hypothesis is rejected (0.010 < P < 0.047). Itch scores differ across the three creams. The uncorrected χ²_r = 5.8125 falls short of 6.25, so the correction changes the decision.",
+   "source": "Original practice example",
+   "lookup": {
+    "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+    "page": 1,
+    "row": "n = 8",
+    "column": "k = 3 treatments, chi_r^2 with P = .047",
+    "value": 6.25,
+    "pValue": 0.047,
+    "printed": [
+     [
+      6.25,
+      0.047
+     ],
+     [
+      9.0,
+      0.01
+     ]
+    ],
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "matrix": [
+     [
+      9,
+      8,
+      6
+     ],
+     [
+      7,
+      6,
+      4
+     ],
+     [
+      5,
+      4,
+      5
+     ],
+     [
+      7,
+      5,
+      5
+     ],
+     [
+      4,
+      3,
+      4
+     ],
+     [
+      8,
+      6,
+      7
+     ],
+     [
+      8,
+      5,
+      6
+     ],
+     [
+      4,
+      5,
+      4
+     ]
+    ],
+    "n": 8,
+    "k": 3,
+    "Rt": [
+     21.5,
+     12.5,
+     14.0
+    ],
+    "sumRt2": 814.5,
+    "chi2r": 5.8125,
+    "tieSum": 24,
+    "CF": 0.875,
+    "chi2rCorrected": 6.642857142857143,
+    "Prange": "0.010 < P < 0.047"
+   },
+   "module": 25,
+   "tolerance": 0.0332,
+   "answerName": "Corrected Friedman statistic χ²_r",
+   "answer": 6.6429
+  },
+  {
+   "id": "s25-orig-sleep-friedchi",
+   "title": "Original practice example: reaction time after five amounts of sleep (k = 5)",
+   "topic": "s25friedchi",
+   "context": "Original practice example with illustrative data. Six healthy volunteers each spend five separate nights in a sleep laboratory, sleeping 8, 7, 6, 5 or 4 hours, with recovery nights in between. Simple reaction time is measured the next morning. The reaction times are not assumed to be Normally distributed.",
+   "unit": "ms",
+   "table": {
+    "headers": [
+     "Subject",
+     "8 h sleep",
+     "Rank",
+     "7 h sleep",
+     "Rank",
+     "6 h sleep",
+     "Rank",
+     "5 h sleep",
+     "Rank",
+     "4 h sleep",
+     "Rank"
+    ],
+    "rows": [
+     [
+      1,
+      236,
+      1,
+      289,
+      5,
+      269,
+      2,
+      282,
+      4,
+      275,
+      3
+     ],
+     [
+      2,
+      242,
+      2,
+      266,
+      4,
+      210,
+      1,
+      323,
+      5,
+      261,
+      3
+     ],
+     [
+      3,
+      233,
+      1,
+      300,
+      5,
+      272,
+      3,
+      276,
+      4,
+      268,
+      2
+     ],
+     [
+      4,
+      203,
+      1,
+      266,
+      3,
+      301,
+      4,
+      248,
+      2,
+      326,
+      5
+     ],
+     [
+      5,
+      216,
+      1,
+      238,
+      2,
+      280,
+      4,
+      275,
+      3,
+      306,
+      5
+     ],
+     [
+      6,
+      228,
+      2,
+      229,
+      3,
+      209,
+      1,
+      239,
+      4,
+      253,
+      5
+     ]
+    ]
+   },
+   "tasks": [
+    "Choose the statistical test and give the reason.",
+    "Rank within each volunteer and compute R_t and χ²_r.",
+    "Decide which table gives the critical value, and test at the 0.05 level with a P range."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{reaction times are the same after the five sleep amounts}",
+    "alternative": "H_A:\\text{reaction times differ among the sleep amounts}",
+    "nullWords": "There is no difference in the volunteers' reaction times across the five amounts of sleep.",
+    "alternativeWords": "The volunteers' reaction times differ across the five amounts of sleep."
+   },
+   "symbols": "\\(k\\) (number of treatments, the observations per subject), \\(n\\) (number of subjects), \\(R_{ts}\\) (rank of treatment \\(t\\) within subject \\(s\\)), \\(R_t\\) (rank sum of treatment \\(t\\)), \\(S\\) (sum of squared differences), \\(\\chi_r^2\\) (Friedman statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{reaction times are the same after the five sleep amounts}",
+      "H_A:\\text{reaction times differ among the sleep amounts}"
+     ],
+     "work": [
+      "k=5\\ \\text{treatments},\\quad n=6\\ \\text{subjects}",
+      "\\alpha=0.05"
+     ],
+     "words": "The same six volunteers are measured after all five amounts of sleep and the reaction times are not assumed Normal, so the statistical test is the Friedman test. The null hypothesis is that there is no difference in reaction times across the five amounts of sleep."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "\\text{ranks }1,\\dots,k\\ \\text{within each subject}"
+     ],
+     "work": [
+      "\\text{volunteer }1:\\ 236\\to1,\\ 289\\to5,\\ 269\\to2,\\ 282\\to4,\\ 275\\to3",
+      "\\text{volunteer }6:\\ 228\\to2,\\ 229\\to3,\\ 209\\to1,\\ 239\\to4,\\ 253\\to5"
+     ],
+     "words": "Each volunteer's five reaction times are ranked from 1 (fastest) to 5 (slowest) within that volunteer. No volunteer has two equal times."
+    },
+    {
+     "title": "Rank sum for each treatment",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\sum_t R_t=\\frac{nk(k+1)}{2}"
+     ],
+     "work": [
+      "R_1=8,\\quad R_2=22,\\quad R_3=15,\\quad R_4=22,\\quad R_5=23",
+      "\\text{check}\\ 8+22+15+22+23=90=\\frac{6\\cdot5(5+1)}{2}",
+      "\\text{expected under }H_0:\\ \\frac{6(5+1)}{2}=18"
+     ],
+     "words": "The ranks are added down each column. The rank sums 8, 22, 15, 22 and 23 add to 90 = 6(5)(6)/2, while 18 is expected for each under the null hypothesis."
+    },
+    {
+     "title": "Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [
+      "\\sum R_t^2=64+484+225+484+529=1786",
+      "\\chi_r^2=\\frac{12}{6\\cdot5(5+1)}(1786)-3\\cdot6(5+1)=119.0667-108=11.0667"
+     ],
+     "words": "The squared rank sums add to 1786, and the computing form gives 119.0667 - 108 = 11.0667."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties within any subject}\\Rightarrow CF=1"
+     ],
+     "words": "No volunteer has tied times, so no correction is needed."
+    },
+    {
+     "title": "Critical value from the chi-square table",
+     "general": [
+      "k\\ge5\\Rightarrow\\chi_r^2\\sim\\chi^2(\\nu),\\ \\nu=k-1"
+     ],
+     "work": [
+      "\\nu=5-1=4",
+      "\\chi^2_{0.05}(4)=9.488",
+      "\\chi^2_{0.025}(4)=11.143,\\quad \\chi^2_{0.01}(4)=13.277"
+     ],
+     "words": "Because k = 5, the Friedman table has no entry, and χ²_r is compared with the chi-square distribution with ν = k - 1 = 4. Chi_Squared_Table2.pdf, row 4, prints 9.488 in the 0.050 column, 11.143 in the 0.025 column and 13.277 in the 0.010 column.",
+     "tableLookup": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "4",
+      "column": "0.050",
+      "value": 9.488,
+      "actualDf": 4,
+      "approximation": false,
+      "otherColumns": {
+       "0.025": 11.143,
+       "0.010": 13.277,
+       "0.005": 14.86
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "\\chi_r^2\\ge\\text{critical value}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "\\chi_r^2=11.0667>\\chi^2_{0.05}(4)=9.488\\Rightarrow\\text{reject }H_0",
+      "9.488<11.0667<11.143\\Rightarrow0.025<P<0.05"
+     ],
+     "words": "χ²_r = 11.067 exceeds 9.488 but not 11.143, so the null hypothesis is rejected with 0.025 < P < 0.05."
+    }
+   ],
+   "conclusion": "χ²_r = 11.067 exceeds the chi-square critical value 9.488 (ν = 4), so the null hypothesis is rejected (0.025 < P < 0.05). Reaction times differ across the five amounts of sleep, with the 8-hour night holding the fastest ranks.",
+   "source": "Original practice example",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "4",
+    "column": "0.050",
+    "value": 9.488,
+    "actualDf": 4,
+    "approximation": false,
+    "otherColumns": {
+     "0.025": 11.143,
+     "0.010": 13.277,
+     "0.005": 14.86
+    }
+   },
+   "values": {
+    "matrix": [
+     [
+      236,
+      289,
+      269,
+      282,
+      275
+     ],
+     [
+      242,
+      266,
+      210,
+      323,
+      261
+     ],
+     [
+      233,
+      300,
+      272,
+      276,
+      268
+     ],
+     [
+      203,
+      266,
+      301,
+      248,
+      326
+     ],
+     [
+      216,
+      238,
+      280,
+      275,
+      306
+     ],
+     [
+      228,
+      229,
+      209,
+      239,
+      253
+     ]
+    ],
+    "n": 6,
+    "k": 5,
+    "Rt": [
+     8.0,
+     22.0,
+     15.0,
+     22.0,
+     23.0
+    ],
+    "sumRt2": 1786.0,
+    "chi2r": 11.066666666666663,
+    "tieSum": 0,
+    "CF": 1.0,
+    "chi2rCorrected": 11.066666666666663,
+    "Prange": "0.025 < P < 0.05",
+    "nu": 4,
+    "critical": 9.488
+   },
+   "module": 25,
+   "tolerance": 0.0553,
+   "answerName": "Friedman statistic χ²_r",
+   "answer": 11.0667
+  },
+  {
+   "id": "s25-orig-lactate-friedk4",
+   "title": "Original practice example: blood lactate at four treadmill grades (k = 4)",
+   "topic": "s25friedtable",
+   "context": "Original practice example with illustrative data. Five athletes each run for 10 minutes at a fixed speed on a treadmill set to 0%, 4%, 8% and 12% grade, on separate days. Blood lactate is measured at the end of each run. Lactate is not assumed to be Normally distributed in such a small sample.",
+   "unit": "mmol/L",
+   "table": {
+    "headers": [
+     "Subject",
+     "0% grade",
+     "Rank",
+     "4% grade",
+     "Rank",
+     "8% grade",
+     "Rank",
+     "12% grade",
+     "Rank"
+    ],
+    "rows": [
+     [
+      1,
+      1.7,
+      1,
+      2.2,
+      2,
+      3.8,
+      4,
+      3.3,
+      3
+     ],
+     [
+      2,
+      1.0,
+      1,
+      2.0,
+      2,
+      2.1,
+      3,
+      3.2,
+      4
+     ],
+     [
+      3,
+      0.8,
+      1,
+      2.2,
+      2,
+      3.5,
+      4,
+      3.0,
+      3
+     ],
+     [
+      4,
+      1.1,
+      1,
+      1.8,
+      2,
+      2.9,
+      3,
+      3.5,
+      4
+     ],
+     [
+      5,
+      2.8,
+      3,
+      2.3,
+      2,
+      1.5,
+      1,
+      4.4,
+      4
+     ]
+    ]
+   },
+   "tasks": [
+    "Choose the statistical test and give the reason.",
+    "Rank within each athlete and compute R_t and χ²_r.",
+    "Use the k = 4 part of the Friedman table to test at the 0.05 level and give a P range."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{blood lactate is the same at the four treadmill grades}",
+    "alternative": "H_A:\\text{blood lactate differs among the grades}",
+    "nullWords": "There is no difference in the athletes' blood lactate across the four treadmill grades.",
+    "alternativeWords": "The athletes' blood lactate differs across the four treadmill grades."
+   },
+   "symbols": "\\(k\\) (number of treatments, the observations per subject), \\(n\\) (number of subjects), \\(R_{ts}\\) (rank of treatment \\(t\\) within subject \\(s\\)), \\(R_t\\) (rank sum of treatment \\(t\\)), \\(S\\) (sum of squared differences), \\(\\chi_r^2\\) (Friedman statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{blood lactate is the same at the four treadmill grades}",
+      "H_A:\\text{blood lactate differs among the grades}"
+     ],
+     "work": [
+      "k=4\\ \\text{treatments},\\quad n=5\\ \\text{subjects}",
+      "\\alpha=0.05"
+     ],
+     "words": "The same five athletes run at all four grades and lactate is not assumed Normal, so the statistical test is the Friedman test. The null hypothesis is that there is no difference in blood lactate across the four treadmill grades."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "\\text{ranks }1,\\dots,k\\ \\text{within each subject}"
+     ],
+     "work": [
+      "\\text{athlete }1:\\ 1.7\\to1,\\ 2.2\\to2,\\ 3.8\\to4,\\ 3.3\\to3",
+      "\\text{athlete }5:\\ 2.8\\to3,\\ 2.3\\to2,\\ 1.5\\to1,\\ 4.4\\to4"
+     ],
+     "words": "Each athlete's four values are ranked from 1 (lowest lactate) to 4 (highest) within that athlete. No athlete has two equal values."
+    },
+    {
+     "title": "Rank sum for each treatment",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\sum_t R_t=\\frac{nk(k+1)}{2}"
+     ],
+     "work": [
+      "R_1=7,\\quad R_2=10,\\quad R_3=15,\\quad R_4=18",
+      "\\text{check}\\ 7+10+15+18=50=\\frac{5\\cdot4(4+1)}{2}",
+      "\\text{expected under }H_0:\\ \\frac{5(4+1)}{2}=12.5"
+     ],
+     "words": "The ranks are added down each column. The rank sums 7, 10, 15 and 18 add to 50 = 5(4)(5)/2, while 12.5 is expected for each under the null hypothesis."
+    },
+    {
+     "title": "Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [
+      "\\sum R_t^2=49+100+225+324=698",
+      "\\chi_r^2=\\frac{12}{5\\cdot4(4+1)}(698)-3\\cdot5(4+1)=83.76-75=8.76"
+     ],
+     "words": "The squared rank sums add to 698, and the computing form gives 83.76 - 75 = 8.76."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties within any subject}\\Rightarrow CF=1"
+     ],
+     "words": "No athlete has tied values, so no correction is needed."
+    },
+    {
+     "title": "Critical value from the Friedman table (k = 4)",
+     "general": [
+      "k=4,\\ n\\le8\\Rightarrow\\text{Friedman table (Table 10-14)}"
+     ],
+     "work": [
+      "n=5,\\ k=4:\\ 7.80\\ (P=.049),\\ 9.96\\ (P=.009)"
+     ],
+     "words": "Because k = 4 and n = 5 is at most 8, the exact Friedman table applies. Its k = 4 part, row n = 5, prints 7.80 with P = .049 and 9.96 with P = .009. The class file Friedman_ChiSquared_Table.pdf shows these χ²_r values, but its P column for k = 4 is cut off at the right edge, so the P values are read from the same table on Session 25 page 11.",
+     "tableLookup": {
+      "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+      "page": 1,
+      "row": "n = 5",
+      "column": "k = 4 treatments, chi_r^2 (P column cropped; P = .049 from Session 25 page 11)",
+      "value": 7.8,
+      "pValue": 0.049,
+      "printed": [
+       [
+        7.8,
+        0.049
+       ],
+       [
+        9.96,
+        0.009
+       ]
+      ],
+      "actualDf": null,
+      "approximation": false,
+      "pSource": {
+       "path": "sources/session25.pdf",
+       "page": 11
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "\\chi_r^2\\ge\\text{critical value}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "\\chi_r^2=8.76>7.80\\ (P=.049)\\Rightarrow\\text{reject }H_0",
+      "7.80<8.76<9.96\\Rightarrow0.009<P<0.049"
+     ],
+     "words": "χ²_r = 8.76 exceeds 7.80 but not 9.96, so the null hypothesis is rejected with 0.009 < P < 0.049."
+    }
+   ],
+   "conclusion": "χ²_r = 8.76 exceeds the critical value 7.80 for k = 4, n = 5 (P = .049) but not 9.96 (P = .009), so the null hypothesis is rejected (0.009 < P < 0.049). Blood lactate differs across the four treadmill grades.",
+   "source": "Original practice example",
+   "lookup": {
+    "path": "sources/session25.pdf",
+    "page": 11,
+    "row": "n = 5",
+    "column": "k = 4 treatments, chi_r^2 with P = .049",
+    "value": 7.8,
+    "pValue": 0.049,
+    "printed": [
+     [
+      7.8,
+      0.049
+     ],
+     [
+      9.96,
+      0.009
+     ]
+    ],
+    "actualDf": null,
+    "approximation": false,
+    "note": "The class file Friedman_ChiSquared_Table.pdf is cropped on the right, so its k = 4 P column is not visible; the k = 4 values and P are read from the same Table 10-14 printed on Session 25 page 11. The chi_r^2 values 7.80 and 9.96 are also visible in the class file."
+   },
+   "values": {
+    "matrix": [
+     [
+      1.7,
+      2.2,
+      3.8,
+      3.3
+     ],
+     [
+      1.0,
+      2.0,
+      2.1,
+      3.2
+     ],
+     [
+      0.8,
+      2.2,
+      3.5,
+      3.0
+     ],
+     [
+      1.1,
+      1.8,
+      2.9,
+      3.5
+     ],
+     [
+      2.8,
+      2.3,
+      1.5,
+      4.4
+     ]
+    ],
+    "n": 5,
+    "k": 4,
+    "Rt": [
+     7.0,
+     10.0,
+     15.0,
+     18.0
+    ],
+    "sumRt2": 698.0,
+    "chi2r": 8.759999999999991,
+    "tieSum": 0,
+    "CF": 1.0,
+    "chi2rCorrected": 8.759999999999991,
+    "Prange": "0.009 < P < 0.049"
+   },
+   "module": 25,
+   "tolerance": 0.0438,
+   "answerName": "Friedman statistic χ²_r",
+   "answer": 8.76
+  }
+ ],
+ "sampleQuestions": [
+  {
+   "id": "m2-s25-q001",
+   "module": 25,
+   "topic": "s25kw",
+   "stem": "In the SNAP example on page 8, all 31 scores are ranked together. What is the mean of all ranks, \\(\\bar R\\)?",
+   "options": [
+    "\\(15.5\\)",
+    "\\(31\\)",
+    "\\(16\\)",
+    "\\(496\\)"
+   ],
+   "correct": 2,
+   "why": "The mean of the ranks 1 to N is (N + 1)/2 = 32/2 = 16. The value 496 is the sum of all ranks, not their mean.",
+   "case": "s25-snap-kw",
+   "equations": [
+    "\\bar R=\\frac{N+1}{2}=\\frac{31+1}{2}=16"
+   ]
+  },
+  {
+   "id": "m2-s25-q006",
+   "module": 25,
+   "topic": "s25choose",
+   "stem": "In the mood lecture exercise with three groups of eight, what is the rank sum \\(R_3\\) of the 60-minute jogging group?",
+   "options": [
+    "\\(36\\)",
+    "\\(18\\)",
+    "\\(144\\)",
+    "\\(448\\)"
+   ],
+   "correct": 2,
+   "why": "The ranks are assigned across all 24 scores, and the 60-minute group holds ranks 8, 14, 17, 18, 20, 21, 22 and 24, which add to 144. Ranking within the group alone would give 36, and 448 is the sum of the scores.",
+   "case": "s25-mood-kw",
+   "equations": [
+    "R_3=8+14+17+18+20+21+22+24=144"
+   ]
+  },
+  {
+   "id": "m2-s25-q011",
+   "module": 25,
+   "topic": "s25kwties",
+   "stem": "With a tie sum of 204 and N = 18, what is the Kruskal-Wallis correction factor?",
+   "options": [
+    "\\(0.03509\\)",
+    "\\(0.40351\\)",
+    "\\(0.96491\\)",
+    "\\(1\\)"
+   ],
+   "correct": 2,
+   "why": "CF = 1 - 204/(18(18² - 1)) = 1 - 204/5814 = 0.96491. Forgetting to subtract from 1 gives 0.03509, and dividing by N(N + 1) gives 0.40351.",
+   "case": "s25-orig-pain-kwties",
+   "equations": [
+    "CF=1-\\frac{204}{18(323)}=0.96491"
+   ]
+  },
+  {
+   "id": "m2-s25-q016",
+   "module": 25,
+   "topic": "s25friedtable",
+   "stem": "Which P value goes with \\(\\chi_r^2=8.0\\) for the FEV1 data?",
+   "options": [
+    "\\(P=0.042\\)",
+    "\\(P=0.018\\)",
+    "\\(P=0.005\\)",
+    "\\(P>0.05\\)"
+   ],
+   "correct": 2,
+   "why": "The Friedman table row n = 4 under k = 3 prints 8.00 with P = .005. The statistic reaches that value, so P = 0.005. The value .042 belongs to the smaller critical value 6.50.",
+   "case": "s25-fev1-friedman",
+   "equations": [
+    "\\chi_r^2=8.0\\ge8.00\\ (P=.005)"
+   ]
+  },
+  {
+   "id": "m2-s25-q021",
+   "module": 25,
+   "topic": "s25friedchi",
+   "stem": "The uncorrected itch statistic is 5.8125 and CF = 0.875. What is the corrected \\(\\chi_r^2\\), and what does it decide with k = 3, n = 8?",
+   "options": [
+    "5.8125, do not reject \\(H_0\\)",
+    "5.086, do not reject \\(H_0\\)",
+    "6.643, reject \\(H_0\\) (0.010 < P < 0.047)",
+    "6.643, do not reject \\(H_0\\) because \\(6.643<9.00\\)"
+   ],
+   "correct": 2,
+   "why": "Dividing by CF gives 5.8125/0.875 = 6.643, which exceeds the printed 6.25 (P = .047) but not 9.00 (P = .010). The uncorrected value would not reach 6.25.",
+   "case": "s25-orig-itch-friedties",
+   "equations": [
+    "\\frac{5.8125}{0.875}=6.6429>6.25"
+   ]
+  },
+  {
+   "id": "m2-s25-q026",
+   "module": 25,
+   "topic": "s25choose",
+   "stem": "Three groups of different patients rate satisfaction on a 1 to 10 scale. Which test compares the groups?",
+   "options": [
+    "Kruskal-Wallis test",
+    "Friedman test",
+    "Mann-Whitney rank-sum test",
+    "Repeated-measures analysis of variance"
+   ],
+   "correct": 0,
+   "why": "The data are ordinal and the three or more groups are made of different individuals, which is the Kruskal-Wallis cell of the summary table.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-s25-q031",
+   "module": 25,
+   "topic": "s25kw",
+   "stem": "In the Kruskal-Wallis test, what does k in \\(\\nu=k-1\\) count?",
+   "options": [
+    "The number of treatment groups",
+    "The total number of observations",
+    "The number of observations in the smallest group",
+    "The number of tied sets"
+   ],
+   "correct": 0,
+   "why": "H is compared with chi-square at ν = k - 1, where k is the number of treatment groups.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-s25-q036",
+   "module": 25,
+   "topic": "s25friedchi",
+   "stem": "Which ties enter the Friedman correction factor?",
+   "options": [
+    "All ties among all nk observations",
+    "Only ties within the same treatment column",
+    "Only ties among the values within the same subject",
+    "Ties between the rank sums"
+   ],
+   "correct": 2,
+   "why": "Ranks are assigned within each subject, so the double sum runs over every set of ties inside every subject.",
+   "case": null,
+   "equations": []
+  }
+ ]
+}
