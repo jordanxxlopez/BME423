@@ -10,7 +10,8 @@
  F.supplemental.forEach(c=>{if(!m2Cases.has(c.id)){M2.cases.push(c);m2Cases.set(c.id,c)}});
  try{const s27=M2.syllabus.moduleII.sessions.find(s=>String(s.id)==='27');if(s27){s27.available=true;s27.title='Final exam review (see Final exam · start here)'}}catch(e){}
  const item=id=>F.items.find(x=>x.id===id);
- const optList=sel=>`<option value="">Choose a test number…</option>${F.options.map((o,i)=>`<option value="${i+1}" ${String(sel)===String(i+1)?'selected':''}>${i+1}) ${esc(o)}</option>`).join('')}`;
+ const EL=F.examList||F.options.length;const one=(o,i,sel)=>`<option value="${i+1}" ${String(sel)===String(i+1)?'selected':''}>${i+1}) ${esc(o)}</option>`;
+ const optList=sel=>`<option value="">Choose a test number…</option><optgroup label="The exam's list (1 to ${EL})">${F.options.slice(0,EL).map((o,i)=>one(o,i,sel)).join('')}</optgroup>${F.options.length>EL?`<optgroup label="Also fair game (${EL+1} to ${F.options.length})">${F.options.slice(EL).map((o,i)=>one(o,i+EL,sel)).join('')}</optgroup>`:''}`;
  const okFor=(it,v)=>Number(v)===it.answer||it.also.includes(Number(v));
  const ansText=it=>`${it.answer}) ${esc(F.options[it.answer-1])}${it.also.length?` (also accepted: ${it.also.map(a=>a+') '+esc(F.options[a-1])).join(', ')})`:''}`;
 
@@ -30,7 +31,7 @@
   <label>Test number <select data-mf-pick="${it.id}">${optList(pick)}</select></label>
   ${pick!==undefined&&pick!==''?`<div class="feedback ${okFor(it,pick)?'':'wrong'}" role="status"><p><strong>${okFor(it,pick)?'✓ Correct':'Not this one'}.</strong> Answer: ${ansText(it)}</p><p>${esc(it.why)}</p><p class="muted">Data: ${esc(it.scale)} · Design: ${esc(it.design)} · ${esc(it.source)}</p></div>`:''}
   <div class="row"><button data-mf-move="-1" ${S.at?'':'disabled'}>Previous</button><button class="primary" data-mf-move="1" ${S.at<F.items.length-1?'':'disabled'}>Next scenario</button><button data-mf-reshuffle>Shuffle and restart</button></div></div>
-  <details class="card"><summary>The full list of tests</summary><ol>${F.options.map(o=>`<li>${esc(o)}</li>`).join('')}</ol></details>`}
+  <details class="card"><summary>The full list of tests</summary><ol>${F.options.map((o,i)=>`<li>${esc(o)}${i>=EL?' (not on the printed exam list, also fair game)':''}</li>`).join('')}</ol></details>`}
 
  function supp(){return `<div class="card"><p>These are the supplemental final questions, each with the complete worked solution step by step. Each one opens with the answer hidden, so it can be tried first.</p><ul class="m2n-list">${F.supplemental.map(c=>`<li><span class="m2n-title">${esc(c.title)}</span><span class="m2n-actions"><button data-m2-practice="${c.id}">Try it first</button><button data-m2-case="${c.id}">Worked solution</button></span></li>`).join('')}</ul></div><div class="card"><h3>Notes on the printed solutions</h3><ul>${F.supplementalNotes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`}
 
@@ -59,7 +60,7 @@
   ['Friedman beyond the table, or with ties','Chi-square table','df = k − 1, with the tie-corrected statistic.'],
   ['Mann-Whitney T, n_B ≤ 8','Mann-Whitney T table','Match n_S and n_B, read the pair of critical values and their P.'],
   ['Wilcoxon W, n ≤ 8','Wilcoxon W table','Match n, read the critical value of |W| and its P.']];
- const tableCard=()=>`<div class="card"><span class="tag">FINAL EXAM</span><h2>Which printed table each test uses</h2>${m2Table({headers:['Test','Table','How to read it'],rows:TABLE_MAP})}</div>`;
+ const tableCard=()=>`<div class="card"><span class="tag">FINAL EXAM</span><h2>Which printed table each test uses</h2>${m2Table({headers:['Test','Table','How to read it'],rows:TABLE_MAP})}</div>`+`<div class="card"><h2>Power of the t test (power curve)</h2><p>Power of a two-sided t test at α = 0.05 against φ = δ/σ for n = 5, 10, 20 and 40. Find φ on the horizontal axis, go up to the curve for the sample size, and read the power on the vertical axis.</p><img data-zoom src="sources/tables/extra/Power_of_t_test.png" alt="Power of the t test with α = 0.05 for n = 5, 10, 20 and 40" style="max-width:560px;width:100%"><div class="row"><a href="sources/tables/extra/Power_of_t_test.png" target="_blank" rel="noopener">Open original image</a></div></div>`;
  const prevScreen=m2Screen;m2Screen=function(){if(view==='m2final')return finalScreen();const h=prevScreen();if(view==='m2tables'){const at=h.indexOf('</p>');return at<0?h+tableCard():h.slice(0,at+4)+tableCard()+h.slice(at+4)}return h};
  const prevHome=m2Home;m2Home=function(){return prevHome().replace('<h2>Lecture collections</h2>',`<div class="card"><span class="tag">FINAL EXAM · ${esc(F.exam.when)}</span><h2>Final exam · start here</h2><p>Exam facts, a ${F.items.length}-scenario select-the-test drill, the five supplemental questions worked out, the Session 27 review deck by section, and two 90-minute practice papers.</p><button class="primary" data-view="m2final">Open the final exam page</button></div><h2>Lecture collections</h2>`)};
  const prevCase=m2CaseHTML;m2CaseHTML=function(c,worked=false,subset=null){const html=prevCase(c,worked,subset);if(!ids.has(c.id)||!c.answerName)return html;

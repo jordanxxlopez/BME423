@@ -48,8 +48,10 @@ RMA, LR, MW, RR, ANOVA, UT, CHI, PT, KNN, W, DT, OR, SLR, SA, FR, KM, MLR, KW, P
 OPTIONS = ['Repeated Measures Analysis of Variance', 'Log-Rank Test', 'Mann-Whitney Rank-Sum Test', 'Relative Risk',
  'Analysis of Variance', 'Unpaired t Test', 'χ² Analysis of Contingency / χ² Test', 'Paired t Test', "McNemar's Test",
  'Wilcoxon Signed-Rank Test', 'Odds Ratio', 'Simple Linear Regression', 'Survival Analysis', 'Friedman Test', 'z Test',
- 'Multiple Linear Regression', 'Kruskal-Wallis Test']
-TO17 = {RMA: 1, LR: 2, MW: 3, RR: 4, ANOVA: 5, UT: 6, CHI: 7, PT: 8, MCN: 9, W: 10, OR: 11, SLR: 12, SA: 13, FR: 14, Z: 15, MLR: 16, KW: 17}
+ 'Multiple Linear Regression', 'Kruskal-Wallis Test',
+ 'K-Nearest Neighbors', 'k-Means', 'Decision Tree', 'Logistic Regression', 'Power/Sample Size', 'Number Needed to Treat/Harm']
+EXAM_LIST = 17  # entries 18-23 are not on the printed exam list but are fair game
+TO17 = {RMA: 1, LR: 2, MW: 3, RR: 4, ANOVA: 5, UT: 6, CHI: 7, PT: 8, MCN: 9, W: 10, OR: 11, SLR: 12, SA: 13, FR: 14, Z: 15, MLR: 16, KW: 17, KNN: 18, KM: 19, DT: 20, LOG: 21, POW: 22, NNT: 23}
 
 QUESTIONS_ASKED = ['Are there 2 groups, 3 or more groups, or 2 random variables that may or may not be associated?',
  'If there are groups, are they made of different subjects or the same subjects?',
@@ -324,7 +326,7 @@ for idx, (name, plan) in enumerate([('A', [(17, 'twoMeans'), (18, 's18slope'), (
     sel = [it['id'] for it in ITEMS][idx::2][:13]
     PAPERS.append({'id': name, 'title': f'Final practice paper {name}', 'select': sel, 'cases': ids})
 
-payload = {'revision': 'final-1', 'exam': EXAM, 'options': OPTIONS, 'asked': QUESTIONS_ASKED, 'items': ITEMS, 'supplemental': SUPP, 'supplementalNotes': SUPP_NOTES, 'deck': DECK, 'papers': PAPERS}
+payload = {'examList': EXAM_LIST, 'revision': 'final-1', 'exam': EXAM, 'options': OPTIONS, 'asked': QUESTIONS_ASKED, 'items': ITEMS, 'supplemental': SUPP, 'supplementalNotes': SUPP_NOTES, 'deck': DECK, 'papers': PAPERS}
 out = ROOT / 'm2-final-data.js'
 out.write_text('// Built by authoring/build_m2_final.py. Do not edit by hand.\nconst BME_M2_FINAL=' + json.dumps(payload, ensure_ascii=False) + ';\n')
 print('wrote', out.name, {'items': len(ITEMS), 'supplemental': len(SUPP), 'deck': len(deck), 'papers': [(p['id'], len(p['select']), p['cases']) for p in PAPERS]})

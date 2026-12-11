@@ -7757,6 +7757,22 @@
    "equations": []
   },
   {
+   "id": "s27-sel-st16",
+   "module": 27,
+   "topic": "s27select",
+   "stem": "You want to estimate the probability that a patient develops a surgical-site infection (yes or no) from the length of the operation and the patient's body mass index. Which test or approach from the list applies?",
+   "options": [
+    "12) Simple Linear Regression",
+    "16) Multiple Linear Regression",
+    "21) Logistic Regression",
+    "11) Odds Ratio"
+   ],
+   "correct": 2,
+   "why": "The outcome is yes or no, and its probability is modeled from explanatory variables, so logistic regression applies. Data: Nominal outcome. Design: One outcome and several explanatory variables.",
+   "case": null,
+   "equations": []
+  },
+  {
    "id": "s27-sel-st17",
    "module": 27,
    "topic": "s27select",
@@ -7778,12 +7794,12 @@
    "topic": "s27select",
    "stem": "In a cohort study, 2,000 smokers and 3,000 nonsmokers are followed for ten years, and each person either develops chronic bronchitis or does not. You want to describe how much more likely smokers are to develop bronchitis. Which test or approach from the list applies?",
    "options": [
+    "4) Relative Risk",
     "7) χ² Analysis of Contingency / χ² Test",
     "11) Odds Ratio",
-    "4) Relative Risk",
     "15) z Test"
    ],
-   "correct": 2,
+   "correct": 0,
    "why": "A prospective cohort follows exposed and unexposed people forward, so the size of the association is the relative risk. Data: Nominal. Design: Two groups followed forward.",
    "case": null,
    "equations": []
@@ -7794,13 +7810,61 @@
    "topic": "s27select",
    "stem": "In a case-control study, 150 patients with a rare cancer and 300 people without it are asked whether they were ever exposed to a solvent at work. You want to describe the strength of the association between solvent exposure and the cancer. Which test or approach from the list applies?",
    "options": [
-    "11) Odds Ratio",
     "7) χ² Analysis of Contingency / χ² Test",
+    "9) McNemar's Test",
     "4) Relative Risk",
-    "9) McNemar's Test"
+    "11) Odds Ratio"
    ],
-   "correct": 0,
+   "correct": 3,
    "why": "A case-control study starts from the outcome, so the risk cannot be computed and the association is described by the odds ratio. Data: Nominal. Design: Cases and controls.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "s27-sel-st20",
+   "module": 27,
+   "topic": "s27select",
+   "stem": "In a clinical trial, 12% of patients on placebo and 8% of patients on a new drug have a stroke within two years. You want to know how many patients must be treated with the drug to prevent one stroke. Which test or approach from the list applies?",
+   "options": [
+    "22) Power/Sample Size",
+    "4) Relative Risk",
+    "23) Number Needed to Treat/Harm",
+    "11) Odds Ratio"
+   ],
+   "correct": 2,
+   "why": "The question asks for the number treated per stroke prevented, which is the number needed to treat, 1 over the absolute risk reduction. Data: Nominal. Design: Two groups of different subjects.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "s27-sel-st21",
+   "module": 27,
+   "topic": "s27select",
+   "stem": "Gene expression profiles from 200 tumor samples are grouped into clusters without using any diagnosis labels. You want to find groups of similar tumors. Which test or approach from the list applies?",
+   "options": [
+    "18) K-Nearest Neighbors",
+    "19) k-Means",
+    "7) χ² Analysis of Contingency / χ² Test",
+    "20) Decision Tree"
+   ],
+   "correct": 1,
+   "why": "Grouping unlabeled samples into clusters is unsupervised learning, which is k-means clustering. Data: Interval features. Design: No outcome labels.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "s27-sel-st22",
+   "module": 27,
+   "topic": "s27select",
+   "stem": "A new patient's blood test values are compared with those of 500 earlier patients whose diagnosis (diabetic or not) is known. You want to classify the new patient from the diagnoses of the most similar earlier patients. Which test or approach from the list applies?",
+   "options": [
+    "21) Logistic Regression",
+    "20) Decision Tree",
+    "18) K-Nearest Neighbors",
+    "19) k-Means"
+   ],
+   "correct": 2,
+   "why": "Classifying a new case by the majority label of its nearest labeled neighbors is K-nearest neighbors. Data: Interval features. Design: Labeled training data.",
    "case": null,
    "equations": []
   },
@@ -7810,12 +7874,12 @@
    "topic": "s27select",
    "stem": "Reaction times are skewed and clearly not Normal. They are recorded in 11 adults given caffeine and 10 different adults given a placebo. You want to know whether reaction time differs between the groups. Which test or approach from the list applies?",
    "options": [
-    "10) Wilcoxon Signed-Rank Test",
-    "17) Kruskal-Wallis Test",
     "6) Unpaired t Test",
-    "3) Mann-Whitney Rank-Sum Test"
+    "3) Mann-Whitney Rank-Sum Test",
+    "10) Wilcoxon Signed-Rank Test",
+    "17) Kruskal-Wallis Test"
    ],
-   "correct": 3,
+   "correct": 1,
    "why": "Two groups of different adults with interval data that are not Normal call for the Mann-Whitney rank-sum test. Data: Interval, not Normal. Design: Two groups of different subjects.",
    "case": null,
    "equations": []
@@ -7827,11 +7891,11 @@
    "stem": "Patient satisfaction (very unsatisfied, unsatisfied, neutral, satisfied, very satisfied) is recorded for patients treated at four different clinics. You want to know whether satisfaction differs among the clinics. Which test or approach from the list applies?",
    "options": [
     "3) Mann-Whitney Rank-Sum Test",
-    "5) Analysis of Variance",
     "17) Kruskal-Wallis Test",
+    "5) Analysis of Variance",
     "14) Friedman Test"
    ],
-   "correct": 2,
+   "correct": 1,
    "why": "Satisfaction levels are ordinal, and the four clinics hold different patients, so the Kruskal-Wallis test applies. Data: Ordinal. Design: Four groups of different subjects.",
    "case": null,
    "equations": []
@@ -7842,10 +7906,10 @@
    "topic": "s27select",
    "stem": "Before an influenza vaccine campaign and again after it, the same 200 nurses are asked whether they intend to get vaccinated (yes or no). You want to know whether the campaign changed intentions. Which test or approach from the list applies?",
    "options": [
-    "7) χ² Analysis of Contingency / χ² Test",
+    "8) Paired t Test",
     "9) McNemar's Test",
-    "10) Wilcoxon Signed-Rank Test",
-    "8) Paired t Test"
+    "7) χ² Analysis of Contingency / χ² Test",
+    "10) Wilcoxon Signed-Rank Test"
    ],
    "correct": 1,
    "why": "A yes or no answer from the same nurses before and after a single treatment is paired nominal data, so McNemar's test applies. Data: Nominal. Design: Before and after in the same subjects.",
@@ -7859,11 +7923,11 @@
    "stem": "Patients receiving a standard or a new chemotherapy regimen are followed until death or the end of the study, and some are lost to follow-up. You want to know whether the two regimens differ in survival. Which test or approach from the list applies?",
    "options": [
     "7) χ² Analysis of Contingency / χ² Test",
-    "6) Unpaired t Test",
     "2) Log-Rank Test",
-    "13) Survival Analysis"
+    "13) Survival Analysis",
+    "6) Unpaired t Test"
    ],
-   "correct": 2,
+   "correct": 1,
    "why": "Two survival curves with censored observations are compared with the log-rank test. Data: Time to event. Design: Two groups of different subjects.",
    "case": null,
    "equations": []
@@ -7874,12 +7938,12 @@
    "topic": "s27select",
    "stem": "FEV1 is measured in 10 asthma patients at baseline, after an allergen challenge, and after a bronchodilator. The measurements are found not to be Normally distributed. You want to know whether FEV1 differs across the three conditions. Which test or approach from the list applies?",
    "options": [
-    "1) Repeated Measures Analysis of Variance",
     "14) Friedman Test",
-    "17) Kruskal-Wallis Test",
-    "10) Wilcoxon Signed-Rank Test"
+    "10) Wilcoxon Signed-Rank Test",
+    "1) Repeated Measures Analysis of Variance",
+    "17) Kruskal-Wallis Test"
    ],
-   "correct": 1,
+   "correct": 0,
    "why": "Three measurements in the same patients with interval data that are not Normal call for the Friedman test. Data: Interval, not Normal. Design: Three treatments in the same subjects.",
    "case": null,
    "equations": []
@@ -7890,13 +7954,29 @@
    "topic": "s27select",
    "stem": "Grip strength is measured in 8 patients after each of three rehabilitation programs, given in sequence with washout periods. The data are Normally distributed. You want to know whether grip strength differs among the programs. Which test or approach from the list applies?",
    "options": [
-    "5) Analysis of Variance",
-    "1) Repeated Measures Analysis of Variance",
     "8) Paired t Test",
+    "1) Repeated Measures Analysis of Variance",
+    "5) Analysis of Variance",
     "14) Friedman Test"
    ],
    "correct": 1,
    "why": "Three measurements in the same patients with Normal interval data call for repeated measures analysis of variance. Data: Interval, Normal. Design: Three treatments in the same subjects.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "s27-sel-st29",
+   "module": 27,
+   "topic": "s27select",
+   "stem": "Before running a two-group trial, you want to know how many patients per group are needed to detect a 5 mmHg difference in systolic blood pressure with 80% power. Which test or approach from the list applies?",
+   "options": [
+    "23) Number Needed to Treat/Harm",
+    "15) z Test",
+    "6) Unpaired t Test",
+    "22) Power/Sample Size"
+   ],
+   "correct": 3,
+   "why": "The question asks for the number of subjects needed for a given difference and power, which is a power and sample size calculation. Data: Interval. Design: Planning a study.",
    "case": null,
    "equations": []
   },
@@ -7906,9 +7986,9 @@
    "topic": "s27select",
    "stem": "The fraction of smokers among 400 men and 350 women in a large survey is compared. You want to know whether the proportion of smokers differs between men and women. Which test or approach from the list applies?",
    "options": [
-    "6) Unpaired t Test",
-    "15) z Test",
     "9) McNemar's Test",
+    "15) z Test",
+    "6) Unpaired t Test",
     "5) Analysis of Variance"
    ],
    "correct": 1,
@@ -7922,12 +8002,12 @@
    "topic": "s27select",
    "stem": "The number of hospitalizations (none, one, two or more) is tabulated for patients in three insurance plans. You want to know whether the distribution of hospitalizations depends on the insurance plan. Which test or approach from the list applies?",
    "options": [
-    "17) Kruskal-Wallis Test",
-    "7) χ² Analysis of Contingency / χ² Test",
     "9) McNemar's Test",
-    "15) z Test"
+    "17) Kruskal-Wallis Test",
+    "15) z Test",
+    "7) χ² Analysis of Contingency / χ² Test"
    ],
-   "correct": 1,
+   "correct": 3,
    "why": "Counts of patients in categories across three plans form a contingency table, so the chi-square analysis of contingency applies. Data: Nominal. Design: Three groups of different subjects.",
    "case": null,
    "equations": []
@@ -7938,12 +8018,12 @@
    "topic": "s27select",
    "stem": "You want to know whether hours of sleep per night and grade point average are associated in 60 students. Which test or approach from the list applies?",
    "options": [
-    "12) Simple Linear Regression",
     "6) Unpaired t Test",
     "16) Multiple Linear Regression",
+    "12) Simple Linear Regression",
     "8) Paired t Test"
    ],
-   "correct": 0,
+   "correct": 2,
    "why": "Two interval variables that may be associated call for regression and correlation between them. Data: Interval. Design: Two variables that may be associated.",
    "case": null,
    "equations": []
@@ -7954,13 +8034,29 @@
    "topic": "s27select",
    "stem": "Each of 20 subjects has the hearing threshold measured in the left ear and in the right ear. The data are Normally distributed. You want to know whether the two ears differ. Which test or approach from the list applies?",
    "options": [
+    "10) Wilcoxon Signed-Rank Test",
     "6) Unpaired t Test",
-    "8) Paired t Test",
     "1) Repeated Measures Analysis of Variance",
-    "10) Wilcoxon Signed-Rank Test"
+    "8) Paired t Test"
    ],
-   "correct": 1,
+   "correct": 3,
    "why": "Two measurements in the same subjects with Normal interval data call for the paired t test. Data: Interval, Normal. Design: Two observations in the same subjects.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "s27-sel-st34",
+   "module": 27,
+   "topic": "s27select",
+   "stem": "You want to build a flowchart of yes or no questions about symptoms that sorts emergency patients into \"admit\" or \"send home\". Which test or approach from the list applies?",
+   "options": [
+    "20) Decision Tree",
+    "18) K-Nearest Neighbors",
+    "21) Logistic Regression",
+    "19) k-Means"
+   ],
+   "correct": 0,
+   "why": "A sequence of yes or no splits that classifies patients is a decision tree. Data: Mixed features. Design: Labeled training data.",
    "case": null,
    "equations": []
   },
@@ -7971,8 +8067,8 @@
    "stem": "Wound size is measured in 15 diabetic patients given one dressing and 15 different patients given another, and the measurements are skewed. You also want a test that does not assume Normality. Which test or approach from the list applies?",
    "options": [
     "10) Wilcoxon Signed-Rank Test",
-    "17) Kruskal-Wallis Test",
     "6) Unpaired t Test",
+    "17) Kruskal-Wallis Test",
     "3) Mann-Whitney Rank-Sum Test"
    ],
    "correct": 3,
@@ -7987,11 +8083,11 @@
    "stem": "The time from a first seizure until a second seizure is recorded in children given an anticonvulsant and in children given placebo. Several children finish the study without a second seizure. You want to compare the two groups. Which test or approach from the list applies?",
    "options": [
     "13) Survival Analysis",
-    "2) Log-Rank Test",
+    "7) χ² Analysis of Contingency / χ² Test",
     "6) Unpaired t Test",
-    "7) χ² Analysis of Contingency / χ² Test"
+    "2) Log-Rank Test"
    ],
-   "correct": 1,
+   "correct": 3,
    "why": "Time to a second seizure with children who never have one during follow-up is censored time-to-event data in two groups, so the log-rank test compares the survival curves. Data: Time to event. Design: Two groups of different subjects.",
    "case": null,
    "equations": []
@@ -8002,12 +8098,12 @@
    "topic": "s27select",
    "stem": "Serum potassium is measured in 6 patients after each of four diuretics, given one at a time in random order, and the values are Normally distributed. You want to know whether the diuretics affect potassium differently. Which test or approach from the list applies?",
    "options": [
-    "8) Paired t Test",
-    "5) Analysis of Variance",
     "14) Friedman Test",
-    "1) Repeated Measures Analysis of Variance"
+    "1) Repeated Measures Analysis of Variance",
+    "5) Analysis of Variance",
+    "8) Paired t Test"
    ],
-   "correct": 3,
+   "correct": 1,
    "why": "Four measurements in the same patients with Normal interval data call for repeated measures analysis of variance. Data: Interval, Normal. Design: Four treatments in the same subjects.",
    "case": null,
    "equations": []
@@ -8019,11 +8115,11 @@
    "stem": "Infants are classified as breastfed or formula fed, and each infant either develops an ear infection in the first year or does not. You want to know whether feeding type and ear infection are related. Which test or approach from the list applies?",
    "options": [
     "5) Analysis of Variance",
-    "9) McNemar's Test",
     "7) χ² Analysis of Contingency / χ² Test",
+    "9) McNemar's Test",
     "17) Kruskal-Wallis Test"
    ],
-   "correct": 2,
+   "correct": 1,
    "why": "Two nominal variables in different infants form a 2 by 2 contingency table, so the chi-square test applies. Data: Nominal. Design: Two groups of different subjects.",
    "case": null,
    "equations": []
@@ -8034,12 +8130,12 @@
    "topic": "s27select",
    "stem": "The same 40 radiographs are read by a resident and by an attending radiologist, and each reading is recorded as fracture or no fracture. You want to know whether the two readers call fractures at different rates. Which test or approach from the list applies?",
    "options": [
-    "8) Paired t Test",
     "7) χ² Analysis of Contingency / χ² Test",
     "10) Wilcoxon Signed-Rank Test",
-    "9) McNemar's Test"
+    "9) McNemar's Test",
+    "8) Paired t Test"
    ],
-   "correct": 3,
+   "correct": 2,
    "why": "Both readers classify the same radiographs, so the nominal results are paired and McNemar's test applies. Data: Nominal. Design: Two observations on the same subjects.",
    "case": null,
    "equations": []
@@ -8050,12 +8146,12 @@
    "topic": "s27select",
    "stem": "Cortisol levels, which are not Normally distributed, are measured in three different groups of patients: before surgery, one day after surgery, and one week after surgery (different patients at each time). You want to know whether cortisol differs among the three times. Which test or approach from the list applies?",
    "options": [
-    "17) Kruskal-Wallis Test",
-    "5) Analysis of Variance",
     "14) Friedman Test",
-    "3) Mann-Whitney Rank-Sum Test"
+    "5) Analysis of Variance",
+    "3) Mann-Whitney Rank-Sum Test",
+    "17) Kruskal-Wallis Test"
    ],
-   "correct": 0,
+   "correct": 3,
    "why": "The three time points hold different patients and the interval data are not Normal, so the Kruskal-Wallis test applies. Data: Interval, not Normal. Design: Three groups of different subjects.",
    "case": null,
    "equations": []
