@@ -1,0 +1,2693 @@
+{
+ "cases": [
+  {
+   "id": "p26-pacemaker-lead-design",
+   "title": "Months to failure of a new pacemaker lead design with staggered implantation",
+   "topic": "s26design",
+   "context": "In a study looking at the durability of implanted pacemaker leads (the insulated wires that carry electrical pulses from the pacemaker to the heart), ten patients (A to J) received a new lead design at different calendar months and were followed until the lead failed (a wire fracture or an insulation break found at a device check) or until the study ended at calendar month 24. Patient D moved away and was lost to follow-up at month 15. The table below shows the calendar month of implantation and the calendar month of lead failure, loss to follow-up or study end; censored observations are indicated by a “+” next to their entry.",
+   "unit": "months",
+   "table": {
+    "headers": [
+     "Patient",
+     "Entry (calendar month)",
+     "Exit (calendar month)",
+     "Outcome",
+     "Time since entering study (months)"
+    ],
+    "rows": [
+     [
+      "A",
+      0,
+      "14",
+      "lead failure",
+      "14"
+     ],
+     [
+      "B",
+      0,
+      "24+",
+      "working at study end",
+      "24+"
+     ],
+     [
+      "C",
+      2,
+      "9",
+      "lead failure",
+      "7"
+     ],
+     [
+      "D",
+      3,
+      "15+",
+      "lost to follow-up",
+      "12+"
+     ],
+     [
+      "E",
+      5,
+      "24+",
+      "working at study end",
+      "19+"
+     ],
+     [
+      "F",
+      6,
+      "14",
+      "lead failure",
+      "8"
+     ],
+     [
+      "G",
+      8,
+      "20",
+      "lead failure",
+      "12"
+     ],
+     [
+      "H",
+      10,
+      "15",
+      "lead failure",
+      "5"
+     ],
+     [
+      "I",
+      12,
+      "24+",
+      "working at study end",
+      "12+"
+     ],
+     [
+      "J",
+      15,
+      "22",
+      "lead failure",
+      "7"
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Name the statistical procedure that should be used to describe the time to lead failure and give the reason. Why is a t test on these times not appropriate?",
+    "(ii) Convert each patient's calendar entry and exit into the time since entering the study, marking censored times with a “+”.",
+    "(iii) Order the survival times and give the interval number, the number of leads at risk at the beginning of each interval n_i and the number of lead failures d_i.",
+    "(iv) How many leads are at risk at the beginning of the interval that ends at t = 14 months?"
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)).",
+   "steps": [
+    {
+     "title": "Identify the design",
+     "general": [
+      "T=\\text{time from entering the study to lead failure}"
+     ],
+     "work": [
+      "\\text{failures: A, C, F, G, H, J}",
+      "\\text{censored: B, D, E, I}"
+     ],
+     "words": "The outcome is the time until lead failure. The patients enter at different calendar months, one patient is lost to follow-up and three leads are still working when the study ends, so their failure times are censored. A t test or a rank test on the times would either drop these leads or treat their censoring times as failures, so the data call for survival analysis with the Kaplan-Meier product-limit estimate. If a second lead design were followed in the same way, the two curves would be compared with the log-rank test."
+    },
+    {
+     "title": "Convert calendar time to time since entering the study",
+     "general": [
+      "t=\\text{exit time}-\\text{entry time}"
+     ],
+     "work": [
+      "A:\\ 14-0=14,\\quad B:\\ 24-0=24^{+},\\quad C:\\ 9-2=7",
+      "D:\\ 15-3=12^{+},\\quad E:\\ 24-5=19^{+},\\quad F:\\ 14-6=8",
+      "G:\\ 20-8=12,\\quad H:\\ 15-10=5,\\quad I:\\ 24-12=12^{+}",
+      "J:\\ 22-15=7"
+     ],
+     "words": "Each lead's clock starts when that lead enters the study, so the entry time is subtracted from the exit time. A plus sign marks a censored time. Patient B's lead is known to be working for 24 months, and nothing is known after that."
+    },
+    {
+     "title": "Order the times and number the intervals",
+     "general": [
+      "t_1<t_2<\\cdots,\\quad\\text{one interval per distinct death time}"
+     ],
+     "work": [
+      "5\\ (H),\\ 7\\ (C, J),\\ 8\\ (F),\\ 12\\ (G),\\ 12^{+}\\ (D, I),\\ 14\\ (A),\\ 19^{+}\\ (E),\\ 24^{+}\\ (B)",
+      "i=1,\\dots,5\\ \\text{at}\\ t=5,7,8,12,14"
+     ],
+     "words": "The survival times are sorted from shortest to longest. At 12 months an event and a censored time are equal, so the event is listed first, because the censored lead was still known to be working when the event occurred. Only event times start a new interval, so the ten leads give five intervals."
+    },
+    {
+     "title": "Number at risk and events in each interval",
+     "general": [
+      "n_{i}=n_{i-1}-d_{i-1}-(\\text{censored between }t_{i-1}\\text{ and }t_i)"
+     ],
+     "work": [
+      "n_1=10,\\ d_{1}=1",
+      "n_{2}=10-1=9,\\ d_{2}=2",
+      "n_{3}=9-2=7,\\ d_{3}=1",
+      "n_{4}=7-1=6,\\ d_{4}=1",
+      "n_{5}=6-1-2=3,\\ d_{5}=1\\quad(\\text{D and I lost at }12^{+})"
+     ],
+     "words": "The number at risk counts the leads known to be working at the beginning of each interval. A censored lead stays in the count up to the censoring time and leaves it before the next interval, so D and I drop out before t = 14. B and E are censored after the last event, so they change no interval. Censored rows get dashes because no interval ends there."
+    }
+   ],
+   "conclusion": "The survival times since entering the study are 5, 7, 7, 8, 12, 12+, 12+, 14, 19+ and 24+ months. The survival table has five intervals with numbers at risk 10, 9, 7, 6 and 3 and events 1, 2, 1, 1 and 1, and the interval ending at t = 14 begins with n_5 = 3 leads at risk.",
+   "source": "Original practice example in the course style",
+   "lookup": null,
+   "values": {
+    "plutonians": [
+     [
+      "A",
+      0,
+      14,
+      1
+     ],
+     [
+      "B",
+      0,
+      24,
+      0
+     ],
+     [
+      "C",
+      2,
+      9,
+      1
+     ],
+     [
+      "D",
+      3,
+      15,
+      0
+     ],
+     [
+      "E",
+      5,
+      24,
+      0
+     ],
+     [
+      "F",
+      6,
+      14,
+      1
+     ],
+     [
+      "G",
+      8,
+      20,
+      1
+     ],
+     [
+      "H",
+      10,
+      15,
+      1
+     ],
+     [
+      "I",
+      12,
+      24,
+      0
+     ],
+     [
+      "J",
+      15,
+      22,
+      1
+     ]
+    ],
+    "times": [
+     "14",
+     "24+",
+     "7",
+     "12+",
+     "19+",
+     "8",
+     "12",
+     "5",
+     "12+",
+     "7"
+    ],
+    "survivalTable": [
+     [
+      "H",
+      "5",
+      1,
+      10,
+      1
+     ],
+     [
+      "C and J",
+      "7",
+      2,
+      9,
+      2
+     ],
+     [
+      "F",
+      "8",
+      3,
+      7,
+      1
+     ],
+     [
+      "G",
+      "12",
+      4,
+      6,
+      1
+     ],
+     [
+      "D and I",
+      "12+",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "A",
+      "14",
+      5,
+      3,
+      1
+     ],
+     [
+      "E",
+      "19+",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "B",
+      "24+",
+      "—",
+      "—",
+      "—"
+     ]
+    ],
+    "n": [
+     10,
+     9,
+     7,
+     6,
+     3
+    ],
+    "d": [
+     1,
+     2,
+     1,
+     1,
+     1
+    ]
+   },
+   "module": 26,
+   "tolerance": 0.001,
+   "answerName": "Number at risk n_5 at t = 14",
+   "answer": 3
+  },
+  {
+   "id": "p26-bladder-recurrence-km",
+   "title": "Months to recurrence of bladder tumors after transurethral resection",
+   "topic": "s26km",
+   "context": "A study was done to evaluate how long bladder tumors stay away after transurethral resection (removal of the tumor through a scope passed into the bladder) followed by a single dose of chemotherapy placed into the bladder. Thirteen patients were checked by cystoscopy (a camera examination of the bladder) every month, and the time in months from resection to the first recurrence was recorded. The times for patients 1 to 13 were 9, 4, 16+, 2, 24+, 9, 11+, 4, 19, 6+, 13, 23+ and 4; censored (loss to follow-up) observations are included (indicated by a “+” next to their entry).",
+   "unit": "months",
+   "table": {
+    "headers": [
+     "Patient",
+     "Survival time t_i (months)",
+     "Interval i",
+     "Number at risk n_i",
+     "Recurrences d_i",
+     "F_i = (n_i − d_i)/n_i",
+     "Cumulative Ŝ(t_i)"
+    ],
+    "rows": [
+     [
+      "4",
+      "2",
+      1,
+      13,
+      1,
+      0.923,
+      0.923
+     ],
+     [
+      "2, 8 and 13",
+      "4",
+      2,
+      12,
+      3,
+      0.75,
+      0.692
+     ],
+     [
+      "10",
+      "6+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "1 and 6",
+      "9",
+      3,
+      8,
+      2,
+      0.75,
+      0.519
+     ],
+     [
+      "7",
+      "11+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "11",
+      "13",
+      4,
+      5,
+      1,
+      0.8,
+      0.415
+     ],
+     [
+      "3",
+      "16+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "9",
+      "19",
+      5,
+      3,
+      1,
+      0.667,
+      0.277
+     ],
+     [
+      "12",
+      "23+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "5",
+      "24+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    ]
+   },
+   "tasks": [
+    "a. Construct a survival table (do the calculations manually – do not use R) and show the following columns: time to event; interval number; number at risk at beginning of each interval; number who experienced an event (i.e., a recurrence) at end of interval; fraction surviving interval (without a recurrence); cumulative survival.",
+    "b. Using the data from Part (a), draw a Kaplan-Meier plot. What is the median time to recurrence?",
+    "c. What is the estimated probability that a patient remains free of recurrence beyond 13 months?"
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)).",
+   "steps": [
+    {
+     "title": "Name the procedure",
+     "general": [
+      "\\hat S(t_j)=\\prod_{i=1}^{m}F_i=\\prod_{i=1}^{m}\\left(\\frac{n_i-d_i}{n_i}\\right),\\quad t_m\\le t_j"
+     ],
+     "work": [
+      "2,\\ 4,\\ 4,\\ 4,\\ 6^{+},\\ 9,\\ 9,\\ 11^{+},\\ 13,\\ 16^{+},\\ 19,\\ 23^{+},\\ 24^{+}",
+      "\\hat S(t_0)=1"
+     ],
+     "words": "Five patients are censored, so the surviving fraction cannot be found by dividing by the original 13. The Kaplan-Meier product-limit estimate multiplies the fraction surviving each interval, starting from \\(\\hat S(t_0)=1\\). Tied event times form one interval with \\(d_i\\) larger than 1 (three at 4 and two at 9 months)."
+    },
+    {
+     "title": "Fraction surviving each interval and cumulative survival",
+     "general": [
+      "F_i=\\frac{n_i-d_i}{n_i}",
+      "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1})"
+     ],
+     "work": [
+      "i=1:\\ t=2,\\ F_{1}=\\frac{13-1}{13}=0.923,\\ \\hat S=0.923\\times1.000=0.923",
+      "i=2:\\ t=4,\\ F_{2}=\\frac{12-3}{12}=0.750,\\ \\hat S=0.750\\times0.923=0.692",
+      "i=3:\\ t=9,\\ F_{3}=\\frac{8-2}{8}=0.750,\\ \\hat S=0.750\\times0.692=0.519",
+      "i=4:\\ t=13,\\ F_{4}=\\frac{5-1}{5}=0.800,\\ \\hat S=0.800\\times0.519=0.415",
+      "i=5:\\ t=19,\\ F_{5}=\\frac{3-1}{3}=0.667,\\ \\hat S=0.667\\times0.415=0.277"
+     ],
+     "words": "The number at risk \\(n_i\\) counts the patients whose time is at or beyond \\(t_i\\). Each row's fraction surviving is \\((n_i-d_i)/n_i\\), and the cumulative survival is that fraction times the cumulative survival of the row above. The censored rows (6+, 11+, 16+, 23+, 24+) have no fraction of their own and only lower the next \\(n_i\\), so 6+ before 9, 11+ before 13 and 16+ before 19 leave the count."
+    },
+    {
+     "title": "Kaplan-Meier curve",
+     "general": [
+      "\\hat S(t)=\\hat S(t_i)\\ \\text{for}\\ t_i\\le t<t_{i+1}"
+     ],
+     "work": [
+      "\\hat S=1\\ (0\\le t<2),\\ 0.923,\\ 0.692,\\ 0.519,\\ 0.415,\\ 0.277\\ (t\\ge19)"
+     ],
+     "words": "The estimate is a step function. It stays flat between event times and drops only at an event time, and after the last event at 19 months it stays at 0.277 until the last censored time at 24 months."
+    },
+    {
+     "title": "Median survival time",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed }t_j\\text{ with }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [
+      "\\hat S(9)=0.519>0.5",
+      "\\hat S(13)=0.415\\le0.5\\Rightarrow t_{\\text{median}}=13"
+     ],
+     "words": "The cumulative survival first reaches 0.5 or less at 13 months, so the median survival time is 13 months. The estimate at 9 months is still 0.519, so 9 is not the median."
+    }
+   ],
+   "conclusion": "The cumulative survival estimates are 0.923, 0.692, 0.519, 0.415 and 0.277 at 2, 4, 9, 13 and 19 months. The median survival time is 13 months, and the estimated probability of remaining free of recurrence beyond 13 months is 0.415.",
+   "source": "Original practice example in the course style",
+   "lookup": null,
+   "values": {
+    "times": [
+     "9",
+     "4",
+     "16+",
+     "2",
+     "24+",
+     "9",
+     "11+",
+     "4",
+     "19",
+     "6+",
+     "13",
+     "23+",
+     "4"
+    ],
+    "F": [
+     0.9230769230769231,
+     0.75,
+     0.75,
+     0.8,
+     0.6666666666666666
+    ],
+    "S": [
+     0.9230769230769231,
+     0.6923076923076923,
+     0.5192307692307692,
+     0.41538461538461535,
+     0.2769230769230769
+    ],
+    "median": 13.0
+   },
+   "module": 26,
+   "tolerance": 0.001,
+   "answerName": "Cumulative survival Ŝ(13)",
+   "answer": 0.415385
+  },
+  {
+   "id": "p26-cvc-infection-km",
+   "title": "Days to catheter-related bloodstream infection with tunneled central venous catheters",
+   "topic": "s26km",
+   "context": "Fifteen patients receiving long-term intravenous nutrition had a tunneled central venous catheter (a long-term intravenous line passed under the skin into a large vein near the heart) placed and were followed for up to 90 days for a catheter-related bloodstream infection (CRBSI, bacteria in the blood traced to the catheter). Catheters removed for other reasons and catheters still in place without infection at 90 days were censored. The days to CRBSI for patients 1 to 15 were 40, 90+, 12, 52+, 90+, 18+, 75, 31+, 90+, 25, 60+, 18, 90+, 40 and 90+ (censored observations are indicated by a “+” next to their entry).",
+   "unit": "days",
+   "table": {
+    "headers": [
+     "Patient",
+     "Survival time t_i (days)",
+     "Interval i",
+     "Number at risk n_i",
+     "Infections d_i",
+     "F_i = (n_i − d_i)/n_i",
+     "Cumulative Ŝ(t_i)"
+    ],
+    "rows": [
+     [
+      "3",
+      "12",
+      1,
+      15,
+      1,
+      0.933,
+      0.933
+     ],
+     [
+      "12",
+      "18",
+      2,
+      14,
+      1,
+      0.929,
+      0.867
+     ],
+     [
+      "6",
+      "18+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "10",
+      "25",
+      3,
+      12,
+      1,
+      0.917,
+      0.794
+     ],
+     [
+      "8",
+      "31+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "1 and 14",
+      "40",
+      4,
+      10,
+      2,
+      0.8,
+      0.636
+     ],
+     [
+      "4",
+      "52+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "11",
+      "60+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "7",
+      "75",
+      5,
+      6,
+      1,
+      0.833,
+      0.53
+     ],
+     [
+      "2, 5, 9, 13 and 15",
+      "90+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Construct the survival table with the number at risk, the number of infections, the fraction surviving each interval and the cumulative survival. DO NOT use R.",
+    "(ii) Describe the Kaplan-Meier curve. What is the median time to CRBSI?",
+    "(iii) Give the cumulative survival at 75 days."
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)).",
+   "steps": [
+    {
+     "title": "Name the procedure",
+     "general": [
+      "\\hat S(t_j)=\\prod_{i=1}^{m}F_i=\\prod_{i=1}^{m}\\left(\\frac{n_i-d_i}{n_i}\\right),\\quad t_m\\le t_j"
+     ],
+     "work": [
+      "12,\\ 18,\\ 18^{+},\\ 25,\\ 31^{+},\\ 40,\\ 40,\\ 52^{+},\\ 60^{+},\\ 75,\\ 90^{+},\\ 90^{+},\\ 90^{+},\\ 90^{+},\\ 90^{+}",
+      "\\hat S(t_0)=1"
+     ],
+     "words": "Nine patients are censored, so the surviving fraction cannot be found by dividing by the original 15. The Kaplan-Meier product-limit estimate multiplies the fraction surviving each interval, starting from \\(\\hat S(t_0)=1\\). Tied event times form one interval with \\(d_i\\) larger than 1 (two at 40 days). At 18 days an event and a censored time coincide, so the event is counted first and the censored patient is still at risk at 18 days."
+    },
+    {
+     "title": "Fraction surviving each interval and cumulative survival",
+     "general": [
+      "F_i=\\frac{n_i-d_i}{n_i}",
+      "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1})"
+     ],
+     "work": [
+      "i=1:\\ t=12,\\ F_{1}=\\frac{15-1}{15}=0.933,\\ \\hat S=0.933\\times1.000=0.933",
+      "i=2:\\ t=18,\\ F_{2}=\\frac{14-1}{14}=0.929,\\ \\hat S=0.929\\times0.933=0.867",
+      "i=3:\\ t=25,\\ F_{3}=\\frac{12-1}{12}=0.917,\\ \\hat S=0.917\\times0.867=0.794",
+      "i=4:\\ t=40,\\ F_{4}=\\frac{10-2}{10}=0.800,\\ \\hat S=0.800\\times0.794=0.636",
+      "i=5:\\ t=75,\\ F_{5}=\\frac{6-1}{6}=0.833,\\ \\hat S=0.833\\times0.636=0.530"
+     ],
+     "words": "The number at risk \\(n_i\\) counts the patients whose time is at or beyond \\(t_i\\). Each row's fraction surviving is \\((n_i-d_i)/n_i\\), and the cumulative survival is that fraction times the cumulative survival of the row above. The censored rows (18+, 31+, 52+, 60+, 90+) have no fraction of their own and only lower the next \\(n_i\\), so 18+ before 25, 31+ before 40 and 52+ and 60+ before 75 leave the count."
+    },
+    {
+     "title": "Kaplan-Meier curve",
+     "general": [
+      "\\hat S(t)=\\hat S(t_i)\\ \\text{for}\\ t_i\\le t<t_{i+1}"
+     ],
+     "work": [
+      "\\hat S=1\\ (0\\le t<12),\\ 0.933,\\ 0.867,\\ 0.794,\\ 0.636,\\ 0.530\\ (t\\ge75)"
+     ],
+     "words": "The estimate is a step function. It stays flat between event times and drops only at an event time, and after the last event at 75 days it stays at 0.530 until the last censored time at 90 days."
+    },
+    {
+     "title": "Median survival time",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed }t_j\\text{ with }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [
+      "\\hat S(75)=0.530>0.5",
+      "\\text{no observed }t_j\\text{ with }\\hat S(t_j)\\le0.5\\Rightarrow t_{\\text{median}}\\ \\text{not reached}"
+     ],
+     "words": "The lowest value of the curve is 0.530 at 75 days, still above 0.5. No observed time has \\(\\hat S(t_j)\\le0.5\\), so the median survival time is not reached within the follow-up and cannot be given for these data."
+    }
+   ],
+   "conclusion": "The cumulative survival estimates are 0.933, 0.867, 0.794, 0.636 and 0.530 at 12, 18, 25, 40 and 75 days. The curve never falls to 0.5, so the median survival time is not reached, and the estimated probability of remaining free of infection beyond 75 days is 0.530.",
+   "source": "Original practice example in the course style",
+   "lookup": null,
+   "values": {
+    "times": [
+     "40",
+     "90+",
+     "12",
+     "52+",
+     "90+",
+     "18+",
+     "75",
+     "31+",
+     "90+",
+     "25",
+     "60+",
+     "18",
+     "90+",
+     "40",
+     "90+"
+    ],
+    "F": [
+     0.9333333333333333,
+     0.9285714285714286,
+     0.9166666666666666,
+     0.8,
+     0.8333333333333334
+    ],
+    "S": [
+     0.9333333333333333,
+     0.8666666666666667,
+     0.7944444444444444,
+     0.6355555555555555,
+     0.5296296296296297
+    ],
+    "median": null
+   },
+   "module": 26,
+   "tolerance": 0.001,
+   "answerName": "Cumulative survival Ŝ(75)",
+   "answer": 0.52963
+  },
+  {
+   "id": "p26-leg-ulcer-closure-median",
+   "title": "Days to complete closure of venous leg ulcers under four-layer compression",
+   "topic": "s26median",
+   "context": "A study was done to evaluate a four-layer compression bandage for venous leg ulcers (open wounds on the lower leg caused by poor return of blood through the veins). The table below shows the time between the start of compression and complete closure of the wound (as judged by a wound-care nurse as full skin cover); censored (loss to follow-up) observations are included (indicated by a “+” next to their entry). The times for patients 1 to 15 were 30, 14, 56+, 21, 40, 24+, 14, 63+, 30, 35+, 45, 21, 14, 60+ and 24+ days.",
+   "unit": "days",
+   "table": {
+    "headers": [
+     "Patient",
+     "Survival time t_i (days)",
+     "Interval i",
+     "Number without event n_i",
+     "Events d_i",
+     "F_i = (n_i − d_i)/n_i",
+     "Cumulative fraction without event Ŝ(t_i)"
+    ],
+    "rows": [
+     [
+      "2, 7 and 13",
+      "14",
+      1,
+      15,
+      3,
+      0.8,
+      0.8
+     ],
+     [
+      "4 and 12",
+      "21",
+      2,
+      12,
+      2,
+      0.83333,
+      0.66667
+     ],
+     [
+      "6 and 15",
+      "24+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "1 and 9",
+      "30",
+      3,
+      8,
+      2,
+      0.75,
+      0.5
+     ],
+     [
+      "10",
+      "35+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "5",
+      "40",
+      4,
+      5,
+      1,
+      0.8,
+      0.4
+     ],
+     [
+      "11",
+      "45",
+      5,
+      4,
+      1,
+      0.75,
+      0.3
+     ],
+     [
+      "3",
+      "56+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "14",
+      "60+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "8",
+      "63+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    ]
+   },
+   "tasks": [
+    "a. Construct a survival table (do the calculations manually – do not use R) and show the following columns: time to event; interval number; number without an event at beginning of each interval; number who experienced an event (i.e., complete wound closure) at end of interval; fraction who did not experience an event in interval; cumulative fraction without an event.",
+    "b. Using the data from Part (a), draw a Kaplan-Meier plot. What is the median time to event (i.e., what is the median time before the wound is completely closed)?"
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)).",
+   "steps": [
+    {
+     "title": "Name the procedure and order the times",
+     "general": [
+      "\\hat S(t_j)=\\prod_{i=1}^{m}\\left(\\frac{n_i-d_i}{n_i}\\right),\\quad t_m\\le t_j"
+     ],
+     "work": [
+      "14,\\ 14,\\ 14,\\ 21,\\ 21,\\ 24^{+},\\ 24^{+},\\ 30,\\ 30,\\ 35^{+},\\ 40,\\ 45,\\ 56^{+},\\ 60^{+},\\ 63^{+}"
+     ],
+     "words": "The times include six patients lost to follow-up, so the survival table and the Kaplan-Meier product-limit estimate are used. Tied event times form one interval with \\(d_i\\) larger than 1 (three at 14, two at 21 and two at 30 days)."
+    },
+    {
+     "title": "Number without the event at the beginning of each interval",
+     "general": [
+      "n_i=n_{i-1}-d_{i-1}-(\\text{censored between }t_{i-1}\\text{ and }t_i)"
+     ],
+     "work": [
+      "n_1=15",
+      "n_{2}=15-3=12",
+      "n_{3}=12-2-2=8\\quad(24^{+}\\ \\text{leave})",
+      "n_{4}=8-2-1=5\\quad(35^{+}\\ \\text{leaves})",
+      "n_{5}=5-1=4"
+     ],
+     "words": "Each censored patient stays in the count up to the censoring time and is removed before the next interval. The censored rows (24+, 35+, 56+, 60+, 63+) receive dashes in the interval columns."
+    },
+    {
+     "title": "Fraction without the event and cumulative fraction",
+     "general": [
+      "F_i=\\frac{n_i-d_i}{n_i}",
+      "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad\\hat S(t_0)=1"
+     ],
+     "work": [
+      "i=1:\\ t=14,\\ n=15,\\ d=3,\\ F=\\frac{15-3}{15}=0.80000,\\ \\hat S=0.80000\\times1.00000=0.80000",
+      "i=2:\\ t=21,\\ n=12,\\ d=2,\\ F=\\frac{12-2}{12}=0.83333,\\ \\hat S=0.83333\\times0.80000=0.66667",
+      "i=3:\\ t=30,\\ n=8,\\ d=2,\\ F=\\frac{8-2}{8}=0.75000,\\ \\hat S=0.75000\\times0.66667=0.50000",
+      "i=4:\\ t=40,\\ n=5,\\ d=1,\\ F=\\frac{5-1}{5}=0.80000,\\ \\hat S=0.80000\\times0.50000=0.40000",
+      "i=5:\\ t=45,\\ n=4,\\ d=1,\\ F=\\frac{4-1}{4}=0.75000,\\ \\hat S=0.75000\\times0.40000=0.30000"
+     ],
+     "words": "Each interval's fraction without the event is multiplied by the cumulative fraction of the row above. The last cumulative value is 0.30000 at 45 days."
+    },
+    {
+     "title": "Kaplan-Meier curve",
+     "general": [
+      "\\hat S(t)=\\hat S(t_i)\\ \\text{for}\\ t_i\\le t<t_{i+1}"
+     ],
+     "work": [
+      "1\\ (0\\le t<14),\\ 0.800,\\ 0.667,\\ 0.500,\\ 0.400,\\ 0.300\\ (t\\ge45)"
+     ],
+     "words": "The curve is a step function that drops at 14, 21, 30, 40 and 45 days. The censored times at 24, 35, 56, 60 and 63 days do not produce drops, and they are marked on the curve without changing its height."
+    },
+    {
+     "title": "Median time to event",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed }t_j\\text{ with }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [
+      "\\hat S(21)=0.66667>0.5",
+      "\\hat S(30)=0.50000\\le0.5\\Rightarrow t_{\\text{median}}=30\\ \\text{days}"
+     ],
+     "words": "The rule uses less than or equal to 0.5, so the median time to complete wound closure is 30 days, where the estimate equals 0.50000. Taking the first time strictly below 0.5 would wrongly give 40 days."
+    }
+   ],
+   "conclusion": "The cumulative fraction without complete wound closure is 0.80000, 0.66667, 0.50000, 0.40000 and 0.30000 at 14, 21, 30, 40 and 45 days. The median time to complete wound closure is 30 days.",
+   "source": "Original practice example in the course style",
+   "lookup": null,
+   "values": {
+    "times": [
+     "30",
+     "14",
+     "56+",
+     "21",
+     "40",
+     "24+",
+     "14",
+     "63+",
+     "30",
+     "35+",
+     "45",
+     "21",
+     "14",
+     "60+",
+     "24+"
+    ],
+    "n": [
+     15,
+     12,
+     8,
+     5,
+     4
+    ],
+    "d": [
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "S": [
+     0.8,
+     0.6666666666666667,
+     0.5,
+     0.4,
+     0.30000000000000004
+    ],
+    "median": 30.0
+   },
+   "module": 26,
+   "tolerance": 0.5,
+   "answerName": "Median time to event (days)",
+   "answer": 30.0
+  },
+  {
+   "id": "p26-neutrophil-engraftment-median",
+   "title": "Days to neutrophil engraftment after autologous stem cell transplant, with confidence limits",
+   "topic": "s26median",
+   "context": "In a study looking at recovery of blood counts after high-dose chemotherapy with an autologous stem cell transplant (return of the patient's own stored blood-forming stem cells), the time in days from transplant to neutrophil engraftment (the first of three days in a row with an absolute neutrophil count of at least 500 cells per microliter (cells/μL)) was recorded for twelve patients. Patients who moved to another center before engraftment were censored. The days to engraftment for patients 1 to 12 were 11, 9, 16+, 8, 11, 13, 10+, 21+, 9, 18, 11 and 10, where a “+” marks a censored observation.",
+   "unit": "days",
+   "table": {
+    "headers": [
+     "Patient",
+     "Survival time t_i (days)",
+     "Interval i",
+     "Number without event n_i",
+     "Events d_i",
+     "F_i = (n_i − d_i)/n_i",
+     "Cumulative Ŝ(t_i)",
+     "s_Ŝ(t_i)",
+     "Lower 95% CI",
+     "Upper 95% CI"
+    ],
+    "rows": [
+     [
+      "4",
+      "8",
+      1,
+      12,
+      1,
+      0.917,
+      0.917,
+      0.08,
+      "0.760",
+      "1.000*"
+     ],
+     [
+      "2 and 9",
+      "9",
+      2,
+      11,
+      2,
+      0.818,
+      0.75,
+      0.125,
+      "0.505",
+      "0.995"
+     ],
+     [
+      "12",
+      "10",
+      3,
+      9,
+      1,
+      0.889,
+      0.667,
+      0.136,
+      "0.400",
+      "0.933"
+     ],
+     [
+      "7",
+      "10+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "1, 5 and 11",
+      "11",
+      4,
+      7,
+      3,
+      0.571,
+      0.381,
+      0.147,
+      "0.093",
+      "0.669"
+     ],
+     [
+      "6",
+      "13",
+      5,
+      4,
+      1,
+      0.75,
+      0.286,
+      0.138,
+      "0.016",
+      "0.556"
+     ],
+     [
+      "3",
+      "16+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "10",
+      "18",
+      6,
+      2,
+      1,
+      0.5,
+      0.143,
+      0.122,
+      "0.000*",
+      "0.382"
+     ],
+     [
+      "8",
+      "21+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Build the survival table with every interval's n_i, d_i, fraction without the event and cumulative fraction. DO NOT use R.",
+    "(ii) Compute the standard error and the 95% confidence interval at each event time, truncating at 0 and 1.",
+    "(iii) What is the median time to neutrophil engraftment, and what is its 95% confidence interval?"
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)), \\(s_{\\hat S(t_j)}\\) (standard error of \\(\\hat S(t_j)\\)), \\(z_\\alpha\\) (two-tailed critical value from the infinity row of the t table), \\(S(t_j)\\) (true survival function).",
+   "steps": [
+    {
+     "title": "Name the procedure and order the times",
+     "general": [
+      "\\hat S(t_j)=\\prod_{i=1}^{m}\\left(\\frac{n_i-d_i}{n_i}\\right),\\quad t_m\\le t_j"
+     ],
+     "work": [
+      "8,\\ 9,\\ 9,\\ 10,\\ 10^{+},\\ 11,\\ 11,\\ 11,\\ 13,\\ 16^{+},\\ 18,\\ 21^{+}"
+     ],
+     "words": "Three patients are censored before engraftment, so the Kaplan-Meier product-limit estimate is used. Tied event times form one interval with \\(d_i\\) larger than 1 (two at 9 and three at 11 days). At 10 days an event and a censored time coincide, so the event is counted first and the censored patient is still at risk at 10 days."
+    },
+    {
+     "title": "Numbers at risk",
+     "general": [
+      "n_i=n_{i-1}-d_{i-1}-(\\text{censored between }t_{i-1}\\text{ and }t_i)"
+     ],
+     "work": [
+      "n_1=12",
+      "n_{2}=12-1=11",
+      "n_{3}=11-2=9\\quad(10^{+}\\ \\text{still at risk at }10)",
+      "n_{4}=9-1-1=7\\quad(10^{+}\\ \\text{leaves})",
+      "n_{5}=7-3=4",
+      "n_{6}=4-1-1=2\\quad(16^{+}\\ \\text{leaves})"
+     ],
+     "words": "The censored patients leave the count after their censoring time, so the patient censored at 10 days is removed before 11 days and the patient censored at 16 days is removed before 18 days."
+    },
+    {
+     "title": "Fraction without the event and cumulative fraction",
+     "general": [
+      "F_i=\\frac{n_i-d_i}{n_i}",
+      "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad\\hat S(t_0)=1"
+     ],
+     "work": [
+      "i=1:\\ t=8,\\ F=\\frac{12-1}{12}=0.917,\\ \\hat S=0.917\\times1.000=0.917",
+      "i=2:\\ t=9,\\ F=\\frac{11-2}{11}=0.818,\\ \\hat S=0.818\\times0.917=0.750",
+      "i=3:\\ t=10,\\ F=\\frac{9-1}{9}=0.889,\\ \\hat S=0.889\\times0.750=0.667",
+      "i=4:\\ t=11,\\ F=\\frac{7-3}{7}=0.571,\\ \\hat S=0.571\\times0.667=0.381",
+      "i=5:\\ t=13,\\ F=\\frac{4-1}{4}=0.750,\\ \\hat S=0.750\\times0.381=0.286",
+      "i=6:\\ t=18,\\ F=\\frac{2-1}{2}=0.500,\\ \\hat S=0.500\\times0.286=0.143"
+     ],
+     "words": "Each interval's fraction without the event is multiplied by the cumulative fraction of the row above. The three events at 11 days make the fraction for that interval 4/7."
+    },
+    {
+     "title": "Median time to event",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed }t_j\\text{ with }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [
+      "\\hat S(10)=0.667>0.5",
+      "\\hat S(11)=0.381\\le0.5\\Rightarrow t_{\\text{median}}=11\\ \\text{days}"
+     ],
+     "words": "The cumulative fraction without the event first reaches 0.5 or less at 11 days, so the median time to neutrophil engraftment is 11 days. The estimate at 10 days is still 0.667, so 10 is not the median."
+    },
+    {
+     "title": "Read the critical value",
+     "general": [
+      "z_\\alpha=t_{\\alpha}(\\infty)"
+     ],
+     "work": [
+      "z_{0.05}=1.9600"
+     ],
+     "words": "In the infinity row of the class t table, the two-tailed 0.05 column prints 1.9600, so the 95% interval uses \\(z_{0.05}=1.96\\).",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "∞",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Standard errors and 95% confidence intervals",
+     "general": [
+      "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}",
+      "\\hat S(t_j)-z_\\alpha s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha s_{\\hat S(t_j)}"
+     ],
+     "work": [
+      "t=8:\\ s=0.917\\sqrt{0.0076}=0.080,\\ 0.917\\pm1.96(0.080)=(0.760,\\ 1.073)",
+      "t=9:\\ s=0.750\\sqrt{0.0278}=0.125,\\ 0.750\\pm1.96(0.125)=(0.505,\\ 0.995)",
+      "t=10:\\ s=0.667\\sqrt{0.0417}=0.136,\\ 0.667\\pm1.96(0.136)=(0.400,\\ 0.933)",
+      "t=11:\\ s=0.381\\sqrt{0.1488}=0.147,\\ 0.381\\pm1.96(0.147)=(0.093,\\ 0.669)",
+      "t=13:\\ s=0.286\\sqrt{0.2321}=0.138,\\ 0.286\\pm1.96(0.138)=(0.016,\\ 0.556)",
+      "t=18:\\ s=0.143\\sqrt{0.7321}=0.122,\\ 0.143\\pm1.96(0.122)=(-0.097,\\ 0.382)",
+      "t=8:\\ \\text{upper}\\to1.000,\\quad t=18:\\ \\text{lower}\\to0.000"
+     ],
+     "words": "The running sum of \\(d_i/(n_i(n_i-d_i))\\) gives each standard error, and each interval is the estimate plus or minus 1.96 standard errors. A survival function cannot go above 1 or below 0, so the upper limit at 8 days is truncated at 1.000 and the lower limit at 18 days is truncated at 0.000."
+    },
+    {
+     "title": "95% confidence interval for the median",
+     "general": [
+      "\\text{lower limit: first }t_j\\text{ with lower CI}\\le0.5,\\quad\\text{upper limit: first }t_j\\text{ with upper CI}\\le0.5"
+     ],
+     "work": [
+      "\\text{lower CI}: 0.760,\\ 0.505,\\ 0.400\\le0.5\\Rightarrow10",
+      "\\text{upper CI}: 1.000,\\ 0.995,\\ 0.933,\\ 0.669,\\ 0.556,\\ 0.382\\le0.5\\Rightarrow18",
+      "95\\%\\ \\text{CI for the median}=[10,\\ 18]"
+     ],
+     "words": "The lower confidence curve first reaches 0.5 or below at 10 days (at 9 days it is 0.505, slightly above 0.5), and the upper curve first does so at 18 days."
+    }
+   ],
+   "conclusion": "The cumulative fraction still without engraftment is 0.917, 0.750, 0.667, 0.381, 0.286 and 0.143 at 8, 9, 10, 11, 13 and 18 days. The median time to neutrophil engraftment is 11 days, with a 95% confidence interval of [10, 18] days.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "∞",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "times": [
+     "11",
+     "9",
+     "16+",
+     "8",
+     "11",
+     "13",
+     "10+",
+     "21+",
+     "9",
+     "18",
+     "11",
+     "10"
+    ],
+    "S": [
+     0.9166666666666666,
+     0.75,
+     0.6666666666666666,
+     0.38095238095238093,
+     0.2857142857142857,
+     0.14285714285714285
+    ],
+    "se": [
+     0.07978559231302818,
+     0.125,
+     0.13608276348795434,
+     0.14695557139246848,
+     0.1376605873799188,
+     0.12223620970113204
+    ],
+    "median": 11.0,
+    "medianCI": [
+     10.0,
+     18.0
+    ]
+   },
+   "module": 26,
+   "tolerance": 0.5,
+   "answerName": "Median time to event (days)",
+   "answer": 11.0
+  },
+  {
+   "id": "p26-kidney-graft-ci",
+   "title": "Standard errors and 95% confidence limits for kidney graft survival",
+   "topic": "s26ci",
+   "context": "In a study looking at kidney transplant recipients treated with a steroid-free immunosuppression plan (drugs that prevent rejection of the new kidney), thirteen recipients were followed for up to 36 months for graft failure (return to dialysis). The months to graft failure were 3, 6, 6, 9+, 12, 15, 18+, 21, 24, 24, 30+, 33 and 36+, where a “+” marks a recipient lost to follow-up or still with a working graft at the end of the study. The Kaplan-Meier estimates are 0.923, 0.769, 0.684, 0.598, 0.499, 0.299 and 0.150 at 3, 6, 12, 15, 21, 24 and 33 months.",
+   "unit": "months",
+   "table": {
+    "headers": [
+     "t_i (months)",
+     "n_i",
+     "i",
+     "d_i",
+     "(n_i − d_i)/n_i",
+     "Ŝ(t_i)",
+     "d_i/(n_i(n_i − d_i))",
+     "s_Ŝ(t_i)",
+     "Lower 95% CI",
+     "Upper 95% CI"
+    ],
+    "rows": [
+     [
+      "3",
+      13,
+      1,
+      1,
+      0.923,
+      0.923,
+      0.006,
+      0.074,
+      "0.778",
+      "1.000*"
+     ],
+     [
+      "6",
+      12,
+      2,
+      2,
+      0.833,
+      0.769,
+      0.017,
+      0.117,
+      "0.540",
+      "0.998"
+     ],
+     [
+      "12",
+      9,
+      3,
+      1,
+      0.889,
+      0.684,
+      0.014,
+      0.131,
+      "0.426",
+      "0.941"
+     ],
+     [
+      "15",
+      8,
+      4,
+      1,
+      0.875,
+      0.598,
+      0.018,
+      0.14,
+      "0.324",
+      "0.873"
+     ],
+     [
+      "21",
+      6,
+      5,
+      1,
+      0.833,
+      0.499,
+      0.033,
+      0.148,
+      "0.208",
+      "0.789"
+     ],
+     [
+      "24",
+      5,
+      6,
+      2,
+      0.6,
+      0.299,
+      0.133,
+      0.141,
+      "0.023",
+      "0.575"
+     ],
+     [
+      "33",
+      2,
+      7,
+      1,
+      0.5,
+      0.15,
+      0.5,
+      0.127,
+      "0.000*",
+      "0.399"
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Compute the standard error of Ŝ(t) at t = 12 months.",
+    "(ii) Compute the standard error and the 95% confidence interval at every event time, truncating at 0 and 1.",
+    "(iii) What is the median time to graft failure, and what is its 95% confidence interval?"
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)), \\(s_{\\hat S(t_j)}\\) (standard error of \\(\\hat S(t_j)\\)), \\(z_\\alpha\\) (two-tailed critical value from the infinity row of the t table), \\(S(t_j)\\) (true survival function).",
+   "steps": [
+    {
+     "title": "Name the procedure",
+     "general": [
+      "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{\\text{all }t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}"
+     ],
+     "work": [
+      "\\hat S(t_j)\\ \\text{from the survival table}"
+     ],
+     "words": "\\(\\hat S(t_j)\\) is an estimate of the true survival function \\(S(t_j)\\), so it has a standard error. The standard error is the estimate times the square root of the running sum of \\(d_i/(n_i(n_i-d_i))\\) over every event time up to \\(t_j\\)."
+    },
+    {
+     "title": "Standard error at t = 12",
+     "general": [
+      "s_{\\hat S(t=12)}=\\hat S(12)\\sqrt{\\frac{d_1}{n_1(n_1-d_1)}+\\frac{d_2}{n_2(n_2-d_2)}+\\frac{d_3}{n_3(n_3-d_3)}}"
+     ],
+     "work": [
+      "s_{\\hat S(t=12)}=0.684\\sqrt{\\frac{1}{13(13-1)}+\\frac{2}{12(12-2)}+\\frac{1}{9(9-1)}}",
+      "=0.684\\sqrt{0.0064+0.0167+0.0139}=0.684\\sqrt{0.0370}=0.131"
+     ],
+     "words": "The three event times up to 12 months each add a term, and the square root of their sum is multiplied by \\(\\hat S(12)=0.684\\)."
+    },
+    {
+     "title": "Standard error at every death time",
+     "general": [
+      "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}"
+     ],
+     "work": [
+      "t=3:\\ s=0.923\\sqrt{\\frac{1}{13(13-1)}}=0.923\\sqrt{0.0064}=0.074",
+      "t=6:\\ s=0.769\\sqrt{0.0064+\\frac{2}{12(12-2)}}=0.769\\sqrt{0.0231}=0.117",
+      "t=12:\\ s=0.684\\sqrt{0.0231+\\frac{1}{9(9-1)}}=0.684\\sqrt{0.0370}=0.131",
+      "t=15:\\ s=0.598\\sqrt{0.0370+\\frac{1}{8(8-1)}}=0.598\\sqrt{0.0548}=0.140",
+      "t=21:\\ s=0.499\\sqrt{0.0548+\\frac{1}{6(6-1)}}=0.499\\sqrt{0.0882}=0.148",
+      "t=24:\\ s=0.299\\sqrt{0.0882+\\frac{2}{5(5-2)}}=0.299\\sqrt{0.2215}=0.141",
+      "t=33:\\ s=0.150\\sqrt{0.2215+\\frac{1}{2(2-1)}}=0.150\\sqrt{0.7215}=0.127"
+     ],
+     "words": "The sum keeps growing as events accumulate while \\(\\hat S\\) keeps shrinking, so the standard error rises to 0.148 at 21 months and then falls to 0.127 at 33 months."
+    },
+    {
+     "title": "Read the critical value",
+     "general": [
+      "z_\\alpha=t_{\\alpha}(\\infty)"
+     ],
+     "work": [
+      "z_{0.05}=1.9600"
+     ],
+     "words": "In the infinity row of the class t table, the two-tailed 0.05 column prints 1.9600, so the 95% interval uses \\(z_{0.05}=1.96\\).",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "∞",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "95% confidence interval at every death time",
+     "general": [
+      "\\hat S(t_j)-z_\\alpha\\cdot s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha\\cdot s_{\\hat S(t_j)}"
+     ],
+     "work": [
+      "t=3:\\ 0.923\\pm1.96(0.074)=(0.778,\\ 1.068)\\to(0.778,\\ 1.000)",
+      "t=6:\\ 0.769\\pm1.96(0.117)=(0.540,\\ 0.998)",
+      "t=12:\\ 0.684\\pm1.96(0.131)=(0.426,\\ 0.941)",
+      "t=15:\\ 0.598\\pm1.96(0.140)=(0.324,\\ 0.873)",
+      "t=21:\\ 0.499\\pm1.96(0.148)=(0.208,\\ 0.789)",
+      "t=24:\\ 0.299\\pm1.96(0.141)=(0.023,\\ 0.575)",
+      "t=33:\\ 0.150\\pm1.96(0.127)=(-0.099,\\ 0.399)\\to(0.000,\\ 0.399)"
+     ],
+     "words": "Each interval is the estimate plus or minus 1.96 standard errors. A survival function cannot go above 1 or below 0, so the upper limit at 3 months is truncated at 1.000 and the lower limit at 33 months is truncated at 0.000."
+    },
+    {
+     "title": "95% confidence interval for the median survival time",
+     "general": [
+      "\\text{lower limit: first }t_j\\text{ with lower CI}\\le0.5,\\quad\\text{upper limit: first }t_j\\text{ with upper CI}\\le0.5"
+     ],
+     "work": [
+      "\\text{lower CI}: 0.778,\\ 0.540,\\ 0.426\\le0.5\\Rightarrow12",
+      "\\text{upper CI}: 1.000,\\ 0.998,\\ 0.941,\\ 0.873,\\ 0.789,\\ 0.575,\\ 0.399\\le0.5\\Rightarrow33",
+      "95\\%\\ \\text{CI for the median}=[12,\\ 33]"
+     ],
+     "words": "The confidence interval for the median is read where the lower and upper confidence curves cross 0.5. The lower confidence curve first reaches 0.5 or below at 12 months, and the upper curve first does so at 33 months."
+    }
+   ],
+   "conclusion": "The standard error at 12 months is 0.131, and the 95% confidence interval for S(12) is 0.426 to 0.941. Across the curve the intervals run from (0.778, 1.000) at 3 months to (0.000, 0.399) at 33 months after truncation, and the 95% confidence interval for the median time to graft failure of 21 months is [12, 33] months.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "∞",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "times": [
+     "3",
+     "6",
+     "6",
+     "9+",
+     "12",
+     "15",
+     "18+",
+     "21",
+     "24",
+     "24",
+     "30+",
+     "33",
+     "36+"
+    ],
+    "se": [
+     0.07390530175619406,
+     0.11685454235580771,
+     0.13146321539525724,
+     0.1400855688095058,
+     0.1480326726372742,
+     0.1407858065074712,
+     0.12704782398207806
+    ],
+    "lower": [
+     0.7782225316347828,
+     0.5401958662133861,
+     0.4260927815859796,
+     0.32372288342396693,
+     0.20843146020644115,
+     0.023205118390655588,
+     0
+    ],
+    "upper": [
+     1,
+     0.9982656722481524,
+     0.9414285859353879,
+     0.8728583131572296,
+     0.7887195369445561,
+     0.5750854798999427,
+     0.3985863845775226
+    ],
+    "medianCI": [
+     12.0,
+     33.0
+    ],
+    "z": 1.96
+   },
+   "module": 26,
+   "tolerance": 0.001,
+   "answerName": "Standard error s at t = 12",
+   "answer": 0.131463
+  },
+  {
+   "id": "p26-stent-restenosis-ci",
+   "title": "Standard errors and 95% confidence limits for time to in-stent restenosis",
+   "topic": "s26ci",
+   "context": "In a clinical trial, twelve patients with narrowing of the main thigh artery received a drug-coated stent (a small mesh tube that holds the artery open) and were followed with duplex ultrasound (an ultrasound scan that measures blood flow) for in-stent restenosis (renarrowing of the artery inside the stent). The months to restenosis were 2, 3, 3+, 5, 6, 6, 9, 11+, 12, 14+, 18 and 20+, where a “+” marks a patient lost to follow-up. The Kaplan-Meier estimates are 0.917, 0.833, 0.741, 0.556, 0.463, 0.347 and 0.174 at 2, 3, 5, 6, 9, 12 and 18 months.",
+   "unit": "months",
+   "table": {
+    "headers": [
+     "t_i (months)",
+     "n_i",
+     "i",
+     "d_i",
+     "(n_i − d_i)/n_i",
+     "Ŝ(t_i)",
+     "d_i/(n_i(n_i − d_i))",
+     "s_Ŝ(t_i)",
+     "Lower 95% CI",
+     "Upper 95% CI"
+    ],
+    "rows": [
+     [
+      "2",
+      12,
+      1,
+      1,
+      0.917,
+      0.917,
+      0.008,
+      0.08,
+      "0.760",
+      "1.000*"
+     ],
+     [
+      "3",
+      11,
+      2,
+      1,
+      0.909,
+      0.833,
+      0.009,
+      0.108,
+      "0.622",
+      "1.000*"
+     ],
+     [
+      "5",
+      9,
+      3,
+      1,
+      0.889,
+      0.741,
+      0.014,
+      0.129,
+      "0.487",
+      "0.995"
+     ],
+     [
+      "6",
+      8,
+      4,
+      2,
+      0.75,
+      0.556,
+      0.042,
+      0.149,
+      "0.263",
+      "0.848"
+     ],
+     [
+      "9",
+      6,
+      5,
+      1,
+      0.833,
+      0.463,
+      0.033,
+      0.15,
+      "0.168",
+      "0.758"
+     ],
+     [
+      "12",
+      4,
+      6,
+      1,
+      0.75,
+      0.347,
+      0.083,
+      0.151,
+      "0.051",
+      "0.643"
+     ],
+     [
+      "18",
+      2,
+      7,
+      1,
+      0.5,
+      0.174,
+      0.5,
+      0.144,
+      "0.000*",
+      "0.456"
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Compute the standard error of Ŝ(t) at t = 6 months.",
+    "(ii) Compute the standard error and the 95% confidence interval at every event time. Make sure to show your intermediate calculations.",
+    "(iii) Give the 95% confidence interval for the median time to restenosis."
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)), \\(s_{\\hat S(t_j)}\\) (standard error of \\(\\hat S(t_j)\\)), \\(z_\\alpha\\) (two-tailed critical value from the infinity row of the t table), \\(S(t_j)\\) (true survival function).",
+   "steps": [
+    {
+     "title": "Name the procedure",
+     "general": [
+      "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{\\text{all }t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}"
+     ],
+     "work": [
+      "\\hat S(t_j)\\ \\text{from the survival table}"
+     ],
+     "words": "\\(\\hat S(t_j)\\) is an estimate of the true survival function \\(S(t_j)\\), so it has a standard error. The standard error is the estimate times the square root of the running sum of \\(d_i/(n_i(n_i-d_i))\\) over every event time up to \\(t_j\\)."
+    },
+    {
+     "title": "Standard error at t = 6",
+     "general": [
+      "s_{\\hat S(t=6)}=\\hat S(6)\\sqrt{\\frac{d_1}{n_1(n_1-d_1)}+\\frac{d_2}{n_2(n_2-d_2)}+\\frac{d_3}{n_3(n_3-d_3)}+\\frac{d_4}{n_4(n_4-d_4)}}"
+     ],
+     "work": [
+      "s_{\\hat S(t=6)}=0.556\\sqrt{\\frac{1}{12(12-1)}+\\frac{1}{11(11-1)}+\\frac{1}{9(9-1)}+\\frac{2}{8(8-2)}}",
+      "=0.556\\sqrt{0.0076+0.0091+0.0139+0.0417}=0.556\\sqrt{0.0722}=0.149"
+     ],
+     "words": "The four event times up to 6 months each add a term, and the square root of their sum is multiplied by \\(\\hat S(6)=0.556\\)."
+    },
+    {
+     "title": "Standard error at every death time",
+     "general": [
+      "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}"
+     ],
+     "work": [
+      "t=2:\\ s=0.917\\sqrt{\\frac{1}{12(12-1)}}=0.917\\sqrt{0.0076}=0.080",
+      "t=3:\\ s=0.833\\sqrt{0.0076+\\frac{1}{11(11-1)}}=0.833\\sqrt{0.0167}=0.108",
+      "t=5:\\ s=0.741\\sqrt{0.0167+\\frac{1}{9(9-1)}}=0.741\\sqrt{0.0306}=0.129",
+      "t=6:\\ s=0.556\\sqrt{0.0306+\\frac{2}{8(8-2)}}=0.556\\sqrt{0.0722}=0.149",
+      "t=9:\\ s=0.463\\sqrt{0.0722+\\frac{1}{6(6-1)}}=0.463\\sqrt{0.1056}=0.150",
+      "t=12:\\ s=0.347\\sqrt{0.1056+\\frac{1}{4(4-1)}}=0.347\\sqrt{0.1889}=0.151",
+      "t=18:\\ s=0.174\\sqrt{0.1889+\\frac{1}{2(2-1)}}=0.174\\sqrt{0.6889}=0.144"
+     ],
+     "words": "The sum keeps growing as events accumulate while \\(\\hat S\\) keeps shrinking, so the standard error rises to 0.151 at 12 months and then falls to 0.144 at 18 months."
+    },
+    {
+     "title": "Read the critical value",
+     "general": [
+      "z_\\alpha=t_{\\alpha}(\\infty)"
+     ],
+     "work": [
+      "z_{0.05}=1.9600"
+     ],
+     "words": "In the infinity row of the class t table, the two-tailed 0.05 column prints 1.9600, so the 95% interval uses \\(z_{0.05}=1.96\\).",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "∞",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "95% confidence interval at every death time",
+     "general": [
+      "\\hat S(t_j)-z_\\alpha\\cdot s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha\\cdot s_{\\hat S(t_j)}"
+     ],
+     "work": [
+      "t=2:\\ 0.917\\pm1.96(0.080)=(0.760,\\ 1.073)\\to(0.760,\\ 1.000)",
+      "t=3:\\ 0.833\\pm1.96(0.108)=(0.622,\\ 1.044)\\to(0.622,\\ 1.000)",
+      "t=5:\\ 0.741\\pm1.96(0.129)=(0.487,\\ 0.995)",
+      "t=6:\\ 0.556\\pm1.96(0.149)=(0.263,\\ 0.848)",
+      "t=9:\\ 0.463\\pm1.96(0.150)=(0.168,\\ 0.758)",
+      "t=12:\\ 0.347\\pm1.96(0.151)=(0.051,\\ 0.643)",
+      "t=18:\\ 0.174\\pm1.96(0.144)=(-0.109,\\ 0.456)\\to(0.000,\\ 0.456)"
+     ],
+     "words": "Each interval is the estimate plus or minus 1.96 standard errors. A survival function cannot go above 1 or below 0, so the upper limits at 2 and 3 months are truncated at 1.000 and the lower limit at 18 months is truncated at 0.000."
+    },
+    {
+     "title": "95% confidence interval for the median survival time",
+     "general": [
+      "\\text{lower limit: first }t_j\\text{ with lower CI}\\le0.5,\\quad\\text{upper limit: first }t_j\\text{ with upper CI}\\le0.5"
+     ],
+     "work": [
+      "\\text{lower CI}: 0.760,\\ 0.622,\\ 0.487\\le0.5\\Rightarrow5",
+      "\\text{upper CI}: 1.000,\\ 1.000,\\ 0.995,\\ 0.848,\\ 0.758,\\ 0.643,\\ 0.456\\le0.5\\Rightarrow18",
+      "95\\%\\ \\text{CI for the median}=[5,\\ 18]"
+     ],
+     "words": "The confidence interval for the median is read where the lower and upper confidence curves cross 0.5. The lower confidence curve first reaches 0.5 or below at 5 months, and the upper curve first does so at 18 months."
+    }
+   ],
+   "conclusion": "The standard error at 6 months is 0.149, and the 95% confidence interval for S(6) is 0.263 to 0.848. Across the curve the intervals run from (0.760, 1.000) at 2 months to (0.000, 0.456) at 18 months after truncation, and the 95% confidence interval for the median time to restenosis of 9 months is [5, 18] months.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "∞",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "times": [
+     "2",
+     "3",
+     "3+",
+     "5",
+     "6",
+     "6",
+     "9",
+     "11+",
+     "12",
+     "14+",
+     "18",
+     "20+"
+    ],
+    "se": [
+     0.07978559231302818,
+     0.10758287072798378,
+     0.12948257384816683,
+     0.14930106941293608,
+     0.15041349297544696,
+     0.15090746308339464,
+     0.14409606016190663
+    ],
+    "lower": [
+     0.7602869057331314,
+     0.6224709067064851,
+     0.4869548959983336,
+     0.2629254595062008,
+     0.1681525167310869,
+     0.05144359457876874,
+     0
+    ],
+    "upper": [
+     1,
+     1,
+     0.9945265854831475,
+     0.8481856516049102,
+     0.7577734091948389,
+     0.6430008498656756,
+     0.4560393890284481
+    ],
+    "medianCI": [
+     5.0,
+     18.0
+    ],
+    "z": 1.96
+   },
+   "module": 26,
+   "tolerance": 0.001,
+   "answerName": "Standard error s at t = 6",
+   "answer": 0.149301
+  },
+  {
+   "id": "p26-urinary-catheter-logrank",
+   "title": "Days to catheter-associated urinary tract infection with standard and silver-alloy catheters",
+   "topic": "s26logrank",
+   "context": "In a clinical trial, eighteen hospitalized adults who needed a urinary catheter (a tube that drains urine from the bladder) were randomly assigned to a standard latex catheter or a silver-alloy coated catheter, nine in each group. The number of days until a catheter-associated urinary tract infection (CAUTI) was recorded. Patients whose catheter was removed before an infection were censored (indicated by a “+”). Standard: 3, 4, 4, 5, 6, 7+, 8, 9, 12+. Silver-alloy: 6, 9+, 10, 12, 14+, 15+, 15+, 15+, 15+.",
+   "unit": "days",
+   "table": {
+    "headers": [
+     "t_i (days)",
+     "d_std,i",
+     "n_std,i",
+     "d_Ag,i",
+     "n_Ag,i",
+     "d_total,i",
+     "n_total,i",
+     "f_i = d_total,i/n_total,i",
+     "e_i = n_std,i·f_i",
+     "d_std,i − e_i",
+     "Contribution to s²_UL"
+    ],
+    "rows": [
+     [
+      "3",
+      1,
+      9,
+      0,
+      9,
+      1,
+      18,
+      0.056,
+      0.5,
+      0.5,
+      0.25
+     ],
+     [
+      "4",
+      2,
+      8,
+      0,
+      9,
+      2,
+      17,
+      0.118,
+      0.941,
+      1.059,
+      0.467
+     ],
+     [
+      "5",
+      1,
+      6,
+      0,
+      9,
+      1,
+      15,
+      0.067,
+      0.4,
+      0.6,
+      0.24
+     ],
+     [
+      "6",
+      1,
+      5,
+      1,
+      9,
+      2,
+      14,
+      0.143,
+      0.714,
+      0.286,
+      0.424
+     ],
+     [
+      "8",
+      1,
+      3,
+      0,
+      8,
+      1,
+      11,
+      0.091,
+      0.273,
+      0.727,
+      0.198
+     ],
+     [
+      "9",
+      1,
+      2,
+      0,
+      8,
+      1,
+      10,
+      0.1,
+      0.2,
+      0.8,
+      0.16
+     ],
+     [
+      "10",
+      0,
+      1,
+      1,
+      7,
+      1,
+      8,
+      0.125,
+      0.125,
+      -0.125,
+      0.109
+     ],
+     [
+      "12",
+      0,
+      1,
+      1,
+      6,
+      1,
+      7,
+      0.143,
+      0.143,
+      -0.143,
+      0.122
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) State the null hypothesis in words.",
+    "(ii) At every infection time find the number at risk in each group, the expected number of infections in the standard group, U_L and s_UL.",
+    "(iii) Is there a difference in time to infection between the two catheters? Use a significance level of α = 0.05 for your inference. DO NOT use R. Make sure to show your intermediate calculations."
+   ],
+   "hypotheses": {
+    "null": "H_0:S_{\\text{standard}}(t)=S_{\\text{silver}}(t)",
+    "alternative": "H_A:S_{\\text{standard}}(t)\\ne S_{\\text{silver}}(t)",
+    "nullWords": "The curves for time to catheter-associated urinary tract infection are the same with standard and silver-alloy catheters.",
+    "alternativeWords": "The curves for time to catheter-associated urinary tract infection differ between standard and silver-alloy catheters."
+   },
+   "symbols": "\\(t_i\\) (time of interval \\(i\\), every distinct death time in either group), \\(d_{1,i},\\ n_{1,i}\\) (deaths and number at risk in the first group), \\(d_{2,i},\\ n_{2,i}\\) (deaths and number at risk in the second group), \\(d_{\\text{total},i},\\ n_{\\text{total},i}\\) (pooled deaths and number at risk), \\(f_i\\) (fraction of all people at risk who die), \\(e_i\\) (expected deaths in the first group under the null hypothesis), \\(U_L\\) (log-rank statistic, sum of observed minus expected deaths), \\(s_{U_L}\\) (standard error of \\(U_L\\)), \\(z\\) (log-rank test statistic).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:S_{\\text{standard}}(t)=S_{\\text{silver}}(t)"
+     ],
+     "work": [
+      "n_{\\text{standard}}=9,\\ n_{\\text{silver}}=9,\\ \\alpha=0.05"
+     ],
+     "words": "Two curves of time to infection with censored patients are compared, so the procedure is the log-rank test. The null hypothesis is that the curves for time to catheter-associated urinary tract infection are the same with standard and silver-alloy catheters."
+    },
+    {
+     "title": "Numbers at risk at each infection time",
+     "general": [
+      "n_{\\text{total},i}=n_{\\text{standard},i}+n_{\\text{silver},i}",
+      "d_{\\text{total},i}=d_{\\text{standard},i}+d_{\\text{silver},i}"
+     ],
+     "work": [
+      "t=3:\\ n_{\\text{total}}=9+9=18,\\ d_{\\text{total}}=1+0=1",
+      "t=4:\\ n_{\\text{total}}=8+9=17,\\ d_{\\text{total}}=2+0=2",
+      "t=5:\\ n_{\\text{total}}=6+9=15,\\ d_{\\text{total}}=1+0=1",
+      "t=6:\\ n_{\\text{total}}=5+9=14,\\ d_{\\text{total}}=1+1=2",
+      "t=8:\\ n_{\\text{total}}=3+8=11,\\ d_{\\text{total}}=1+0=1",
+      "t=9:\\ n_{\\text{total}}=2+8=10,\\ d_{\\text{total}}=1+0=1",
+      "t=10:\\ n_{\\text{total}}=1+7=8,\\ d_{\\text{total}}=0+1=1",
+      "t=12:\\ n_{\\text{total}}=1+6=7,\\ d_{\\text{total}}=0+1=1"
+     ],
+     "words": "Every day with an infection in either group is an interval, eight in all. A censored patient stays in the count of its group up to its censoring time and leaves before the next infection time. The standard patient censored at 12 days is still at risk at 12 days. The silver-alloy patient censored at 9 days is still at risk at 9 days and leaves the silver-alloy count before 10 days."
+    },
+    {
+     "title": "Fraction infected and expected standard infections",
+     "general": [
+      "f_i=\\frac{d_{\\text{total},i}}{n_{\\text{total},i}}",
+      "e_i=n_{\\text{standard},i}f_i"
+     ],
+     "work": [
+      "t=3:\\ n_{\\text{standard}}=9,\\ n_{\\text{silver}}=9,\\ f=1/18=0.056,\\ e=9(0.0556)=0.500,\\ d-e=1-0.500=0.500",
+      "t=4:\\ n_{\\text{standard}}=8,\\ n_{\\text{silver}}=9,\\ f=2/17=0.118,\\ e=8(0.1176)=0.941,\\ d-e=2-0.941=1.059",
+      "t=5:\\ n_{\\text{standard}}=6,\\ n_{\\text{silver}}=9,\\ f=1/15=0.067,\\ e=6(0.0667)=0.400,\\ d-e=1-0.400=0.600",
+      "t=6:\\ n_{\\text{standard}}=5,\\ n_{\\text{silver}}=9,\\ f=2/14=0.143,\\ e=5(0.1429)=0.714,\\ d-e=1-0.714=0.286",
+      "t=8:\\ n_{\\text{standard}}=3,\\ n_{\\text{silver}}=8,\\ f=1/11=0.091,\\ e=3(0.0909)=0.273,\\ d-e=1-0.273=0.727",
+      "t=9:\\ n_{\\text{standard}}=2,\\ n_{\\text{silver}}=8,\\ f=1/10=0.100,\\ e=2(0.1000)=0.200,\\ d-e=1-0.200=0.800",
+      "t=10:\\ n_{\\text{standard}}=1,\\ n_{\\text{silver}}=7,\\ f=1/8=0.125,\\ e=1(0.1250)=0.125,\\ d-e=0-0.125=-0.125",
+      "t=12:\\ n_{\\text{standard}}=1,\\ n_{\\text{silver}}=6,\\ f=1/7=0.143,\\ e=1(0.1429)=0.143,\\ d-e=0-0.143=-0.143"
+     ],
+     "words": "Under the null hypothesis both groups have infections at the pooled rate \\(f_i\\), so the expected standard infections are the standard number at risk times \\(f_i\\)."
+    },
+    {
+     "title": "Sum the observed minus expected infections",
+     "general": [
+      "U_L=\\sum\\left(d_{\\text{standard},i}-e_{\\text{standard},i}\\right)"
+     ],
+     "work": [
+      "U_L=0.500+1.059+0.600+0.286+0.727+0.800-0.125-0.143=3.704",
+      "\\sum d_{\\text{standard},i}=7,\\quad\\sum e_i=3.296"
+     ],
+     "words": "The standard group has 7 infections against about 3.30 expected, so \\(U_L\\) is positive and more standard infections occur than equal curves would predict."
+    },
+    {
+     "title": "Standard error of U_L",
+     "general": [
+      "s_{U_L}=\\sqrt{\\sum\\frac{n_{\\text{standard},i}\\cdot n_{\\text{silver},i}\\cdot d_{\\text{total},i}\\left(n_{\\text{total},i}-d_{\\text{total},i}\\right)}{n_{\\text{total},i}^{2}\\left(n_{\\text{total},i}-1\\right)}}"
+     ],
+     "work": [
+      "t=3:\\ \\frac{9\\cdot9\\cdot1(18-1)}{18^2(18-1)}=0.250",
+      "t=4:\\ \\frac{8\\cdot9\\cdot2(17-2)}{17^2(17-1)}=0.467",
+      "t=5:\\ \\frac{6\\cdot9\\cdot1(15-1)}{15^2(15-1)}=0.240",
+      "t=6:\\ \\frac{5\\cdot9\\cdot2(14-2)}{14^2(14-1)}=0.424",
+      "t=8:\\ \\frac{3\\cdot8\\cdot1(11-1)}{11^2(11-1)}=0.198",
+      "t=9:\\ \\frac{2\\cdot8\\cdot1(10-1)}{10^2(10-1)}=0.160",
+      "t=10:\\ \\frac{1\\cdot7\\cdot1(8-1)}{8^2(8-1)}=0.109",
+      "t=12:\\ \\frac{1\\cdot6\\cdot1(7-1)}{7^2(7-1)}=0.122",
+      "s^2_{U_L}=1.971,\\quad s_{U_L}=\\sqrt{1.971}=1.404"
+     ],
+     "words": "Each infection time contributes one term to the variance of \\(U_L\\), and the square root of the total is the standard error."
+    },
+    {
+     "title": "Compute the log-rank z",
+     "general": [
+      "z=\\frac{|U_L|-\\frac12}{s_{U_L}}"
+     ],
+     "work": [
+      "z=\\frac{3.704-0.500}{1.404}=2.282"
+     ],
+     "words": "One half is subtracted from \\(|U_L|\\) as the continuity correction before dividing by the standard error."
+    },
+    {
+     "title": "Read the critical value",
+     "general": [
+      "z_{\\text{critical}}=t_\\alpha(\\nu\\to\\infty)"
+     ],
+     "work": [
+      "z_{0.05}=1.9600"
+     ],
+     "words": "In the infinity row of the class t table, the two-tailed 0.05 column prints 1.9600.",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "∞",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Decision and P range",
+     "general": [
+      "z>z_\\alpha\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "z=2.282>1.9600\\Rightarrow\\text{reject }H_0",
+      "t_{0.05}(\\infty)=1.9600<2.282<t_{0.02}(\\infty)=2.3263\\Rightarrow0.02<P<0.05"
+     ],
+     "words": "The statistic exceeds 1.9600, so the null hypothesis is rejected. In the infinity row it lies between the 0.05 and 0.02 columns, so 0.02 < P < 0.05."
+    }
+   ],
+   "conclusion": "U_L = 3.704, s_UL = 1.404 and z = 2.282, which is larger than the critical value 1.9600, so the null hypothesis is rejected (0.02 < P < 0.05). There is a difference in time to catheter-associated urinary tract infection between the two catheters, with 7 infections in the standard group against 3.30 expected.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "∞",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "standard": [
+     "3",
+     "4",
+     "4",
+     "5",
+     "6",
+     "7+",
+     "8",
+     "9",
+     "12+"
+    ],
+    "silverAlloy": [
+     "6",
+     "9+",
+     "10",
+     "12",
+     "14+",
+     "15+",
+     "15+",
+     "15+",
+     "15+"
+    ],
+    "UL": 3.703953399541635,
+    "s2UL": 1.971160967144795,
+    "sUL": 1.4039804012680501,
+    "z": 2.2820499464578576,
+    "expectedStandard": 3.296046600458365,
+    "critical": 1.96,
+    "Prange": "0.02 < P < 0.05"
+   },
+   "module": 26,
+   "tolerance": 0.0114,
+   "answerName": "Log-rank z",
+   "answer": 2.28205
+  },
+  {
+   "id": "p26-bone-cement-logrank",
+   "title": "Months to aseptic loosening of hip implants with two bone cements",
+   "topic": "s26logrank",
+   "context": "Researchers interested in hip replacement did a study to evaluate two bone cements (the acrylic material that fixes the implant to the bone), a standard cement and a cement with an added antibiotic. Sixteen patients were randomly assigned, eight to each cement, and followed with x-rays every few months for up to 60 months. The months until aseptic loosening (the implant coming loose from the bone without infection) were recorded, and patients lost to follow-up or with a stable implant at 60 months were censored (indicated by a “+”). Standard cement: 14, 22, 30+, 35, 41, 48+, 52, 60+. Antibiotic cement: 19, 29, 38, 44+, 50, 55+, 60+, 60+.",
+   "unit": "months",
+   "table": {
+    "headers": [
+     "t_i (months)",
+     "d_std,i",
+     "n_std,i",
+     "d_abx,i",
+     "n_abx,i",
+     "d_total,i",
+     "n_total,i",
+     "f_i = d_total,i/n_total,i",
+     "e_i = n_std,i·f_i",
+     "d_std,i − e_i",
+     "Contribution to s²_UL"
+    ],
+    "rows": [
+     [
+      "14",
+      1,
+      8,
+      0,
+      8,
+      1,
+      16,
+      0.062,
+      0.5,
+      0.5,
+      0.25
+     ],
+     [
+      "19",
+      0,
+      7,
+      1,
+      8,
+      1,
+      15,
+      0.067,
+      0.467,
+      -0.467,
+      0.249
+     ],
+     [
+      "22",
+      1,
+      7,
+      0,
+      7,
+      1,
+      14,
+      0.071,
+      0.5,
+      0.5,
+      0.25
+     ],
+     [
+      "29",
+      0,
+      6,
+      1,
+      7,
+      1,
+      13,
+      0.077,
+      0.462,
+      -0.462,
+      0.249
+     ],
+     [
+      "35",
+      1,
+      5,
+      0,
+      6,
+      1,
+      11,
+      0.091,
+      0.455,
+      0.545,
+      0.248
+     ],
+     [
+      "38",
+      0,
+      4,
+      1,
+      6,
+      1,
+      10,
+      0.1,
+      0.4,
+      -0.4,
+      0.24
+     ],
+     [
+      "41",
+      1,
+      4,
+      0,
+      5,
+      1,
+      9,
+      0.111,
+      0.444,
+      0.556,
+      0.247
+     ],
+     [
+      "50",
+      0,
+      2,
+      1,
+      4,
+      1,
+      6,
+      0.167,
+      0.333,
+      -0.333,
+      0.222
+     ],
+     [
+      "52",
+      1,
+      2,
+      0,
+      3,
+      1,
+      5,
+      0.2,
+      0.4,
+      0.6,
+      0.24
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Compute the log-rank statistic U_L and its standard error s_UL. DO NOT use R.",
+    "(ii) Based on the recorded data, is there evidence that the time to aseptic loosening is different with these two cements? Please state how you reached your conclusions.",
+    "(iii) Provide your result in a single complete sentence that would convey your conclusion in a way that could be understood by a non-expert in statistics or medicine (e.g., a typical reader of a local newspaper)."
+   ],
+   "hypotheses": {
+    "null": "H_0:S_{\\text{standard}}(t)=S_{\\text{antibiotic}}(t)",
+    "alternative": "H_A:S_{\\text{standard}}(t)\\ne S_{\\text{antibiotic}}(t)",
+    "nullWords": "The curves for time to aseptic loosening are the same with the standard cement and the antibiotic cement.",
+    "alternativeWords": "The curves for time to aseptic loosening differ between the standard cement and the antibiotic cement."
+   },
+   "symbols": "\\(t_i\\) (time of interval \\(i\\), every distinct death time in either group), \\(d_{1,i},\\ n_{1,i}\\) (deaths and number at risk in the first group), \\(d_{2,i},\\ n_{2,i}\\) (deaths and number at risk in the second group), \\(d_{\\text{total},i},\\ n_{\\text{total},i}\\) (pooled deaths and number at risk), \\(f_i\\) (fraction of all people at risk who die), \\(e_i\\) (expected deaths in the first group under the null hypothesis), \\(U_L\\) (log-rank statistic, sum of observed minus expected deaths), \\(s_{U_L}\\) (standard error of \\(U_L\\)), \\(z\\) (log-rank test statistic).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:S_{\\text{standard}}(t)=S_{\\text{antibiotic}}(t)"
+     ],
+     "work": [
+      "n_{\\text{standard}}=8,\\ n_{\\text{antibiotic}}=8,\\ \\alpha=0.05"
+     ],
+     "words": "Two curves of time to aseptic loosening with censored patients are compared, so the procedure is the log-rank test. The null hypothesis is that the curves for time to aseptic loosening are the same with the standard cement and the antibiotic cement."
+    },
+    {
+     "title": "Numbers at risk at each loosening time",
+     "general": [
+      "n_{\\text{total},i}=n_{\\text{standard},i}+n_{\\text{antibiotic},i}",
+      "d_{\\text{total},i}=d_{\\text{standard},i}+d_{\\text{antibiotic},i}"
+     ],
+     "work": [
+      "t=14:\\ n_{\\text{total}}=8+8=16,\\ d_{\\text{total}}=1+0=1",
+      "t=19:\\ n_{\\text{total}}=7+8=15,\\ d_{\\text{total}}=0+1=1",
+      "t=22:\\ n_{\\text{total}}=7+7=14,\\ d_{\\text{total}}=1+0=1",
+      "t=29:\\ n_{\\text{total}}=6+7=13,\\ d_{\\text{total}}=0+1=1",
+      "t=35:\\ n_{\\text{total}}=5+6=11,\\ d_{\\text{total}}=1+0=1",
+      "t=38:\\ n_{\\text{total}}=4+6=10,\\ d_{\\text{total}}=0+1=1",
+      "t=41:\\ n_{\\text{total}}=4+5=9,\\ d_{\\text{total}}=1+0=1",
+      "t=50:\\ n_{\\text{total}}=2+4=6,\\ d_{\\text{total}}=0+1=1",
+      "t=52:\\ n_{\\text{total}}=2+3=5,\\ d_{\\text{total}}=1+0=1"
+     ],
+     "words": "Every month with a loosening in either group is an interval, nine in all. A censored patient stays in the count of its group up to its censoring time and leaves before the next loosening time."
+    },
+    {
+     "title": "Fraction loosening and expected standard-cement loosenings",
+     "general": [
+      "f_i=\\frac{d_{\\text{total},i}}{n_{\\text{total},i}}",
+      "e_i=n_{\\text{standard},i}f_i"
+     ],
+     "work": [
+      "t=14:\\ n_{\\text{standard}}=8,\\ n_{\\text{antibiotic}}=8,\\ f=1/16=0.062,\\ e=8(0.0625)=0.500,\\ d-e=1-0.500=0.500",
+      "t=19:\\ n_{\\text{standard}}=7,\\ n_{\\text{antibiotic}}=8,\\ f=1/15=0.067,\\ e=7(0.0667)=0.467,\\ d-e=0-0.467=-0.467",
+      "t=22:\\ n_{\\text{standard}}=7,\\ n_{\\text{antibiotic}}=7,\\ f=1/14=0.071,\\ e=7(0.0714)=0.500,\\ d-e=1-0.500=0.500",
+      "t=29:\\ n_{\\text{standard}}=6,\\ n_{\\text{antibiotic}}=7,\\ f=1/13=0.077,\\ e=6(0.0769)=0.462,\\ d-e=0-0.462=-0.462",
+      "t=35:\\ n_{\\text{standard}}=5,\\ n_{\\text{antibiotic}}=6,\\ f=1/11=0.091,\\ e=5(0.0909)=0.455,\\ d-e=1-0.455=0.545",
+      "t=38:\\ n_{\\text{standard}}=4,\\ n_{\\text{antibiotic}}=6,\\ f=1/10=0.100,\\ e=4(0.1000)=0.400,\\ d-e=0-0.400=-0.400",
+      "t=41:\\ n_{\\text{standard}}=4,\\ n_{\\text{antibiotic}}=5,\\ f=1/9=0.111,\\ e=4(0.1111)=0.444,\\ d-e=1-0.444=0.556",
+      "t=50:\\ n_{\\text{standard}}=2,\\ n_{\\text{antibiotic}}=4,\\ f=1/6=0.167,\\ e=2(0.1667)=0.333,\\ d-e=0-0.333=-0.333",
+      "t=52:\\ n_{\\text{standard}}=2,\\ n_{\\text{antibiotic}}=3,\\ f=1/5=0.200,\\ e=2(0.2000)=0.400,\\ d-e=1-0.400=0.600"
+     ],
+     "words": "Under the null hypothesis both groups have loosenings at the pooled rate \\(f_i\\), so the expected standard-cement loosenings are the standard-cement number at risk times \\(f_i\\)."
+    },
+    {
+     "title": "Sum the observed minus expected loosenings",
+     "general": [
+      "U_L=\\sum\\left(d_{\\text{standard},i}-e_{\\text{standard},i}\\right)"
+     ],
+     "work": [
+      "U_L=0.500-0.467+0.500-0.462+0.545-0.400+0.556-0.333+0.600=1.039",
+      "\\sum d_{\\text{standard},i}=5,\\quad\\sum e_i=3.961"
+     ],
+     "words": "The standard-cement group has 5 loosenings against about 3.96 expected, so \\(U_L\\) is positive and more standard-cement loosenings occur than equal curves would predict."
+    },
+    {
+     "title": "Standard error of U_L",
+     "general": [
+      "s_{U_L}=\\sqrt{\\sum\\frac{n_{\\text{standard},i}\\cdot n_{\\text{antibiotic},i}\\cdot d_{\\text{total},i}\\left(n_{\\text{total},i}-d_{\\text{total},i}\\right)}{n_{\\text{total},i}^{2}\\left(n_{\\text{total},i}-1\\right)}}"
+     ],
+     "work": [
+      "t=14:\\ \\frac{8\\cdot8\\cdot1(16-1)}{16^2(16-1)}=0.250",
+      "t=19:\\ \\frac{7\\cdot8\\cdot1(15-1)}{15^2(15-1)}=0.249",
+      "t=22:\\ \\frac{7\\cdot7\\cdot1(14-1)}{14^2(14-1)}=0.250",
+      "t=29:\\ \\frac{6\\cdot7\\cdot1(13-1)}{13^2(13-1)}=0.249",
+      "t=35:\\ \\frac{5\\cdot6\\cdot1(11-1)}{11^2(11-1)}=0.248",
+      "t=38:\\ \\frac{4\\cdot6\\cdot1(10-1)}{10^2(10-1)}=0.240",
+      "t=41:\\ \\frac{4\\cdot5\\cdot1(9-1)}{9^2(9-1)}=0.247",
+      "t=50:\\ \\frac{2\\cdot4\\cdot1(6-1)}{6^2(6-1)}=0.222",
+      "t=52:\\ \\frac{2\\cdot3\\cdot1(5-1)}{5^2(5-1)}=0.240",
+      "s^2_{U_L}=2.194,\\quad s_{U_L}=\\sqrt{2.194}=1.481"
+     ],
+     "words": "Each loosening time contributes one term to the variance of \\(U_L\\), and the square root of the total is the standard error."
+    },
+    {
+     "title": "Compute the log-rank z",
+     "general": [
+      "z=\\frac{|U_L|-\\frac12}{s_{U_L}}"
+     ],
+     "work": [
+      "z=\\frac{1.039-0.500}{1.481}=0.364"
+     ],
+     "words": "One half is subtracted from \\(|U_L|\\) as the continuity correction before dividing by the standard error."
+    },
+    {
+     "title": "Read the critical value",
+     "general": [
+      "z_{\\text{critical}}=t_\\alpha(\\nu\\to\\infty)"
+     ],
+     "work": [
+      "z_{0.05}=1.9600"
+     ],
+     "words": "In the infinity row of the class t table, the two-tailed 0.05 column prints 1.9600.",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "∞",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Decision and P range",
+     "general": [
+      "z>z_\\alpha\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "z=0.364<1.9600\\Rightarrow\\text{do not reject }H_0",
+      "z=0.364<t_{0.50}(\\infty)=0.6745\\Rightarrow P>0.50"
+     ],
+     "words": "The statistic is below 1.9600, so the null hypothesis is not rejected. It is even below the 0.50 column of the infinity row, 0.6745, so P > 0.50."
+    }
+   ],
+   "conclusion": "U_L = 1.039, s_UL = 1.481 and z = 0.364, which is less than 1.9600, so the null hypothesis is not rejected (P > 0.50). There is no evidence of a difference in time to aseptic loosening between the two bone cements.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "∞",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "standard": [
+     "14",
+     "22",
+     "30+",
+     "35",
+     "41",
+     "48+",
+     "52",
+     "60+"
+    ],
+    "antibiotic": [
+     "19",
+     "29",
+     "38",
+     "44+",
+     "50",
+     "55+",
+     "60+",
+     "60+"
+    ],
+    "UL": 1.0394716394716395,
+    "s2UL": 2.194479285714717,
+    "sUL": 1.4813774960200783,
+    "z": 0.3641689177275902,
+    "expectedStandard": 3.960528360528361,
+    "critical": 1.96,
+    "Prange": "P > 0.50"
+   },
+   "module": 26,
+   "tolerance": 0.0018,
+   "answerName": "Log-rank z",
+   "answer": 0.36417
+  },
+  {
+   "id": "p26-sepsis-antibody-routput",
+   "title": "Reading survfit and survdiff output for septic mice given an antibody or saline",
+   "topic": "s26routput",
+   "context": "Researchers interested in sepsis (a life-threatening body-wide reaction to infection) did a study in mice. Twenty mice with sepsis induced by cecal ligation and puncture (a surgical model that lets gut bacteria leak into the abdomen) were randomly assigned to saline or to an experimental antibody, ten in each group, and observed for up to 72 hours (h). The data are entered with one row per mouse: Time (hours to the death or to the last follow-up), Event (1 = death, 0 = alive at the end of observation) and Group (1 = saline, 2 = antibody). The fit is Fit <- survfit(Surv(Time, Event) ~ Group, data = Data, conf.type = \"plain\", type = \"kaplan-meier\"). The table holds summary(Fit) for Group = 1. For Group = 2 the last row of summary(Fit) is time 44, n.risk 7, n.event 1, survival 0.6, std.err 0.1549. The log-rank test survdiff(Surv(Time, Event) ~ Group, data = Data, rho = 0) prints N = 10 and 10, Observed 8 and 4, Expected 4.18 and 7.82, (O−E)^2/E 3.49 and 1.87, (O−E)^2/V 5.65 and 5.65, and Chisq = 5.6 on 1 degrees of freedom, p = 0.02.",
+   "unit": "hours",
+   "table": {
+    "headers": [
+     "time",
+     "n.risk",
+     "n.event",
+     "survival",
+     "std.err",
+     "lower 95% CI",
+     "upper 95% CI"
+    ],
+    "rows": [
+     [
+      "8",
+      10,
+      1,
+      0.9,
+      0.0949,
+      0.7141,
+      1.0
+     ],
+     [
+      "12",
+      9,
+      1,
+      0.8,
+      0.1265,
+      0.5521,
+      1.0
+     ],
+     [
+      "14",
+      8,
+      2,
+      0.6,
+      0.1549,
+      0.2964,
+      0.904
+     ],
+     [
+      "18",
+      6,
+      1,
+      0.5,
+      0.1581,
+      0.1901,
+      0.81
+     ],
+     [
+      "22",
+      5,
+      1,
+      0.4,
+      0.1549,
+      0.0964,
+      0.704
+     ],
+     [
+      "26",
+      4,
+      1,
+      0.3,
+      0.1449,
+      0.016,
+      0.584
+     ],
+     [
+      "34",
+      3,
+      1,
+      0.2,
+      0.1265,
+      0.0,
+      0.448
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Explain what n.risk, n.event, survival and std.err in the summary table are in the notation of the survival table.",
+    "(ii) Find the median survival time of the saline group from the summary table.",
+    "(iii) Using the survdiff output, is there a difference in survival between the two groups? Use a significance level of α = 0.05 for your inference."
+   ],
+   "hypotheses": {
+    "null": "H_0:S_{\\text{saline}}(t)=S_{\\text{antibody}}(t)",
+    "alternative": "H_A:S_{\\text{saline}}(t)\\ne S_{\\text{antibody}}(t)",
+    "nullWords": "The survival curves of septic mice given saline and septic mice given the antibody are the same.",
+    "alternativeWords": "The survival curves of the two groups of septic mice differ."
+   },
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)), \\(s_{\\hat S(t_j)}\\) (standard error of \\(\\hat S(t_j)\\)), \\(z_\\alpha\\) (two-tailed critical value from the infinity row of the t table), \\(S(t_j)\\) (true survival function), \\(O\\) (observed deaths in a group), \\(E\\) (expected deaths in a group under the null hypothesis), \\(\\chi^2\\) (log-rank chi-square printed by survdiff).",
+   "steps": [
+    {
+     "title": "Match the output columns to the survival table",
+     "general": [
+      "\\text{n.risk}=n_i,\\ \\text{n.event}=d_i,\\ \\text{survival}=\\hat S(t_i),\\ \\text{std.err}=s_{\\hat S(t_i)}"
+     ],
+     "work": [
+      "t=8:\\ n_1=10,\\ d_1=1,\\ \\hat S=\\frac{10-1}{10}=0.9",
+      "s_{\\hat S(8)}=0.9\\sqrt{\\frac{1}{10(9)}}=0.0949"
+     ],
+     "words": "Each row of summary(Fit) is one interval of the survival table, so the printed survival is the Kaplan-Meier product-limit estimate and std.err is its standard error from the same formula as the hand calculation."
+    },
+    {
+     "title": "Plain confidence limits",
+     "general": [
+      "\\hat S(t_j)\\pm z_\\alpha\\cdot s_{\\hat S(t_j)}"
+     ],
+     "work": [
+      "t=8:\\ 0.9\\pm1.96(0.0949)=(0.714,\\ 1.086)\\to(0.714,\\ 1.000)",
+      "t=34:\\ 0.2\\pm1.96(0.1265)=(-0.048,\\ 0.448)\\to(0.000,\\ 0.448)"
+     ],
+     "words": "The option conf.type = \"plain\" gives the interval estimate plus or minus 1.96 standard errors, truncated at 1 and 0."
+    },
+    {
+     "title": "Median survival time of the saline group",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed }t_j\\text{ with }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [
+      "\\hat S(14)=0.6>0.5",
+      "\\hat S(18)=0.5\\le0.5\\Rightarrow t_{\\text{median}}=18\\ \\text{hours}"
+     ],
+     "words": "The survival column first falls to 0.5 or below in the row for 18 hours, so the median survival time of the saline group is 18 hours. The printed survival there equals 0.5, and it counts because the rule uses less than or equal to 0.5. The antibody curve stays at 0.6 after 44 hours, so its median is not reached."
+    },
+    {
+     "title": "State the log-rank hypotheses",
+     "general": [
+      "H_0:S_{\\text{saline}}(t)=S_{\\text{antibody}}(t)"
+     ],
+     "work": [
+      "\\text{rho}=0\\Rightarrow\\text{log-rank test}"
+     ],
+     "words": "The argument rho = 0 makes survdiff run the log-rank test. The null hypothesis is that the survival curves of septic mice given saline and septic mice given the antibody are the same."
+    },
+    {
+     "title": "Read observed and expected deaths",
+     "general": [
+      "\\sum O=\\sum E=\\text{total deaths}"
+     ],
+     "work": [
+      "O_1=8,\\ E_1=4.18",
+      "O_2=4,\\ E_2=7.82",
+      "8+4=4.18+7.82=12"
+     ],
+     "words": "The saline group has 8 deaths against 4.18 expected under the null hypothesis, and the antibody group has 4 against 7.82. Observed minus expected for group 1 is \\(U_L\\), about 3.82."
+    },
+    {
+     "title": "Relate the chi-square to U_L and s_UL",
+     "general": [
+      "\\chi^2=\\frac{(O-E)^2}{V}=\\left(\\frac{U_L}{s_{U_L}}\\right)^2"
+     ],
+     "work": [
+      "\\left(\\frac{3.819}{1.607}\\right)^2=5.65",
+      "\\chi^2=5.6,\\ \\nu=1"
+     ],
+     "words": "The (O−E)^2/V column equals the squared ratio of \\(U_L\\) to its standard error, 5.65. survdiff applies no one-half continuity correction, so its chi-square is slightly larger than \\(z^2=2.066^2=4.27\\)."
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "P<\\alpha\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "p=0.02<0.05\\Rightarrow\\text{reject }H_0"
+     ],
+     "words": "The printed P value 0.02 is below 0.05, so the null hypothesis is rejected, the same decision as the hand log-rank test with z = 2.066."
+    }
+   ],
+   "conclusion": "summary(Fit) reproduces the saline survival table with its standard errors and plain 95% limits, and the saline median survival time is 18 hours. survdiff gives Chisq = 5.6 on 1 degree of freedom with p = 0.02, so the survival curves of the two groups differ, with more saline deaths (8) than expected (4.18).",
+   "source": "Original practice example in the course style",
+   "lookup": null,
+   "values": {
+    "saline": [
+     "8",
+     "12",
+     "14",
+     "14",
+     "18",
+     "22",
+     "26",
+     "34",
+     "48+",
+     "72+"
+    ],
+    "antibody": [
+     "20",
+     "28",
+     "36",
+     "44",
+     "60+",
+     "72+",
+     "72+",
+     "72+",
+     "72+",
+     "72+"
+    ],
+    "median": 18.0,
+    "antibodyLast": 0.6,
+    "survdiff": {
+     "N": [
+      10,
+      10
+     ],
+     "Observed": [
+      8,
+      4
+     ],
+     "Expected": [
+      4.18,
+      7.82
+     ],
+     "OE2E": [
+      3.49,
+      1.87
+     ],
+     "OE2V": [
+      5.65,
+      5.65
+     ],
+     "Chisq": 5.6,
+     "df": 1,
+     "p": 0.02
+    },
+    "summaryPrinted": [
+     [
+      8.0,
+      10.0,
+      1.0,
+      0.9,
+      0.0949,
+      0.7141,
+      1.0
+     ],
+     [
+      12.0,
+      9.0,
+      1.0,
+      0.8,
+      0.1265,
+      0.5521,
+      1.0
+     ],
+     [
+      14.0,
+      8.0,
+      2.0,
+      0.6,
+      0.1549,
+      0.2964,
+      0.904
+     ],
+     [
+      18.0,
+      6.0,
+      1.0,
+      0.5,
+      0.1581,
+      0.1901,
+      0.81
+     ],
+     [
+      22.0,
+      5.0,
+      1.0,
+      0.4,
+      0.1549,
+      0.0964,
+      0.704
+     ],
+     [
+      26.0,
+      4.0,
+      1.0,
+      0.3,
+      0.1449,
+      0.016,
+      0.584
+     ],
+     [
+      34.0,
+      3.0,
+      1.0,
+      0.2,
+      0.1265,
+      0.0,
+      0.448
+     ]
+    ]
+   },
+   "module": 26,
+   "tolerance": 0.5,
+   "answerName": "Saline median survival time (hours)",
+   "answer": 18.0
+  }
+ ],
+ "questions": [],
+ "notes": [
+  "All data are invented for practice. No real study is cited and no drug, device or treatment effect is stated as fact.",
+  "Critical values are the printed ones. The 95% limits and the log-rank cutoff use the infinity row of the class t table (sources/tables/t_table.pdf page 2, two-tailed 0.05 column, 1.9600), recorded in lookup and in the step tableLookup exactly as in the lecture cases. P ranges use the other printed columns of the same row (0.6745, 1.2816, 1.6449, 1.9600, 2.3263, 2.5758, 2.8070, 3.0902, 3.2905). The solution words name the infinity row of the class t table and not the file.",
+  "Layouts follow the lecture case of the same method. s26design follows s26-plutonian-timeline (values key plutonians kept for the entry and exit rows), s26km follows s26-plutonian-km (3 decimals), s26median has one case in the s26-hw4-lung layout (survival table only, 5 decimals as in Homework 4) and one in the s26-orig-gait-km layout (with standard errors, limits and the confidence interval for the median), s26ci follows s26-plutonian-ci, s26logrank follows s26-orig-mice-logrank (group-named values keys and expected<Group1>), and s26routput follows s26-marrow-routput (<group2>Last, survdiff, summaryPrinted). Step titles copied from the lecture cases keep the word death (for example 'Standard error at every death time') even when the event is not a death.",
+  "Every number is computed exactly. Cumulative survival values are the exact products rounded once, never products of rounded fractions, so slips like the Homework 4 solution's 0.09098 and 0.36363 (exact 0.09091 and 0.36364) cannot occur. Work lines that multiply printed rounded numbers agree with the printed result within rounding of the last digit, and the check script evaluates them with that tolerance.",
+  "Numbers at risk count every subject whose time is at or beyond the event time, so a subject censored at an event time is still at risk there and leaves before the next event time. Tied event times form one interval with d_i larger than 1. A Kaplan-Meier time with d_i = n_i never occurs, so every d_i/(n_i(n_i − d_i)) term is defined.",
+  "R output was produced with R 4.6.1 and survival 3.8.11 from the invented data (survfit with conf.type = \"plain\", survdiff with rho = 0) and is quoted as printed. The check script recomputes it in Python: Greenwood standard errors, plain limits S ± 1.959964 s truncated at 0 and 1, expected counts from the exact risk sets, (O − E)^2/E, (O − E)^2/V = U_L^2/s_UL^2 with no continuity correction, Chisq rounded to one decimal and p.",
+  "Outcome mix. The log-rank tests reject for p26-urinary-catheter-logrank (z = 2.282, 0.02 < P < 0.05) and p26-sepsis-antibody-routput (Chisq = 5.6, p = 0.02, hand z = 2.066), and do not reject for p26-bone-cement-logrank (z = 0.364, P > 0.50).",
+  "Medians. p26-leg-ulcer-closure-median has Ŝ exactly 0.50000 at 30 days, so the median is 30 days and not 40. p26-cvc-infection-km never falls to 0.5 (lowest 0.530), so its median is not reached. p26-kidney-graft-ci reaches 0.49858 at 21 months, just below 0.5, so 21 months is the median. In p26-sepsis-antibody-routput the printed survival equals 0.5 at 18 hours, which is the median.",
+  "Censoring at an event time occurs in p26-pacemaker-lead-design (12 and 12+), p26-cvc-infection-km (18 and 18+), p26-neutrophil-engraftment-median (10 and 10+) and p26-urinary-catheter-logrank (12+ in the standard group at the silver-alloy event at 12, and 9+ at the standard event at 9). Truncation at 1 and at 0 appears in the gait-layout median case, both s26ci cases and the R output case."
+ ]
+}
