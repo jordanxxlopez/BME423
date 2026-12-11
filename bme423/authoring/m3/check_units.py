@@ -4,7 +4,8 @@ Usage: python3 authoring/m3/check_units.py [id ...]   (no ids: every file in aut
 import json, re, sys, pathlib, subprocess
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-ids = sys.argv[1:] or [p.stem for p in sorted((HERE / 'units').glob('*.json'))]
+STRICT = '--strict' in sys.argv
+ids = [a for a in sys.argv[1:] if not a.startswith('--')] or [p.stem for p in sorted((HERE / 'units').glob('*.json'))]
 MATH = re.compile(r'\\\(.*?\\\)')
 BAN = [(r"\b(you|your|yours|we|us|our|let's|lets)\b", 'reader address'),
        (r'\b(make sure|be careful|don\'t forget|do not forget|keep in mind|remember to|note that)\b', 'study advice'),
@@ -15,8 +16,19 @@ IMPER = re.compile(r'^(Use|Rank|Remember|Note|Find|Compute|Calculate|Compare|Loo
 REQ = ['id', 'title', 'core', 'recognize', 'ideas', 'steps', 'formulas', 'table', 'traps', 'recall']
 problems = []; tex_all = []
 
+REL = re.compile(r'=|<|>|\\le|\\ge|\\approx|\\pm|±|≈|\\frac|\\sqrt|\\sum')
 def prose(where, s):
+    if isinstance(s, dict):
+        for k in s:
+            if k not in ('text', 'math'): problems.append(f'{where}: unknown key {k}')
+        for m in s.get('math', []):
+            if not isinstance(m, str) or not m.strip(): problems.append(f'{where}: empty math')
+            else: tex_all.append(m)
+        s = s.get('text', '')
     if not isinstance(s, str) or not s.strip(): problems.append(f'{where}: empty'); return
+    if STRICT and not any(k in where for k in ('.steps[', '.formulas[', '.table.which')):
+        for m in MATH.findall(s):
+            if REL.search(m): problems.append(f'{where}: equation inside the sentence, move it to math: {m[:60]}')
     for m in MATH.findall(s): tex_all.append(m[2:-2])
     plain = MATH.sub('X', s)
     for pat, why in BAN:
@@ -42,6 +54,7 @@ for uid in ids:
         if not 2 <= len(b.get('points', [])) <= 5: problems.append(f'{uid}.ideas[{i}]: 2 to 5 points')
         for j, s in enumerate(b.get('points', [])): prose(f'{uid}.ideas[{i}].points[{j}]', s)
     for i, s in enumerate(u.get('steps', [])):
+        if STRICT: pass
         prose(f'{uid}.steps[{i}].do', s.get('do', '')); prose(f'{uid}.steps[{i}].why', s.get('why', ''))
         if not str(s.get('why', '')).startswith('This is because'): problems.append(f'{uid}.steps[{i}].why must start with "This is because"')
     for i, f in enumerate(u.get('formulas', [])):

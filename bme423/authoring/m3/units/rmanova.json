@@ -5,7 +5,12 @@
   "Repeated measures ANOVA (analysis of variance when the same subjects receive every treatment) tests whether three or more treatment means differ in the same subjects.",
   "The total variability splits into between subjects variability and within subjects variability. The within subjects part then splits into a treatment part and a residual part (leftover noise).",
   "The between subjects part is set aside, so the large differences between people never enter the test. This is because each subject acts as its own control.",
-  "The statistic is \\(F=MS_{treat}/MS_{res}\\) with \\(m-1\\) and \\((n-1)(m-1)\\) degrees of freedom, compared with the printed F table value.",
+  {
+   "text": "The statistic F divides the treatment mean square by the residual mean square. It has \\(m-1\\) and \\((n-1)(m-1)\\) degrees of freedom and is compared with the printed F table value.",
+   "math": [
+    "F=\\frac{MS_{treat}}{MS_{res}}"
+   ]
+  },
   "A significant F says only that some treatment means differ. Holm-corrected paired comparisons then show which pairs differ, when the question asks for that."
  ],
  "recognize": [
@@ -40,7 +45,12 @@
     "Each subject mean \\(\\bar S_s\\) averages one row. Each treatment mean \\(\\bar T_t\\) averages one column. The grand mean \\(\\bar X\\) averages all \\(mn\\) values.",
     "The within subjects sum of squares adds each subject's squared deviations from its own mean. It has \\(n(m-1)\\) degrees of freedom.",
     "The treatment sum of squares compares the treatment means with the grand mean and is multiplied by \\(n\\). This is because each treatment mean is built from \\(n\\) subjects.",
-    "The residual sum of squares is found by subtraction, \\(SS_{res}=SS_{wit\\,subjs}-SS_{treat}\\). It has \\((n-1)(m-1)\\) degrees of freedom."
+    {
+     "text": "The residual sum of squares is found by subtracting the treatment sum of squares from the within subjects sum of squares. It has \\((n-1)(m-1)\\) degrees of freedom.",
+     "math": [
+      "SS_{res}=SS_{wit\\,subjs}-SS_{treat}"
+     ]
+    }
    ]
   },
   {
@@ -48,16 +58,32 @@
    "points": [
     "Each sum of squares divided by its degrees of freedom gives a mean square (a variance estimate).",
     "F is the treatment mean square divided by the residual mean square. A value near 1 is what equal treatment means produce.",
-    "The cutoff \\(F_\\alpha(\\nu_n,\\nu_d)\\) uses \\(\\nu_n=m-1\\) for the numerator and \\(\\nu_d=(n-1)(m-1)\\) for the denominator. The null hypothesis is rejected when F is larger than the cutoff."
+    {
+     "text": "The null hypothesis is rejected when F is larger than the cutoff \\(F_\\alpha(\\nu_n,\\nu_d)\\). The numerator degrees of freedom \\(\\nu_n\\) come from the treatments, and the denominator degrees of freedom \\(\\nu_d\\) come from the residual.",
+     "math": [
+      "\\nu_n=m-1",
+      "\\nu_d=(n-1)(m-1)"
+     ]
+    }
    ]
   },
   {
    "heading": "Finding which treatments differ",
    "points": [
     "The F test does not say which treatments differ. Paired comparisons with a Holm correction answer that question.",
-    "Each pair gives \\(t=(\\bar T_i-\\bar T_j)/\\sqrt{2MS_{res}/n}\\). The 2 appears because both treatment means are built from the same \\(n\\) subjects.",
+    {
+     "text": "Each pair gives a t statistic from the difference between the two treatment means. The 2 appears because both treatment means are built from the same \\(n\\) subjects.",
+     "math": [
+      "t=\\frac{\\bar T_i-\\bar T_j}{\\sqrt{2MS_{res}/n}}"
+     ]
+    },
     "The t table is read with \\(DF_{res}\\) degrees of freedom. The comparisons are ordered from the largest \\(|t|\\) to the smallest.",
-    "The first comparison is tested at \\(\\alpha_T/k\\), the next at \\(\\alpha_T/(k-1)\\), and the last at \\(\\alpha_T\\). Testing stops at the first pair that is not significant."
+    {
+     "text": "The first comparison is tested at the overall level \\(\\alpha_T\\) divided by \\(k\\), the next at \\(\\alpha_T\\) divided by \\(k-1\\), and the last at \\(\\alpha_T\\) itself. Testing stops at the first pair that is not significant.",
+     "math": [
+      "\\alpha_1=\\frac{\\alpha_T}{k},\\quad \\alpha_2=\\frac{\\alpha_T}{k-1},\\quad \\dots,\\quad \\alpha_k=\\alpha_T"
+     ]
+    }
    ]
   }
  ],
@@ -75,35 +101,83 @@
    "why": "This is because every later sum of squares compares a value with one of these means."
   },
   {
-   "do": "Adding the four subject sums of squares gives \\(SS_{wit\\,subjs}=0.6333\\) with \\(n(m-1)=8\\) degrees of freedom.",
+   "do": {
+    "text": "Adding the four subject sums of squares gives the within subjects sum of squares, with 8 degrees of freedom.",
+    "math": [
+     "SS_{wit\\,subjs}=0.6333",
+     "DF_{wit\\,subjs}=n(m-1)=4(3-1)=8"
+    ]
+   },
    "why": "This is because each subject is compared only with its own mean, so differences between people drop out."
   },
   {
-   "do": "The treatment sum of squares is \\(SS_{treat}=4[(3.475-3.475)^2+(3.20-3.475)^2+(3.75-3.475)^2]=0.6050\\) with 2 degrees of freedom.",
+   "do": {
+    "text": "The treatment sum of squares compares each treatment mean with the grand mean, and it has 2 degrees of freedom.",
+    "math": [
+     "SS_{treat}=n\\sum_t(\\bar T_t-\\bar X)^2",
+     "SS_{treat}=4[(3.475-3.475)^2+(3.20-3.475)^2+(3.75-3.475)^2]=0.6050"
+    ]
+   },
    "why": "This is because the treatment means are compared with the grand mean, and each mean is built from 4 subjects."
   },
   {
-   "do": "The residual is \\(SS_{res}=0.6333-0.6050=0.0283\\) with \\((4-1)(3-1)=6\\) degrees of freedom.",
+   "do": {
+    "text": "The residual sum of squares is found by subtraction, with 6 degrees of freedom.",
+    "math": [
+     "SS_{res}=SS_{wit\\,subjs}-SS_{treat}",
+     "SS_{res}=0.6333-0.6050=0.0283",
+     "DF_{res}=(n-1)(m-1)=(4-1)(3-1)=6"
+    ]
+   },
    "why": "This is because the residual is the within subjects variability that the treatments do not explain."
   },
   {
-   "do": "The mean squares are \\(MS_{treat}=0.3025\\) and \\(MS_{res}=0.004722\\), so \\(F=0.3025/0.004722=64.06\\).",
+   "do": {
+    "text": "The mean squares are 0.3025 for the treatments and 0.004722 for the residual, and F is their ratio.",
+    "math": [
+     "F=\\frac{MS_{treat}}{MS_{res}}",
+     "F=\\frac{0.3025}{0.004722}=64.06"
+    ]
+   },
    "why": "This is because F compares the treatment variance with the leftover noise."
   },
   {
-   "do": "The cutoff is \\(F_{0.05}(2,6)=5.14\\) at the 0.05 level, and \\(F_{0.01}(2,6)=10.92\\) at the 0.01 level.",
-   "why": "This is because the numerator has \\(m-1=2\\) degrees of freedom and the denominator has \\((n-1)(m-1)=6\\)."
+   "do": {
+    "text": "The cutoff from the F table is 5.14 at the 0.05 level and 10.92 at the 0.01 level.",
+    "math": [
+     "F_{0.05}(2,6)=5.14",
+     "F_{0.01}(2,6)=10.92"
+    ]
+   },
+   "why": "This is because the numerator has \\(m-1\\), or 2, degrees of freedom and the denominator has \\((n-1)(m-1)\\), or 6."
   },
   {
-   "do": "F is 64.06, larger than 10.92, so the null hypothesis is rejected with \\(P<0.01\\).",
+   "do": {
+    "text": "F is 64.06, larger than 10.92, so the null hypothesis is rejected at the 0.01 level.",
+    "math": [
+     "F=64.06>F_{0.01}(2,6)=10.92",
+     "P<0.01"
+    ]
+   },
    "why": "This is because an F this large is very unlikely if all the treatment means are equal."
   },
   {
-   "do": "The conclusion in words is that mean FEV1 differs among the three exposure conditions \\((P<0.01)\\).",
+   "do": {
+    "text": "The conclusion in words is that mean FEV1 differs among the three exposure conditions.",
+    "math": [
+     "P<0.01"
+    ]
+   },
    "why": "This is because the conclusion restates the null hypothesis in the terms of the problem."
   },
   {
-   "do": "When asked which conditions differ, each pair gets \\(t=(\\bar T_i-\\bar T_j)/0.0485\\) with 6 degrees of freedom. All three \\(|t|\\) values pass their Holm cutoffs, so every pair differs.",
+   "do": {
+    "text": "When asked which conditions differ, each pair gets a t statistic with 6 degrees of freedom. All three \\(|t|\\) values pass their Holm cutoffs, so every pair differs.",
+    "math": [
+     "t=\\frac{\\bar T_i-\\bar T_j}{\\sqrt{2MS_{res}/n}}",
+     "t=\\frac{\\bar T_i-\\bar T_j}{0.0485}"
+    ]
+   },
    "why": "This is because the Holm levels are 0.05/3, 0.05/2 and 0.05, and \\(|t|\\) of 11.346, 5.776 and 5.570 beat 3.707, 3.143 and 2.447."
   }
  ],
@@ -135,7 +209,13 @@
  ],
  "table": {
   "which": "The F table gives the cutoff for the overall test. This is because F is a ratio of two variance estimates. The two-tailed t table gives the cutoffs for the Holm paired comparisons.",
-  "how": "The numerator degrees of freedom \\(\\nu_n=m-1\\) pick the column and the denominator degrees of freedom \\(\\nu_d=(n-1)(m-1)\\) pick the row. The lightface entry is the 0.05 cutoff and the boldface entry is the 0.01 cutoff, so column 2 and row 6 give 5.14 and 10.92."
+  "how": {
+   "text": "The numerator degrees of freedom pick the column and the denominator degrees of freedom pick the row. The lightface entry is the 0.05 cutoff and the boldface entry is the 0.01 cutoff, so column 2 and row 6 give 5.14 and 10.92.",
+   "math": [
+    "\\nu_n=m-1,\\quad \\nu_d=(n-1)(m-1)",
+    "F_{0.05}(2,6)=5.14,\\quad F_{0.01}(2,6)=10.92"
+   ]
+  }
  },
  "traps": [
   "Running a one-way ANOVA on repeated measures data is wrong. The same subjects in every column call for repeated measures ANOVA, which removes the between subjects variability.",
@@ -159,7 +239,12 @@
   },
   {
    "q": "How is the residual sum of squares found?",
-   "a": "It is found by subtraction, \\(SS_{res}=SS_{wit\\,subjs}-SS_{treat}\\). This is because the residual is what is left of the within subjects variability after the treatment part is taken out."
+   "a": {
+    "text": "It is found by subtracting the treatment sum of squares from the within subjects sum of squares. This is because the residual is what is left of the within subjects variability after the treatment part is taken out.",
+    "math": [
+     "SS_{res}=SS_{wit\\,subjs}-SS_{treat}"
+    ]
+   }
   },
   {
    "q": "What are the degrees of freedom for F?",
@@ -167,7 +252,12 @@
   },
   {
    "q": "How are the differing treatments found after F rejects?",
-   "a": "Holm-corrected paired comparisons are used, with \\(t=(\\bar T_i-\\bar T_j)/\\sqrt{2MS_{res}/n}\\) and \\(DF_{res}\\) degrees of freedom. This is because the F test says only that some means differ, not which ones."
+   "a": {
+    "text": "Holm-corrected paired comparisons are used, each a t statistic with \\(DF_{res}\\) degrees of freedom. This is because the F test says only that some means differ, not which ones.",
+    "math": [
+     "t=\\frac{\\bar T_i-\\bar T_j}{\\sqrt{2MS_{res}/n}}"
+    ]
+   }
   },
   {
    "q": "When is the Friedman test used instead?",

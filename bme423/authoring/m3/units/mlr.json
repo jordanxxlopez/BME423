@@ -2,10 +2,31 @@
  "id": "mlr",
  "title": "Multiple and logistic regression",
  "core": [
-  "Multiple linear regression predicts one interval outcome from several independent variables, \\(\\hat y=b_0+b_1x_1+\\dots+b_kx_k\\), fitted by least squares as \\(b=(X^TX)^{-1}X^Ty\\).",
-  "The F test checks the whole model, with \\(H_0\\) that all k slope coefficients are zero, using \\(F=MS_{mod}/MS_{res}\\) on k and \\(n-k-1\\) degrees of freedom.",
-  "Each coefficient then gets its own t test, \\(t=b_j/s_{b_j}\\) on \\(n-k-1\\) degrees of freedom, and \\(R^2\\) gives the fraction of the variation in y the model explains.",
-  "Logistic regression handles a yes or no outcome by modeling its probability with the logistic function, \\(p=1/(1+e^{-(\\beta_0+\\beta_1x)})\\), fitted with glm() in R.",
+  {
+   "text": "Multiple linear regression predicts one interval outcome from several independent variables, and least squares fits every coefficient at once.",
+   "math": [
+    "\\hat y=b_0+b_1x_1+\\dots+b_kx_k",
+    "b=(X^TX)^{-1}X^Ty"
+   ]
+  },
+  {
+   "text": "The F test checks the whole model, with \\(H_0\\) that all k slope coefficients are zero. It divides the model mean square by the residual mean square on k and \\(n-k-1\\) degrees of freedom.",
+   "math": [
+    "F=\\frac{MS_{mod}}{MS_{res}}"
+   ]
+  },
+  {
+   "text": "Each coefficient then gets its own t test on \\(n-k-1\\) degrees of freedom, and \\(R^2\\) gives the fraction of the variation in y the model explains.",
+   "math": [
+    "t=\\frac{b_j}{s_{b_j}}"
+   ]
+  },
+  {
+   "text": "Logistic regression handles a yes or no outcome by modeling its probability with the logistic function, fitted with glm() in R.",
+   "math": [
+    "p=\\frac{1}{1+e^{-(\\beta_0+\\beta_1x)}}"
+   ]
+  },
   "In glm() output, a positive coefficient with a small P value means the probability of the outcome rises with that variable."
  ],
  "recognize": [
@@ -17,30 +38,75 @@
   {
    "heading": "The multiple regression model",
    "points": [
-    "Each observation is written as \\(y_i=\\beta_0+\\beta_1x_{i1}+\\dots+\\beta_kx_{ik}+e_i\\). With two independent variables the fitted relationship is a plane instead of a line.",
+    {
+     "text": "Each observation is written as an intercept plus one term per variable plus an error. With two independent variables the fitted relationship is a plane instead of a line.",
+     "math": [
+      "y_i=\\beta_0+\\beta_1x_{i1}+\\dots+\\beta_kx_{ik}+e_i"
+     ]
+    },
     "Each \\(b_j\\) is the change in mean y for a one-unit rise in \\(x_j\\) while the other variables are held fixed.",
-    "Stacked over all n observations, the model is \\(y=X\\beta+e\\). The design matrix X has a first column of ones for the intercept and one column per variable.",
-    "Least squares minimizes the sum of squared residuals (vertical distances from the points to the fitted surface) and gives every coefficient at once, \\(b=(X^TX)^{-1}X^Ty\\).",
-    "The scatter about the fitted surface is \\(s_{y|x}^2=SS_{res}/(n-k-1)\\), since one degree of freedom is used for each of the \\(k+1\\) coefficients."
+    {
+     "text": "Stacked over all n observations, the model becomes one matrix equation. The design matrix X has a first column of ones for the intercept and one column per variable.",
+     "math": [
+      "y=X\\beta+e"
+     ]
+    },
+    {
+     "text": "Least squares minimizes the sum of squared residuals (vertical distances from the points to the fitted surface) and gives every coefficient at once.",
+     "math": [
+      "b=(X^TX)^{-1}X^Ty"
+     ]
+    },
+    {
+     "text": "The scatter about the fitted surface divides the residual sum of squares by \\(n-k-1\\), since one degree of freedom is used for each of the \\(k+1\\) coefficients.",
+     "math": [
+      "s_{y|x}^2=\\frac{SS_{res}}{n-k-1}"
+     ]
+    }
    ]
   },
   {
    "heading": "Testing the model and each coefficient",
    "points": [
     "The F test asks whether the variables together predict y. The null hypothesis is that all k slopes are zero, and the alternative is that at least one is not.",
-    "The statistic is \\(F=MS_{mod}/MS_{res}\\) with \\(SS_{mod}=SS_{tot}-SS_{res}\\). Its cutoff comes from the F table with k numerator and \\(n-k-1\\) denominator degrees of freedom.",
-    "Each coefficient is then tested with \\(H_0:\\beta_j=0\\) and \\(t=b_j/s_{b_j}\\). A variable that is not significant can be dropped and the model refit.",
+    {
+     "text": "The statistic divides the model mean square by the residual mean square. Its cutoff comes from the F table with k numerator and \\(n-k-1\\) denominator degrees of freedom.",
+     "math": [
+      "F=\\frac{MS_{mod}}{MS_{res}},\\qquad SS_{mod}=SS_{tot}-SS_{res}"
+     ]
+    },
+    {
+     "text": "Each coefficient is then tested against zero by dividing it by its standard error. A variable that is not significant can be dropped and the model refit.",
+     "math": [
+      "H_0:\\beta_j=0,\\qquad t=\\frac{b_j}{s_{b_j}}"
+     ]
+    },
     "The standard errors come from \\(s_{y|x}^2\\) times the matching diagonal entries of \\((X^TX)^{-1}\\).",
-    "\\(R^2=1-SS_{res}/SS_{tot}\\) is the fraction of the variation in y explained by the model. Adjusted \\(R^2\\) penalizes extra variables, which guards against overfitting (a model that follows the noise in the sample)."
+    {
+     "text": "\\(R^2\\) is the fraction of the variation in y explained by the model. Adjusted \\(R^2\\) penalizes extra variables, which guards against overfitting (a model that follows the noise in the sample).",
+     "math": [
+      "R^2=1-\\frac{SS_{res}}{SS_{tot}}"
+     ]
+    }
    ]
   },
   {
    "heading": "Reading lm() summary output",
    "points": [
     "In the family blood pressure example, the child's SBP is regressed on the mother's and father's SBP in 20 families with \\(\\texttt{lm(SBPchild \\textasciitilde{} SBPmother + SBPfather)}\\).",
-    "The Estimate column gives the fitted plane \\(\\hat y=-15.7+0.423x_1+0.415x_2\\). The Std. Error, t value and Pr(>|t|) columns give each coefficient's test.",
+    {
+     "text": "The Std. Error, t value and Pr(>|t|) columns give each coefficient's test, and the Estimate column gives the fitted plane.",
+     "math": [
+      "\\hat y=-15.7+0.423x_1+0.415x_2"
+     ]
+    },
     "Both parents are significant, with t values 3.565 and 3.325. Each adds about 0.42 mm Hg of mean child SBP per 1 mm Hg of that parent's SBP.",
-    "The residual standard error is \\(s_{y|x}=10.67\\) mm Hg on \\(20-2-1=17\\) degrees of freedom, and Multiple R-squared is 0.5973.",
+    {
+     "text": "The residual standard error \\(s_{y|x}\\) is 10.67 mm Hg on 17 degrees of freedom, and Multiple R-squared is 0.5973.",
+     "math": [
+      "\\nu=n-k-1=20-2-1=17"
+     ]
+    },
     "The F statistic is 12.61 on 2 and 17 degrees of freedom. It exceeds the F table values 3.59 at 0.05 and 6.11 at 0.01, so the parents' SBPs together predict the child's SBP."
    ]
   },
@@ -49,18 +115,51 @@
    "points": [
     "When the outcome is yes or no, such as CHD present (1) or absent (0) against age, the data form two rows at 0 and 1.",
     "A straight line fails because the data are not Normal about it, and its fitted values go below 0 and above 1, which is impossible for a probability.",
-    "The logistic function \\(p=1/(1+e^{-(\\beta_0+\\beta_1x)})\\) has an S shape that stays between 0 and 1 for every x.",
-    "Its logit, \\(\\ln(p/(1-p))=\\beta_0+\\beta_1x\\), is linear in x. The odds \\(p/(1-p)\\) compare the chance the event happens with the chance it does not.",
+    {
+     "text": "The logistic function has an S shape that stays between 0 and 1 for every x.",
+     "math": [
+      "p=\\frac{1}{1+e^{-(\\beta_0+\\beta_1x)}}"
+     ]
+    },
+    {
+     "text": "Its logit, the log of the odds, is linear in x. The odds compare the chance the event happens with the chance it does not.",
+     "math": [
+      "\\ln\\frac{p}{1-p}=\\beta_0+\\beta_1x",
+      "\\text{odds}=\\frac{p}{1-p}"
+     ]
+    },
     "Grouping subjects by age depends on arbitrary intervals. So glm() estimates the coefficients from the individual 0 and 1 outcomes by maximum likelihood, which picks the values that make the observed outcomes most probable."
    ]
   },
   {
    "heading": "Reading glm() output",
    "points": [
-    "R fits the CHD model with \\(\\texttt{glm(CHD \\textasciitilde{} AGE, family = \"binomial\")}\\).",
-    "The output gives \\(b_0=-5.30945\\) and an age coefficient \\(b_1=0.11092\\) with standard error 0.02406. The z value 4.610 is the estimate over its standard error, with \\(P=4.02\\times10^{-6}\\).",
-    "The positive age coefficient means the probability of CHD rises with age. At age 60, \\(p=0.79\\), and the odds are \\(0.79/0.21=3.76\\) to 1, or 3.84 to 1 without rounding p.",
-    "Each extra year multiplies the odds of CHD by \\(e^{0.11092}=1.117\\).",
+    {
+     "text": "R fits the CHD model with glm, using AGE as the variable and the binomial family.",
+     "math": [
+      "\\texttt{glm(CHD \\textasciitilde{} AGE, family = \\\"binomial\\\")}"
+     ]
+    },
+    {
+     "text": "The output gives the intercept \\(b_0\\) and an age coefficient \\(b_1\\) with standard error 0.02406. The z value 4.610 is the estimate over its standard error, with a P value of \\(4.02\\times10^{-6}\\).",
+     "math": [
+      "b_0=-5.30945,\\qquad b_1=0.11092",
+      "z=\\frac{b_1}{s_{b_1}}=\\frac{0.11092}{0.02406}=4.610"
+     ]
+    },
+    {
+     "text": "The positive age coefficient means the probability of CHD rises with age. At age 60, p is 0.79, and the odds are 3.76 to 1, or 3.84 to 1 without rounding p.",
+     "math": [
+      "p=\\frac{1}{1+e^{-(-5.30945+0.11092(60))}}=0.79",
+      "\\text{odds}=\\frac{0.79}{0.21}=3.76"
+     ]
+    },
+    {
+     "text": "Each extra year multiplies the odds of CHD by about 1.117.",
+     "math": [
+      "e^{b_1}=e^{0.11092}=1.117"
+     ]
+    },
     "Logistic regression extends to several variables, and machine learning uses it to classify cases with a probability."
    ]
   }
@@ -71,39 +170,84 @@
    "why": "This is because the mother's and father's SBP are both measured on each family and both may explain the child's SBP."
   },
   {
-   "do": "The fitted equation is written from the Estimate column, \\(\\hat y=-15.7+0.423x_1+0.415x_2\\), with \\(x_1\\) the mother's SBP and \\(x_2\\) the father's SBP.",
+   "do": {
+    "text": "The fitted equation is written from the Estimate column, with \\(x_1\\) the mother's SBP and \\(x_2\\) the father's SBP.",
+    "math": [
+     "\\hat y=-15.7+0.423x_1+0.415x_2"
+    ]
+   },
    "why": "This is because the intercept and each coefficient are listed in that column."
   },
   {
-   "do": "The null hypothesis for the whole model is that child SBP is not related to either parent's SBP, \\(H_0:\\beta_1=\\beta_2=0\\). The alternative is that at least one coefficient is not 0.",
+   "do": {
+    "text": "The null hypothesis for the whole model is that child SBP is not related to either parent's SBP. The alternative is that at least one coefficient is not 0.",
+    "math": [
+     "H_0:\\beta_1=\\beta_2=0"
+    ]
+   },
    "why": "This is because the F test checks all the slopes together."
   },
   {
-   "do": "The F statistic is read with its degrees of freedom, \\(F=12.61\\) on \\(k=2\\) and \\(n-k-1=17\\).",
+   "do": {
+    "text": "The F statistic is read with its degrees of freedom, k and \\(n-k-1\\).",
+    "math": [
+     "F=\\frac{MS_{mod}}{MS_{res}}\\ \\text{on}\\ k\\ \\text{and}\\ n-k-1",
+     "F=12.61\\ \\text{on}\\ 2\\ \\text{and}\\ 20-2-1=17"
+    ]
+   },
    "why": "This is because F compares the variation the model explains with the residual scatter."
   },
   {
-   "do": "The F table, column 2 and row 17, prints 3.59 at 0.05 and 6.11 at 0.01. F exceeds both, so the null hypothesis is rejected with \\(P<0.01\\), and R prints \\(P=0.0004388\\).",
+   "do": {
+    "text": "The F table, column 2 and row 17, prints 3.59 at 0.05 and 6.11 at 0.01. F exceeds both, so the null hypothesis is rejected with P below 0.01, and R prints an exact P of 0.0004388.",
+    "math": [
+     "12.61>F_{0.01}(2,17)=6.11",
+     "P<0.01,\\qquad P=0.0004388"
+    ]
+   },
    "why": "This is because the largest printed cutoff that F passes sets the table P range."
   },
   {
-   "do": "Each coefficient gets its own null hypothesis in words, such as no relationship between child SBP and mother SBP, tested with \\(t=b_j/s_{b_j}\\) on 17 degrees of freedom.",
+   "do": {
+    "text": "Each coefficient gets its own null hypothesis in words, such as no relationship between child SBP and mother SBP, tested with t on 17 degrees of freedom.",
+    "math": [
+     "t=\\frac{b_j}{s_{b_j}}"
+    ]
+   },
    "why": "This is because a significant F does not say which variables matter."
   },
   {
-   "do": "The mother's \\(t=3.565\\) and the father's \\(t=3.325\\) pass \\(t_{0.05}(17)=2.110\\) and lie between 3.222 and 3.646, so each has \\(0.002<P<0.005\\).",
+   "do": {
+    "text": "The mother's t of 3.565 and the father's t of 3.325 both pass the 0.05 cutoff 2.110 and lie between 3.222 and 3.646, so each has P between 0.002 and 0.005.",
+    "math": [
+     "t_{0.005}(17)<t<t_{0.002}(17)",
+     "3.222<3.325<3.565<3.646",
+     "0.002<P<0.005"
+    ]
+   },
    "why": "This is because row 17 prints 3.222 at 0.005 and 3.646 at 0.002, which matches R's P values of 0.00238 and 0.00401."
   },
   {
-   "do": "The conclusion states that both parents' SBPs are significant predictors of the child's SBP, and \\(R^2=0.5973\\) means the model explains about 60% of its variation.",
+   "do": "The conclusion states that both parents' SBPs are significant predictors of the child's SBP, and an \\(R^2\\) of 0.5973 means the model explains about 60% of its variation.",
    "why": "This is because the conclusion answers the question in the words of the problem."
   },
   {
-   "do": "For a logistic model, the probability at a given x is \\(p=1/(1+e^{-(b_0+b_1x)})\\), and the odds are \\(p/(1-p)\\).",
+   "do": {
+    "text": "For a logistic model, the probability at a given x comes from the logistic function, and the odds divide p by \\(1-p\\).",
+    "math": [
+     "p=\\frac{1}{1+e^{-(b_0+b_1x)}},\\qquad \\text{odds}=\\frac{p}{1-p}"
+    ]
+   },
    "why": "This is because glm() reports coefficients on the logit scale, so they become a probability only after the logistic function."
   },
   {
-   "do": "The age coefficient is tested with its z value against the infinity row, 1.960 at 0.05 and 3.2905 at 0.001, so \\(z=4.610\\) gives \\(P<0.001\\).",
+   "do": {
+    "text": "The age coefficient is tested with its z value against the infinity row, 1.960 at 0.05 and 3.2905 at 0.001, so a z of 4.610 gives P below 0.001.",
+    "math": [
+     "z=4.610>3.2905",
+     "P<0.001"
+    ]
+   },
    "why": "This is because the z value is compared with the standard Normal distribution."
   }
  ],
@@ -142,12 +286,22 @@
   "The degrees of freedom for each coefficient test are \\(n-k-1\\), not \\(n-2\\), because k slopes and one intercept were estimated.",
   "A linear regression on a 0 or 1 outcome gives impossible probabilities below 0 and above 1. Logistic regression keeps every fitted value between 0 and 1.",
   "A glm() coefficient is not a probability. It goes through the logistic function for a probability, or through the exponential for the odds.",
-  "Odds and probability are different. A probability of 0.79 is odds of about 3.76 to 1."
+  {
+   "text": "Odds and probability are different. A probability of 0.79 is odds of about 3.76 to 1.",
+   "math": [
+    "\\text{odds}=\\frac{p}{1-p}=\\frac{0.79}{0.21}=3.76"
+   ]
+  }
  ],
  "recall": [
   {
-   "q": "What does \\(b=(X^TX)^{-1}X^Ty\\) give?",
-   "a": "It gives every least-squares coefficient at once. This is because setting the derivative of the squared residuals to zero leads to this single matrix formula."
+   "q": "What does the matrix formula for the coefficient vector b give?",
+   "a": {
+    "text": "It gives every least-squares coefficient at once. This is because setting the derivative of the squared residuals to zero leads to one matrix formula.",
+    "math": [
+     "b=(X^TX)^{-1}X^Ty"
+    ]
+   }
   },
   {
    "q": "What are the hypotheses of the F test in multiple regression?",
@@ -159,7 +313,12 @@
   },
   {
    "q": "What does \\(R^2\\) mean?",
-   "a": "It is the fraction of the variation in y that the model explains. This is because \\(R^2=1-SS_{res}/SS_{tot}\\), so a smaller residual sum of squares gives a larger \\(R^2\\)."
+   "a": {
+    "text": "It is the fraction of the variation in y that the model explains. This is because \\(R^2\\) is one minus the ratio of the residual to the total sum of squares, so a smaller residual sum of squares gives a larger \\(R^2\\).",
+    "math": [
+     "R^2=1-\\frac{SS_{res}}{SS_{tot}}"
+    ]
+   }
   },
   {
    "q": "Why does linear regression fail for a yes or no outcome?",
@@ -171,7 +330,12 @@
   },
   {
    "q": "What does a negative coefficient mean in logistic regression?",
-   "a": "The probability of the outcome falls as that variable rises. This is because a negative coefficient makes the odds shrink as x grows. For O-ring failure the temperature coefficient is \\(-0.155\\), so each degree multiplies the odds of failure by 0.856."
+   "a": {
+    "text": "The probability of the outcome falls as that variable rises. This is because a negative coefficient makes the odds shrink as x grows. For O-ring failure the temperature coefficient is \\(-0.155\\), so each degree multiplies the odds of failure by 0.856.",
+    "math": [
+     "e^{-0.155}=0.856"
+    ]
+   }
   }
  ]
 }

@@ -6,7 +6,12 @@
   "Each subject gives one difference. The sizes of the differences (their absolute values) are ranked, and then each rank gets back the sign of its difference.",
   "The statistic \\(W\\) is the sum of the signed ranks. It sits near 0 when the treatment has no effect, because increases and decreases are then equally likely.",
   "Zero differences are dropped and \\(n\\) goes down by one for each. Tied sizes share the average of the ranks they would have taken.",
-  "For \\(n\\le8\\) the size of \\(W\\) is compared with the W table. For \\(n>8\\) the statistic \\(z_W=(|W|-1/2)/\\sigma_W\\) is compared with the infinity row of the two-tailed t table, 1.960 at 0.05."
+  {
+   "text": "When \\(n\\) is 8 or fewer, the size of \\(W\\) is compared with the W table. When \\(n\\) is above 8, \\(W\\) is standardized into \\(z_W\\) and compared with the infinity row of the two-tailed t table, 1.960 at 0.05.",
+   "math": [
+    "z_W=\\frac{|W|-\\frac12}{\\sigma_W}"
+   ]
+  }
  ],
  "recognize": [
   "The design words are the same subjects measured twice, such as before and after a drug, with and without an appliance, or at ages 12 and 18.",
@@ -29,23 +34,56 @@
    "points": [
     "In the diuretic example six people have urine production measured before and after the drug. Each difference is after minus before.",
     "The sizes of the six differences are ranked from 1 for the smallest to 6 for the largest. The sign of each difference is then attached to its rank.",
-    "The signed ranks are \\(-5,-6,+4,-3,-2,-1\\), so \\(W=-13\\).",
+    {
+     "text": "The signed ranks are \\(-5,-6,+4,-3,-2,-1\\), and \\(W\\) is their sum.",
+     "math": [
+      "W=\\sum\\operatorname{sign}(d_i)\\,\\text{rank}|d_i|",
+      "W=-5-6+4-3-2-1=-13"
+     ]
+    },
     "If the drug has no effect, each difference is as likely to be positive as negative. So the positive and negative ranks roughly cancel and \\(W\\) is near 0."
    ]
   },
   {
    "heading": "Small samples and the W table",
    "points": [
-    "With six people each signed rank can be positive or negative, so there are \\(2^6=64\\) equally likely sign patterns under the null hypothesis. These give \\(W\\) values from \\(-21\\) to \\(+21\\) in steps of 2.",
-    "The W table (Table 10-7) prints two-tailed critical values of \\(|W|\\) for \\(n\\le8\\), each with its exact P. For \\(n=6\\) the values are 21 with \\(P=.032\\) and 19 with \\(P=.062\\).",
-    "For \\(n=7\\) the printed values are 28 with \\(P=.016\\) and 24 with \\(P=.046\\). For \\(n=8\\) they are 32 with \\(P=.024\\) and 28 with \\(P=.054\\).",
-    "In the diuretic example \\(|W|=13\\) is below 19. Fourteen of the 64 patterns give \\(|W|\\ge13\\), so \\(P=0.219\\) and the drug shows no effect."
+    {
+     "text": "With six people each signed rank can be positive or negative, so there are 64 equally likely sign patterns under the null hypothesis. These give \\(W\\) values from \\(-21\\) to \\(+21\\) in steps of 2.",
+     "math": [
+      "2^n=2^6=64"
+     ]
+    },
+    {
+     "text": "The W table (Table 10-7) prints two-tailed critical values of \\(|W|\\) for \\(n\\) up to 8, each with its exact P. The row for six nonzero differences prints 21 and 19.",
+     "math": [
+      "n=6\\colon\\quad |W|=21,\\ P=.032\\quad\\text{and}\\quad |W|=19,\\ P=.062"
+     ]
+    },
+    {
+     "text": "The rows for seven and eight nonzero differences also print two critical values each, with their exact P.",
+     "math": [
+      "n=7\\colon\\quad |W|=28,\\ P=.016\\quad\\text{and}\\quad |W|=24,\\ P=.046",
+      "n=8\\colon\\quad |W|=32,\\ P=.024\\quad\\text{and}\\quad |W|=28,\\ P=.054"
+     ]
+    },
+    {
+     "text": "In the diuretic example the size of \\(W\\) is 13, which is below 19. Fourteen of the 64 sign patterns give a size of 13 or more, so the drug shows no effect.",
+     "math": [
+      "|W|=13<19",
+      "P=\\frac{14}{64}=0.219"
+     ]
+    }
    ]
   },
   {
    "heading": "Larger samples and the Normal approximation",
    "points": [
-    "For \\(n>8\\), \\(W\\) is close to Normal with mean \\(\\mu_W=0\\) and standard deviation \\(\\sigma_W=\\sqrt{n(n+1)(2n+1)/6}\\).",
+    {
+     "text": "For \\(n\\) above 8, \\(W\\) is close to Normal with mean \\(\\mu_W\\) of 0 and standard deviation \\(\\sigma_W\\).",
+     "math": [
+      "\\mu_W=0,\\qquad \\sigma_W=\\sqrt{\\frac{n(n+1)(2n+1)}{6}}"
+     ]
+    },
     "The statistic subtracts one half from \\(|W|\\) before dividing by \\(\\sigma_W\\). This one half is the continuity correction, used because \\(W\\) moves in steps while the Normal curve is smooth.",
     "\\(z_W\\) follows the standard Normal distribution, which is the t distribution with infinite degrees of freedom. So the cutoff is read from the infinity row of the two-tailed t table, 1.960 at 0.05."
    ]
@@ -53,11 +91,29 @@
   {
    "heading": "Zero differences and ties",
    "points": [
-    "A zero difference carries no sign, so it is dropped and \\(n\\) goes down by one. Ten subjects with one zero difference give \\(n=9\\).",
+    {
+     "text": "A zero difference carries no sign, so it is dropped and \\(n\\) goes down by one. Ten subjects with one zero difference give nine nonzero differences.",
+     "math": [
+      "n=10-1=9"
+     ]
+    },
     "Tied sizes get the average of the ranks they would otherwise take. Two differences of 5 that would take ranks 2 and 3 each get 2.5.",
     "Ranking uses the absolute values, so a difference of \\(-1\\) gets rank 1 even though it is negative. The sign is restored only after the ranking is done.",
-    "With ties and \\(n>8\\), each set of \\(\\tau\\) tied sizes subtracts \\((\\tau-1)\\tau(\\tau+1)/12\\) inside the square root of \\(\\sigma_W\\). A tied pair removes 0.5 from the variance and a tied triple removes 2.",
-    "In the platelet example 11 people have two tied pairs and one negative change of \\(-1\\). So \\(W=64\\), \\(\\sigma_W=\\sqrt{505}=22.47\\) and \\(z_W=2.826\\), which rejects the null hypothesis with \\(0.002<P<0.005\\)."
+    {
+     "text": "With ties and \\(n\\) above 8, each set of \\(\\tau\\) tied sizes subtracts one term inside the square root of \\(\\sigma_W\\). A tied pair removes 0.5 from the variance and a tied triple removes 2.",
+     "math": [
+      "\\frac{(\\tau-1)\\tau(\\tau+1)}{12}",
+      "\\frac{(2-1)(2)(3)}{12}=0.5,\\qquad \\frac{(3-1)(3)(4)}{12}=2"
+     ]
+    },
+    {
+     "text": "In the platelet example 11 people have two tied pairs and one negative change of \\(-1\\). The signed ranks give \\(W\\), and the tie-corrected \\(\\sigma_W\\) turns it into \\(z_W\\), which rejects the null hypothesis.",
+     "math": [
+      "W=64,\\qquad \\sigma_W=\\sqrt{505}=22.47",
+      "z_W=\\frac{|W|-\\frac12}{\\sigma_W}=\\frac{64-0.5}{22.47}=2.826",
+      "0.002<P<0.005"
+     ]
+    }
    ]
   }
  ],
@@ -118,7 +174,7 @@
   },
   {
    "tex": "\\mu_W=0,\\qquad \\sigma_W=\\sqrt{\\frac{n(n+1)(2n+1)}{6}}",
-   "meaning": "For \\(n>8\\), \\(W\\) is close to Normal with mean \\(\\mu_W\\) of 0 and standard deviation \\(\\sigma_W\\), where \\(n\\) is the number of nonzero differences."
+   "meaning": "For \\(n\\) above 8, \\(W\\) is close to Normal with mean \\(\\mu_W\\) of 0 and standard deviation \\(\\sigma_W\\), where \\(n\\) is the number of nonzero differences."
   },
   {
    "tex": "\\sigma_W=\\sqrt{\\frac{n(n+1)(2n+1)}{6}-\\sum_i\\frac{(\\tau_i-1)\\tau_i(\\tau_i+1)}{12}}",
@@ -130,8 +186,14 @@
   }
  ],
  "table": {
-  "which": "Two tables are used. The W table (Table 10-7) gives exact two-tailed critical values of \\(|W|\\) for \\(n\\le8\\), and the infinity row of the two-tailed t table gives the Normal cutoff for \\(n>8\\).",
-  "how": "In the W table the row is \\(n\\), the number of nonzero differences, and each row prints critical values with their exact P. For \\(n=6\\) the printed values are 21 with \\(P=.032\\) and 19 with \\(P=.062\\). For \\(n>8\\) the row is \\(\\nu=\\infty\\) and the column is the two-tailed level, so 1.960 is the cutoff at 0.05 and 2.3263 at 0.02."
+  "which": "Two tables are used. The W table (Table 10-7) gives exact two-tailed critical values of \\(|W|\\) when \\(n\\) is 8 or fewer. The infinity row of the two-tailed t table gives the Normal cutoff when \\(n\\) is above 8.",
+  "how": {
+   "text": "In the W table the row is \\(n\\), the number of nonzero differences, and each row prints critical values with their exact P. The row for six differences prints 21 and 19. For \\(n\\) above 8 the row is the infinity row and the column is the two-tailed level, so 1.960 is the cutoff at 0.05 and 2.3263 at 0.02.",
+   "math": [
+    "n=6\\colon\\quad |W|=21,\\ P=.032\\quad\\text{and}\\quad |W|=19,\\ P=.062",
+    "t_{0.05}(\\infty)=1.960,\\qquad t_{0.02}(\\infty)=2.3263"
+   ]
+  }
  },
  "traps": [
   "Ranking the signed differences gives the wrong ranks. The absolute sizes are ranked first, and the signs are restored afterward.",
@@ -155,19 +217,29 @@
   },
   {
    "q": "When is the W table used, and when is the Normal approximation used?",
-   "a": "The W table is used for \\(n\\le8\\), and the Normal approximation for \\(n>8\\). This is because \\(W\\) takes only a few separate values for small \\(n\\). For larger \\(n\\) its distribution is close to Normal with mean 0."
+   "a": "The W table is used when \\(n\\) is 8 or fewer, and the Normal approximation when \\(n\\) is above 8. This is because \\(W\\) takes only a few separate values for small \\(n\\). For larger \\(n\\) its distribution is close to Normal with mean 0."
   },
   {
    "q": "How do ties change \\(\\sigma_W\\)?",
-   "a": "Ties make \\(\\sigma_W\\) smaller. This is because each set of \\(\\tau\\) tied sizes subtracts \\((\\tau-1)\\tau(\\tau+1)/12\\) inside the square root. A tied pair removes 0.5 and a tied triple removes 2."
+   "a": {
+    "text": "Ties make \\(\\sigma_W\\) smaller. This is because each set of \\(\\tau\\) tied sizes subtracts one term inside the square root. A tied pair removes 0.5 and a tied triple removes 2.",
+    "math": [
+     "\\frac{(\\tau-1)\\tau(\\tau+1)}{12}"
+    ]
+   }
   },
   {
    "q": "Why is \\(z_W\\) compared with 1.960?",
-   "a": "1.960 is the two-tailed 0.05 cutoff of the standard Normal distribution. This is because \\(z_W\\) is close to standard Normal for \\(n>8\\), and the Normal distribution is the infinity row of the t table."
+   "a": "1.960 is the two-tailed 0.05 cutoff of the standard Normal distribution. This is because \\(z_W\\) is close to standard Normal for \\(n\\) above 8, and the Normal distribution is the infinity row of the t table."
   },
   {
    "q": "Why did the BNP study give a smaller P with the paired t test?",
-   "a": "The paired t test gave \\(P<0.005\\) while the Wilcoxon test gave \\(P<0.05\\). This is because the paired t test uses the actual sizes of the differences, not only their ranks. So it is more powerful when the differences are Normal."
+   "a": {
+    "text": "The paired t test gave a P below 0.005, while the Wilcoxon test gave a P below 0.05. This is because the paired t test uses the actual sizes of the differences, not only their ranks. So it is more powerful when the differences are Normal.",
+    "math": [
+     "t\\text{ test}\\colon\\ P<0.005,\\qquad \\text{Wilcoxon}\\colon\\ P<0.05"
+    ]
+   }
   },
   {
    "q": "Which test fits finger length measured in the same girls at ages 12 and 18 when the data are not Normal?",

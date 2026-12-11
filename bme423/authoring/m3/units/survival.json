@@ -4,9 +4,25 @@
  "core": [
   "Survival analysis studies the time until an event, such as death, when some subjects are censored. A censored subject's event is never observed, because the study ended or the subject was lost to follow-up.",
   "The survival table lists the times in order and gives an interval only to event times. Each interval records the number at risk \\(n_i\\) and the number of events \\(d_i\\).",
-  "The Kaplan-Meier product-limit estimate multiplies the fractions surviving each interval, \\((n_i-d_i)/n_i\\), starting from 1. The median survival time is the smallest observed time with \\(\\hat S(t)\\le0.5\\).",
-  "The standard error of \\(\\hat S(t)\\) gives the 95% confidence interval \\(\\hat S(t)\\pm1.960\\,s_{\\hat S(t)}\\), cut off at 0 and 1.",
-  "Two survival curves are compared with the log-rank test. Its statistic \\(z=(|U_L|-1/2)/s_{U_L}\\) is compared with 1.960 from the infinity row of the two-tailed t table."
+  {
+   "text": "The Kaplan-Meier product-limit estimate multiplies the fractions surviving each interval, starting from 1. The median survival time is the smallest observed time at which \\(\\hat S(t)\\) is 0.5 or below.",
+   "math": [
+    "F_i=\\frac{n_i-d_i}{n_i},\\qquad \\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad \\hat S(t_0)=1",
+    "\\hat S(t)\\le0.5"
+   ]
+  },
+  {
+   "text": "The standard error of \\(\\hat S(t)\\) gives the 95% confidence interval, cut off at 0 and 1.",
+   "math": [
+    "\\hat S(t)\\pm1.960\\,s_{\\hat S(t)}"
+   ]
+  },
+  {
+   "text": "Two survival curves are compared with the log-rank test. Its statistic \\(z\\) is compared with 1.960 from the infinity row of the two-tailed t table.",
+   "math": [
+    "z=\\frac{|U_L|-\\frac12}{s_{U_L}}"
+   ]
+  }
  ],
  "recognize": [
   "The design words are time to an event, survival time, time until normal function returns, or time until a transplant fails. Some times carry a plus sign, which marks a censored subject.",
@@ -26,7 +42,12 @@
   {
    "heading": "The survival function",
    "points": [
-    "If \\(T\\) is the time to the event, the survival function is \\(S(t)=1-F(t)=\\Pr(T>t)\\), the probability of lasting beyond time \\(t\\).",
+    {
+     "text": "If \\(T\\) is the time to the event, the survival function \\(S(t)\\) is the probability of lasting beyond time \\(t\\).",
+     "math": [
+      "S(t)=1-F(t)=\\Pr(T>t)"
+     ]
+    },
     "\\(S(t)\\) starts at 1 when everyone is alive and falls toward 0. It never rises, because a subject who has had the event cannot be event-free later.",
     "Dividing the number surviving past \\(t\\) by the original sample size fails with censoring. This is because it is unknown whether censored subjects lasted past \\(t\\)."
    ]
@@ -36,26 +57,59 @@
    "points": [
     "Each row of the table gives the time \\(t_i\\), the interval number \\(i\\), the number at risk \\(n_i\\) at the start and the events \\(d_i\\) at the end. It then gives the fraction surviving \\(F_i\\) and the cumulative fraction \\(\\hat S(t_i)\\).",
     "Censored rows get dashes, because no interval ends at a censoring time. A censored subject counts in \\(n_i\\) up to that time and is removed before the next interval.",
-    "When an event and a censored time share a value, the censored subject still counts as at risk at that event time. In the lung function data 39 and 39+ both enter the \\(n_i=10\\) at 39.",
-    "The Kaplan-Meier product-limit estimate is \\(\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1})\\) with \\(\\hat S(t_0)=1\\). For the Plutonians it runs 0.900, 0.800, 0.600, 0.480, 0.360 and 0.180.",
+    "When an event and a censored time share a value, the censored subject still counts as at risk at that event time. In the lung function data 39 and 39+ both count among the 10 at risk at 39.",
+    {
+     "text": "The Kaplan-Meier product-limit estimate multiplies each fraction surviving by the cumulative value before it, starting from 1. For the Plutonians it runs 0.900, 0.800, 0.600, 0.480, 0.360 and 0.180.",
+     "math": [
+      "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\qquad \\hat S(t_0)=1"
+     ]
+    },
     "The Kaplan-Meier plot is a step function that drops only at event times. With fewer subjects at risk late in the study, each event makes a larger step."
    ]
   },
   {
    "heading": "Median survival time and confidence intervals",
    "points": [
-    "The median survival time is the smallest observed time with \\(\\hat S(t_j)\\le0.5\\). For the Plutonians the estimate is 0.600 at 7 and 0.480 at 8, so the median is 8.",
-    "The standard error is \\(\\hat S(t_j)\\) times the square root of the running sum of \\(d_i/(n_i(n_i-d_i))\\). At time 7 that is \\(0.600\\sqrt{0.067}=0.155\\).",
-    "The 95% interval is \\(\\hat S(t_j)\\pm1.960\\,s_{\\hat S(t_j)}\\), which at time 7 runs from 0.296 to 0.904. Limits above 1 or below 0 are cut back to 1 or 0.",
+    {
+     "text": "The median survival time is the smallest observed time at which \\(\\hat S(t_j)\\) is 0.5 or below. For the Plutonians the estimate is 0.600 at 7 and 0.480 at 8, so the median is 8.",
+     "math": [
+      "\\hat S(t_j)\\le0.5"
+     ]
+    },
+    {
+     "text": "The standard error is \\(\\hat S(t_j)\\) times the square root of a running sum over the event times so far. At time 7 the standard error is 0.155.",
+     "math": [
+      "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}",
+      "s_{\\hat S(7)}=0.600\\sqrt{0.067}=0.155"
+     ]
+    },
+    {
+     "text": "The 95% interval reaches 1.960 standard errors on each side of the estimate, and at time 7 it runs from 0.296 to 0.904. Limits above 1 or below 0 are cut back to 1 or 0.",
+     "math": [
+      "\\hat S(t_j)\\pm1.960\\,s_{\\hat S(t_j)}",
+      "0.600\\pm1.960(0.155)"
+     ]
+    },
     "The interval for the median runs from the first time the lower curve reaches 0.5 or below to the first time the upper curve does. For the Plutonians that is 7 to 12."
    ]
   },
   {
    "heading": "The log-rank test and R output",
    "points": [
-    "At every death time in either group, the groups are pooled and \\(f_i=d_{\\text{total},i}/n_{\\text{total},i}\\). The expected deaths in the first group are its number at risk times \\(f_i\\).",
-    "\\(U_L\\) adds the observed minus expected deaths in the first group. For the bone marrow data \\(U_L=6.575\\) and \\(s_{U_L}=\\sqrt{7.884}=2.808\\), so \\(z=(6.575-0.5)/2.808=2.163\\).",
-    "Since 2.163 is above 1.960 but below 2.3263, \\(0.02<P<0.05\\). Survival is longer after allogenic transplants (donor marrow) than after autologous transplants (the patient's own marrow).",
+    {
+     "text": "At every death time in either group, the groups are pooled and \\(f_i\\) is the fraction of those at risk who die. The expected deaths in the first group are its number at risk times \\(f_i\\).",
+     "math": [
+      "f_i=\\frac{d_{\\text{total},i}}{n_{\\text{total},i}},\\qquad e_i=n_{1,i}\\,f_i"
+     ]
+    },
+    {
+     "text": "\\(U_L\\) adds the observed minus expected deaths in the first group. For the bone marrow data its standard error is the square root of 7.884, and \\(z\\) follows with the continuity correction.",
+     "math": [
+      "U_L=\\sum(d_{1,i}-e_i)=6.575,\\qquad s_{U_L}=\\sqrt{7.884}=2.808",
+      "z=\\frac{|U_L|-\\frac12}{s_{U_L}}=\\frac{6.575-0.5}{2.808}=2.163"
+     ]
+    },
+    "Since 2.163 is above 1.960 but below 2.3263, P lies between 0.02 and 0.05. Survival is longer after allogenic transplants (donor marrow) than after autologous transplants (the patient's own marrow).",
     "In R, Surv(Time, Event) codes Event as 1 for an event and 0 for lost to follow-up. summary(Fit) prints n.risk, n.event, survival, std.err and the 95% limits for each event time.",
     "survdiff with rho set to 0 runs the log-rank test. It prints observed and expected deaths, 26 against 19.4 and 8 against 14.6, and Chisq of 5.5 on 1 degree of freedom with p of 0.02."
    ]
@@ -147,13 +201,19 @@
  ],
  "table": {
   "which": "The infinity row of the two-tailed t table is used. Both the 95% confidence interval for \\(\\hat S(t)\\) and the log-rank \\(z\\) rely on the standard Normal distribution, which is the t distribution with infinite degrees of freedom.",
-  "how": "The row is \\(\\nu=\\infty\\) and the column is the two-tailed level. The 0.05 column gives 1.960 and the 0.02 column gives 2.3263, so the log-rank \\(z\\) of 2.163 falls between them and \\(0.02<P<0.05\\)."
+  "how": {
+   "text": "The row is the infinity row and the column is the two-tailed level. The 0.05 column gives 1.960 and the 0.02 column gives 2.3263, so the log-rank \\(z\\) of 2.163 falls between them.",
+   "math": [
+    "t_{0.05}(\\infty)=1.960,\\qquad t_{0.02}(\\infty)=2.3263",
+    "1.960<2.163<2.3263,\\qquad 0.02<P<0.05"
+   ]
+  }
  },
  "traps": [
   "Dividing the number surviving by the original sample size ignores censoring. The Kaplan-Meier estimate uses only the subjects known to be at risk in each interval.",
   "Giving a censored time its own interval, or dropping censored subjects entirely, is wrong. A censored subject counts in \\(n_i\\) up to its time and then leaves without adding a step.",
   "Removing a censored subject before an event at the same time undercounts the number at risk. The censored subject is still at risk at that event time.",
-  "Reading the median between steps, or at the first value strictly below 0.5, misses the rule. The median is the smallest observed time with \\(\\hat S(t)\\le0.5\\), and a curve that never reaches 0.5 has no median.",
+  "Reading the median between steps, or at the first value strictly below 0.5, misses the rule. The median is the smallest observed time at which \\(\\hat S(t)\\) is 0.5 or below, and a curve that never reaches 0.5 has no median.",
   "Leaving out the one half in the log-rank \\(z\\) overstates the evidence. The continuity correction is subtracted from \\(|U_L|\\) before dividing by \\(s_{U_L}\\)."
  ],
  "recall": [
@@ -167,7 +227,12 @@
   },
   {
    "q": "How is the Kaplan-Meier estimate calculated?",
-   "a": "At each event time the fraction surviving, \\((n_i-d_i)/n_i\\), is multiplied by the cumulative survival before it, starting from 1. This is because lasting to a time means lasting through every interval before it."
+   "a": {
+    "text": "At each event time the fraction surviving is multiplied by the cumulative survival before it, starting from 1. This is because lasting to a time means lasting through every interval before it.",
+    "math": [
+     "\\hat S(t_i)=\\frac{n_i-d_i}{n_i}\\cdot\\hat S(t_{i-1}),\\qquad \\hat S(t_0)=1"
+    ]
+   }
   },
   {
    "q": "What is the median time until lung function returns in the small-airway treatment study?",

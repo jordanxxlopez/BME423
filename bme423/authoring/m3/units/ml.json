@@ -27,7 +27,14 @@
    "heading": "Distance",
    "points": [
     "The Euclidean distance subtracts matching coordinates, squares each difference, adds the squares and takes the square root.",
-    "For the points (1, 1) and (5, 4) the differences are 4 and 3, so the Euclidean distance is 5. The Manhattan distance adds the absolute differences instead and gives 7.",
+    {
+     "text": "For the points (1, 1) and (5, 4) the differences are 4 and 3, so the Euclidean distance is 5. The Manhattan distance adds the absolute differences instead and gives 7.",
+     "math": [
+      "d(q,r)=\\sqrt{\\sum_i(q_i-r_i)^2}",
+      "d=\\sqrt{(5-1)^2+(4-1)^2}=\\sqrt{4^2+3^2}=5",
+      "d_{\\text{Manhattan}}=|5-1|+|4-1|=4+3=7"
+     ]
+    },
     "The distance has the same units as the features. So a feature with a much larger range can dominate the distance unless the features are scaled."
    ]
   },
@@ -36,7 +43,7 @@
    "points": [
     "The number of clusters \\(k\\) is chosen in advance, and \\(k\\) starting centroids (cluster centers) are picked.",
     "Each entry joins the cluster whose centroid is nearest by Euclidean distance. Each centroid is then moved to the mean of the entries in its cluster.",
-    "These two steps repeat until no entry changes cluster. For the ten ages 20 to 44 with \\(k=2\\), the final centroids are 22.75 and 40.83333.",
+    "These two steps repeat until no entry changes cluster. For the ten ages 20 to 44 split into 2 clusters, the final centroids are 22.75 and 40.83333.",
     "k-means can depend on the starting centroids and is pulled by extreme points. It also fails when the groups are not roughly round or oval clouds."
    ]
   },
@@ -46,15 +53,25 @@
     "The output of kmeans() gives the cluster label of every entry, the centers, size (members per cluster), withinss, tot.withinss and betweenss.",
     "withinss is the within-cluster sum of squares \\(SS_j\\) for each cluster, and tot.withinss is their total. tot.withinss plus betweenss equals the total sum of squares about the overall mean.",
     "tot.withinss always falls as \\(k\\) grows and reaches 0 when every entry is its own cluster. So \\(k\\) is chosen where adding a cluster gives only a modest further drop.",
-    "For the ages, tot.withinss is 874.4 at \\(k=1\\), 89.58333 at \\(k=2\\), 36.5 at \\(k=3\\) and 12 at \\(k=4\\). The big drop is at \\(k=2\\), so \\(k=2\\) is chosen."
+    "For the ages, tot.withinss is 874.4 with 1 cluster, 89.58333 with 2, 36.5 with 3 and 12 with 4. The big drop comes at 2 clusters, so \\(k\\) is 2."
    ]
   },
   {
    "heading": "K-nearest neighbors and the confusion matrix",
    "points": [
     "K-NN computes the distance from the new object to every training entry and keeps the \\(K\\) smallest. The new object gets the plurality label, the one held by the most neighbors.",
-    "The share of the \\(K\\) votes for the winning label is reported as a probability. A tomato with neighbors orange, grape and nuts is a fruit with probability 2/3.",
-    "\\(K\\) is chosen in advance. \\(K=1\\) follows single noisy points, and \\(K=n\\) always returns the most common training label, so a guideline is \\(K=\\sqrt n\\).",
+    {
+     "text": "The share of the \\(K\\) votes for the winning label is reported as a probability. A tomato with neighbors orange, grape and nuts is a fruit, with 2 of its 3 votes.",
+     "math": [
+      "P(\\text{fruit})=\\frac{2}{3}"
+     ]
+    },
+    {
+     "text": "\\(K\\) is chosen in advance. A \\(K\\) of 1 follows single noisy points, and a \\(K\\) as large as \\(n\\) always returns the most common training label. So a guideline is the square root of \\(n\\).",
+     "math": [
+      "K=\\sqrt n"
+     ]
+    },
     "Features are scaled first by min-max scaling (0 to 1) or z-score scaling. This is because unscaled area, which runs from 143.5 to 2501, would swamp smoothness, which stays below 0.17.",
     "In the confusion matrix, rows are actual labels and columns are predicted labels. Accuracy alone misleads when one group is rare, so sensitivity and specificity are also reported."
    ]
@@ -66,7 +83,7 @@
    "why": "This is because classification needs labeled examples to learn from, and clustering finds groups without them."
   },
   {
-   "do": "In kmeans() output for the ten ages with \\(k=2\\), the cluster vector gives label 1 to the first four ages and label 2 to the last six. The centers are 22.75 and 40.83333.",
+   "do": "In kmeans() output for the ten ages with 2 clusters, the cluster vector gives label 1 to the first four ages and label 2 to the last six. The centers are 22.75 and 40.83333.",
    "why": "This is because each entry is assigned to its nearest centroid, and each center is the mean of its members."
   },
   {
@@ -74,23 +91,44 @@
    "why": "This is because tot.withinss adds the within-cluster spread, and with betweenss it makes up the total of 874.4."
   },
   {
-   "do": "Comparing tot.withinss for \\(k\\) of 1, 2, 3 and 4 gives 874.4, 89.58333, 36.5 and 12, so \\(k=2\\) is chosen.",
-   "why": "This is because the large drop stops after \\(k=2\\), and later clusters give only modest improvement."
+   "do": "Comparing tot.withinss for \\(k\\) of 1, 2, 3 and 4 gives 874.4, 89.58333, 36.5 and 12, so 2 clusters are chosen.",
+   "why": "This is because the large drop stops after 2 clusters, and later clusters give only modest improvement."
   },
   {
-   "do": "In knn() output each test case gets a predicted label. With \\(\\texttt{prob=TRUE}\\) the attribute prob gives the share of votes, such as 0.7619048, which is 16 of 21 neighbors.",
-   "why": "This is because K-NN uses a plurality vote of the \\(K\\) nearest training cases, here \\(K=21\\), close to \\(\\sqrt{469}\\)."
+   "do": {
+    "text": "In knn() output each test case gets a predicted label. With the prob argument set to TRUE, the attribute prob gives the share of votes, such as 0.7619048, which is 16 of 21 neighbors.",
+    "math": [
+     "\\frac{16}{21}=0.7619048"
+    ]
+   },
+   "why": "This is because K-NN uses a plurality vote of the \\(K\\) nearest training cases, here 21, close to the square root of 469."
   },
   {
    "do": "The CrossTable output for the z-score model puts actual labels in rows and predicted labels in columns. All 61 benign samples are predicted benign, and 34 of the 39 malignant samples are predicted malignant.",
    "why": "This is because correct predictions sit on the diagonal and errors sit off it."
   },
   {
-   "do": "Accuracy is 95/100, or 0.95, and the error rate is 5/100, or 0.05.",
+   "do": {
+    "text": "Accuracy is 0.95 and the error rate is 0.05.",
+    "math": [
+     "\\text{accuracy}=\\frac{TP+TN}{TP+TN+FP+FN}",
+     "\\text{accuracy}=\\frac{95}{100}=0.95",
+     "\\text{error rate}=\\frac{FP+FN}{TP+TN+FP+FN}",
+     "\\text{error rate}=\\frac{5}{100}=0.05"
+    ]
+   },
    "why": "This is because accuracy is the diagonal total over all cases, and the error rate is the off-diagonal total over all cases."
   },
   {
-   "do": "Sensitivity is 34/(34+5), or 0.872, and specificity is 61/(61+0), or 1.00. The 5 malignant samples called benign are false negatives, the costly errors.",
+   "do": {
+    "text": "Sensitivity is 0.872 and specificity is 1.00. The 5 malignant samples called benign are false negatives, the costly errors.",
+    "math": [
+     "\\text{sensitivity}=\\frac{TP}{TP+FN}",
+     "\\text{sensitivity}=\\frac{34}{34+5}=0.872",
+     "\\text{specificity}=\\frac{TN}{TN+FP}",
+     "\\text{specificity}=\\frac{61}{61+0}=1.00"
+    ]
+   },
    "why": "This is because sensitivity uses only the actually positive row and specificity uses only the actually negative row."
   }
  ],
@@ -151,7 +189,12 @@
   },
   {
    "q": "What does prob mean in knn() output?",
-   "a": "It is the share of the \\(K\\) neighbors that voted for the winning label. This is because K-NN reports its vote, so with \\(K=21\\) a value of 0.7619048 means 16 votes."
+   "a": {
+    "text": "It is the share of the \\(K\\) neighbors that voted for the winning label. This is because K-NN reports its vote, so with 21 neighbors a value of 0.7619048 means 16 votes.",
+    "math": [
+     "\\frac{16}{21}=0.7619048"
+    ]
+   }
   },
   {
    "q": "Why are features scaled before K-NN?",

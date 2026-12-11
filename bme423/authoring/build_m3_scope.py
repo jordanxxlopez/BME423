@@ -33,6 +33,8 @@ for part in ('part_a', 'part_b'):
     if p.exists():
         d = json.loads(p.read_text()); newN['cases'] += d['cases']; newN['questions'] += d['questions']
 
+def blk(x):
+    return {'text': x, 'math': []} if isinstance(x, str) else {'text': x.get('text', ''), 'math': list(x.get('math', []))}
 QUOTA = {3: dict(lect=4, ex=4, prac=8, neuro=6, quiz=20), 2: dict(lect=3, ex=3, prac=5, neuro=4, quiz=14), 1: dict(lect=2, ex=1, prac=3, neuro=2, quiz=8)}
 LEVEL = {'certain': 'on every final', 'very likely': 'very likely on the final', 'likely': 'likely on the final', 'possible': 'possible on the final', 'less likely': 'less likely on the final'}
 modules, methods, cases, questions, practice, ncases, nqs, notes, units = [], [], [], [], [], [], [], [], []
@@ -90,33 +92,61 @@ for n, u in enumerate(M3['units']):
         for q in [q for q in B2['questions'] if q['id'].startswith('s27-sel-')]:
             q = copy.deepcopy(q); q['id'] = 'u3-' + q['id']; q['module'] = uid; q['topic'] = first; questions.append(q)
 
-    # lesson cards
+    # lesson cards: the final-exam cards first, then the original lecture cards for the unit's methods
     chance = f"This unit is {LEVEL[u['level']]}" + ('.' if key == 'select' else f", with a predicted chance of about {round(u['p'] * 100)}% of being a written problem.")
-    cards = [{'title': 'What the final asks', 'paragraphs': [chance] + t['recognize'], 'core': True},
-             {'title': 'If nothing else, learn this', 'paragraphs': t['core'], 'core': True}]
-    for b in t['ideas']: cards.append({'title': b['heading'][0].upper() + b['heading'][1:], 'paragraphs': b['points'], 'core': w > 1})
-    stepsP = [f"{i + 1}. {s['do']} {s['why']}" for i, s in enumerate(t['steps'])]
-    cards.append({'title': 'The questions to ask, in order' if key == 'select' else 'A full answer, step by step, with the work', 'paragraphs': stepsP, 'case': main_ids[0] if main_ids else None, 'core': True})
+    main = main_ids[0] if main_ids else None
+    cards = [{'title': 'What the final asks', 'blocks': [blk(chance)] + [blk(x) for x in t['recognize']], 'core': True, 'img': ('27', pages[0])},
+             {'title': 'If nothing else, learn this', 'blocks': [blk(x) for x in t['core']], 'core': True, 'img': ('27', pages[0])}]
+    for j, b in enumerate(t['ideas']):
+        cards.append({'title': b['heading'][0].upper() + b['heading'][1:], 'blocks': [blk(x) for x in b['points']], 'core': w > 1, 'img': ('27', pages[(j + 1) % len(pages)])})
+    if main:
+        mc = next(x for x in cases if x['id'] == main)
+        cards.append({'title': 'A full answer, step by step · ' + mc['title'].split(' · ', 1)[-1], 'paragraphs': ['Every step of the full answer is worked below, with the general equation first and then the numbers.'], 'case': main, 'core': True, 'img': ('27', pages[min(1, len(pages) - 1)])})
+    if key == 'select':
+        cards.append({'title': 'The questions to ask, in order', 'paragraphs': ['Each description is answered by asking the same questions in the same order.'],
+                      'stepCards': [{'title': blk(s_['do'])['text'], 'general': blk(s_['do'])['math'], 'work': [], 'words': s_['why']} for s_ in t['steps']], 'core': True, 'img': ('27', 85)})
     if t['formulas'] or t['table']:
-        cards.append({'title': 'Formulas and the table to use', 'paragraphs': [f['meaning'] for f in t['formulas']] + ([t['table']['which'], t['table']['how']] if t['table'] else []),
-                      'equations': [f['tex'] for f in t['formulas']], 'core': True})
+        cards.append({'title': 'Equations and the table to use', 'blocks': [{'text': f['meaning'], 'math': [f['tex']]} for f in t['formulas']] + ([blk(t['table']['which']), blk(t['table']['how'])] if t['table'] else []),
+                      'core': True, 'img': ('27', pages[-1])})
+    # original lecture cards (Module II session slides) for this unit's methods, in lecture order
+    light = w == 1; nlight = 0
+    for sess in u['sessions']:
+        src_mod = next((m for m in B1['modules'] + B2['modules'] if m['id'] == sess), None)
+        if not src_mod: continue
+        for sl in src_mod['slides']:
+            if sl['topic'] not in mmap or (light and not (sl.get('core') or sl.get('case'))): continue
+            if light:
+                if nlight >= 14 and not sl.get('case'): continue
+                nlight += 1
+            cid = sl.get('case')
+            if cid:
+                src_case = next((c for c in B1['cases'] + B2['cases'] if c['id'] == cid), None)
+                cid = add_case(src_case, uid, mmap[src_case['topic']] if src_case['topic'] in mmap else mmap[sl['topic']], 'u3-' + cid) if src_case else None
+            cards.append({'title': sl['title'], 'paragraphs': sl['paragraphs'], 'equations': sl.get('equations') or [], 'symbols': sl.get('symbols') or '',
+                          'case': cid, 'subset': sl.get('subset'), 'core': bool(sl.get('core')), 'hypotheses': sl.get('hypotheses'), 'img': (str(sess), sl['page']),
+                          'from': f'Session {sess} page {sl["page"]}', 'topic': mmap[sl['topic']]})
     for cid in main_ids[1:] + ex_ids:
         c = next(x for x in cases if x['id'] == cid)
-        cards.append({'title': 'Worked example · ' + c['title'].split(' · ', 1)[-1], 'paragraphs': [c['tasks'][0] if c.get('tasks') else c['title']], 'case': cid, 'core': False})
-    cards.append({'title': 'Mistakes to avoid', 'paragraphs': t['traps'], 'core': w > 1})
-    cards.append({'title': 'Quick recall', 'paragraphs': [f"{r['q']} {r['a']}" for r in t['recall']], 'core': False})
+        cards.append({'title': 'Worked example · ' + c['title'].split(' · ', 1)[-1], 'paragraphs': [c['tasks'][0] if c.get('tasks') else c['title']], 'case': cid, 'core': False, 'img': ('27', pages[0])})
+    cards.append({'title': 'Mistakes to avoid', 'blocks': [blk(x) for x in t['traps']], 'core': w > 1, 'img': ('27', pages[-1])})
+    cards.append({'title': 'Quick recall', 'blocks': [{'text': r['q'] + ' ' + blk(r['a'])['text'], 'math': blk(r['a'])['math']} for r in t['recall']], 'core': False, 'img': ('27', pages[-1])})
     folder = ROOT / 'assets' / f'session{uid}'; folder.mkdir(exist_ok=True)
     slides = []
     for i, cd in enumerate(cards, 1):
-        src = pages[(i - 1) % len(pages)]
-        shutil.copyfile(ROOT / 'assets' / 'session27' / f'{src}.webp', folder / f'{i}.webp')
-        slides.append({'page': i, 'title': cd['title'], 'topic': next(iter(mmap.values()), first), 'paragraphs': cd['paragraphs'], 'equations': cd.get('equations', []),
-                       'symbols': '', 'case': cd.get('case'), 'subset': None, 'core': cd['core'], 'module': uid, 'reviewPage': src})
+        sess, pg = cd['img']
+        shutil.copyfile(ROOT / 'assets' / f'session{sess}' / f'{pg}.webp', folder / f'{i}.webp')
+        if cd.get('blocks'): cd['paragraphs'] = [b_['text'] for b_ in cd['blocks']]
+        sl = {'page': i, 'title': cd['title'], 'topic': cd.get('topic') or next(iter(mmap.values()), first), 'paragraphs': cd['paragraphs'], 'equations': cd.get('equations', []),
+              'symbols': cd.get('symbols', ''), 'case': cd.get('case'), 'subset': cd.get('subset'), 'core': cd['core'], 'module': uid, 'source': cd.get('from', f'Final review page {pg}')}
+        if cd.get('hypotheses'): sl['hypotheses'] = cd['hypotheses']
+        if cd.get('stepCards'): sl['stepCards'] = cd['stepCards']
+        if cd.get('blocks'): sl['blocks'] = cd['blocks']
+        slides.append(sl)
     for old in folder.glob('*.webp'):
         if int(old.stem) > len(cards): old.unlink()
     modules.append({'id': uid, 'title': u['title'], 'date': '', 'count': len(slides), 'pdf': 'sources/session27.pdf', 'slides': slides, 'unitKey': key, 'sessions': u['sessions']})
     units.append({'id': uid, 'key': key, 'title': u['title'], 'sessions': u['sessions'], 'weight': w, 'p': u['p'], 'level': u['level'], 'evidence': u['evidence'],
-                  'core': t['core'], 'steps': [s['do'] for s in t['steps']], 'formulas': [f['tex'] for f in t['formulas']], 'table': t['table']['which'] if t['table'] else None})
+                  'core': [blk(x) for x in t['core']], 'steps': [blk(s['do'])['text'] for s in t['steps']], 'main': main_ids[0] if main_ids else None, 'formulas': [f['tex'] for f in t['formulas']], 'table': t['table']['which'] if t['table'] else None})
 
 # practice finals with unit case ids
 idmap = {}

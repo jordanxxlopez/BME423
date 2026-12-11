@@ -42,3 +42,11 @@ Each unit file `authoring/m3/units/{id}.json` holds the teaching text for one un
 
 ## Done means
 `/Users/jordanlopez/fsl/bin/python3 authoring/m3/check_units.py <id> ...` prints OK for every unit file written, and the KaTeX check in it passes.
+
+## Version 2 · equations centered under the teaching sentence (2026-12-10)
+Every sentence field may now be either a plain string or an object `{"text": "...", "math": ["...", "..."]}`:
+- `text` is the teaching sentence(s) in words. Inline math inside `text` is allowed ONLY for single symbols or short names with no relation sign, e.g. \\(\\bar d\\), \\(s_{y|x}\\), \\(n-1\\), \\(\\chi^2_r\\). Anything with =, <, >, ≈, ±, or a fraction or root of more than one symbol goes in `math`.
+- `math` holds the equations shown centered under the sentence, in order: first the general equation, then the same equation with the numbers when the sentence uses numbers (e.g. `t=\\frac{\\bar d}{s_{\\bar d}}` then `t=\\frac{0.2020}{0.03112}=6.491`).
+- The wording reads as teaching on its own and points to the equation naturally ("The statistic divides the mean difference by its standard error." then the equation), never "as shown below" or "the equation is".
+Fields this applies to: `core`, `recognize`, `ideas[].points`, `table.how`, `traps`, `recall[].a` (`recall[].q` stays a string). `steps` and `formulas` are unchanged.
+All earlier writing rules still apply to `text`.

@@ -2,11 +2,32 @@
  "id": "slr",
  "title": "Simple linear regression and correlation",
  "core": [
-  "In the population, the mean of y at each x lies on a straight line of means, \\(\\mu_{y|x}=\\alpha+\\beta x\\), with Normal scatter of the same size \\(\\sigma_{y|x}\\) at every x.",
-  "A sample estimates that line by least squares as \\(\\hat y=a+bx\\), and \\(s_{y|x}\\) estimates the scatter of the points about it.",
-  "Whether there is a relationship at all is tested with \\(H_0:\\beta=0\\) and \\(t=b/s_b\\) on \\(\\nu=n-2\\) degrees of freedom.",
+  {
+   "text": "In the population, the mean of y at each x lies on a straight line of means, with Normal scatter of the same size \\(\\sigma_{y|x}\\) at every x.",
+   "math": [
+    "\\mu_{y|x}=\\alpha+\\beta x"
+   ]
+  },
+  {
+   "text": "A sample estimates that line by least squares, and \\(s_{y|x}\\) estimates the scatter of the points about it.",
+   "math": [
+    "\\hat y=a+bx"
+   ]
+  },
+  {
+   "text": "Whether there is a relationship at all is tested against a slope of zero. The statistic divides the slope by its standard error on \\(n-2\\) degrees of freedom.",
+   "math": [
+    "H_0:\\beta=0",
+    "t=\\frac{b}{s_b},\\qquad \\nu=n-2"
+   ]
+  },
   "Each confidence interval is the estimate plus or minus \\(t_\\alpha(n-2)\\) times its standard error. The interval for one new observation is always wider than the interval for the line of means.",
-  "Two slopes are compared with \\(t=(b_1-b_2)/s_{b_1-b_2}\\) on \\(n_1+n_2-4\\) degrees of freedom. The correlation coefficient r measures the strength of a linear relationship from \\(-1\\) to \\(+1\\)."
+  {
+   "text": "Two slopes are compared by dividing their difference by its standard error on \\(n_1+n_2-4\\) degrees of freedom. The correlation coefficient r measures the strength of a linear relationship from \\(-1\\) to \\(+1\\).",
+   "math": [
+    "t=\\frac{b_1-b_2}{s_{b_1-b_2}}"
+   ]
+  }
  ],
  "recognize": [
   "Each subject gives a pair of interval measurements, such as sedative dose and reaction time, and the question asks how one changes with the other.",
@@ -18,19 +39,46 @@
   {
    "heading": "The population line of means",
    "points": [
-    "At each value of the independent variable x, the dependent variable y has a population mean \\(\\mu_{y|x}\\). These means lie on the line of means \\(\\mu_{y|x}=\\alpha+\\beta x\\).",
+    {
+     "text": "At each value of the independent variable x, the dependent variable y has a population mean \\(\\mu_{y|x}\\). These means lie on the line of means.",
+     "math": [
+      "\\mu_{y|x}=\\alpha+\\beta x"
+     ]
+    },
     "The y values at a given x are Normally distributed about that mean with standard deviation \\(\\sigma_{y|x}\\), and this spread is the same at every x.",
     "So regression assumes linearity, Normality of y at each x, and constant spread. No Normal distribution is required for x itself.",
-    "In the Martian population, height x is in cm and weight y in g, with \\(\\alpha=-8\\) g, \\(\\beta=0.5\\) g/cm and \\(\\sigma_{y|x}=1\\) g. A Martian 40 cm tall has a mean weight of 12 g.",
-    "Each observation is modeled as the line of means plus a random error, \\(y=\\alpha+\\beta x+\\varepsilon\\)."
+    {
+     "text": "In the Martian population, height x is in cm and weight y in g, with intercept \\(\\alpha\\), slope \\(\\beta\\) and scatter \\(\\sigma_{y|x}\\). A Martian 40 cm tall has a mean weight of 12 g.",
+     "math": [
+      "\\alpha=-8\\ \\text{g},\\qquad \\beta=0.5\\ \\text{g/cm},\\qquad \\sigma_{y|x}=1\\ \\text{g}",
+      "\\mu_{y|40}=-8+0.5(40)=12\\ \\text{g}"
+     ]
+    },
+    {
+     "text": "Each observation is modeled as the line of means plus a random error \\(\\varepsilon\\).",
+     "math": [
+      "y=\\alpha+\\beta x+\\varepsilon"
+     ]
+    }
    ]
   },
   {
    "heading": "Least squares and the scatter about the line",
    "points": [
-    "A sample of n pairs gives the regression line \\(\\hat y=a+bx\\), where a estimates \\(\\alpha\\) and b estimates \\(\\beta\\).",
-    "Least squares chooses a and b to make the sum of squared vertical distances from the points to the line as small as possible. Calculus then gives formulas built from n, \\(\\sum x\\), \\(\\sum y\\), \\(\\sum x^2\\) and \\(\\sum xy\\).",
-    "The intercept follows from \\(a=\\bar y-b\\bar x\\), so the line always passes through the point of means. Ten sampled Martians give \\(\\hat y=-6.0+0.44x\\), close to the true line.",
+    {
+     "text": "A sample of n pairs gives the regression line, where a estimates \\(\\alpha\\) and b estimates \\(\\beta\\).",
+     "math": [
+      "\\hat y=a+bx"
+     ]
+    },
+    "Least squares chooses a and b to make the sum of squared vertical distances from the points to the line as small as possible. Calculus then gives formulas built from n and the sums of x, y, \\(x^2\\) and xy.",
+    {
+     "text": "The intercept follows from the slope and the two means, so the line always passes through the point of means. Ten sampled Martians give a fitted line close to the true line.",
+     "math": [
+      "a=\\bar y-b\\bar x",
+      "\\hat y=-6.0+0.44x"
+     ]
+    },
     "The standard error of the estimate \\(s_{y|x}\\) estimates \\(\\sigma_{y|x}\\), the variability of y at a given x. R prints it as the residual standard error.",
     "It divides by \\(n-2\\) because a and b were estimated first. It grows with the overall spread of y, and with no spread in x it would come out close to the SD of y."
    ]
@@ -39,18 +87,40 @@
    "heading": "Standard errors and the test for a trend",
    "points": [
     "The slope's standard error \\(s_b\\) is smaller with more points, larger with more scatter about the line, and smaller when the x values are spread widely. A line through widely spread x values is pinned down more reliably.",
-    "The intercept's standard error \\(s_a\\) grows as \\(\\bar x\\) lies farther from 0, because the intercept is the predicted value at \\(x=0\\).",
-    "The fundamental question is whether there is a relationship at all, written \\(H_0:\\beta=0\\). The statistic is \\(t=b/s_b\\) with \\(\\nu=n-2\\).",
-    "For the Martians, \\(t=0.44/0.064=6.875\\) with 8 degrees of freedom. It passes the 0.001 cutoff 5.041, so weight rises with height with \\(P<0.001\\).",
-    "If \\(H_0:\\beta=0\\) is not rejected, the regression equation is of no use for prediction."
+    "The intercept's standard error \\(s_a\\) grows as \\(\\bar x\\) lies farther from 0, because the intercept is the predicted value where x is 0.",
+    {
+     "text": "The fundamental question is whether there is a relationship at all, which is the null hypothesis of zero slope. The statistic divides the slope by its standard error on \\(n-2\\) degrees of freedom.",
+     "math": [
+      "H_0:\\beta=0",
+      "t=\\frac{b}{s_b},\\qquad \\nu=n-2"
+     ]
+    },
+    {
+     "text": "For the Martians, t is 6.875 with 8 degrees of freedom. It passes the 0.001 cutoff 5.041, so weight rises with height with P below 0.001.",
+     "math": [
+      "t=\\frac{0.44}{0.064}=6.875",
+      "6.875>t_{0.001}(8)=5.041,\\qquad P<0.001"
+     ]
+    },
+    "If the null hypothesis of zero slope is not rejected, the regression equation is of no use for prediction."
    ]
   },
   {
    "heading": "Confidence intervals from the regression line",
    "points": [
-    "The intervals for the slope and intercept are \\(b\\pm t_\\alpha(\\nu)s_b\\) and \\(a\\pm t_\\alpha(\\nu)s_a\\) with \\(\\nu=n-2\\). If the interval for \\(\\beta\\) excludes 0, the slope test rejects at the matching level.",
-    "The interval for the line of means at a chosen x is \\(\\hat y\\pm t_\\alpha(\\nu)s_{\\hat y}\\). It estimates the mean y of all individuals at that x.",
-    "The standard error \\(s_{\\hat y}\\) is smallest at \\(x=\\bar x\\) and grows farther away. So the confidence region around the line is narrowest in the middle and flares out at both ends.",
+    {
+     "text": "The intervals for the slope and intercept are each estimate plus or minus the cutoff times its standard error, on \\(n-2\\) degrees of freedom. If the interval for \\(\\beta\\) excludes 0, the slope test rejects at the matching level.",
+     "math": [
+      "b\\pm t_\\alpha(\\nu)\\,s_b,\\qquad a\\pm t_\\alpha(\\nu)\\,s_a,\\qquad \\nu=n-2"
+     ]
+    },
+    {
+     "text": "The interval for the line of means at a chosen x is \\(\\hat y\\) plus or minus the cutoff times \\(s_{\\hat y}\\). It estimates the mean y of all individuals at that x.",
+     "math": [
+      "\\hat y\\pm t_\\alpha(\\nu)\\,s_{\\hat y}"
+     ]
+    },
+    "The standard error \\(s_{\\hat y}\\) is smallest where x equals \\(\\bar x\\) and grows farther away. So the confidence region around the line is narrowest in the middle and flares out at both ends.",
     "The interval for one new observation uses \\(s_{Y_{new}}\\), which adds \\(s_{y|x}^2\\) under the root. It is wider because it predicts an actual individual, not the mean line.",
     "For Martians 40 cm tall, the 95% interval for mean weight is 10.71 to 12.49 g, and for one Martian it is 9.09 to 14.11 g."
    ]
@@ -58,11 +128,30 @@
   {
    "heading": "Comparing two slopes and correlation",
    "points": [
-    "Two regression lines are compared with \\(t=(b_1-b_2)/s_{b_1-b_2}\\) on \\(\\nu=n_1+n_2-4\\), since each line estimates two coefficients. With equal sample sizes, \\(s_{b_1-b_2}=\\sqrt{s_{b_1}^2+s_{b_2}^2}\\).",
-    "For 18 male and 18 female Plutonians, the slopes are 3.2833 and 2.0290 lb/in, which gives \\(t=2.444\\) on 32 degrees of freedom. It passes 2.037 but not 2.449, so the slopes differ with \\(0.02<P<0.05\\).",
+    {
+     "text": "Two regression lines are compared by dividing the difference of the slopes by its standard error on \\(n_1+n_2-4\\) degrees of freedom, since each line estimates two coefficients. With equal sample sizes, the two slope variances add.",
+     "math": [
+      "t=\\frac{b_1-b_2}{s_{b_1-b_2}},\\qquad \\nu=n_1+n_2-4",
+      "s_{b_1-b_2}=\\sqrt{s_{b_1}^2+s_{b_2}^2}"
+     ]
+    },
+    {
+     "text": "For 18 male and 18 female Plutonians, the slopes are 3.2833 and 2.0290 lb/in, which gives a t of 2.444 on 32 degrees of freedom. It passes 2.037 but not 2.449, so the slopes differ with P between 0.02 and 0.05.",
+     "math": [
+      "t_{0.05}(32)<t<t_{0.02}(32)",
+      "2.037<2.444<2.449",
+      "0.02<P<0.05"
+     ]
+    },
     "The Pearson correlation coefficient r runs from \\(-1\\) to \\(+1\\). Its sign gives the direction, its size gives the strength, and 0 means no linear relationship.",
     "Correlation does not need one variable to depend on the other, so r is the same in either direction. The regression of y on x and of x on y are different lines.",
-    "The test of zero correlation uses \\(t=r\\sqrt{(n-2)/(1-r^2)}\\) on \\(n-2\\) degrees of freedom and reaches the same decision as the slope test. The Martians give \\(r=0.925\\)."
+    {
+     "text": "The test of zero correlation computes t from r and n on \\(n-2\\) degrees of freedom and reaches the same decision as the slope test. The Martians give an r of 0.925.",
+     "math": [
+      "t=r\\sqrt{\\frac{n-2}{1-r^2}}",
+      "r=0.925"
+     ]
+    }
    ]
   }
  ],
@@ -72,47 +161,110 @@
    "why": "This is because each Martian supplies a pair of interval measurements and the question is whether weight changes with height."
   },
   {
-   "do": "The null hypothesis in words is that there is no relationship between height and weight in Martians, written \\(H_0:\\beta=0\\).",
+   "do": {
+    "text": "The null hypothesis in words is that there is no relationship between height and weight in Martians.",
+    "math": [
+     "H_0:\\beta=0"
+    ]
+   },
    "why": "This is because a slope of zero means the mean weight does not change with height."
   },
   {
-   "do": "The slope is written in general form and then with numbers, \\(b=\\frac{n\\sum xy-\\sum x\\sum y}{n\\sum x^2-(\\sum x)^2}=\\frac{10(3930.1)-369(103.8)}{2249}=0.444\\) g/cm.",
+   "do": {
+    "text": "The slope is written in general form and then with the numbers.",
+    "math": [
+     "b=\\frac{n\\sum xy-\\sum x\\sum y}{n\\sum x^2-(\\sum x)^2}",
+     "b=\\frac{10(3930.1)-369(103.8)}{2249}=0.444\\ \\text{g/cm}"
+    ]
+   },
    "why": "This is because the least-squares slope needs only the five sums from the data table."
   },
   {
-   "do": "The intercept is \\(a=\\bar y-b\\bar x=10.38-0.4441(36.9)=-6.01\\) g, so the line is \\(\\hat y=-6.0+0.44x\\).",
+   "do": {
+    "text": "The intercept comes from the point of means, and it completes the fitted line.",
+    "math": [
+     "a=\\bar y-b\\bar x",
+     "a=10.38-0.4441(36.9)=-6.01\\ \\text{g}",
+     "\\hat y=-6.0+0.44x"
+    ]
+   },
    "why": "This is because the least-squares line passes through the point of means, and the unrounded slope keeps a accurate."
   },
   {
-   "do": "The scatter about the line is \\(s_{y|x}=\\sqrt{\\frac{n-1}{n-2}(s_y^2-b^2s_x^2)}=\\sqrt{\\frac{9}{8}(2.4^2-0.44^2\\cdot5.0^2)}=1.02\\) g.",
+   "do": {
+    "text": "The scatter about the line comes from the two sample SDs and the slope, and it is 1.02 g.",
+    "math": [
+     "s_{y|x}=\\sqrt{\\frac{n-1}{n-2}(s_y^2-b^2s_x^2)}",
+     "s_{y|x}=\\sqrt{\\frac{9}{8}(2.4^2-0.44^2\\cdot5.0^2)}=1.02\\ \\text{g}"
+    ]
+   },
    "why": "This is because every standard error that follows is built from \\(s_{y|x}\\)."
   },
   {
-   "do": "The slope's standard error is \\(s_b=\\frac{1}{\\sqrt{n-1}}\\frac{s_{y|x}}{s_x}\\), which is 0.064 g/cm for these data when the unrounded values are used.",
+   "do": {
+    "text": "The slope's standard error is 0.064 g/cm for these data when the unrounded values are used.",
+    "math": [
+     "s_b=\\frac{1}{\\sqrt{n-1}}\\frac{s_{y|x}}{s_x}"
+    ]
+   },
    "why": "This is because the t statistic divides the slope by its standard error."
   },
   {
-   "do": "The statistic is \\(t=b/s_b=0.44/0.064=6.875\\) with \\(\\nu=n-2=10-2=8\\).",
+   "do": {
+    "text": "The statistic divides the slope by its standard error on \\(n-2\\) degrees of freedom.",
+    "math": [
+     "t=\\frac{b}{s_b},\\qquad \\nu=n-2",
+     "t=\\frac{0.44}{0.064}=6.875,\\qquad \\nu=10-2=8"
+    ]
+   },
    "why": "This is because two coefficients, a and b, were estimated from the 10 pairs."
   },
   {
-   "do": "The cutoff from the two-tailed t table, row 8, column 0.05, is \\(t_{0.05}(8)=2.306\\).",
+   "do": {
+    "text": "The cutoff comes from the two-tailed t table, row 8, column 0.05.",
+    "math": [
+     "t_{0.05}(8)=2.306"
+    ]
+   },
    "why": "This is because testing starts at the 0.05 level."
   },
   {
-   "do": "The decision is to reject \\(H_0\\). Since 6.875 also passes \\(t_{0.001}(8)=5.041\\), the P range is \\(P<0.001\\).",
+   "do": {
+    "text": "The decision is to reject \\(H_0\\). Since 6.875 also passes the 0.001 cutoff, P is below 0.001.",
+    "math": [
+     "t_{0.001}(8)=5.041",
+     "P<0.001"
+    ]
+   },
    "why": "This is because after rejecting at 0.05, the smallest level that still rejects sets the P range."
   },
   {
-   "do": "The conclusion is that Martian weight increases with height \\((P<0.001)\\).",
+   "do": {
+    "text": "The conclusion is that Martian weight increases with height.",
+    "math": [
+     "P<0.001"
+    ]
+   },
    "why": "This is because the conclusion restates the null hypothesis in the words of the problem."
   },
   {
-   "do": "When intervals are asked, the 95% interval for the slope is \\(0.44\\pm2.306(0.064)\\), which is 0.292 to 0.588 g/cm.",
+   "do": {
+    "text": "When intervals are asked, the 95% interval for the slope is the slope plus or minus the cutoff times its standard error, which is 0.292 to 0.588 g/cm.",
+    "math": [
+     "b\\pm t_{0.05}(8)\\,s_b",
+     "0.44\\pm2.306(0.064)"
+    ]
+   },
    "why": "This is because the cutoff times the standard error is the margin, and an interval that excludes 0 agrees with the test."
   },
   {
-   "do": "For mean weight at 40 cm, \\(\\hat y=11.6\\) g and \\(s_{\\hat y}=0.385\\) g give 10.71 to 12.49 g. For one Martian, \\(s_{Y_{new}}=1.090\\) g gives 9.09 to 14.11 g.",
+   "do": {
+    "text": "For mean weight at 40 cm, \\(\\hat y\\) is 11.6 g and \\(s_{\\hat y}\\) is 0.385 g, which give 10.71 to 12.49 g. For one Martian, \\(s_{Y_{new}}\\) is 1.090 g, which gives 9.09 to 14.11 g.",
+    "math": [
+     "\\hat y\\pm t_{0.05}(8)\\,s_{\\hat y}=11.6\\pm2.306(0.385)",
+     "\\hat y\\pm t_{0.05}(8)\\,s_{Y_{new}}=11.6\\pm2.306(1.090)"
+    ]
+   },
    "why": "This is because the interval for one observation adds the scatter of single individuals about the line."
   }
  ],
@@ -159,20 +311,30 @@
   }
  ],
  "table": {
-  "which": "The two-tailed t table is used, because every regression test and interval uses a t value with \\(\\nu=n-2\\), or \\(n_1+n_2-4\\) for two slopes.",
+  "which": "The two-tailed t table is used, because every regression test and interval uses a t value with \\(n-2\\) degrees of freedom, or \\(n_1+n_2-4\\) for two slopes.",
   "how": "The row is the degrees of freedom and the column is the total two-tail level. For 10 Martians the row is 8, where the 0.05 column prints 2.306 and the 0.001 column prints 5.041. A missing row, such as 43, is replaced by the nearest smaller printed row."
  },
  "traps": [
   "A common mistake is dividing by \\(n-1\\) in \\(s_{y|x}\\). The right denominator is \\(n-2\\), because both a and b were estimated from the data.",
   "Using \\(s_{\\hat y}\\) for one new individual makes the interval too narrow. One observation needs \\(s_{Y_{new}}\\), which adds 1 inside the root.",
-  "Rounding b before computing a shifts the intercept. The unrounded slope is carried into \\(a=\\bar y-b\\bar x\\).",
+  {
+   "text": "Rounding b before computing a shifts the intercept. The intercept needs the unrounded slope.",
+   "math": [
+    "a=\\bar y-b\\bar x"
+   ]
+  },
   "Comparing two slopes with \\(n_1+n_2-2\\) degrees of freedom is wrong. The right value is \\(n_1+n_2-4\\), because each line uses up two.",
   "An r near 0 rules out only a straight-line relationship. It says nothing about a curved one."
  ],
  "recall": [
   {
    "q": "What is the line of means?",
-   "a": "It is the line through the population mean of y at each x, \\(\\mu_{y|x}=\\alpha+\\beta x\\). This is because regression describes how the mean of y changes with x, with equal Normal scatter around it."
+   "a": {
+    "text": "It is the line through the population mean of y at each x. This is because regression describes how the mean of y changes with x, with equal Normal scatter around it.",
+    "math": [
+     "\\mu_{y|x}=\\alpha+\\beta x"
+    ]
+   }
   },
   {
    "q": "Why does \\(s_{y|x}\\) divide by \\(n-2\\)?",
@@ -180,11 +342,21 @@
   },
   {
    "q": "What makes the standard error of the slope small?",
-   "a": "Many points, little scatter about the line, and widely spread x values make \\(s_b\\) small. This is because \\(s_b\\) equals \\(s_{y|x}/s_x\\) divided by \\(\\sqrt{n-1}\\)."
+   "a": {
+    "text": "Many points, little scatter about the line, and widely spread x values make \\(s_b\\) small. This is because \\(s_b\\) is \\(s_{y|x}\\) over \\(s_x\\), divided by the root of \\(n-1\\).",
+    "math": [
+     "s_b=\\frac{1}{\\sqrt{n-1}}\\frac{s_{y|x}}{s_x}"
+    ]
+   }
   },
   {
    "q": "What is the fundamental test in regression?",
-   "a": "It is \\(H_0:\\beta=0\\) with \\(t=b/s_b\\) on \\(n-2\\) degrees of freedom. This is because a zero slope means no relationship, and then the line is useless for prediction."
+   "a": {
+    "text": "It is the test of zero slope, with t on \\(n-2\\) degrees of freedom. This is because a zero slope means no relationship, and then the line is useless for prediction.",
+    "math": [
+     "H_0:\\beta=0,\\qquad t=\\frac{b}{s_b}"
+    ]
+   }
   },
   {
    "q": "Why is the interval for one new observation wider than for the line of means?",
@@ -196,7 +368,12 @@
   },
   {
    "q": "How are two regression slopes compared?",
-   "a": "With \\(t=(b_1-b_2)/s_{b_1-b_2}\\) on \\(n_1+n_2-4\\) degrees of freedom. This is because the two independent slope variances add, and each line estimated two coefficients."
+   "a": {
+    "text": "The difference of the slopes is divided by its standard error, on \\(n_1+n_2-4\\) degrees of freedom. This is because the two independent slope variances add, and each line estimated two coefficients.",
+    "math": [
+     "t=\\frac{b_1-b_2}{s_{b_1-b_2}}"
+    ]
+   }
   },
   {
    "q": "What does r give that the slope does not?",

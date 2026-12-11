@@ -4,7 +4,12 @@
  "core": [
   "The paired t test compares two conditions measured in the same subjects, such as awake and asleep or before and after a treatment.",
   "It turns each subject's two values into one difference \\(d_i\\) and tests whether the true mean difference \\(\\delta\\) is zero.",
-  "The statistic is \\(t=\\bar d/s_{\\bar d}\\), where \\(s_{\\bar d}=s_d/\\sqrt n\\), with \\(\\nu=n-1\\) degrees of freedom.",
+  {
+   "text": "The statistic divides the mean difference \\(\\bar d\\) by its standard error \\(s_{\\bar d}\\), on \\(\\nu\\) degrees of freedom.",
+   "math": [
+    "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad s_{\\bar d}=\\frac{s_d}{\\sqrt n},\\qquad \\nu=n-1"
+   ]
+  },
   "It works because the differences between subjects drop out, so a consistent change stands out that an unpaired t test would miss.",
   "It assumes interval data with Normally distributed differences."
  ],
@@ -21,13 +26,24 @@
     "The unpaired t test treats the two columns as different people, so its standard error includes all the person-to-person variability.",
     "The gap between the means looks small against that spread, so the unpaired test finds no treatment effect.",
     "When the same subjects get placebo and then the drug, most subjects' values go up. A subject who is high on placebo also tends to be high on the drug.",
-    "On the oral contraceptive data, the unpaired test gives \\(t=0.905\\) on 18 degrees of freedom, below 2.101. The paired test on the same data gives \\(t=3.325\\) and rejects."
+    {
+     "text": "On the oral contraceptive data, the unpaired test on 18 degrees of freedom stays below the cutoff 2.101. The paired test on the same data rejects.",
+     "math": [
+      "t_{\\text{unpaired}}=0.905<2.101",
+      "t_{\\text{paired}}=3.325"
+     ]
+    }
    ]
   },
   {
    "heading": "The difference as a new variable",
    "points": [
-    "Two measurements in one subject are not independent, so each subject's difference \\(d_i=x1_i-x2_i\\) becomes the new random variable.",
+    {
+     "text": "Two measurements in one subject are not independent, so each subject's difference \\(d_i\\) becomes the new random variable.",
+     "math": [
+      "d_i=x1_i-x2_i"
+     ]
+    },
     "The same subtraction order is used for every subject. Reversing the order only changes the sign of t.",
     "Only the differences enter the test, so how high or low a subject sits overall no longer matters.",
     "From here on, the paired t test is a one-sample t test on the differences."
@@ -37,26 +53,71 @@
    "heading": "Mean, SD and standard error of the differences",
    "points": [
     "The mean difference \\(\\bar d\\) estimates the true mean change \\(\\delta\\).",
-    "The SD of the differences \\(s_d\\) divides by \\(n-1\\), and the standard error of the mean difference is \\(s_{\\bar d}=s_d/\\sqrt n\\).",
-    "Under \\(H_0:\\delta=0\\), the statistic \\(t=(\\bar d-\\delta)/s_{\\bar d}\\) reduces to \\(\\bar d/s_{\\bar d}\\).",
+    {
+     "text": "The SD of the differences \\(s_d\\) divides by \\(n-1\\). The standard error of the mean difference then divides \\(s_d\\) by the root of n.",
+     "math": [
+      "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+     ]
+    },
+    {
+     "text": "Under the null hypothesis the true mean difference \\(\\delta\\) is zero, so the statistic reduces to the mean difference over its standard error.",
+     "math": [
+      "H_0:\\delta=0",
+      "t=\\frac{\\bar d-\\delta}{s_{\\bar d}}=\\frac{\\bar d}{s_{\\bar d}}"
+     ]
+    },
     "The degrees of freedom are \\(n-1\\), because there is one difference per subject."
    ]
   },
   {
    "heading": "The P range across the t table",
    "points": [
-    "The null hypothesis is rejected when \\(|t|>t_\\alpha(\\nu)\\) from the two-tailed t table. After rejecting at 0.05, the same row is read across to smaller levels.",
+    {
+     "text": "The null hypothesis is rejected when the size of t exceeds the cutoff from the two-tailed t table. After rejecting at 0.05, the same row is read across to smaller levels.",
+     "math": [
+      "|t|>t_\\alpha(\\nu)"
+     ]
+    },
     "The P range sits between the last column that t passes and the first column it does not pass.",
-    "For 11 smokers, \\(t=4.27\\) on 10 degrees of freedom passes 4.144 at 0.002 but not 4.587 at 0.001, so \\(0.001<P<0.002\\).",
-    "For the oral contraceptive data, \\(t=3.325\\) on 9 degrees of freedom passes 3.250 at 0.01 but not 3.690 at 0.005, so \\(0.005<P<0.01\\)."
+    {
+     "text": "For 11 smokers, t is 4.27 on 10 degrees of freedom. It passes 4.144 at 0.002 but not 4.587 at 0.001, so P lies between 0.001 and 0.002.",
+     "math": [
+      "t_{0.002}(10)<t<t_{0.001}(10)",
+      "4.144<4.27<4.587",
+      "0.001<P<0.002"
+     ]
+    },
+    {
+     "text": "For the oral contraceptive data, t is 3.325 on 9 degrees of freedom. It passes 3.250 at 0.01 but not 3.690 at 0.005, so P lies between 0.005 and 0.01.",
+     "math": [
+      "t_{0.01}(9)<t<t_{0.005}(9)",
+      "3.250<3.325<3.690",
+      "0.005<P<0.01"
+     ]
+    }
    ]
   },
   {
    "heading": "Matching R output",
    "points": [
-    "In R, \\(\\texttt{t.test(x1, x2, paired = TRUE)}\\) runs the test, and the first argument minus the second sets the direction of d.",
-    "The t line matches \\(\\bar d/s_{\\bar d}\\), df matches \\(n-1\\), and the mean difference under sample estimates matches \\(\\bar d\\).",
-    "The p-value is exact rather than a table range, and the 95 percent confidence interval is \\(\\bar d\\pm t_{0.05}(\\nu)s_{\\bar d}\\).",
+    {
+     "text": "In R, one call to t.test with the paired option runs the test, and the first argument minus the second sets the direction of d.",
+     "math": [
+      "\\texttt{t.test(x1, x2, paired = TRUE)}"
+     ]
+    },
+    {
+     "text": "The t line, the df and the mean difference under sample estimates match the hand values.",
+     "math": [
+      "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\text{df}=n-1,\\qquad \\text{mean difference}=\\bar d"
+     ]
+    },
+    {
+     "text": "The p-value is exact rather than a table range, and the 95 percent confidence interval is the mean difference plus or minus the cutoff times its standard error.",
+     "math": [
+      "\\bar d\\pm t_{0.05}(\\nu)\\,s_{\\bar d}"
+     ]
+    },
     "R does not print \\(s_d\\) or \\(s_{\\bar d}\\), since they sit inside t. An interval that excludes 0 matches rejecting the null hypothesis.",
     "For seated and standing heart rates, R prints t 2.9503, df 7, p-value 0.0214 and mean difference 5.375 beats/min."
    ]
@@ -68,44 +129,100 @@
    "why": "This is because the two measurements in one subject are not independent."
   },
   {
-   "do": "The null hypothesis in words is that there is no difference in the volumetric flow rate of CSF between the waking and sleeping states, \\(H_0:\\delta=0\\).",
+   "do": {
+    "text": "The null hypothesis in words is that there is no difference in the volumetric flow rate of CSF between the waking and sleeping states.",
+    "math": [
+     "H_0:\\delta=0"
+    ]
+   },
    "why": "This is because the test asks whether the true mean difference is zero."
   },
   {
-   "do": "One difference per subject is formed in the same order, asleep minus awake, such as \\(0.44-0.20=0.24\\) mL/min for subject 1.",
+   "do": {
+    "text": "One difference per subject is formed in the same order, asleep minus awake, which gives 0.24 mL/min for subject 1.",
+    "math": [
+     "d_i=x_{\\text{asleep},i}-x_{\\text{awake},i}",
+     "d_1=0.44-0.20=0.24\\ \\text{mL/min}"
+    ]
+   },
    "why": "This is because the differences are the new variable that the test uses."
   },
   {
-   "do": "The mean difference is \\(\\bar d=\\frac1n\\sum d_i=0.2020\\) mL/min.",
+   "do": {
+    "text": "The mean difference averages the ten differences and comes to 0.2020 mL/min.",
+    "math": [
+     "\\bar d=\\frac1n\\sum d_i",
+     "\\bar d=0.2020\\ \\text{mL/min}"
+    ]
+   },
    "why": "This is because \\(\\bar d\\) estimates the true mean change \\(\\delta\\)."
   },
   {
-   "do": "The SD of the differences is \\(s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}=0.09841\\) mL/min.",
+   "do": {
+    "text": "The SD of the differences is 0.09841 mL/min.",
+    "math": [
+     "s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}",
+     "s_d=0.09841\\ \\text{mL/min}"
+    ]
+   },
    "why": "This is because the spread of the differences, not of the raw values, sets the uncertainty."
   },
   {
-   "do": "The standard error is \\(s_{\\bar d}=\\frac{s_d}{\\sqrt n}=\\frac{0.09841}{\\sqrt{10}}=0.03112\\) mL/min.",
+   "do": {
+    "text": "The standard error divides the SD of the differences by the root of the number of subjects and comes to 0.03112 mL/min.",
+    "math": [
+     "s_{\\bar d}=\\frac{s_d}{\\sqrt n}",
+     "s_{\\bar d}=\\frac{0.09841}{\\sqrt{10}}=0.03112\\ \\text{mL/min}"
+    ]
+   },
    "why": "This is because t divides the mean difference by its standard error."
   },
   {
-   "do": "The statistic is \\(t=\\frac{\\bar d}{s_{\\bar d}}=\\frac{0.2020}{0.03112}=6.491\\) with \\(\\nu=n-1=9\\).",
+   "do": {
+    "text": "The statistic divides the mean difference by its standard error, on \\(n-1\\) degrees of freedom.",
+    "math": [
+     "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1",
+     "t=\\frac{0.2020}{0.03112}=6.491,\\qquad \\nu=10-1=9"
+    ]
+   },
    "why": "This is because there is one difference per subject, so one degree of freedom is lost from 10."
   },
   {
-   "do": "The cutoff from the two-tailed t table, row 9, column 0.05, is \\(t_{0.05}(9)=2.262\\), and 6.491 also passes \\(t_{0.001}(9)=4.781\\).",
+   "do": {
+    "text": "The cutoff comes from the two-tailed t table, row 9, column 0.05, and 6.491 also passes the 0.001 cutoff in the same row.",
+    "math": [
+     "t_{0.05}(9)=2.262",
+     "t_{0.001}(9)=4.781"
+    ]
+   },
    "why": "This is because testing starts at 0.05 and then moves across the row to the smallest level that still rejects."
   },
   {
-   "do": "The decision is to reject \\(H_0\\) with \\(P<0.001\\).",
+   "do": {
+    "text": "The decision is to reject \\(H_0\\), with P below 0.001.",
+    "math": [
+     "P<0.001"
+    ]
+   },
    "why": "This is because 6.491 passes the largest printed cutoff in row 9."
   },
   {
-   "do": "The conclusion is that the volumetric flow rate of CSF differs between the waking and sleeping states \\((P<0.001)\\), and it is higher during sleep.",
+   "do": {
+    "text": "The conclusion is that the volumetric flow rate of CSF differs between the waking and sleeping states, and it is higher during sleep.",
+    "math": [
+     "P<0.001"
+    ]
+   },
    "why": "This is because the conclusion restates the null hypothesis in the words of the problem, and \\(\\bar d\\) is positive for asleep minus awake."
   },
   {
-   "do": "In the R output, the t, df and p-value lines are marked against 6.491, 9 and \\(P<0.001\\), and the mean difference against 0.2020.",
-   "why": "This is because an output that subtracts asleep from awake prints \\(t=-6.491\\), and only the sign changes."
+   "do": {
+    "text": "In the R output, the t, df and p-value lines are marked against 6.491, 9 and a P below 0.001, and the mean difference against 0.2020.",
+    "math": [
+     "P<0.001"
+    ]
+   },
+   "why": "This is because an output that subtracts asleep from awake prints a t of \\(-6.491\\), and only the sign changes."
   }
  ],
  "formulas": [
@@ -128,14 +245,29 @@
  ],
  "table": {
   "which": "The two-tailed t table is used, because the test asks whether the mean difference differs from 0 in either direction.",
-  "how": "The row is \\(\\nu=n-1\\) and the column is the total two-tail level. Row 9 prints 2.262 at 0.05, 3.250 at 0.01 and 4.781 at 0.001."
+  "how": {
+   "text": "The row is the degrees of freedom \\(\\nu\\) and the column is the total two-tail level. Row 9 prints 2.262 at 0.05, 3.250 at 0.01 and 4.781 at 0.001.",
+   "math": [
+    "\\nu=n-1"
+   ]
+  }
  },
  "traps": [
   "Running an unpaired t test on paired data leaves the between-subject variability in the standard error and can miss a real effect.",
-  "Using \\(n_1+n_2-2\\) degrees of freedom is wrong for paired data. There is one difference per subject, so \\(\\nu=n-1\\).",
-  "Dividing \\(\\bar d\\) by \\(s_d\\) instead of \\(s_{\\bar d}\\) makes t far too small. The standard error is \\(s_d/\\sqrt n\\).",
+  {
+   "text": "Using \\(n_1+n_2-2\\) degrees of freedom is wrong for paired data. There is one difference per subject, so the degrees of freedom are one less than the number of subjects.",
+   "math": [
+    "\\nu=n-1"
+   ]
+  },
+  {
+   "text": "Dividing \\(\\bar d\\) by \\(s_d\\) instead of \\(s_{\\bar d}\\) makes t far too small. The standard error divides \\(s_d\\) by the root of n.",
+   "math": [
+    "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+   ]
+  },
   "Mixing subtraction orders across subjects ruins the differences. Every subject is subtracted in the same direction.",
-  "Stopping at \\(P<0.05\\) loses the full P range. After rejecting, the row is read across to the smallest level that t still passes."
+  "Stopping at the 0.05 level loses the full P range. After rejecting, the row is read across to the smallest level that t still passes."
  ],
  "recall": [
   {
@@ -144,7 +276,12 @@
   },
   {
    "q": "What is the new variable in a paired t test?",
-   "a": "It is the difference within each subject, \\(d_i=x1_i-x2_i\\). This is because the two measurements in one subject are not independent, but the differences between subjects are."
+   "a": {
+    "text": "It is the difference \\(d_i\\) within each subject. This is because the two measurements in one subject are not independent, but the differences between subjects are.",
+    "math": [
+     "d_i=x1_i-x2_i"
+    ]
+   }
   },
   {
    "q": "What are the degrees of freedom for a paired t test?",
@@ -160,7 +297,12 @@
   },
   {
    "q": "Which R output lines match the hand calculation?",
-   "a": "The t value, the df, the p-value and the mean difference match \\(\\bar d/s_{\\bar d}\\), \\(n-1\\), the P range and \\(\\bar d\\). This is because R runs the same one-sample t test on the differences."
+   "a": {
+    "text": "The t value, the df, the p-value and the mean difference match the hand values of t, \\(n-1\\), the P range and \\(\\bar d\\). This is because R runs the same one-sample t test on the differences.",
+    "math": [
+     "t=\\frac{\\bar d}{s_{\\bar d}}"
+    ]
+   }
   }
  ]
 }

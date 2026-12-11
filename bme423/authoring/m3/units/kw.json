@@ -4,9 +4,20 @@
  "core": [
   "The Kruskal-Wallis test compares three or more groups of different subjects when the data are ordinal or not Normally distributed. It is the rank version of one-way analysis of variance.",
   "All \\(N\\) observations are ranked together regardless of group. Each group then gets a rank sum \\(R_t\\) and a mean rank \\(\\bar R_t\\) (its rank sum divided by its size).",
-  "When the groups do not differ, every mean rank sits near the overall mean rank \\(\\bar R=(N+1)/2\\).",
-  "\\(D\\) adds each group size times the squared distance of its mean rank from \\(\\bar R\\), and the statistic is \\(H=12D/(N(N+1))\\).",
-  "\\(H\\) is compared with the chi-square table at \\(\\nu=k-1\\), which is 5.991 for three groups at 0.05. With ties, \\(H\\) is divided by a correction factor just below 1."
+  {
+   "text": "When the groups do not differ, every mean rank sits near the overall mean rank \\(\\bar R\\).",
+   "math": [
+    "\\bar R=\\frac{N+1}{2}"
+   ]
+  },
+  {
+   "text": "\\(D\\) adds each group size times the squared distance of its mean rank from \\(\\bar R\\). The statistic \\(H\\) is \\(D\\) rescaled by the total number of observations \\(N\\).",
+   "math": [
+    "D=\\sum n_t(\\bar R_t-\\bar R)^2",
+    "H=\\frac{12D}{N(N+1)}"
+   ]
+  },
+  "\\(H\\) is compared with the chi-square table at \\(k-1\\) degrees of freedom, which is 5.991 for three groups at 0.05. With ties, \\(H\\) is divided by a correction factor just below 1."
  ],
  "recognize": [
   "The design words are three or more groups made of different subjects, such as three soil types, three exposure levels or three exercise groups.",
@@ -20,23 +31,54 @@
     "All observations from all \\(k\\) groups are ranked in one list, from 1 for the smallest to \\(N\\) for the largest, without regard to group.",
     "Tied observations get the average of the ranks they would have taken, as in the other rank tests.",
     "The ranks in each group add to its rank sum \\(R_t\\). Dividing by the group size \\(n_t\\) gives the mean rank \\(\\bar R_t\\), so groups of different sizes can be compared.",
-    "The rank sums of all groups add to \\(N(N+1)/2\\), which checks the ranking. In the SNAP example the sums 146, 152 and 198 add to \\(31(32)/2=496\\)."
+    {
+     "text": "The rank sums of all groups add to a fixed total, which checks the ranking. In the SNAP example the sums 146, 152 and 198 add to 496.",
+     "math": [
+      "\\sum R_t=\\frac{N(N+1)}{2}",
+      "146+152+198=\\frac{31(32)}{2}=496"
+     ]
+    }
    ]
   },
   {
    "heading": "Mean ranks against the overall mean rank",
    "points": [
-    "The average of the ranks 1 to \\(N\\) is \\((N+1)/2\\). If the treatments have no effect, the ranks are scattered at random among the groups, so each mean rank sits near this value.",
-    "\\(D\\) measures how far the group mean ranks spread from the overall mean rank. Each squared distance \\((\\bar R_t-\\bar R)^2\\) is weighted by the group size \\(n_t\\).",
-    "Dividing \\(D\\) by \\(N(N+1)/12\\) gives the Kruskal-Wallis statistic \\(H\\). A large \\(H\\) means the mean ranks are far apart, which is unlikely when the groups do not differ."
+    {
+     "text": "The average of the ranks 1 to \\(N\\) is the overall mean rank \\(\\bar R\\). If the treatments have no effect, the ranks are scattered at random among the groups, so each mean rank sits near \\(\\bar R\\).",
+     "math": [
+      "\\bar R=\\frac{N+1}{2}"
+     ]
+    },
+    {
+     "text": "\\(D\\) measures how far the group mean ranks spread from the overall mean rank. Each squared distance is weighted by the group size \\(n_t\\).",
+     "math": [
+      "D=\\sum n_t(\\bar R_t-\\bar R)^2"
+     ]
+    },
+    {
+     "text": "Dividing \\(D\\) by a scale set by \\(N\\) gives the Kruskal-Wallis statistic \\(H\\). A large \\(H\\) means the mean ranks are far apart, which is unlikely when the groups do not differ.",
+     "math": [
+      "H=\\frac{D}{N(N+1)/12}=\\frac{12D}{N(N+1)}"
+     ]
+    }
    ]
   },
   {
    "heading": "The chi-square distribution and the tie correction",
    "points": [
-    "Under the null hypothesis \\(H\\) follows approximately the chi-square distribution with \\(\\nu=k-1\\) degrees of freedom, where \\(k\\) is the number of groups.",
+    {
+     "text": "Under the null hypothesis \\(H\\) follows approximately the chi-square distribution with \\(\\nu\\) degrees of freedom, where \\(k\\) is the number of groups.",
+     "math": [
+      "\\nu=k-1"
+     ]
+    },
     "For three groups the printed cutoffs are 5.991 at 0.05, 7.378 at 0.025 and 9.210 at 0.01. The columns that bracket \\(H\\) give the P range.",
-    "With ties, \\(H\\) is divided by \\(CF=1-\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)/(N(N^2-1))\\), where \\(\\tau_i\\) counts the tied values in the \\(i\\)th set of ties.",
+    {
+     "text": "With ties, \\(H\\) is divided by the correction factor \\(CF\\), where \\(\\tau_i\\) counts the tied values in the \\(i\\)th set of ties.",
+     "math": [
+      "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}"
+     ]
+    },
     "Each set of ties adds 6 for a pair, 24 for three and 60 for four. The correction factor is below 1, so the corrected \\(H\\) is slightly larger.",
     "With no ties the correction factor is 1, so no correction is needed."
    ]
@@ -45,9 +87,28 @@
    "heading": "Worked examples",
    "points": [
     "In the prenatal marijuana study, children in three exposure groups of 13, 9 and 9 had SNAP scores (a measure of attention deficit) ranked together. The mean ranks were 11.23, 16.89 and 22.00.",
-    "With \\(\\bar R=16\\), \\(D=626.92\\) and \\(H=7.58\\). This is above 5.991 with 2 degrees of freedom, so the groups differ with \\(P<0.05\\).",
-    "In the mood study three groups of 8 depressed people had no exercise, 20 minutes or 60 minutes of jogging a day. The mean ranks were 9.25, 10.25 and 18 against \\(\\bar R=12.5\\).",
-    "In that study \\(D=367\\) and \\(H=7.34\\). This lies between 5.991 and 7.378, so mood differs among the groups with \\(0.025<P<0.05\\).",
+    {
+     "text": "The overall mean rank, \\(D\\) and \\(H\\) follow from these mean ranks. \\(H\\) is above the cutoff 5.991 with 2 degrees of freedom, so the groups differ.",
+     "math": [
+      "\\bar R=\\frac{N+1}{2}=\\frac{31+1}{2}=16",
+      "D=626.92",
+      "H=\\frac{12D}{N(N+1)}=\\frac{12(626.92)}{31(32)}=7.58",
+      "P<0.05"
+     ]
+    },
+    {
+     "text": "In the mood study three groups of 8 depressed people had no exercise, 20 minutes or 60 minutes of jogging a day. The mean ranks were 9.25, 10.25 and 18 against an overall mean rank of 12.5.",
+     "math": [
+      "\\bar R=\\frac{24+1}{2}=12.5"
+     ]
+    },
+    {
+     "text": "In that study \\(D\\) is 367. \\(H\\) then lies between 5.991 and 7.378, so mood differs among the groups.",
+     "math": [
+      "H=\\frac{12D}{N(N+1)}=\\frac{12(367)}{24(25)}=7.34",
+      "0.025<P<0.05"
+     ]
+    },
     "A significant \\(H\\) shows only that at least one group differs. It does not show which groups differ from which."
    ]
   }
@@ -121,8 +182,13 @@
   }
  ],
  "table": {
-  "which": "The chi-square table is used, because \\(H\\) follows approximately the chi-square distribution with \\(\\nu=k-1\\) degrees of freedom.",
-  "how": "The row is \\(\\nu=k-1\\) and the column is the significance level. For three groups the row \\(\\nu=2\\) prints 5.991 at 0.05, 7.378 at 0.025 and 9.210 at 0.01. The columns on either side of \\(H\\) give the P range."
+  "which": "The chi-square table is used, because \\(H\\) follows approximately the chi-square distribution with \\(k-1\\) degrees of freedom.",
+  "how": {
+   "text": "The row is the degrees of freedom \\(\\nu\\) and the column is the significance level. For three groups the row for 2 degrees of freedom prints 5.991 at 0.05, 7.378 at 0.025 and 9.210 at 0.01. The columns on either side of \\(H\\) give the P range.",
+   "math": [
+    "\\nu=k-1=3-1=2"
+   ]
+  }
  },
  "traps": [
   "Ranking within each group gives meaningless ranks for this test. All observations are ranked together, and ranking within subjects belongs to the Friedman test.",
@@ -142,11 +208,21 @@
   },
   {
    "q": "What does \\(D\\) measure?",
-   "a": "\\(D\\) measures how far the group mean ranks lie from the overall mean rank \\((N+1)/2\\). This is because each squared distance is added up after being weighted by the group size, so larger groups count more."
+   "a": {
+    "text": "\\(D\\) measures how far the group mean ranks lie from the overall mean rank \\(\\bar R\\). This is because each squared distance is added up after being weighted by the group size, so larger groups count more.",
+    "math": [
+     "D=\\sum n_t(\\bar R_t-\\bar R)^2,\\qquad \\bar R=\\frac{N+1}{2}"
+    ]
+   }
   },
   {
    "q": "What distribution does \\(H\\) follow, and with how many degrees of freedom?",
-   "a": "\\(H\\) follows approximately the chi-square distribution with \\(k-1\\) degrees of freedom. This is because the rank sums always add to the fixed total \\(N(N+1)/2\\), so only \\(k-1\\) of them are free to vary."
+   "a": {
+    "text": "\\(H\\) follows approximately the chi-square distribution with \\(k-1\\) degrees of freedom. This is because the rank sums always add to a fixed total, so only \\(k-1\\) of them are free to vary.",
+    "math": [
+     "\\sum R_t=\\frac{N(N+1)}{2}"
+    ]
+   }
   },
   {
    "q": "What happens to \\(H\\) when there are ties?",
@@ -158,7 +234,13 @@
   },
   {
    "q": "What did the jalapeño study conclude?",
-   "a": "The data did not show a difference in spiciness among the three soils (\\(P>0.05\\)). This is because \\(H=5.055\\) stayed below the cutoff 5.991 with 2 degrees of freedom."
+   "a": {
+    "text": "The data did not show a difference in spiciness among the three soils. This is because \\(H\\) stayed below the cutoff 5.991 with 2 degrees of freedom.",
+    "math": [
+     "H=5.055<5.991",
+     "P>0.05"
+    ]
+   }
   },
   {
    "q": "Does a significant Kruskal-Wallis test show which groups differ?",
