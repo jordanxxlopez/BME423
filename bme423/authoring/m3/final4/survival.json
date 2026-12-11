@@ -1,0 +1,899 @@
+{
+ "id": "survival",
+ "variations": [
+  {
+   "name": "Censoring at the same time as an event",
+   "changes": {
+    "text": "A subject is censored at exactly the time another subject has the event. The censored subject is still at risk at that time, so it stays in the number at risk for that interval and leaves before the next one.",
+    "math": []
+   },
+   "solve": [
+    {
+     "title": "Order the times and mark the censored ones",
+     "general": [],
+     "work": [],
+     "words": "The times are sorted from shortest to longest, and a plus sign marks a censored time. Each distinct event time becomes one interval of the survival table."
+    },
+    {
+     "title": "Count the number at risk and the events",
+     "general": [
+      "n_i=\\text{number known to be event-free just before }t_i"
+     ],
+     "work": [],
+     "words": "The number at risk at each event time counts every subject whose time is at or beyond it. A censored subject counts until its own time and then leaves."
+    },
+    {
+     "title": "Multiply the fractions surviving",
+     "general": [
+      "F_i=\\frac{n_i-d_i}{n_i}",
+      "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad \\hat S(t_0)=1",
+      "\\hat S(t_j)=\\prod_{i=1}^{m}\\left(\\frac{n_i-d_i}{n_i}\\right),\\quad m\\ \\text{such that}\\ t_i\\le t_j"
+     ],
+     "work": [],
+     "words": "Each interval contributes the fraction that does not have the event. The cumulative fraction is the running product of these fractions."
+    },
+    {
+     "title": "Read the median",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed time for which }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [],
+     "words": "The median is the first event time at which the cumulative fraction is 0.5 or below. A censored time never ends an interval, so it never gives a step or a median."
+    }
+   ],
+   "example": {
+    "question": "A study followed 12 patients after treatment for a form of lymphoma and recorded the time (in months) from the end of treatment to relapse. Censored observations (loss to follow-up or still relapse-free at the end of the study) are marked with a \"+\". The times are 4, 7, 7, 7+, 10, 12, 12+, 15, 18, 21+, 24 and 30+ months. Construct a survival table showing the time to event, the number without an event at the beginning of each interval, the number who experienced an event, the fraction without an event in each interval and the cumulative fraction without an event. What is the median time to relapse?",
+    "steps": [
+     {
+      "title": "State the procedure",
+      "general": [],
+      "work": [],
+      "words": "The procedure is survival analysis with the Kaplan-Meier product-limit estimate. This is because the outcome is time to relapse and three patients are censored."
+     },
+     {
+      "title": "Count the number at risk at 7 months",
+      "general": [
+       "n_i=\\text{number known to be event-free just before }t_i"
+      ],
+      "work": [
+       "n_2=11,\\quad d_2=2"
+      ],
+      "words": "The patient censored at 7 months is still at risk at 7 months, so 11 patients are at risk and 2 relapse. That patient then leaves, so 8 remain at 10 months."
+     },
+     {
+      "title": "Build the fractions and the cumulative fraction",
+      "general": [
+       "F_i=\\frac{n_i-d_i}{n_i}",
+       "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad \\hat S(t_0)=1"
+      ],
+      "work": [
+       "F_1=\\frac{11}{12}=0.9167,\\quad \\hat S(4)=0.9167",
+       "F_2=\\frac{9}{11}=0.8182,\\quad \\hat S(7)=0.9167\\cdot0.8182=0.7500",
+       "F_3=\\frac{7}{8}=0.875,\\quad \\hat S(10)=0.6563",
+       "F_4=\\frac{6}{7}=0.8571,\\quad \\hat S(12)=0.5625",
+       "F_5=\\frac{4}{5}=0.800,\\quad \\hat S(15)=0.4500",
+       "F_6=\\frac{3}{4}=0.750,\\quad \\hat S(18)=0.3375",
+       "F_7=\\frac{1}{2}=0.500,\\quad \\hat S(24)=0.1688"
+      ],
+      "words": "The patient censored at 12 months is at risk at 12 and leaves before 15, so 5 are at risk at 15. The patient censored at 21 leaves before 24, so 2 are at risk at 24."
+     },
+     {
+      "title": "Read the median",
+      "general": [
+       "t_{\\text{median}}=\\text{smallest observed time for which }\\hat S(t_j)\\le0.5"
+      ],
+      "work": [
+       "\\hat S(12)=0.5625>0.5,\\qquad \\hat S(15)=0.4500\\le0.5",
+       "t_{\\text{median}}=15\\ \\text{months}"
+      ],
+      "words": "The cumulative fraction first falls to 0.5 or below at 15 months."
+     }
+    ],
+    "answer": "The cumulative fraction without relapse is 0.917, 0.750, 0.656, 0.563, 0.450, 0.338 and 0.169 at 4, 7, 10, 12, 15, 18 and 24 months. The median time to relapse is 15 months.",
+    "verify": [
+     {
+      "expr": "11/12*9/11",
+      "equals": 0.75,
+      "tol": 0.001
+     },
+     {
+      "expr": "11/12*9/11*7/8*6/7",
+      "equals": 0.5625,
+      "tol": 0.001
+     },
+     {
+      "expr": "11/12*9/11*7/8*6/7*4/5",
+      "equals": 0.45,
+      "tol": 0.001
+     },
+     {
+      "expr": "11/12*9/11*7/8*6/7*4/5*3/4*1/2",
+      "equals": 0.16875,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Cumulative survival exactly 0.5",
+   "changes": {
+    "text": "The cumulative fraction lands exactly on 0.5 at one event time. The rule uses 0.5 or below, so that time is the median, not the next event time.",
+    "math": [
+     "t_{\\text{median}}=\\text{smallest observed time for which }\\hat S(t_j)\\le0.5"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Order the times and mark the censored ones",
+     "general": [],
+     "work": [],
+     "words": "The times are sorted from shortest to longest, and a plus sign marks a censored time. Each distinct event time becomes one interval of the survival table."
+    },
+    {
+     "title": "Count the number at risk and the events",
+     "general": [
+      "n_i=\\text{number known to be event-free just before }t_i"
+     ],
+     "work": [],
+     "words": "The number at risk at each event time counts every subject whose time is at or beyond it. A censored subject counts until its own time and then leaves."
+    },
+    {
+     "title": "Multiply the fractions surviving",
+     "general": [
+      "F_i=\\frac{n_i-d_i}{n_i}",
+      "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad \\hat S(t_0)=1",
+      "\\hat S(t_j)=\\prod_{i=1}^{m}\\left(\\frac{n_i-d_i}{n_i}\\right),\\quad m\\ \\text{such that}\\ t_i\\le t_j"
+     ],
+     "work": [],
+     "words": "Each interval contributes the fraction that does not have the event. The cumulative fraction is the running product of these fractions."
+    },
+    {
+     "title": "Apply the median rule with the equal sign",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed time for which }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [],
+     "words": "The comparison is less than or equal to 0.5. A value of exactly 0.5 already meets the rule, so the median is that event time."
+    }
+   ],
+   "example": {
+    "question": "Ten mice with implanted tumors were treated with an experimental drug and followed for 16 weeks. The time to death (in weeks) was recorded, and mice still alive at the end of the study or removed for other reasons are marked with a \"+\". The times are 2, 4, 5, 5, 7, 9, 10+, 12, 14+ and 15+ weeks. Estimate the survival curve with the Kaplan-Meier method and find the median survival time.",
+    "steps": [
+     {
+      "title": "State the procedure",
+      "general": [],
+      "work": [],
+      "words": "The procedure is survival analysis with the Kaplan-Meier product-limit estimate. This is because the outcome is time to death and three mice are censored."
+     },
+     {
+      "title": "Build the survival table",
+      "general": [
+       "F_i=\\frac{n_i-d_i}{n_i}",
+       "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad \\hat S(t_0)=1"
+      ],
+      "work": [
+       "\\hat S(2)=\\frac{9}{10}=0.900",
+       "\\hat S(4)=0.900\\cdot\\frac{8}{9}=0.800",
+       "\\hat S(5)=0.800\\cdot\\frac{6}{8}=0.600",
+       "\\hat S(7)=0.600\\cdot\\frac{5}{6}=0.500",
+       "\\hat S(9)=0.500\\cdot\\frac{4}{5}=0.400",
+       "\\hat S(12)=0.400\\cdot\\frac{2}{3}=0.267"
+      ],
+      "words": "Two mice die at 5 weeks, so 6 are at risk at 7 weeks. The mouse censored at 10 weeks leaves before 12, so 3 are at risk at 12."
+     },
+     {
+      "title": "Read the median",
+      "general": [
+       "t_{\\text{median}}=\\text{smallest observed time for which }\\hat S(t_j)\\le0.5"
+      ],
+      "work": [
+       "\\hat S(5)=0.600>0.5,\\qquad \\hat S(7)=0.500\\le0.5",
+       "t_{\\text{median}}=7\\ \\text{weeks}"
+      ],
+      "words": "The cumulative fraction equals 0.5 at 7 weeks, which meets the rule. Taking 9 weeks, where it first drops below 0.5, would be wrong."
+     }
+    ],
+    "answer": "The estimated survival is 0.900, 0.800, 0.600, 0.500, 0.400 and 0.267 at 2, 4, 5, 7, 9 and 12 weeks. The median survival time is 7 weeks, because the estimate is exactly 0.5 there.",
+    "verify": [
+     {
+      "expr": "9/10*8/9*6/8*5/6",
+      "equals": 0.5,
+      "tol": 0.001
+     },
+     {
+      "expr": "9/10*8/9*6/8*5/6*4/5*2/3",
+      "equals": 0.26667,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Median never reached",
+   "changes": {
+    "text": "So many subjects are censored, or so few have the event, that the cumulative fraction never falls to 0.5. The median survival time then cannot be estimated from the study, and the answer says so.",
+    "math": []
+   },
+   "solve": [
+    {
+     "title": "Order the times and mark the censored ones",
+     "general": [],
+     "work": [],
+     "words": "The times are sorted from shortest to longest, and a plus sign marks a censored time. Each distinct event time becomes one interval of the survival table."
+    },
+    {
+     "title": "Count the number at risk and the events",
+     "general": [
+      "n_i=\\text{number known to be event-free just before }t_i"
+     ],
+     "work": [],
+     "words": "The number at risk at each event time counts every subject whose time is at or beyond it. A censored subject counts until its own time and then leaves."
+    },
+    {
+     "title": "Multiply the fractions surviving",
+     "general": [
+      "F_i=\\frac{n_i-d_i}{n_i}",
+      "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad \\hat S(t_0)=1",
+      "\\hat S(t_j)=\\prod_{i=1}^{m}\\left(\\frac{n_i-d_i}{n_i}\\right),\\quad m\\ \\text{such that}\\ t_i\\le t_j"
+     ],
+     "work": [],
+     "words": "Each interval contributes the fraction that does not have the event. The cumulative fraction is the running product of these fractions."
+    },
+    {
+     "title": "Check whether the curve reaches 0.5",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed time for which }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [],
+     "words": "If the last cumulative fraction is still above 0.5, no observed time meets the rule. The median is reported as not reached, and only the last estimate is given."
+    }
+   ],
+   "example": {
+    "question": "Twelve patients received a new type of kidney graft and were followed for up to 24 months. The time (in months) to graft failure was recorded, and censored observations are marked with a \"+\". The times are 3, 6+, 8, 10+, 12+, 14, 15+, 18+, 20+, 22+, 24+ and 24+ months. Find the Kaplan-Meier estimate of the fraction of grafts still working and the median time to graft failure.",
+    "steps": [
+     {
+      "title": "State the procedure",
+      "general": [],
+      "work": [],
+      "words": "The procedure is survival analysis with the Kaplan-Meier product-limit estimate. This is because the outcome is time to graft failure and most patients are censored."
+     },
+     {
+      "title": "Build the survival table",
+      "general": [
+       "F_i=\\frac{n_i-d_i}{n_i}",
+       "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad \\hat S(t_0)=1"
+      ],
+      "work": [
+       "\\hat S(3)=\\frac{11}{12}=0.917",
+       "\\hat S(8)=0.917\\cdot\\frac{9}{10}=0.825",
+       "\\hat S(14)=0.825\\cdot\\frac{6}{7}=0.707"
+      ],
+      "words": "Only three grafts fail. The censored patients at 6, 10 and 12 months lower the number at risk to 10 at 8 months and 7 at 14 months."
+     },
+     {
+      "title": "Check the median rule",
+      "general": [
+       "t_{\\text{median}}=\\text{smallest observed time for which }\\hat S(t_j)\\le0.5"
+      ],
+      "work": [
+       "\\hat S(t)\\ge0.707>0.5\\ \\text{for all observed times}"
+      ],
+      "words": "The estimate stays at 0.707 from 14 months to the end of the study, so it never reaches 0.5."
+     }
+    ],
+    "answer": "The estimated fraction of working grafts is 0.917, 0.825 and 0.707 at 3, 8 and 14 months and stays at 0.707 to 24 months. The median time to graft failure is not reached, because the estimate never falls to 0.5.",
+    "verify": [
+     {
+      "expr": "11/12*9/10",
+      "equals": 0.825,
+      "tol": 0.001
+     },
+     {
+      "expr": "11/12*9/10*6/7",
+      "equals": 0.70714,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Confidence interval for S(t) truncated at 0 or 1",
+   "changes": {
+    "text": "The interval from the estimate plus or minus 1.96 standard errors can run above 1 early in the study or below 0 late in the study. The survival function cannot leave the range 0 to 1, so the limit is cut back to 1 or 0.",
+    "math": [
+     "\\hat S(t_j)-z_\\alpha\\cdot s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha\\cdot s_{\\hat S(t_j)}",
+     "z_{0.05}=t_{0.05}(\\infty)=1.9600"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Find the cumulative survival at the time asked",
+     "general": [
+      "\\hat S(t_j)=\\prod_{i=1}^{m}\\left(\\frac{n_i-d_i}{n_i}\\right),\\quad m\\ \\text{such that}\\ t_i\\le t_j"
+     ],
+     "work": [],
+     "words": "The Kaplan-Meier estimate at the requested time comes from the survival table."
+    },
+    {
+     "title": "Add up the variance terms",
+     "general": [
+      "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{\\text{all }t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}"
+     ],
+     "work": [],
+     "words": "Every event time up to the requested time adds one term. Late terms are large, because few subjects remain at risk."
+    },
+    {
+     "title": "Build the interval",
+     "general": [
+      "\\hat S(t_j)-z_\\alpha\\cdot s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha\\cdot s_{\\hat S(t_j)}",
+      "z_{0.05}=t_{0.05}(\\infty)=1.9600"
+     ],
+     "work": [],
+     "words": "The 95% interval uses 1.9600 from the infinity row of the two-tailed t table."
+    },
+    {
+     "title": "Truncate at 0 or 1",
+     "general": [
+      "0\\le S(t)\\le1"
+     ],
+     "work": [],
+     "words": "A limit above 1 is reported as 1, and a limit below 0 is reported as 0. This is because the survival function is a fraction."
+    }
+   ],
+   "example": {
+    "question": "Eight patients with advanced heart failure were followed after listing for transplant, and the time (in months) to death was recorded. Censored observations are marked with a \"+\". The times are 1, 3, 3, 5+, 6, 8, 9+ and 11+ months. Find the 95% confidence interval of the survival function at 1 month and at 8 months.",
+    "steps": [
+     {
+      "title": "Build the survival table",
+      "general": [
+       "F_i=\\frac{n_i-d_i}{n_i}",
+       "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad \\hat S(t_0)=1"
+      ],
+      "work": [
+       "\\hat S(1)=\\frac{7}{8}=0.875",
+       "\\hat S(3)=0.875\\cdot\\frac{5}{7}=0.625",
+       "\\hat S(6)=0.625\\cdot\\frac{3}{4}=0.469",
+       "\\hat S(8)=0.469\\cdot\\frac{2}{3}=0.3125"
+      ],
+      "words": "The patient censored at 5 months leaves before 6, so 4 are at risk at 6 months and 3 at 8 months."
+     },
+     {
+      "title": "Standard error at 1 month",
+      "general": [
+       "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{\\text{all }t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}"
+      ],
+      "work": [
+       "s_{\\hat S(1)}=0.875\\sqrt{\\frac{1}{8\\cdot7}}=0.1169"
+      ],
+      "words": "Only one event time contributes at 1 month."
+     },
+     {
+      "title": "Interval at 1 month",
+      "general": [
+       "\\hat S(t_j)-z_\\alpha\\cdot s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha\\cdot s_{\\hat S(t_j)}",
+       "z_{0.05}=t_{0.05}(\\infty)=1.9600"
+      ],
+      "work": [
+       "0.875\\pm1.9600(0.1169)=0.646\\ \\text{to}\\ 1.104",
+       "0.646<S(1)<1.000"
+      ],
+      "words": "The upper limit 1.104 is above 1, so it is truncated to 1.000."
+     },
+     {
+      "title": "Standard error at 8 months",
+      "general": [
+       "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{\\text{all }t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}"
+      ],
+      "work": [
+       "\\sum\\frac{d_i}{n_i(n_i-d_i)}=\\frac{1}{56}+\\frac{2}{35}+\\frac{1}{12}+\\frac{1}{6}=0.325",
+       "s_{\\hat S(8)}=0.3125\\sqrt{0.325}=0.178"
+      ],
+      "words": "Four event times contribute, and the last two terms are the largest because few patients remain."
+     },
+     {
+      "title": "Interval at 8 months",
+      "general": [
+       "\\hat S(t_j)-z_\\alpha\\cdot s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha\\cdot s_{\\hat S(t_j)}",
+       "z_{0.05}=t_{0.05}(\\infty)=1.9600"
+      ],
+      "work": [
+       "0.3125\\pm1.9600(0.178)=-0.037\\ \\text{to}\\ 0.662",
+       "0.000<S(8)<0.662"
+      ],
+      "words": "The lower limit is below 0, so it is truncated to 0.000."
+     }
+    ],
+    "answer": "The 95% confidence interval of the survival function is 0.646 to 1.000 at 1 month and 0.000 to 0.662 at 8 months. The upper limit at 1 month and the lower limit at 8 months are truncated.",
+    "verify": [
+     {
+      "expr": "0.875*math.sqrt(1/(8*7))",
+      "equals": 0.11693,
+      "tol": 0.001
+     },
+     {
+      "expr": "0.875+1.96*0.875*math.sqrt(1/56)",
+      "equals": 1.10418,
+      "tol": 0.001
+     },
+     {
+      "expr": "7/8*5/7*3/4*2/3",
+      "equals": 0.3125,
+      "tol": 0.001
+     },
+     {
+      "expr": "1/56+2/35+1/12+1/6",
+      "equals": 0.325,
+      "tol": 0.001
+     },
+     {
+      "expr": "0.3125*math.sqrt(1/56+2/35+1/12+1/6)",
+      "equals": 0.17815,
+      "tol": 0.001
+     },
+     {
+      "expr": "0.3125-1.96*0.3125*math.sqrt(0.325)",
+      "equals": -0.03668,
+      "tol": 0.01
+     }
+    ]
+   }
+  },
+  {
+   "name": "Confidence interval for the median survival time",
+   "changes": {
+    "text": "The question asks for an interval around the median, not around the survival function. The interval is read from the lower and upper confidence curves where each first reaches 0.5 or below, so it is usually not symmetric.",
+    "math": []
+   },
+   "solve": [
+    {
+     "title": "Find the median",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed time for which }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [],
+     "words": "The median comes from the Kaplan-Meier estimate itself."
+    },
+    {
+     "title": "Compute the confidence limits at each event time",
+     "general": [
+      "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{\\text{all }t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}",
+      "\\hat S(t_j)-z_\\alpha\\cdot s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha\\cdot s_{\\hat S(t_j)}",
+      "z_{0.05}=t_{0.05}(\\infty)=1.9600"
+     ],
+     "work": [],
+     "words": "The lower and upper limits at every event time form two step curves around the estimate."
+    },
+    {
+     "title": "Read the lower end of the interval",
+     "general": [
+      "t_{\\text{lower}}=\\text{smallest time with lower limit}\\le0.5"
+     ],
+     "work": [],
+     "words": "The lower confidence curve falls fastest, so it reaches 0.5 first. That time is the lower end of the interval."
+    },
+    {
+     "title": "Read the upper end of the interval",
+     "general": [
+      "t_{\\text{upper}}=\\text{smallest time with upper limit}\\le0.5"
+     ],
+     "work": [],
+     "words": "The upper confidence curve reaches 0.5 last. If it never does, the upper end cannot be estimated."
+    }
+   ],
+   "example": {
+    "question": "Sixteen patients with metastatic melanoma were followed after starting immunotherapy, and the time (in months) to death was recorded. Censored observations are marked with a \"+\". The times are 2, 3, 5, 5, 6+, 8, 9, 10, 12+, 13, 15, 16+, 18, 20+, 22 and 24+ months. Find the median survival time and its 95% confidence interval.",
+    "steps": [
+     {
+      "title": "Find the median",
+      "general": [
+       "t_{\\text{median}}=\\text{smallest observed time for which }\\hat S(t_j)\\le0.5"
+      ],
+      "work": [
+       "\\hat S(10)=0.545>0.5,\\qquad \\hat S(13)=0.468\\le0.5",
+       "t_{\\text{median}}=13\\ \\text{months}"
+      ],
+      "words": "The Kaplan-Meier estimate first reaches 0.5 or below at 13 months."
+     },
+     {
+      "title": "Lower confidence curve",
+      "general": [
+       "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{\\text{all }t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}",
+       "\\hat S(t_j)-z_\\alpha\\cdot s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha\\cdot s_{\\hat S(t_j)}",
+       "z_{0.05}=t_{0.05}(\\infty)=1.9600"
+      ],
+      "work": [
+       "\\hat S(5)=0.750,\\quad s=0.108,\\quad \\text{lower}=0.538",
+       "\\hat S(8)=0.682,\\quad s=0.118,\\quad \\text{lower}=0.451\\le0.5"
+      ],
+      "words": "The lower limit is still above 0.5 at 5 months and first falls to 0.5 or below at 8 months."
+     },
+     {
+      "title": "Upper confidence curve",
+      "general": [
+       "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{\\text{all }t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}",
+       "\\hat S(t_j)-z_\\alpha\\cdot s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha\\cdot s_{\\hat S(t_j)}",
+       "z_{0.05}=t_{0.05}(\\infty)=1.9600"
+      ],
+      "work": [
+       "\\hat S(18)=0.292,\\quad s=0.129,\\quad \\text{upper}=0.545",
+       "\\hat S(22)=0.146,\\quad s=0.122,\\quad \\text{upper}=0.385\\le0.5"
+      ],
+      "words": "The upper limit is still above 0.5 at 18 months and first falls to 0.5 or below at 22 months."
+     },
+     {
+      "title": "State the interval",
+      "general": [],
+      "work": [
+       "8<t_{\\text{median}}<22\\ \\text{months}"
+      ],
+      "words": "The interval runs from 8 to 22 months around the median of 13 months. It is not symmetric, because it follows the steps of the confidence curves."
+     }
+    ],
+    "answer": "The median survival time is 13 months, with a 95% confidence interval of 8 to 22 months. The interval is read where the lower and upper confidence curves first reach 0.5.",
+    "verify": [
+     {
+      "expr": "15/16*14/15*12/14*10/11",
+      "equals": 0.68182,
+      "tol": 0.001
+     },
+     {
+      "expr": "15/16*14/15*12/14*10/11*(1-1.96*math.sqrt(1/240+1/210+2/168+1/110))",
+      "equals": 0.45065,
+      "tol": 0.001
+     },
+     {
+      "expr": "15/16*14/15*12/14*10/11*9/10*8/9*6/7",
+      "equals": 0.46753,
+      "tol": 0.001
+     },
+     {
+      "expr": "15/16*14/15*12/14*10/11*9/10*8/9*6/7*5/6*3/4*(1+1.96*math.sqrt(1/240+1/210+2/168+1/110+1/90+1/72+1/42+1/30+1/12))",
+      "equals": 0.54538,
+      "tol": 0.001
+     },
+     {
+      "expr": "15/16*14/15*12/14*10/11*9/10*8/9*6/7*5/6*3/4*1/2*(1+1.96*math.sqrt(1/240+1/210+2/168+1/110+1/90+1/72+1/42+1/30+1/12+1/2))",
+      "equals": 0.3849,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Log-rank test with deaths in both groups at one time",
+   "changes": {
+    "text": "At some times both groups have a death. The deaths are pooled into the total for that time, and the expected deaths in group 1 come from that pooled fraction, so both groups enter every row.",
+    "math": []
+   },
+   "solve": [
+    {
+     "title": "List every event time in either group",
+     "general": [],
+     "work": [],
+     "words": "Each time at which either group has an event becomes one row. The number at risk in each group is counted just before that time."
+    },
+    {
+     "title": "Expected deaths in group 1",
+     "general": [
+      "f_i=\\frac{d_{\\text{total},i}}{n_{\\text{total},i}},\\qquad e_i=n_{1,i}\\,f_i",
+      "U_L=\\sum_i\\left(d_{1,i}-e_i\\right)"
+     ],
+     "work": [],
+     "words": "Under the null hypothesis the same fraction of each group dies at each time. The observed minus expected deaths in group 1 are added to give the log-rank statistic."
+    },
+    {
+     "title": "Standard error of the statistic",
+     "general": [
+      "s_{U_L}=\\sqrt{\\sum_i\\frac{n_{1,i}\\,n_{2,i}\\,d_{\\text{total},i}\\left(n_{\\text{total},i}-d_{\\text{total},i}\\right)}{n_{\\text{total},i}^{2}\\left(n_{\\text{total},i}-1\\right)}}"
+     ],
+     "work": [],
+     "words": "Each row adds its variance term. A row where one group has no one at risk adds zero."
+    },
+    {
+     "title": "Compute z and decide",
+     "general": [
+      "z=\\frac{|U_L|-\\frac12}{s_{U_L}}",
+      "z_{\\text{critical}}=t_\\alpha(\\nu\\to\\infty)"
+     ],
+     "work": [],
+     "words": "The one half is the continuity correction. The cutoff comes from the infinity row of the two-tailed t table, 1.9600 at 0.05."
+    }
+   ],
+   "example": {
+    "question": "A study compared survival of mice with an aggressive leukemia that received either a control injection (group 1) or a new antibody (group 2). The time to death (in days) was recorded, with censored observations marked with a \"+\". Control: 2, 3, 4, 4, 6, 7+, 8 and 10 days. Antibody: 4, 6, 9, 11+, 12, 14+, 16+ and 18+ days. Is there evidence of a difference in survival between the two groups?",
+    "steps": [
+     {
+      "title": "State the test and the null hypothesis",
+      "general": [],
+      "work": [],
+      "words": "The procedure is the log-rank test, because two survival curves with censored observations are compared. The null hypothesis is that survival does not differ between the control and antibody groups."
+     },
+     {
+      "title": "Pool the deaths at each time",
+      "general": [
+       "f_i=\\frac{d_{\\text{total},i}}{n_{\\text{total},i}},\\qquad e_i=n_{1,i}\\,f_i",
+       "U_L=\\sum_i\\left(d_{1,i}-e_i\\right)"
+      ],
+      "work": [
+       "t=4\\colon\\ n_1=6,\\ n_2=8,\\ d_{\\text{total}}=3,\\quad e_1=6\\cdot\\frac{3}{14}=1.286",
+       "t=6\\colon\\ n_1=4,\\ n_2=7,\\ d_{\\text{total}}=2,\\quad e_1=4\\cdot\\frac{2}{11}=0.727"
+      ],
+      "words": "At 4 days two control mice and one antibody mouse die, and at 6 days one mouse in each group dies. Both groups share the pooled fraction at those times."
+     },
+     {
+      "title": "Add observed minus expected deaths",
+      "general": [
+       "f_i=\\frac{d_{\\text{total},i}}{n_{\\text{total},i}},\\qquad e_i=n_{1,i}\\,f_i",
+       "U_L=\\sum_i\\left(d_{1,i}-e_i\\right)"
+      ],
+      "work": [
+       "U_L=0.500+0.533+0.714+0.273+0.750-0.143+0.833=3.461"
+      ],
+      "words": "The rows at 2, 3, 4, 6, 8, 9 and 10 days contribute. At 12 days no control mouse remains, so that row adds zero."
+     },
+     {
+      "title": "Standard error",
+      "general": [
+       "s_{U_L}=\\sqrt{\\sum_i\\frac{n_{1,i}\\,n_{2,i}\\,d_{\\text{total},i}\\left(n_{\\text{total},i}-d_{\\text{total},i}\\right)}{n_{\\text{total},i}^{2}\\left(n_{\\text{total},i}-1\\right)}}"
+      ],
+      "work": [
+       "s^2_{U_L}=0.250+0.249+0.622+0.417+0.188+0.122+0.139=1.986",
+       "s_{U_L}=\\sqrt{1.986}=1.409"
+      ],
+      "words": "Each row adds its variance term, and the terms total 1.986."
+     },
+     {
+      "title": "Compute z and read the t table infinity row",
+      "general": [
+       "z=\\frac{|U_L|-\\frac12}{s_{U_L}}",
+       "z_{\\text{critical}}=t_\\alpha(\\nu\\to\\infty)"
+      ],
+      "work": [
+       "z=\\frac{3.461-0.5}{1.409}=2.101",
+       "t_{0.05}(\\infty)=1.9600,\\qquad t_{0.02}(\\infty)=2.3263"
+      ],
+      "words": "The statistic passes 1.9600 but not 2.3263, which places P between 0.02 and 0.05."
+     },
+     {
+      "title": "Conclude",
+      "general": [],
+      "work": [
+       "0.02<P<0.05"
+      ],
+      "words": "The null hypothesis is rejected. Survival differs between the groups, with more control deaths than expected and longer survival with the antibody."
+     }
+    ],
+    "answer": "The log-rank statistic is 3.461 with a standard error of 1.409, so z is 2.101, above 1.9600. Survival differs between the control and antibody groups (0.02 < P < 0.05), with longer survival on the antibody.",
+    "verify": [
+     {
+      "expr": "(1-8*1/16)+(1-7*1/15)+(2-6*3/14)+(1-4*2/11)+(1-2*1/8)+(0-1*1/7)+(1-1*1/6)",
+      "equals": 3.4608,
+      "tol": 0.001
+     },
+     {
+      "expr": "8*8*1*15/(16**2*15)+7*8*1*14/(15**2*14)+6*8*3*11/(14**2*13)+4*7*2*9/(11**2*10)+2*6*1*7/(8**2*7)+1*6*1*6/(7**2*6)+1*5*1*5/(6**2*5)",
+      "equals": 1.98592,
+      "tol": 0.001
+     },
+     {
+      "expr": "(abs((1-8*1/16)+(1-7*1/15)+(2-6*3/14)+(1-4*2/11)+(1-2*1/8)+(0-1*1/7)+(1-1*1/6))-0.5)/math.sqrt(8*8*1*15/(16**2*15)+7*8*1*14/(15**2*14)+6*8*3*11/(14**2*13)+4*7*2*9/(11**2*10)+2*6*1*7/(8**2*7)+1*6*1*6/(7**2*6)+1*5*1*5/(6**2*5))",
+      "equals": 2.101,
+      "tol": 0.001
+     },
+     {
+      "expr": "((1-8*1/16)+(1-7*1/15)+(2-6*3/14)+(1-4*2/11)+(1-2*1/8)+(0-1*1/7)+(1-1*1/6))**2/(8*8*1*15/(16**2*15)+7*8*1*14/(15**2*14)+6*8*3*11/(14**2*13)+4*7*2*9/(11**2*10)+2*6*1*7/(8**2*7)+1*6*1*6/(7**2*6)+1*5*1*5/(6**2*5))",
+      "equals": 6.0311,
+      "tol": 0.001
+     }
+    ]
+   }
+  }
+ ],
+ "objectives": [
+  {
+   "objective": "Construct a survival table and the Kaplan-Meier estimate from times that include censored observations.",
+   "questions": [
+    {
+     "q": "In a survival table, how is a subject who is lost to follow-up at 9 months handled when another subject dies at 9 months?",
+     "a": [
+      {
+       "text": "The lost subject is counted as at risk at 9 months and removed before the next event time. This is because that subject was known to be alive up to 9 months, so it was exposed to the risk of dying then.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "Why is the fraction surviving not simply the number still alive divided by the number who started the study?",
+     "a": [
+      {
+       "text": "Dividing by the starting number ignores censoring. This is because censored subjects are not known to survive past their last follow-up, so the Kaplan-Meier estimate uses only the subjects known to be at risk in each interval.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "Homework 4 built a survival table by hand, and the final covers survival analysis directly. The number at risk with censored subjects is where most points are lost."
+  },
+  {
+   "objective": "Find the median survival time, including when the estimate equals 0.5 or never reaches it, and its confidence interval.",
+   "questions": [
+    {
+     "q": "The Kaplan-Meier estimate is 0.56 at 10 months, 0.50 at 12 months and 0.42 at 15 months. What is the median survival time?",
+     "a": [
+      {
+       "text": "The median survival time is 12 months. This is because the median is the smallest observed time at which the estimate is 0.5 or below, and 0.50 meets that rule.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "The lowest value of a Kaplan-Meier curve during a study is 0.62. What is the median survival time?",
+     "a": [
+      {
+       "text": "The median survival time cannot be estimated from this study. This is because the estimate never falls to 0.5, so no observed time meets the rule.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "How is the 95% confidence interval for the median survival time found?",
+     "a": [
+      {
+       "text": "It runs from the time at which the lower confidence curve first reaches 0.5 or below to the time at which the upper curve does. This is because those curves bound the true survival function at each time.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "The median is asked in Homework 4 and was worked in the final review with its interval. Small changes, like an estimate of exactly 0.5, change the answer."
+  },
+  {
+   "objective": "Compute the standard error and the 95% confidence interval of the survival function at a given time.",
+   "questions": [
+    {
+     "q": "At 6 months the Kaplan-Meier estimate is 0.80, and the variance terms up to 6 months add to 0.0278. Find the 95% confidence interval of the survival function at 6 months.",
+     "a": [
+      {
+       "text": "The interval is 0.539 to 1.000. This is because the standard error is 0.133, and the computed upper limit of 1.061 is truncated at 1.",
+       "math": [
+        "s_{\\hat S(6)}=0.80\\sqrt{0.0278}=0.133,\\qquad 0.80\\pm1.9600(0.133)"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Why does the confidence band around a Kaplan-Meier curve widen late in a study?",
+     "a": [
+      {
+       "text": "The band widens because fewer subjects remain at risk. This is because each late term in the standard error has a small number at risk in its denominator, so it is large.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "The standard error and the confidence curves were part of the review of survival analysis. Truncation at 0 or 1 is a common small change in the question."
+  },
+  {
+   "objective": "Compare two survival curves with the log-rank test and read survfit and survdiff output.",
+   "questions": [
+    {
+     "q": "A log-rank analysis gives a statistic of 4.20 with a standard error of 2.10. Is the difference in survival statistically significant at a level of significance of 0.05?",
+     "a": [
+      {
+       "text": "No, the difference is not significant. This is because z is 1.762, which is below 1.9600 from the infinity row of the t table.",
+       "math": [
+        "z=\\frac{|U_L|-\\frac12}{s_{U_L}}=\\frac{4.20-0.5}{2.10}=1.762"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "What does the Chisq value printed by survdiff measure, and how is it related to the log-rank z?",
+     "a": [
+      {
+       "text": "It is the squared ratio of the log-rank statistic to its standard error, on 1 degree of freedom. This is because survdiff leaves out the continuity correction, so its value is a little larger than z squared.",
+       "math": [
+        "\\chi^2=\\left(\\frac{U_L}{s_{U_L}}\\right)^2"
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Interpreting Surv, survfit and survdiff output was named in the review, and comparing two curves is the most likely survival test question."
+  }
+ ],
+ "ask": [
+  {
+   "kind": "concept",
+   "q": "What is censoring in a survival study, and why does it prevent the use of the usual tests?",
+   "a": [
+    {
+     "text": "Censoring means the event time of a subject is unknown because the study ended or the subject was lost to follow-up. This is because such subjects have no complete value, so tests that need a value for every subject do not fit.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "read-output",
+   "q": "The R output of summary(Fit) for a group of 12 patients includes the row time 12, n.risk 7, n.event 1, survival 0.562, std.err 0.1482, lower 95% CI 0.272, upper 95% CI 0.853. Interpret this row.",
+   "a": [
+    {
+     "text": "At 12 months, 7 patients were at risk and 1 had the event, and the estimated fraction still event-free is 0.562. This is because survival is the Kaplan-Meier estimate, and the 95% confidence interval for the true fraction runs from 0.272 to 0.853.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "read-output",
+   "q": "The output of survdiff(Surv(Time, Event) ~ Group, data = Data, rho = 0) for two groups of 8 mice shows Group 1 with N = 8, Observed = 7, Expected = 3.54, and Group 2 with N = 8, Observed = 4, Expected = 7.46, followed by Chisq = 6 on 1 degrees of freedom, p = 0.01. What do you conclude?",
+   "a": [
+    {
+     "text": "The survival curves differ, with more deaths than expected in group 1 (P = 0.01). This is because the log-rank chi-square of about 6 on 1 degree of freedom exceeds 3.841, and group 1 had 7 deaths where 3.54 were expected.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "At 1 month the Kaplan-Meier estimate is 0.875 with a standard error of 0.117. Find the 99% confidence interval of the survival function at 1 month.",
+   "a": [
+    {
+     "text": "The 99% interval is 0.574 to 1.000. This is because the cutoff for 99% is 2.5758 from the infinity row of the t table, and the computed upper limit 1.176 is truncated at 1.",
+     "math": [
+      "0.875\\pm2.5758(0.117)"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "calculation",
+   "q": "Fourteen patients start a study. Two have the event at 22 days, one is censored at 28 days, and the next event is at 32 days. How many patients are at risk at 32 days, and what is the fraction surviving that interval if one event occurs?",
+   "a": [
+    {
+     "text": "Eleven patients are at risk, and the fraction surviving the interval is 10/11, or 0.909. This is because the two events at 22 days and the patient censored at 28 days have all left before 32 days.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "read-output",
+   "q": "In the R code survfit(Surv(Time, Event) ~ Group, data = Data, conf.type = \"plain\", type = \"kaplan-meier\"), what does a value of 0 in the Event column mean?",
+   "a": [
+    {
+     "text": "A value of 0 means the subject was lost to follow-up or still event-free, so the time is censored. This is because Event is coded 1 for the event and 0 for censoring, which plays the role of the plus sign in a survival table.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "Why is one half subtracted from the absolute value of the log-rank statistic before dividing by its standard error?",
+   "a": [
+    {
+     "text": "The one half is a continuity correction. This is because the log-rank statistic is built from whole numbers of deaths but compared with the smooth Normal distribution, and the correction keeps the test from overstating the evidence.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "A survival curve for one group of patients never falls below 0.5 during the study. What does R print as the median, and how is this reported?",
+   "a": [
+    {
+     "text": "R prints NA for the median, and the median survival time is reported as not reached. This is because no observed time has an estimated survival of 0.5 or below.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "You want to know whether a new medication prolongs survival time compared with the standard treatment. Which procedure should be used, survival analysis of one curve or the log-rank test?",
+   "a": [
+    {
+     "text": "The log-rank test should be used. This is because the question compares two survival curves, and survival analysis alone only describes one curve and its median.",
+     "math": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,707 @@
+{
+ "id": "rmanova",
+ "variations": [
+  {
+   "name": "Standard test with three treatments from the raw data",
+   "changes": {
+    "text": "The standard question gives one row per subject and three or more treatment columns of Normal interval data. The within subjects variability is split into a treatment part and a residual part, and F compares the two.",
+    "math": [
+     "F=\\frac{MS_{treat}}{MS_{res}},\\qquad \\nu_n=m-1,\\quad \\nu_d=(n-1)(m-1)"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Name the test and the null hypothesis",
+     "general": [
+      "H_0:\\mu_1=\\mu_2=\\dots=\\mu_m"
+     ],
+     "work": [],
+     "words": "The procedure is repeated measures ANOVA, because every subject receives every treatment and the data are Normal interval data. The null hypothesis says the mean response is the same under every treatment."
+    },
+    {
+     "title": "Subject means, treatment means and grand mean",
+     "general": [
+      "\\bar S_s=\\frac{1}{m}\\sum_t x_{ts},\\quad \\bar T_t=\\frac{1}{n}\\sum_s x_{ts},\\quad \\bar X=\\frac{1}{m}\\sum_t\\bar T_t"
+     ],
+     "work": [],
+     "words": "Each row gives a subject mean, each column gives a treatment mean, and all values together give the grand mean."
+    },
+    {
+     "title": "Within subjects sum of squares",
+     "general": [
+      "SS_{wit\\,subjs}=\\sum_s\\sum_t(x_{ts}-\\bar S_s)^2,\\quad DF_{wit\\,subjs}=n(m-1)"
+     ],
+     "work": [],
+     "words": "Each subject is compared only with their own mean, so the differences between subjects drop out."
+    },
+    {
+     "title": "Treatment and residual sums of squares",
+     "general": [
+      "SS_{treat}=n\\sum_t(\\bar T_t-\\bar X)^2,\\quad DF_{treat}=m-1",
+      "SS_{res}=SS_{wit\\,subjs}-SS_{treat},\\quad DF_{res}=(n-1)(m-1)"
+     ],
+     "work": [],
+     "words": "The treatment part is multiplied by n because each treatment mean is built from n subjects. The residual is what the treatments leave unexplained."
+    },
+    {
+     "title": "Mean squares, F and the F table",
+     "general": [
+      "F=\\frac{SS_{treat}/DF_{treat}}{SS_{res}/DF_{res}}",
+      "F>F_{\\alpha}(\\nu_n,\\nu_d)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [],
+     "words": "The numerator degrees of freedom pick the column and the denominator degrees of freedom pick the row. The lightface entry is the 0.05 cutoff and the boldface entry is the 0.01 cutoff."
+    }
+   ],
+   "example": {
+    "question": "Four volunteers each had heart rate recorded during three breathing protocols: slow paced breathing, normal breathing and rapid paced breathing. Heart rate (beats/min), volunteers 1 to 4, slow paced: 70, 62, 80, 66; normal: 74, 67, 79, 72; rapid paced: 81, 70, 90, 73. Is there evidence that heart rate differs among the three breathing protocols? Assume the responses are Normally distributed.",
+    "steps": [
+     {
+      "title": "Name the test and the null hypothesis",
+      "general": [
+       "H_0:\\mu_1=\\mu_2=\\mu_3"
+      ],
+      "work": [
+       "m=3,\\quad n=4"
+      ],
+      "words": "The procedure is repeated measures ANOVA, because each volunteer is measured under all three protocols. The null hypothesis is that mean heart rate is the same under all three breathing protocols."
+     },
+     {
+      "title": "Means",
+      "general": [
+       "\\bar S_s=\\frac{1}{m}\\sum_t x_{ts},\\quad \\bar T_t=\\frac{1}{n}\\sum_s x_{ts}"
+      ],
+      "work": [
+       "\\bar S=(75,\\ 66.33,\\ 83,\\ 70.33)",
+       "\\bar T=(69.5,\\ 73,\\ 78.5),\\qquad \\bar X=\\frac{884}{12}=73.67"
+      ],
+      "words": "The subject means differ a lot, but that spread will be set aside."
+     },
+     {
+      "title": "Within subjects sum of squares",
+      "general": [
+       "SS_{wit\\,subjs}=\\sum_s\\sum_t(x_{ts}-\\bar S_s)^2"
+      ],
+      "work": [
+       "SS_s=(62,\\ 32.67,\\ 74,\\ 28.67)",
+       "SS_{wit\\,subjs}=197.33,\\qquad DF_{wit\\,subjs}=4(3-1)=8"
+      ],
+      "words": "Adding each volunteer's squared deviations from their own mean gives 197.33."
+     },
+     {
+      "title": "Treatment and residual parts",
+      "general": [
+       "SS_{treat}=n\\sum_t(\\bar T_t-\\bar X)^2",
+       "SS_{res}=SS_{wit\\,subjs}-SS_{treat}"
+      ],
+      "work": [
+       "SS_{treat}=4[(69.5-73.67)^2+(73-73.67)^2+(78.5-73.67)^2]=164.67",
+       "SS_{res}=197.33-164.67=32.67,\\qquad DF_{res}=(4-1)(3-1)=6"
+      ],
+      "words": "Most of the within subjects variability belongs to the treatments."
+     },
+     {
+      "title": "F",
+      "general": [
+       "F=\\frac{MS_{treat}}{MS_{res}}"
+      ],
+      "work": [
+       "MS_{treat}=\\frac{164.67}{2}=82.33,\\qquad MS_{res}=\\frac{32.67}{6}=5.444",
+       "F=\\frac{82.33}{5.444}=15.12"
+      ],
+      "words": "The treatment mean square is about 15 times the residual mean square."
+     },
+     {
+      "title": "Cutoff and decision",
+      "general": [
+       "F>F_{\\alpha}(\\nu_n,\\nu_d)"
+      ],
+      "work": [
+       "F_{0.05}(2,6)=5.14,\\qquad F_{0.01}(2,6)=10.92",
+       "F=15.12>10.92\\Rightarrow P<0.01"
+      ],
+      "words": "F passes both the lightface and the boldface entries, so the null hypothesis is rejected with P below 0.01."
+     }
+    ],
+    "answer": "F is 15.12 with 2 and 6 degrees of freedom, above the 0.01 cutoff of 10.92. Mean heart rate differs among the three breathing protocols (P < 0.01).",
+    "verify": [
+     {
+      "expr": "sum([(x-75)**2 for x in [70,74,81]])+sum([(x-199/3)**2 for x in [62,67,70]])+sum([(x-83)**2 for x in [80,79,90]])+sum([(x-211/3)**2 for x in [66,72,73]])",
+      "equals": 197.333,
+      "tol": 0.001
+     },
+     {
+      "expr": "4*((69.5-884/12)**2+(73-884/12)**2+(78.5-884/12)**2)",
+      "equals": 164.667,
+      "tol": 0.001
+     },
+     {
+      "expr": "(4*((69.5-884/12)**2+(73-884/12)**2+(78.5-884/12)**2)/2)/((197.3333333-4*((69.5-884/12)**2+(73-884/12)**2+(78.5-884/12)**2))/6)",
+      "equals": 15.122,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "A missing sum of squares or degrees of freedom",
+   "changes": {
+    "text": "Some questions print a partly filled ANOVA table and ask for the blank entries. The sums of squares and the degrees of freedom add up the same way the variability splits, so each blank is found by subtraction.",
+    "math": [
+     "SS_{tot}=SS_{bet\\,subjs}+SS_{wit\\,subjs},\\qquad SS_{wit\\,subjs}=SS_{treat}+SS_{res}",
+     "DF_{tot}=mn-1,\\quad DF_{bet\\,subjs}=n-1,\\quad DF_{wit\\,subjs}=n(m-1)"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Split the total",
+     "general": [
+      "SS_{wit\\,subjs}=SS_{tot}-SS_{bet\\,subjs}"
+     ],
+     "work": [],
+     "words": "The total splits into between subjects and within subjects parts, so either one is the total minus the other."
+    },
+    {
+     "title": "Split the within subjects part",
+     "general": [
+      "SS_{res}=SS_{wit\\,subjs}-SS_{treat}"
+     ],
+     "work": [],
+     "words": "The within subjects part splits into treatment and residual parts, so the residual is found by subtraction."
+    },
+    {
+     "title": "Degrees of freedom for each source",
+     "general": [
+      "DF_{treat}=m-1,\\qquad DF_{res}=(n-1)(m-1)"
+     ],
+     "work": [],
+     "words": "The treatment and residual degrees of freedom add to \\(n(m-1)\\), the within subjects degrees of freedom."
+    },
+    {
+     "title": "Mean squares and F",
+     "general": [
+      "MS=\\frac{SS}{DF},\\qquad F=\\frac{MS_{treat}}{MS_{res}}"
+     ],
+     "work": [],
+     "words": "Only the treatment and residual mean squares enter F. The between subjects line is set aside."
+    }
+   ],
+   "example": {
+    "question": "Resting heart rate was measured in the same 6 volunteers before a beta-blocker dose, 1 hour after it and 3 hours after it. A partly completed analysis gives a total sum of squares of 585.11, a between subjects sum of squares of 396.44 and a treatment sum of squares of 165.78. Complete the table with the within subjects and residual sums of squares, the degrees of freedom and the mean squares. Is there evidence that resting heart rate differs among the three times? Assume the responses are Normally distributed.",
+    "steps": [
+     {
+      "title": "Within subjects sum of squares",
+      "general": [
+       "SS_{wit\\,subjs}=SS_{tot}-SS_{bet\\,subjs}"
+      ],
+      "work": [
+       "SS_{wit\\,subjs}=585.11-396.44=188.67"
+      ],
+      "words": "Removing the between subjects part from the total leaves 188.67."
+     },
+     {
+      "title": "Residual sum of squares",
+      "general": [
+       "SS_{res}=SS_{wit\\,subjs}-SS_{treat}"
+      ],
+      "work": [
+       "SS_{res}=188.67-165.78=22.89"
+      ],
+      "words": "Removing the treatment part leaves 22.89 for the residual."
+     },
+     {
+      "title": "Degrees of freedom",
+      "general": [
+       "DF_{tot}=mn-1,\\quad DF_{bet\\,subjs}=n-1,\\quad DF_{wit\\,subjs}=n(m-1)",
+       "DF_{treat}=m-1,\\quad DF_{res}=(n-1)(m-1)"
+      ],
+      "work": [
+       "DF_{tot}=17,\\quad DF_{bet\\,subjs}=5,\\quad DF_{wit\\,subjs}=12",
+       "DF_{treat}=2,\\quad DF_{res}=10"
+      ],
+      "words": "With 6 subjects and 3 times the degrees of freedom split as 17 into 5 and 12, and 12 into 2 and 10."
+     },
+     {
+      "title": "Mean squares and F",
+      "general": [
+       "F=\\frac{SS_{treat}/DF_{treat}}{SS_{res}/DF_{res}}"
+      ],
+      "work": [
+       "MS_{treat}=\\frac{165.78}{2}=82.89,\\qquad MS_{res}=\\frac{22.89}{10}=2.289",
+       "F=\\frac{82.89}{2.289}=36.21"
+      ],
+      "words": "F is 36.21, far above 1."
+     },
+     {
+      "title": "Cutoff and decision",
+      "general": [
+       "F>F_{\\alpha}(\\nu_n,\\nu_d)"
+      ],
+      "work": [
+       "F_{0.05}(2,10)=4.10,\\qquad F_{0.01}(2,10)=7.56",
+       "F=36.21>7.56\\Rightarrow P<0.01"
+      ],
+      "words": "Column 2 and row 10 of the F table give 4.10 and 7.56, and F passes both."
+     }
+    ],
+    "answer": "The within subjects sum of squares is 188.67 and the residual sum of squares is 22.89, so F is 36.21 with 2 and 10 degrees of freedom. Mean resting heart rate differs among the three times (P < 0.01).",
+    "verify": [
+     {
+      "expr": "585.11-396.44",
+      "equals": 188.67,
+      "tol": 0.001
+     },
+     {
+      "expr": "585.11-396.44-165.78",
+      "equals": 22.89,
+      "tol": 0.001
+     },
+     {
+      "expr": "(165.78/2)/((585.11-396.44-165.78)/10)",
+      "equals": 36.21,
+      "tol": 0.002
+     },
+     {
+      "expr": "3*sum([(x-1364/18)**2 for x in [73,239/3,209/3,251/3,76,218/3]])",
+      "equals": 396.444,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Only two treatments, so F equals the paired t squared",
+   "changes": {
+    "text": "When the same subjects get only two treatments, repeated measures ANOVA and the paired t test are the same test. F equals the square of the paired t, and the F cutoff with 1 numerator degree of freedom is the square of the t cutoff.",
+    "math": [
+     "m=2\\ \\Rightarrow\\ F=t^2,\\qquad F_{0.05}(1,\\nu)=t_{0.05}(\\nu)^2"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Degrees of freedom with two treatments",
+     "general": [
+      "DF_{treat}=m-1=1,\\qquad DF_{res}=(n-1)(m-1)=n-1"
+     ],
+     "work": [],
+     "words": "The residual degrees of freedom equal \\(n-1\\), the same as the paired t test."
+    },
+    {
+     "title": "Compute F the usual way",
+     "general": [
+      "F=\\frac{SS_{treat}/1}{SS_{res}/(n-1)}"
+     ],
+     "work": [],
+     "words": "The sums of squares are found exactly as with three treatments."
+    },
+    {
+     "title": "Link to the paired t",
+     "general": [
+      "F=t^2"
+     ],
+     "work": [],
+     "words": "Squaring the paired t gives F, so both tests reach the same decision and the same P range."
+    }
+   ],
+   "example": {
+    "question": "Ten women had systolic blood pressure measured without and with oral contraceptives. Systolic blood pressure (mmHg), women 1 to 10, without: 115, 112, 107, 119, 115, 138, 126, 105, 104, 115; with: 128, 115, 106, 128, 122, 145, 132, 109, 102, 117. Analyze these data with repeated measures ANOVA. Is there evidence that systolic blood pressure differs with oral contraceptive use? Compare F with the square of the paired t statistic, t = 3.325.",
+    "steps": [
+     {
+      "title": "Treatment means and grand mean",
+      "general": [
+       "\\bar T_t=\\frac{1}{n}\\sum_s x_{ts},\\qquad \\bar X=\\frac{1}{m}\\sum_t\\bar T_t"
+      ],
+      "work": [
+       "\\bar T=(115.6,\\ 120.4),\\qquad \\bar X=118"
+      ],
+      "words": "The two treatment means sit 2.4 mmHg on either side of the grand mean."
+     },
+     {
+      "title": "Within subjects and treatment sums of squares",
+      "general": [
+       "SS_{wit\\,subjs}=\\sum_s\\sum_t(x_{ts}-\\bar S_s)^2",
+       "SS_{treat}=n\\sum_t(\\bar T_t-\\bar X)^2"
+      ],
+      "work": [
+       "SS_{wit\\,subjs}=209",
+       "SS_{treat}=10[(115.6-118)^2+(120.4-118)^2]=115.2"
+      ],
+      "words": "With two values per woman, each subject sum of squares is half the squared difference."
+     },
+     {
+      "title": "Residual and F",
+      "general": [
+       "SS_{res}=SS_{wit\\,subjs}-SS_{treat},\\qquad F=\\frac{MS_{treat}}{MS_{res}}"
+      ],
+      "work": [
+       "SS_{res}=209-115.2=93.8,\\qquad DF_{res}=9",
+       "F=\\frac{115.2/1}{93.8/9}=11.05"
+      ],
+      "words": "F is 11.05 with 1 and 9 degrees of freedom."
+     },
+     {
+      "title": "Cutoff and decision",
+      "general": [
+       "F>F_{\\alpha}(1,9)"
+      ],
+      "work": [
+       "F_{0.05}(1,9)=5.12,\\qquad F_{0.01}(1,9)=10.56",
+       "F=11.05>10.56\\Rightarrow P<0.01"
+      ],
+      "words": "F passes the boldface 10.56, so P is below 0.01."
+     },
+     {
+      "title": "Compare with the paired t",
+      "general": [
+       "F=t^2"
+      ],
+      "work": [
+       "3.325^2=11.05",
+       "t_{0.05}(9)^2=2.262^2=5.12"
+      ],
+      "words": "The square of the paired t equals F, and the square of the t cutoff equals the F cutoff."
+     }
+    ],
+    "answer": "F is 11.05 with 1 and 9 degrees of freedom, which equals 3.325 squared. Systolic blood pressure differs with oral contraceptive use (P < 0.01), the same conclusion as the paired t test.",
+    "verify": [
+     {
+      "expr": "10*((115.6-118)**2+(120.4-118)**2)",
+      "equals": 115.2,
+      "tol": 0.001
+     },
+     {
+      "expr": "115.2/((209-115.2)/9)",
+      "equals": 11.0533,
+      "tol": 0.001
+     },
+     {
+      "expr": "3.32465**2",
+      "equals": 11.0533,
+      "tol": 0.001
+     },
+     {
+      "expr": "2.262**2",
+      "equals": 5.1166,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Holm comparisons after F rejects, and when not to isolate differences",
+   "changes": {
+    "text": "When the question asks which treatments differ, each pair gets a t statistic built from the residual mean square. With three treatments there are three comparisons, tested from the largest t at the strictest Holm level. When the question does not ask, the answer stops at the F test.",
+    "math": [
+     "t=\\frac{\\bar T_i-\\bar T_j}{\\sqrt{2MS_{res}/n}},\\qquad \\nu=DF_{res},\\qquad \\alpha_j=\\frac{\\alpha_T}{k-j+1}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Decide whether to isolate differences",
+     "general": [
+      "F>F_{\\alpha}(\\nu_n,\\nu_d)\\ \\text{and question asks which}"
+     ],
+     "work": [],
+     "words": "Pairs are compared only after F rejects and only when the question asks which treatments differ. Otherwise the conclusion is that some treatment means differ."
+    },
+    {
+     "title": "Common standard error",
+     "general": [
+      "SE=\\sqrt{\\frac{2MS_{res}}{n}}"
+     ],
+     "work": [],
+     "words": "The 2 appears because both treatment means are built from the same n subjects, so one standard error serves every pair."
+    },
+    {
+     "title": "Every pairwise t, ordered by size",
+     "general": [
+      "t=\\frac{\\bar T_i-\\bar T_j}{SE}"
+     ],
+     "work": [],
+     "words": "The comparisons are ordered from the largest to the smallest size of t."
+    },
+    {
+     "title": "Holm levels and printed cutoffs",
+     "general": [
+      "\\alpha_1=\\frac{0.05}{3}=0.0167,\\quad \\alpha_2=\\frac{0.05}{2}=0.025,\\quad \\alpha_3=0.05"
+     ],
+     "work": [],
+     "words": "The 0.0167 and 0.025 columns are not printed, so the stricter printed columns 0.01 and 0.02 of row \\(DF_{res}\\) are used. Testing stops at the first pair that is not significant."
+    }
+   ],
+   "example": {
+    "question": "Resting heart rate was measured in the same 6 volunteers before a beta-blocker dose, 1 hour after it and 3 hours after it. A repeated measures ANOVA gave treatment means of 80, 73 and 74.33 beats/min, a residual mean square of 2.289 and 10 residual degrees of freedom, and F rejected the null hypothesis. Using the Holm correction with an overall level of significance of 0.05, determine which times differ.",
+    "steps": [
+     {
+      "title": "Standard error",
+      "general": [
+       "SE=\\sqrt{\\frac{2MS_{res}}{n}}"
+      ],
+      "work": [
+       "SE=\\sqrt{\\frac{2(2.289)}{6}}=0.8735"
+      ],
+      "words": "One standard error of 0.8735 beats/min serves all three pairs."
+     },
+     {
+      "title": "Pairwise t",
+      "general": [
+       "t=\\frac{\\bar T_i-\\bar T_j}{SE}"
+      ],
+      "work": [
+       "t_{\\text{before vs 1 h}}=\\frac{80-73}{0.8735}=8.014",
+       "t_{\\text{before vs 3 h}}=\\frac{80-74.33}{0.8735}=6.487",
+       "t_{\\text{1 h vs 3 h}}=\\frac{73-74.33}{0.8735}=-1.526"
+      ],
+      "words": "Ordered by size, the comparisons are 8.014, 6.487 and 1.526."
+     },
+     {
+      "title": "First comparison",
+      "general": [
+       "|t|>t_{\\alpha_1}(\\nu)"
+      ],
+      "work": [
+       "\\alpha_1=0.0167\\Rightarrow t_{0.01}(10)=3.169",
+       "8.014>3.169"
+      ],
+      "words": "Before and 1 hour after differ."
+     },
+     {
+      "title": "Second comparison",
+      "general": [
+       "|t|>t_{\\alpha_2}(\\nu)"
+      ],
+      "work": [
+       "\\alpha_2=0.025\\Rightarrow t_{0.02}(10)=2.764",
+       "6.487>2.764"
+      ],
+      "words": "Before and 3 hours after differ."
+     },
+     {
+      "title": "Third comparison",
+      "general": [
+       "|t|>t_{\\alpha_3}(\\nu)"
+      ],
+      "work": [
+       "\\alpha_3=0.05\\Rightarrow t_{0.05}(10)=2.228",
+       "1.526<2.228"
+      ],
+      "words": "The 1 hour and 3 hour means are not shown to differ, and testing stops here."
+     }
+    ],
+    "answer": "Heart rate before the dose is higher than at 1 hour and at 3 hours after it. The 1 hour and 3 hour means are not shown to differ, since 1.526 is below 2.228.",
+    "verify": [
+     {
+      "expr": "math.sqrt(2*2.288889/6)",
+      "equals": 0.87348,
+      "tol": 0.001
+     },
+     {
+      "expr": "(80-73)/math.sqrt(2*2.288889/6)",
+      "equals": 8.0139,
+      "tol": 0.001
+     },
+     {
+      "expr": "(80-74.333333)/math.sqrt(2*2.288889/6)",
+      "equals": 6.4875,
+      "tol": 0.001
+     },
+     {
+      "expr": "(73-74.333333)/math.sqrt(2*2.288889/6)",
+      "equals": -1.5265,
+      "tol": 0.001
+     }
+    ]
+   }
+  }
+ ],
+ "objectives": [
+  {
+   "objective": "Explain how the total variability is split and why the between subjects part is set aside",
+   "questions": [
+    {
+     "q": "In repeated measures ANOVA, how is the total variability decomposed?",
+     "a": [
+      {
+       "text": "The total splits into between subjects and within subjects variability, and the within subjects part splits again into treatment and residual variability. This is because only the within subjects part can carry a treatment effect when every subject gets every treatment.",
+       "math": [
+        "SS_{tot}=SS_{bet\\,subjs}+SS_{wit\\,subjs},\\qquad SS_{wit\\,subjs}=SS_{treat}+SS_{res}"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Why is repeated measures ANOVA more sensitive than one-way ANOVA on the same numbers?",
+     "a": [
+      {
+       "text": "The between subjects variability is removed from the denominator of F. This is because each subject is their own control, so person to person differences no longer inflate the error term.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "The review of this topic stressed how the variability is decomposed and called the split diagram the summary of the method, so a concept question is likely."
+  },
+  {
+   "objective": "Compute the sums of squares, degrees of freedom, mean squares and F, and read the F table",
+   "questions": [
+    {
+     "q": "Six subjects each receive three treatments. What are the degrees of freedom for the F test?",
+     "a": [
+      {
+       "text": "They are 2 for the numerator and 10 for the denominator. This is because the treatments give \\(m-1\\) and the residual gives \\((n-1)(m-1)\\).",
+       "math": [
+        "\\nu_n=3-1=2,\\qquad \\nu_d=(6-1)(3-1)=10"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "The within subjects sum of squares is 0.6333 and the treatment sum of squares is 0.6050 for 4 subjects and 3 treatments. What is F, and is it significant?",
+     "a": [
+      {
+       "text": "F is 64.06, which passes the 0.01 cutoff of 10.92, so P is below 0.01. This is because the residual is found by subtraction and each sum of squares is divided by its own degrees of freedom.",
+       "math": [
+        "SS_{res}=0.6333-0.6050=0.02833",
+        "F=\\frac{0.6050/2}{0.02833/6}=\\frac{0.3025}{0.004722}=64.06>F_{0.01}(2,6)=10.92"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "A student forgets to multiply the treatment sum of squares by n. What happens to F?",
+     "a": [
+      {
+       "text": "F comes out far too small. This is because each treatment mean is built from n subjects, so its squared deviation from the grand mean must be weighted by n.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "The supplemental questions and homework end in a complete hand calculation, and a missing table entry is a common small change to the standard question."
+  },
+  {
+   "objective": "Decide when to isolate differences and run Holm-corrected paired comparisons",
+   "questions": [
+    {
+     "q": "F rejects the null hypothesis, but the question only asks whether there are differences among the treatments. Should pairwise comparisons be reported?",
+     "a": [
+      {
+       "text": "No, the answer stops at the F test and says that some treatment means differ. This is because differences are isolated only when the question directs it.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "With three treatments and an overall level of 0.05, which Holm levels and printed t columns are used?",
+     "a": [
+      {
+       "text": "The levels are 0.0167, 0.025 and 0.05, read from the 0.01, 0.02 and 0.05 columns of row \\(DF_{res}\\). This is because 0.0167 and 0.025 are not printed, so the stricter printed column is used.",
+       "math": [
+        "\\alpha_j=\\frac{0.05}{k-j+1}"
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Holm-corrected comparisons were the last step of the FEV1 example, and the exam rules say not to isolate differences unless asked, so both decisions can be tested."
+  }
+ ],
+ "ask": [
+  {
+   "kind": "choose",
+   "q": "Systolic blood pressure is measured in the same 5 patients at 4, 8 and 12 weeks after a vasodilator. The data are Normally distributed. Which test should be used to find out whether blood pressure changes over time?",
+   "a": [
+    {
+     "text": "Repeated measures ANOVA should be used. This is because the same patients are measured at three times and the data are Normal interval data.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "Why is the between subjects sum of squares left out of F in repeated measures ANOVA?",
+   "a": [
+    {
+     "text": "It is left out because it measures how subjects differ from one another, not how treatments differ. This is because every subject gets every treatment, so the subject levels say nothing about the treatment effect.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "calculation",
+   "q": "Five patients have systolic blood pressure measured at 4, 8 and 12 weeks. The within subjects sum of squares is 249.33 and the treatment sum of squares is 1.2. Is there evidence that systolic blood pressure differs over time?",
+   "a": [
+    {
+     "text": "No, F is 0.0193 with 2 and 8 degrees of freedom, far below 4.46. This is because the treatment mean square of 0.6 is tiny compared with the residual mean square of 31.02, so P is above 0.05.",
+     "math": []
+    }
+   ],
+   "steps": [
+    {
+     "title": "Residual by subtraction",
+     "general": [
+      "SS_{res}=SS_{wit\\,subjs}-SS_{treat}"
+     ],
+     "work": [
+      "SS_{res}=249.33-1.2=248.13"
+     ],
+     "words": "The treatments explain almost none of the within subjects variability."
+    },
+    {
+     "title": "Mean squares and F",
+     "general": [
+      "F=\\frac{SS_{treat}/(m-1)}{SS_{res}/[(n-1)(m-1)]}"
+     ],
+     "work": [
+      "F=\\frac{1.2/2}{248.13/8}=\\frac{0.6}{31.02}=0.0193"
+     ],
+     "words": "F is far below 1."
+    },
+    {
+     "title": "Cutoff and decision",
+     "general": [
+      "F>F_{0.05}(\\nu_n,\\nu_d)"
+     ],
+     "work": [
+      "F=0.0193<F_{0.05}(2,8)=4.46"
+     ],
+     "words": "The null hypothesis is not rejected (P > 0.05)."
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "A repeated measures ANOVA with only two treatments gives F = 11.05 with 1 and 9 degrees of freedom. What would the paired t test on the same data give?",
+   "a": [
+    {
+     "text": "It would give a t of size 3.325 on 9 degrees of freedom and the same conclusion. This is because with two treatments F is the square of the paired t.",
+     "math": [
+      "t=\\sqrt{11.05}=3.325"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "Why does the standard error in the Holm-corrected comparisons contain the factor 2?",
+   "a": [
+    {
+     "text": "The factor 2 adds the variances of the two treatment means being compared. This is because both means are built from the same n subjects, so each has variance \\(MS_{res}/n\\).",
+     "math": [
+      "SE=\\sqrt{\\frac{MS_{res}}{n}+\\frac{MS_{res}}{n}}=\\sqrt{\\frac{2MS_{res}}{n}}"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "The same 6 subjects rate their pain on a 0 to 15 scale under control, aspirin, Prozac and acupuncture. Which test should be used?",
+   "a": [
+    {
+     "text": "The Friedman test should be used, not repeated measures ANOVA. This is because the pain scores are ordinal, and repeated measures ANOVA needs Normal interval data.",
+     "math": []
+    }
+   ]
+  }
+ ]
+}

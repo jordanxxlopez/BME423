@@ -1,0 +1,1408 @@
+{
+ "id": "mw",
+ "variations": [
+  {
+   "name": "Bigger group of 8 or fewer, read the T table",
+   "changes": {
+    "text": "When the bigger group has 8 or fewer subjects, T is compared directly with the printed lower and upper critical values. This is because the exact distribution of T is printed for these small group sizes, so no Normal approximation is needed.",
+    "math": [
+     "n_B\\le8\\Rightarrow T\\ \\text{vs}\\ T_{\\text{lower}},\\ T_{\\text{upper}}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Choose the test and state the null hypothesis",
+     "general": [
+      "\\text{two groups of different subjects, data not Normal}\\Rightarrow\\text{Mann-Whitney}",
+      "n_B\\le8\\Rightarrow\\text{T table}"
+     ],
+     "work": [],
+     "words": "The Mann-Whitney rank-sum test is used for two groups of different subjects when the data are ordinal or not Normal. The null hypothesis is that there is no difference between the two groups."
+    },
+    {
+     "title": "Rank all values together",
+     "general": [
+      "\\text{rank all }N=n_S+n_B\\text{ values from smallest to largest}"
+     ],
+     "work": [],
+     "words": "All values are ranked in one list regardless of group. Tied values share the average of the ranks they would occupy."
+    },
+    {
+     "title": "Compute T from the smaller group",
+     "general": [
+      "T=\\sum(\\text{ranks in the smaller group})",
+      "T+T_{\\text{other}}=\\frac{N(N+1)}{2}"
+     ],
+     "work": [],
+     "words": "T is the sum of the ranks in the smaller group. Both rank sums together equal N(N+1)/2, which checks the ranking."
+    },
+    {
+     "title": "Read the T table",
+     "general": [
+      "(n_S,n_B)\\Rightarrow T_{\\text{lower}},\\ T_{\\text{upper}}\\ (P)"
+     ],
+     "work": [],
+     "words": "The row for the pair of group sizes gives a lower and an upper critical value near the 0.05 level and near the 0.01 level, each with its exact two-tailed P."
+    },
+    {
+     "title": "Decide and bracket P",
+     "general": [
+      "T\\le T_{\\text{lower}}\\ \\text{or}\\ T\\ge T_{\\text{upper}}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [],
+     "words": "The null hypothesis is rejected when T is at or beyond either critical value. The P range comes from the printed P values on either side of T."
+    }
+   ],
+   "example": {
+    "question": "A neuroscientist tested whether a cognitive-enhancing drug changes the time mice need to find a hidden platform in a water maze. Five mice received the drug and seven different mice received saline. The escape latencies (in seconds) were as follows. Drug: 18, 22, 25, 33, 41. Saline: 29, 38, 44, 45, 52, 47, 36. Based on these data, is there evidence that the drug changes the escape latency? You cannot assume that the latencies are Normally distributed. Note: you still need to “test” the null hypothesis.",
+    "steps": [
+     {
+      "title": "Choose the test and state the null hypothesis",
+      "general": [
+       "n_B\\le8\\Rightarrow\\text{T table}"
+      ],
+      "work": [
+       "n_S=5\\ (\\text{drug}),\\quad n_B=7\\ (\\text{saline})"
+      ],
+      "words": "The two groups contain different mice and Normality cannot be assumed, so the test is the Mann-Whitney rank-sum test. The null hypothesis is that there is no difference in escape latency between mice given the drug and mice given saline."
+     },
+     {
+      "title": "Rank all 12 latencies together",
+      "general": [
+       "\\text{rank all }N=n_S+n_B\\text{ values}"
+      ],
+      "work": [
+       "18\\to1,\\ 22\\to2,\\ 25\\to3,\\ 29\\to4,\\ 33\\to5,\\ 36\\to6,\\ 38\\to7",
+       "41\\to8,\\ 44\\to9,\\ 45\\to10,\\ 47\\to11,\\ 52\\to12"
+      ],
+      "words": "The 12 latencies are ranked in one list. No two latencies are equal, so every rank is a whole number."
+     },
+     {
+      "title": "Compute T",
+      "general": [
+       "T=\\sum(\\text{ranks in the smaller group})"
+      ],
+      "work": [
+       "T=1+2+3+5+8=19",
+       "\\text{check: }19+59=78=\\frac{12(13)}{2}"
+      ],
+      "words": "The drug group is the smaller group, so T is the sum of its five ranks. The saline ranks add to 59, and the two sums together give 78."
+     },
+     {
+      "title": "Read the T table",
+      "general": [
+       "(n_S,n_B)\\Rightarrow T_{\\text{lower}},\\ T_{\\text{upper}}"
+      ],
+      "work": [
+       "(5,7)\\Rightarrow20,\\ 45\\ (P=.048)",
+       "(5,7)\\Rightarrow17,\\ 48\\ (P=.010)"
+      ],
+      "words": "The row for 5 and 7 prints 20 and 45 with P = .048 near the 0.05 level. Near the 0.01 level it prints 17 and 48 with P = .010."
+     },
+     {
+      "title": "Decide and bracket P",
+      "general": [
+       "T\\le T_{\\text{lower}}\\Rightarrow\\text{reject }H_0"
+      ],
+      "work": [
+       "T=19\\le20\\Rightarrow\\text{reject }H_0",
+       "17<19<20\\Rightarrow0.010<P<0.048"
+      ],
+      "words": "T = 19 is below the lower value of 20, so the null hypothesis is rejected. It does not reach 17, so P lies between 0.010 and 0.048."
+     }
+    ],
+    "answer": "T = 19 is at or below the lower critical value of 20, so the null hypothesis is rejected with 0.010 < P < 0.048. Mice given the drug find the platform faster than mice given saline.",
+    "verify": [
+     {
+      "expr": "1+2+3+5+8",
+      "equals": 19,
+      "tol": 0.001
+     },
+     {
+      "expr": "4+6+7+9+10+11+12",
+      "equals": 59,
+      "tol": 0.001
+     },
+     {
+      "expr": "12*13/2",
+      "equals": 78,
+      "tol": 0.001
+     },
+     {
+      "expr": "5*(5+7+1)/2",
+      "equals": 32.5,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Bigger group above 8 with no ties, Normal approximation",
+   "changes": {
+    "text": "When the bigger group has more than 8 subjects, the T table no longer applies. T is converted to \\(z_T\\) and compared with the infinity row of the t table. This is because T is close to Normal for these group sizes.",
+    "math": [
+     "n_B>8\\Rightarrow z_T=\\frac{|T-\\mu_T|-\\frac12}{\\sigma_T}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Choose the test and state the null hypothesis",
+     "general": [
+      "\\text{two groups of different subjects, data not Normal}\\Rightarrow\\text{Mann-Whitney}",
+      "n_B>8\\Rightarrow T\\sim N(\\mu_T,\\sigma_T^2)"
+     ],
+     "work": [],
+     "words": "The bigger group has more than 8 subjects, so the T table does not apply. T is then treated as Normally distributed with mean \\(\\mu_T\\) and standard deviation \\(\\sigma_T\\)."
+    },
+    {
+     "title": "Rank all values together and compute T",
+     "general": [
+      "T=\\sum(\\text{ranks in the smaller group})"
+     ],
+     "work": [],
+     "words": "All values are ranked together regardless of group, and T is the sum of the ranks in the smaller group."
+    },
+    {
+     "title": "Mean of T",
+     "general": [
+      "\\mu_T=\\frac{n_S(n_S+n_B+1)}{2}"
+     ],
+     "work": [],
+     "words": "The mean \\(\\mu_T\\) is the rank sum the smaller group would have on average if the null hypothesis were true."
+    },
+    {
+     "title": "Standard deviation of T",
+     "general": [
+      "\\sigma_T=\\sqrt{\\frac{n_Sn_B(n_S+n_B+1)}{12}}"
+     ],
+     "work": [],
+     "words": "With no ties the simple form of \\(\\sigma_T\\) is used."
+    },
+    {
+     "title": "Standardize T",
+     "general": [
+      "z_T=\\frac{|T-\\mu_T|-\\frac12}{\\sigma_T}"
+     ],
+     "work": [],
+     "words": "One half is subtracted from the distance between T and its mean as a continuity correction. This is because T moves in steps while the Normal curve is smooth."
+    },
+    {
+     "title": "Compare with the infinity row of the t table",
+     "general": [
+      "z_{\\alpha}=t_{\\alpha}(\\infty)",
+      "t_{0.05}(\\infty)=1.9600,\\ t_{0.02}(\\infty)=2.3263,\\ t_{0.01}(\\infty)=2.5758",
+      "t_{0.005}(\\infty)=2.8070,\\ t_{0.002}(\\infty)=3.0902,\\ t_{0.001}(\\infty)=3.2905"
+     ],
+     "work": [],
+     "words": "The null hypothesis is rejected when \\(z_T\\) exceeds 1.9600. The two printed columns on either side of \\(z_T\\) give the P range."
+    }
+   ],
+   "example": {
+    "question": "Serum brain-derived neurotrophic factor (BDNF, in ng/mL) was measured in 9 adults who completed a 12-week aerobic exercise program and in 12 different adults who remained sedentary. Exercise: 24.1, 26.8, 29.5, 31.2, 22.7, 23.9, 28.4, 35.6, 30.3. Sedentary: 18.2, 21.5, 23.4, 19.8, 25.6, 27.1, 20.9, 17.4, 24.8, 30.9, 22.2, 16.5. Do these data support the hypothesis that there is a difference in serum BDNF between the two groups? You cannot assume that BDNF levels are Normally distributed.",
+    "steps": [
+     {
+      "title": "Choose the test and state the null hypothesis",
+      "general": [
+       "n_B>8\\Rightarrow T\\sim N(\\mu_T,\\sigma_T^2)"
+      ],
+      "work": [
+       "n_S=9\\ (\\text{exercise}),\\quad n_B=12\\ (\\text{sedentary})"
+      ],
+      "words": "Two groups of different adults are compared without assuming Normality, so the test is the Mann-Whitney rank-sum test. The bigger group has 12 adults, so the Normal approximation is used. The null hypothesis is that there is no difference in serum BDNF between the groups."
+     },
+     {
+      "title": "Rank all 21 values together",
+      "general": [
+       "\\text{rank all }N=n_S+n_B\\text{ values}"
+      ],
+      "work": [
+       "16.5\\to1,\\ 17.4\\to2,\\ 18.2\\to3,\\ 19.8\\to4,\\ 20.9\\to5,\\ 21.5\\to6,\\ 22.2\\to7",
+       "22.7\\to8,\\ 23.4\\to9,\\ 23.9\\to10,\\ 24.1\\to11,\\ 24.8\\to12,\\ 25.6\\to13,\\ 26.8\\to14",
+       "27.1\\to15,\\ 28.4\\to16,\\ 29.5\\to17,\\ 30.3\\to18,\\ 30.9\\to19,\\ 31.2\\to20,\\ 35.6\\to21"
+      ],
+      "words": "The 21 values are ranked in one list. No two values are equal."
+     },
+     {
+      "title": "Compute T",
+      "general": [
+       "T=\\sum(\\text{ranks in the smaller group})"
+      ],
+      "work": [
+       "T=11+14+17+20+8+10+16+21+18=135",
+       "\\text{check: }135+96=231=\\frac{21(22)}{2}"
+      ],
+      "words": "The exercise group is the smaller group, so its nine ranks are added."
+     },
+     {
+      "title": "Mean of T",
+      "general": [
+       "\\mu_T=\\frac{n_S(n_S+n_B+1)}{2}"
+      ],
+      "work": [
+       "\\mu_T=\\frac{9(9+12+1)}{2}=99"
+      ],
+      "words": "If exercise had no effect, the exercise ranks would add to 99 on average."
+     },
+     {
+      "title": "Standard deviation of T",
+      "general": [
+       "\\sigma_T=\\sqrt{\\frac{n_Sn_B(n_S+n_B+1)}{12}}"
+      ],
+      "work": [
+       "\\sigma_T=\\sqrt{\\frac{9(12)(22)}{12}}=\\sqrt{198}=14.0712"
+      ],
+      "words": "There are no ties, so the simple form applies."
+     },
+     {
+      "title": "Standardize T",
+      "general": [
+       "z_T=\\frac{|T-\\mu_T|-\\frac12}{\\sigma_T}"
+      ],
+      "work": [
+       "z_T=\\frac{|135-99|-0.5}{14.0712}=\\frac{35.5}{14.0712}=2.5229"
+      ],
+      "words": "The distance of 36 is reduced by one half before dividing by the standard deviation."
+     },
+     {
+      "title": "Compare and bracket P",
+      "general": [
+       "z_{0.05}=t_{0.05}(\\infty)=1.9600"
+      ],
+      "work": [
+       "z_T=2.5229>1.9600\\Rightarrow\\text{reject }H_0",
+       "t_{0.02}(\\infty)=2.3263<2.5229<t_{0.01}(\\infty)=2.5758",
+       "0.01<P<0.02"
+      ],
+      "words": "The statistic exceeds 1.9600, so the null hypothesis is rejected. It passes the 0.02 column but not the 0.01 column, so P lies between 0.01 and 0.02."
+     }
+    ],
+    "answer": "T = 135 gives \\(z_T\\) = 2.523, which exceeds 1.9600, so the null hypothesis is rejected with 0.01 < P < 0.02. Adults in the exercise program have higher serum BDNF than sedentary adults.",
+    "verify": [
+     {
+      "expr": "11+14+17+20+8+10+16+21+18",
+      "equals": 135,
+      "tol": 0.001
+     },
+     {
+      "expr": "9*(9+12+1)/2",
+      "equals": 99,
+      "tol": 0.001
+     },
+     {
+      "expr": "math.sqrt(9*12*22/12)",
+      "equals": 14.0712,
+      "tol": 0.001
+     },
+     {
+      "expr": "(abs(135-99)-0.5)/math.sqrt(9*12*22/12)",
+      "equals": 2.5229,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Tied values with the Normal approximation",
+   "changes": {
+    "text": "When values repeat, each tied value gets the average of the ranks the set would occupy. The tie term is then subtracted inside \\(\\sigma_T\\). This is because ties reduce how much T can vary, so the plain \\(\\sigma_T\\) would be too large.",
+    "math": [
+     "\\sigma_T=\\sqrt{\\frac{n_Sn_B(N+1)}{12}-\\frac{n_Sn_B}{12N(N-1)}\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Choose the test and state the null hypothesis",
+     "general": [
+      "\\text{two groups of different subjects, data not Normal}\\Rightarrow\\text{Mann-Whitney}",
+      "n_B>8\\Rightarrow T\\sim N(\\mu_T,\\sigma_T^2)"
+     ],
+     "work": [],
+     "words": "The bigger group has more than 8 subjects, so the T table does not apply. T is then treated as Normally distributed with mean \\(\\mu_T\\) and standard deviation \\(\\sigma_T\\)."
+    },
+    {
+     "title": "Rank all values together and compute T",
+     "general": [
+      "T=\\sum(\\text{ranks in the smaller group})"
+     ],
+     "work": [],
+     "words": "All values are ranked together regardless of group, and T is the sum of the ranks in the smaller group."
+    },
+    {
+     "title": "Mean of T",
+     "general": [
+      "\\mu_T=\\frac{n_S(n_S+n_B+1)}{2}"
+     ],
+     "work": [],
+     "words": "The mean \\(\\mu_T\\) is the rank sum the smaller group would have on average if the null hypothesis were true."
+    },
+    {
+     "title": "Standard deviation of T with the tie correction",
+     "general": [
+      "\\sigma_T=\\sqrt{\\frac{n_Sn_B(N+1)}{12}-\\frac{n_Sn_B}{12N(N-1)}\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}"
+     ],
+     "work": [],
+     "words": "Each set of \\(\\tau\\) tied values adds \\((\\tau-1)\\tau(\\tau+1)\\) to the tie sum. The tie term is subtracted because ties make T less variable."
+    },
+    {
+     "title": "Standardize T",
+     "general": [
+      "z_T=\\frac{|T-\\mu_T|-\\frac12}{\\sigma_T}"
+     ],
+     "work": [],
+     "words": "One half is subtracted from the distance between T and its mean as a continuity correction. This is because T moves in steps while the Normal curve is smooth."
+    },
+    {
+     "title": "Compare with the infinity row of the t table",
+     "general": [
+      "z_{\\alpha}=t_{\\alpha}(\\infty)",
+      "t_{0.05}(\\infty)=1.9600,\\ t_{0.02}(\\infty)=2.3263,\\ t_{0.01}(\\infty)=2.5758",
+      "t_{0.005}(\\infty)=2.8070,\\ t_{0.002}(\\infty)=3.0902,\\ t_{0.001}(\\infty)=3.2905"
+     ],
+     "work": [],
+     "words": "The null hypothesis is rejected when \\(z_T\\) exceeds 1.9600. The two printed columns on either side of \\(z_T\\) give the P range."
+    }
+   ],
+   "example": {
+    "question": "A neuroscientist was interested in the effect of mindfulness training on the amount of time a subject could maintain uninterrupted focus on a relatively simple task. One group of 13 subjects was given mindfulness training for one hour per day for seven days, while the other group of 15 subjects listened to classical music for one hour per day for seven days. The total amount of focused time (in minutes) was as follows. Mindfulness training: 27, 27, 27, 27, 62, 63, 67, 74, 77, 82, 84, 92, 98. Classical music: 12, 13, 14, 15, 19, 22, 23, 24, 26, 27, 32, 33, 34, 35, 115. Do these data support the hypothesis that there is a difference in the amount of time subjects are able to focus between the two groups? Use an appropriate nonparametric test.",
+    "steps": [
+     {
+      "title": "Choose the test and state the null hypothesis",
+      "general": [
+       "n_B>8\\Rightarrow T\\sim N(\\mu_T,\\sigma_T^2)"
+      ],
+      "work": [
+       "n_S=13\\ (\\text{mindfulness}),\\quad n_B=15\\ (\\text{music}),\\quad N=28"
+      ],
+      "words": "The two groups contain different subjects, so the nonparametric test is the Mann-Whitney rank-sum test. The null hypothesis is that there is no difference in focused time between people given mindfulness training and people who listened to classical music."
+     },
+     {
+      "title": "Rank all 28 values with ties",
+      "general": [
+       "\\text{tied values}\\to\\text{average of their ranks}"
+      ],
+      "work": [
+       "12\\to1,\\ 13\\to2,\\ 14\\to3,\\ 15\\to4,\\ 19\\to5,\\ 22\\to6,\\ 23\\to7",
+       "24\\to8,\\ 26\\to9,\\ 27,27,27,27,27\\to12,\\ 32\\to15,\\ 33\\to16,\\ 34\\to17,\\ 35\\to18",
+       "62\\to19,\\ 63\\to20,\\ 67\\to21,\\ 74\\to22,\\ 77\\to23,\\ 82\\to24,\\ 84\\to25",
+       "92\\to26,\\ 98\\to27,\\ 115\\to28",
+       "27,27,27,27,27\\to\\frac{10+11+12+13+14}{5}=12"
+      ],
+      "words": "The value 27 appears five times, four in the mindfulness group and once in the music group. These five values would fill ranks 10 to 14, so each gets 12."
+     },
+     {
+      "title": "Compute T",
+      "general": [
+       "T=\\sum(\\text{ranks in the smaller group})"
+      ],
+      "work": [
+       "T=12+12+12+12+19+20+21+22+23+24+25+26+27=255",
+       "\\text{check: }255+151=406=\\frac{28(29)}{2}"
+      ],
+      "words": "The mindfulness group is the smaller group, so its 13 ranks are added."
+     },
+     {
+      "title": "Mean of T",
+      "general": [
+       "\\mu_T=\\frac{n_S(n_S+n_B+1)}{2}"
+      ],
+      "work": [
+       "\\mu_T=\\frac{13(13+15+1)}{2}=188.5"
+      ],
+      "words": "This is the rank sum expected for the mindfulness group if training had no effect."
+     },
+     {
+      "title": "Tie sum",
+      "general": [
+       "\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)"
+      ],
+      "work": [
+       "\\tau_1=5\\Rightarrow(5-1)(5)(5+1)=120"
+      ],
+      "words": "There is one set of ties, with five tied values."
+     },
+     {
+      "title": "Standard deviation of T with the tie correction",
+      "general": [
+       "\\sigma_T=\\sqrt{\\frac{n_Sn_B(N+1)}{12}-\\frac{n_Sn_B}{12N(N-1)}\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}"
+      ],
+      "work": [
+       "\\sigma_T=\\sqrt{\\frac{13(15)(29)}{12}-\\frac{13(15)}{12(28)(27)}(120)}",
+       "\\sigma_T=\\sqrt{471.25-2.5794}=\\sqrt{468.6706}=21.6488"
+      ],
+      "words": "The tie term removes about 2.58 from the variance of 471.25. The effect is small because only one set of values is tied."
+     },
+     {
+      "title": "Standardize T",
+      "general": [
+       "z_T=\\frac{|T-\\mu_T|-\\frac12}{\\sigma_T}"
+      ],
+      "work": [
+       "z_T=\\frac{|255-188.5|-0.5}{21.6488}=\\frac{66}{21.6488}=3.0487"
+      ],
+      "words": "The rank sum of the mindfulness group sits 66.5 above its expected value."
+     },
+     {
+      "title": "Compare and bracket P",
+      "general": [
+       "z_{0.05}=t_{0.05}(\\infty)=1.9600"
+      ],
+      "work": [
+       "z_T=3.0487>1.9600\\Rightarrow\\text{reject }H_0",
+       "t_{0.005}(\\infty)=2.8070<3.0487<t_{0.002}(\\infty)=3.0902",
+       "0.002<P<0.005"
+      ],
+      "words": "The statistic exceeds 1.9600 and also passes the 0.005 column, so the null hypothesis is rejected with P below 0.005."
+     }
+    ],
+    "answer": "T = 255 gives \\(z_T\\) = 3.049, which passes 2.8070, so the null hypothesis is rejected with P < 0.005. There is a difference in focused time between people given mindfulness training and people who listened to classical music.",
+    "verify": [
+     {
+      "expr": "12*4+19+20+21+22+23+24+25+26+27",
+      "equals": 255,
+      "tol": 0.001
+     },
+     {
+      "expr": "13*(13+15+1)/2",
+      "equals": 188.5,
+      "tol": 0.001
+     },
+     {
+      "expr": "(5-1)*5*(5+1)",
+      "equals": 120,
+      "tol": 0.001
+     },
+     {
+      "expr": "math.sqrt(13*15*29/12-13*15/(12*28*27)*120)",
+      "equals": 21.6488,
+      "tol": 0.001
+     },
+     {
+      "expr": "(abs(255-188.5)-0.5)/math.sqrt(13*15*29/12-13*15/(12*28*27)*120)",
+      "equals": 3.0487,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "The smaller group is listed second",
+   "changes": {
+    "text": "T always comes from the smaller group, wherever that group appears in the table. This is because the printed critical values are built for the rank sum of the group of size \\(n_S\\). The rank sum of the bigger group compared with those values gives a wrong decision.",
+    "math": [
+     "T=\\sum(\\text{ranks in the group of size }n_S)"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Choose the test and state the null hypothesis",
+     "general": [
+      "\\text{two groups of different subjects, data not Normal}\\Rightarrow\\text{Mann-Whitney}",
+      "n_B\\le8\\Rightarrow\\text{T table}"
+     ],
+     "work": [],
+     "words": "The Mann-Whitney rank-sum test is used for two groups of different subjects when the data are ordinal or not Normal. The null hypothesis is that there is no difference between the two groups."
+    },
+    {
+     "title": "Rank all values together",
+     "general": [
+      "\\text{rank all }N=n_S+n_B\\text{ values from smallest to largest}"
+     ],
+     "work": [],
+     "words": "All values are ranked in one list regardless of group. Tied values share the average of the ranks they would occupy."
+    },
+    {
+     "title": "Identify the smaller group",
+     "general": [
+      "n_S=\\min(n_1,n_2),\\quad n_B=\\max(n_1,n_2)"
+     ],
+     "work": [],
+     "words": "The group sizes are counted first. The group with fewer subjects supplies T, even when it is the second column."
+    },
+    {
+     "title": "Compute T from the smaller group",
+     "general": [
+      "T=\\sum(\\text{ranks in the smaller group})",
+      "T+T_{\\text{other}}=\\frac{N(N+1)}{2}"
+     ],
+     "work": [],
+     "words": "T is the sum of the ranks in the smaller group. Both rank sums together equal N(N+1)/2, which checks the ranking."
+    },
+    {
+     "title": "Read the T table",
+     "general": [
+      "(n_S,n_B)\\Rightarrow T_{\\text{lower}},\\ T_{\\text{upper}}\\ (P)"
+     ],
+     "work": [],
+     "words": "The row for the pair of group sizes gives a lower and an upper critical value near the 0.05 level and near the 0.01 level, each with its exact two-tailed P."
+    },
+    {
+     "title": "Decide and bracket P",
+     "general": [
+      "T\\le T_{\\text{lower}}\\ \\text{or}\\ T\\ge T_{\\text{upper}}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [],
+     "words": "The null hypothesis is rejected when T is at or beyond either critical value. The P range comes from the printed P values on either side of T."
+    }
+   ],
+   "example": {
+    "question": "Researchers recorded the minutes of REM sleep during a 6-hour recording in 8 control rats and in 6 different rats given an orexin receptor antagonist. Control: 41, 38, 45, 52, 36, 48, 44, 50. Antagonist: 58, 47, 49, 55, 52, 61. Is there evidence that REM sleep time differs between the two groups? You cannot assume that the REM sleep times are Normally distributed.",
+    "steps": [
+     {
+      "title": "Choose the test and state the null hypothesis",
+      "general": [
+       "n_B\\le8\\Rightarrow\\text{T table}"
+      ],
+      "work": [
+       "n_S=6\\ (\\text{antagonist}),\\quad n_B=8\\ (\\text{control})"
+      ],
+      "words": "The groups contain different rats and Normality cannot be assumed, so the test is the Mann-Whitney rank-sum test. The antagonist group, listed second, is the smaller group. The null hypothesis is that there is no difference in REM sleep time between the groups."
+     },
+     {
+      "title": "Rank all 14 values with the tie",
+      "general": [
+       "\\text{tied values}\\to\\text{average of their ranks}"
+      ],
+      "work": [
+       "36\\to1,\\ 38\\to2,\\ 41\\to3,\\ 44\\to4,\\ 45\\to5,\\ 47\\to6,\\ 48\\to7",
+       "49\\to8,\\ 50\\to9,\\ 52,52\\to10.5,\\ 55\\to12,\\ 58\\to13,\\ 61\\to14",
+       "52,52\\to\\frac{10+11}{2}=10.5"
+      ],
+      "words": "The value 52 appears once in each group. The two values would fill ranks 10 and 11, so each gets 10.5."
+     },
+     {
+      "title": "Compute T from the antagonist group",
+      "general": [
+       "T=\\sum(\\text{ranks in the smaller group})"
+      ],
+      "work": [
+       "T=13+6+8+12+10.5+14=63.5",
+       "\\text{check: }63.5+41.5=105=\\frac{14(15)}{2}"
+      ],
+      "words": "The six antagonist ranks add to 63.5. The control ranks add to 41.5, which is not T because the control group is the bigger group."
+     },
+     {
+      "title": "Read the T table",
+      "general": [
+       "(n_S,n_B)\\Rightarrow T_{\\text{lower}},\\ T_{\\text{upper}}"
+      ],
+      "work": [
+       "(6,8)\\Rightarrow29,\\ 61\\ (P=.043)",
+       "(6,8)\\Rightarrow26,\\ 64\\ (P=.013)"
+      ],
+      "words": "The row for 6 and 8 prints 29 and 61 with P = .043 near the 0.05 level. Near the 0.01 level it prints 26 and 64 with P = .013."
+     },
+     {
+      "title": "Decide and bracket P",
+      "general": [
+       "T\\ge T_{\\text{upper}}\\Rightarrow\\text{reject }H_0"
+      ],
+      "work": [
+       "T=63.5\\ge61\\Rightarrow\\text{reject }H_0",
+       "61<63.5<64\\Rightarrow0.013<P<0.043"
+      ],
+      "words": "T = 63.5 is above the upper value of 61, so the null hypothesis is rejected. It does not reach 64, so P lies between 0.013 and 0.043. The control sum of 41.5 sits inside 29 to 61 and would have wrongly kept the null hypothesis."
+     }
+    ],
+    "answer": "T = 63.5 from the smaller antagonist group is at or above the upper critical value of 61, so the null hypothesis is rejected with 0.013 < P < 0.043. Rats given the antagonist spend more time in REM sleep than control rats.",
+    "verify": [
+     {
+      "expr": "13+6+8+12+10.5+14",
+      "equals": 63.5,
+      "tol": 0.001
+     },
+     {
+      "expr": "3+2+5+10.5+1+7+4+9",
+      "equals": 41.5,
+      "tol": 0.001
+     },
+     {
+      "expr": "14*15/2",
+      "equals": 105,
+      "tol": 0.001
+     },
+     {
+      "expr": "6*(6+8+1)/2",
+      "equals": 45,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Equal group sizes",
+   "changes": {
+    "text": "When both groups have the same size, either group can supply T. This is because both rank sums sit the same distance from \\(\\mu_T\\), one below and one above, so both lead to the same decision.",
+    "math": [
+     "n_S=n_B\\Rightarrow T_1-\\mu_T=-(T_2-\\mu_T)"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Choose the test and state the null hypothesis",
+     "general": [
+      "\\text{two groups of different subjects, data not Normal}\\Rightarrow\\text{Mann-Whitney}",
+      "n_B\\le8\\Rightarrow\\text{T table}"
+     ],
+     "work": [],
+     "words": "The Mann-Whitney rank-sum test is used for two groups of different subjects when the data are ordinal or not Normal. The null hypothesis is that there is no difference between the two groups."
+    },
+    {
+     "title": "Rank all values together",
+     "general": [
+      "\\text{rank all }N=n_S+n_B\\text{ values from smallest to largest}"
+     ],
+     "work": [],
+     "words": "All values are ranked in one list regardless of group. Tied values share the average of the ranks they would occupy."
+    },
+    {
+     "title": "Compute T from either group",
+     "general": [
+      "T=\\sum(\\text{ranks in one group})",
+      "\\mu_T=\\frac{n_S(N+1)}{2}"
+     ],
+     "work": [],
+     "words": "With equal sizes the rank sum of either group is used. Its distance from \\(\\mu_T\\) is the same for both groups."
+    },
+    {
+     "title": "Read the T table",
+     "general": [
+      "(n_S,n_B)\\Rightarrow T_{\\text{lower}},\\ T_{\\text{upper}}\\ (P)"
+     ],
+     "work": [],
+     "words": "The row for the pair of group sizes gives a lower and an upper critical value near the 0.05 level and near the 0.01 level, each with its exact two-tailed P."
+    },
+    {
+     "title": "Decide and bracket P",
+     "general": [
+      "T\\le T_{\\text{lower}}\\ \\text{or}\\ T\\ge T_{\\text{upper}}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [],
+     "words": "The null hypothesis is rejected when T is at or beyond either critical value. The P range comes from the printed P values on either side of T."
+    }
+   ],
+   "example": {
+    "question": "Blood lactate (in mmol/L) was measured after a 20-minute exercise test in 8 endurance-trained volunteers and in 8 different untrained volunteers. Trained: 3.1, 2.4, 4.0, 2.9, 3.6, 2.2, 4.4, 3.7. Untrained: 4.6, 5.2, 3.8, 4.9, 6.1, 5.5, 3.4, 3.5. Based on these data, is there evidence of a difference in blood lactate between trained and untrained volunteers? You cannot assume that lactate levels are Normally distributed.",
+    "steps": [
+     {
+      "title": "Choose the test and state the null hypothesis",
+      "general": [
+       "n_B\\le8\\Rightarrow\\text{T table}"
+      ],
+      "work": [
+       "n_S=n_B=8"
+      ],
+      "words": "The groups contain different volunteers and Normality cannot be assumed, so the test is the Mann-Whitney rank-sum test. The null hypothesis is that there is no difference in blood lactate between trained and untrained volunteers."
+     },
+     {
+      "title": "Rank all 16 values together",
+      "general": [
+       "\\text{rank all }N=n_S+n_B\\text{ values}"
+      ],
+      "work": [
+       "2.2\\to1,\\ 2.4\\to2,\\ 2.9\\to3,\\ 3.1\\to4,\\ 3.4\\to5,\\ 3.5\\to6,\\ 3.6\\to7",
+       "3.7\\to8,\\ 3.8\\to9,\\ 4\\to10,\\ 4.4\\to11,\\ 4.6\\to12,\\ 4.9\\to13,\\ 5.2\\to14",
+       "5.5\\to15,\\ 6.1\\to16"
+      ],
+      "words": "The 16 values are ranked in one list with no ties."
+     },
+     {
+      "title": "Compute T from either group",
+      "general": [
+       "T=\\sum(\\text{ranks in one group})"
+      ],
+      "work": [
+       "T_{\\text{trained}}=4+2+10+3+7+1+11+8=46",
+       "T_{\\text{untrained}}=12+14+9+13+16+15+5+6=90",
+       "\\mu_T=\\frac{8(17)}{2}=68,\\quad 46-68=-22,\\quad 90-68=+22"
+      ],
+      "words": "The two rank sums are 46 and 90. Each is 22 away from the expected value of 68, so either one can serve as T."
+     },
+     {
+      "title": "Read the T table",
+      "general": [
+       "(n_S,n_B)\\Rightarrow T_{\\text{lower}},\\ T_{\\text{upper}}"
+      ],
+      "work": [
+       "(8,8)\\Rightarrow49,\\ 87\\ (P=.050)",
+       "(8,8)\\Rightarrow44,\\ 92\\ (P=.010)"
+      ],
+      "words": "The row for 8 and 8 prints 49 and 87 with P = .050, and 44 and 92 with P = .010."
+     },
+     {
+      "title": "Decide and bracket P",
+      "general": [
+       "T\\le T_{\\text{lower}}\\ \\text{or}\\ T\\ge T_{\\text{upper}}\\Rightarrow\\text{reject }H_0"
+      ],
+      "work": [
+       "46\\le49\\ \\text{and}\\ 90\\ge87\\Rightarrow\\text{reject }H_0",
+       "44<46<49\\Rightarrow0.010<P<0.050"
+      ],
+      "words": "T = 46 is below 49, and the other sum of 90 is above 87, so both give rejection. Neither reaches the 0.01 values of 44 and 92, so P lies between 0.010 and 0.050."
+     }
+    ],
+    "answer": "T = 46 (or 90 for the other group) is beyond the critical values 49 and 87, so the null hypothesis is rejected with 0.010 < P < 0.050. Trained volunteers have lower blood lactate after the exercise test than untrained volunteers.",
+    "verify": [
+     {
+      "expr": "4+2+10+3+7+1+11+8",
+      "equals": 46,
+      "tol": 0.001
+     },
+     {
+      "expr": "12+14+9+13+16+15+5+6",
+      "equals": 90,
+      "tol": 0.001
+     },
+     {
+      "expr": "8*(8+8+1)/2",
+      "equals": 68,
+      "tol": 0.001
+     },
+     {
+      "expr": "16*17/2",
+      "equals": 136,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "T lands exactly on a critical value",
+   "changes": {
+    "text": "When T equals a printed critical value, the null hypothesis is rejected. This is because the printed P is the chance of a rank sum at or beyond that value, so T on the boundary has P equal to the printed P.",
+    "math": [
+     "T=T_{\\text{upper}}\\ \\text{or}\\ T=T_{\\text{lower}}\\Rightarrow P=\\text{printed }P"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Choose the test and state the null hypothesis",
+     "general": [
+      "\\text{two groups of different subjects, data not Normal}\\Rightarrow\\text{Mann-Whitney}",
+      "n_B\\le8\\Rightarrow\\text{T table}"
+     ],
+     "work": [],
+     "words": "The Mann-Whitney rank-sum test is used for two groups of different subjects when the data are ordinal or not Normal. The null hypothesis is that there is no difference between the two groups."
+    },
+    {
+     "title": "Rank all values together",
+     "general": [
+      "\\text{rank all }N=n_S+n_B\\text{ values from smallest to largest}"
+     ],
+     "work": [],
+     "words": "All values are ranked in one list regardless of group. Tied values share the average of the ranks they would occupy."
+    },
+    {
+     "title": "Compute T from the smaller group",
+     "general": [
+      "T=\\sum(\\text{ranks in the smaller group})",
+      "T+T_{\\text{other}}=\\frac{N(N+1)}{2}"
+     ],
+     "work": [],
+     "words": "T is the sum of the ranks in the smaller group. Both rank sums together equal N(N+1)/2, which checks the ranking."
+    },
+    {
+     "title": "Read the T table",
+     "general": [
+      "(n_S,n_B)\\Rightarrow T_{\\text{lower}},\\ T_{\\text{upper}}\\ (P)"
+     ],
+     "work": [],
+     "words": "The row for the pair of group sizes gives a lower and an upper critical value near the 0.05 level and near the 0.01 level, each with its exact two-tailed P."
+    },
+    {
+     "title": "Decide with an equal value",
+     "general": [
+      "T\\le T_{\\text{lower}}\\ \\text{or}\\ T\\ge T_{\\text{upper}}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [],
+     "words": "The comparison uses at or beyond, so equality counts as rejection. The P value then equals the printed P for that critical value."
+    }
+   ],
+   "example": {
+    "question": "The number of days until complete wound closure was recorded in 4 diabetic mice and in 7 different nondiabetic mice after an identical skin biopsy. Diabetic: 11, 15, 18, 20. Nondiabetic: 5, 6, 8, 9, 12, 13, 14. Is there evidence of a difference in healing time between diabetic and nondiabetic mice? Is this difference statistically significant at a level of significance of 0.05? You cannot assume that healing times are Normally distributed.",
+    "steps": [
+     {
+      "title": "Choose the test and state the null hypothesis",
+      "general": [
+       "n_B\\le8\\Rightarrow\\text{T table}"
+      ],
+      "work": [
+       "n_S=4\\ (\\text{diabetic}),\\quad n_B=7\\ (\\text{nondiabetic})"
+      ],
+      "words": "The groups contain different mice and Normality cannot be assumed, so the test is the Mann-Whitney rank-sum test. The null hypothesis is that there is no difference in healing time between diabetic and nondiabetic mice."
+     },
+     {
+      "title": "Rank all 11 values together",
+      "general": [
+       "\\text{rank all }N=n_S+n_B\\text{ values}"
+      ],
+      "work": [
+       "5\\to1,\\ 6\\to2,\\ 8\\to3,\\ 9\\to4,\\ 11\\to5,\\ 12\\to6,\\ 13\\to7",
+       "14\\to8,\\ 15\\to9,\\ 18\\to10,\\ 20\\to11"
+      ],
+      "words": "The 11 healing times are ranked in one list with no ties."
+     },
+     {
+      "title": "Compute T",
+      "general": [
+       "T=\\sum(\\text{ranks in the smaller group})"
+      ],
+      "work": [
+       "T=5+9+10+11=35",
+       "\\text{check: }35+31=66=\\frac{11(12)}{2}"
+      ],
+      "words": "The diabetic group is the smaller group, so its four ranks are added."
+     },
+     {
+      "title": "Read the T table",
+      "general": [
+       "(n_S,n_B)\\Rightarrow T_{\\text{lower}},\\ T_{\\text{upper}}"
+      ],
+      "work": [
+       "(4,7)\\Rightarrow13,\\ 35\\ (P=.042)",
+       "(4,7)\\Rightarrow10,\\ 38\\ (P=.012)"
+      ],
+      "words": "The row for 4 and 7 prints 13 and 35 with P = .042, and 10 and 38 with P = .012."
+     },
+     {
+      "title": "Decide with T on the boundary",
+      "general": [
+       "T\\ge T_{\\text{upper}}\\Rightarrow\\text{reject }H_0"
+      ],
+      "work": [
+       "T=35=T_{\\text{upper}}\\Rightarrow\\text{reject }H_0",
+       "P=.042<0.05"
+      ],
+      "words": "T equals the upper value of 35, so the null hypothesis is rejected. The P value is the printed .042, which is below 0.05."
+     }
+    ],
+    "answer": "T = 35 equals the upper critical value, so the null hypothesis is rejected with P = 0.042, which is significant at 0.05. Diabetic mice take longer to heal than nondiabetic mice.",
+    "verify": [
+     {
+      "expr": "5+9+10+11",
+      "equals": 35,
+      "tol": 0.001
+     },
+     {
+      "expr": "11*12/2",
+      "equals": 66,
+      "tol": 0.001
+     },
+     {
+      "expr": "4*(4+7+1)/2",
+      "equals": 24,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Also running the unpaired t test, and the two disagree",
+   "changes": {
+    "text": "The same data are tested a second time with the unpaired t test, which compares means and assumes Normal data with similar variances. One extreme value inflates a mean and a variance but only gets the top rank. This is why the two tests can reach different conclusions.",
+    "math": [
+     "t=\\frac{\\bar X_1-\\bar X_2}{s\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}},\\quad \\nu=n_1+n_2-2"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Run the Mann-Whitney test",
+     "general": [
+      "z_T=\\frac{|T-\\mu_T|-\\frac12}{\\sigma_T}\\ \\text{or the T table}"
+     ],
+     "work": [],
+     "words": "The rank test is run first, with the T table or the Normal approximation depending on \\(n_B\\)."
+    },
+    {
+     "title": "Means and variances of each group",
+     "general": [
+      "\\bar X=\\frac{1}{n}\\sum X_i,\\quad s^2=\\frac{1}{n-1}\\sum(X_i-\\bar X)^2"
+     ],
+     "work": [],
+     "words": "Each group gets its own mean and variance."
+    },
+    {
+     "title": "Pooled variance",
+     "general": [
+      "s^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}"
+     ],
+     "work": [],
+     "words": "The two variances are pooled, weighted by their degrees of freedom."
+    },
+    {
+     "title": "Compute t",
+     "general": [
+      "t=\\frac{\\bar X_1-\\bar X_2}{s\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}}"
+     ],
+     "work": [],
+     "words": "The difference in means is divided by its standard error."
+    },
+    {
+     "title": "Compare with the t table",
+     "general": [
+      "\\nu=n_1+n_2-2,\\quad |t|>t_{\\alpha}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [],
+     "words": "The critical value comes from the row \\(\\nu\\) of the two-tailed t table."
+    },
+    {
+     "title": "Discuss the two conclusions",
+     "general": [
+      "\\text{non-Normal data}\\Rightarrow\\text{trust the rank test}"
+     ],
+     "work": [],
+     "words": "When a group has an extreme value or more than one peak, the Normality assumption fails. The Mann-Whitney result is then the one to trust."
+    }
+   ],
+   "example": {
+    "question": "Mice were tested on a rotating rod, and the time (in seconds) each mouse stayed on the rod before falling was recorded. Nine mice received a drug intended to improve motor coordination and ten different mice received a vehicle injection. Drug: 14.2, 16.8, 15.1, 18.4, 13.9, 17.5, 16.1, 19.3, 15.7. Vehicle: 11.2, 12.8, 10.5, 13.6, 12.1, 14.8, 9.8, 13.1, 11.7, 48.5. Do these data support the hypothesis that there is a difference in time on the rod between the two groups? Use an appropriate nonparametric test and the corresponding parametric test. Discuss any differences in the two conclusions.",
+    "steps": [
+     {
+      "title": "Choose the tests and state the null hypothesis",
+      "general": [
+       "\\text{two groups of different subjects}\\Rightarrow\\text{Mann-Whitney and unpaired t}"
+      ],
+      "work": [
+       "n_S=9\\ (\\text{drug}),\\quad n_B=10\\ (\\text{vehicle})"
+      ],
+      "words": "The groups contain different mice, so the nonparametric test is the Mann-Whitney rank-sum test and the parametric test is the unpaired t test. The null hypothesis is that there is no difference in time on the rod between the drug and vehicle groups."
+     },
+     {
+      "title": "Rank and compute T",
+      "general": [
+       "T=\\sum(\\text{ranks in the smaller group})"
+      ],
+      "work": [
+       "T=10+15+12+17+9+16+14+18+13=124",
+       "\\text{check: }124+66=190=\\frac{19(20)}{2}"
+      ],
+      "words": "The drug group is the smaller group. The vehicle value of 48.5 is simply rank 19, the top rank."
+     },
+     {
+      "title": "Mann-Whitney z",
+      "general": [
+       "\\mu_T=\\frac{n_S(n_S+n_B+1)}{2},\\quad \\sigma_T=\\sqrt{\\frac{n_Sn_B(n_S+n_B+1)}{12}}"
+      ],
+      "work": [
+       "\\mu_T=\\frac{9(20)}{2}=90,\\quad \\sigma_T=\\sqrt{\\frac{9(10)(20)}{12}}=\\sqrt{150}=12.2474",
+       "z_T=\\frac{|124-90|-0.5}{12.2474}=2.7353"
+      ],
+      "words": "The bigger group has 10 mice, so the Normal approximation is used. There are no ties."
+     },
+     {
+      "title": "Mann-Whitney decision",
+      "general": [
+       "z_{0.05}=t_{0.05}(\\infty)=1.9600"
+      ],
+      "work": [
+       "t_{0.01}(\\infty)=2.5758<2.7353<t_{0.005}(\\infty)=2.8070",
+       "0.005<P<0.01\\Rightarrow\\text{reject }H_0"
+      ],
+      "words": "The statistic exceeds 1.9600 and passes the 0.01 column, so the null hypothesis is rejected with P between 0.005 and 0.01."
+     },
+     {
+      "title": "Means and variances",
+      "general": [
+       "\\bar X=\\frac{1}{n}\\sum X_i,\\quad s^2=\\frac{1}{n-1}\\sum(X_i-\\bar X)^2"
+      ],
+      "work": [
+       "\\bar X_1=16.333\\ \\text{s},\\quad s_1^2=3.3875\\ \\text{s}^2",
+       "\\bar X_2=15.810\\ \\text{s},\\quad s_2^2=134.1299\\ \\text{s}^2"
+      ],
+      "words": "The single vehicle value of 48.5 lifts the vehicle mean close to the drug mean and makes the vehicle variance about 40 times the drug variance."
+     },
+     {
+      "title": "Pooled variance and t",
+      "general": [
+       "s^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2},\\quad t=\\frac{\\bar X_1-\\bar X_2}{s\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}}"
+      ],
+      "work": [
+       "s^2=\\frac{8(3.3875)+9(134.1299)}{17}=72.6041,\\quad s=8.5208\\ \\text{s}",
+       "t=\\frac{16.333-15.810}{8.5208\\sqrt{\\frac19+\\frac{1}{10}}}=0.1337"
+      ],
+      "words": "The difference in means is only about half a second, while the pooled standard deviation is above 8 seconds."
+     },
+     {
+      "title": "Unpaired t decision",
+      "general": [
+       "\\nu=n_1+n_2-2"
+      ],
+      "work": [
+       "\\nu=9+10-2=17",
+       "|t|=0.1337<t_{0.50}(17)=0.689\\Rightarrow P>0.50"
+      ],
+      "words": "The t statistic is below even the 0.50 column of row 17, so the null hypothesis is not rejected and P is above 0.50."
+     },
+     {
+      "title": "Discuss the two conclusions",
+      "general": [
+       "\\text{non-Normal data}\\Rightarrow\\text{trust the rank test}"
+      ],
+      "work": [],
+      "words": "The two tests disagree. The vehicle group has one extreme value, so its data are not Normal and the unpaired t test is not appropriate. The Mann-Whitney test is the one to trust here."
+     }
+    ],
+    "answer": "The Mann-Whitney test rejects the null hypothesis (\\(z_T\\) = 2.735, 0.005 < P < 0.01), while the unpaired t test does not (t = 0.134, P > 0.50). The vehicle value of 48.5 makes those data non-Normal, so the Mann-Whitney conclusion stands and the drug increases time on the rod.",
+    "verify": [
+     {
+      "expr": "10+15+12+17+9+16+14+18+13",
+      "equals": 124,
+      "tol": 0.001
+     },
+     {
+      "expr": "(abs(124-90)-0.5)/math.sqrt(9*10*20/12)",
+      "equals": 2.7353,
+      "tol": 0.001
+     },
+     {
+      "expr": "sum([14.2,16.8,15.1,18.4,13.9,17.5,16.1,19.3,15.7])/9",
+      "equals": 16.3333,
+      "tol": 0.001
+     },
+     {
+      "expr": "sum([11.2,12.8,10.5,13.6,12.1,14.8,9.8,13.1,11.7,48.5])/10",
+      "equals": 15.81,
+      "tol": 0.001
+     },
+     {
+      "expr": "(8*3.3875000000+9*134.1298888889)/17",
+      "equals": 72.6041,
+      "tol": 0.001
+     },
+     {
+      "expr": "(16.3333333-15.81)/(math.sqrt(72.6040588)*math.sqrt(1/9+1/10))",
+      "equals": 0.1337,
+      "tol": 0.001
+     }
+    ]
+   }
+  }
+ ],
+ "objectives": [
+  {
+   "objective": "Decide when the Mann-Whitney rank-sum test is the right test",
+   "questions": [
+    {
+     "q": "Two groups of 13 teenagers each are asked to rank how happy they are after they watch TV (first group) or after they play a video game (second group). Which statistical test should be used to decide whether there is a difference in perceived happiness?",
+     "a": [
+      {
+       "text": "The Mann-Whitney rank-sum test is used. This is because the happiness rankings are ordinal and the two groups are made of different teenagers.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "Eighteen patients have their apnea index measured with and without an oral appliance, and the results are not Normally distributed. Is the Mann-Whitney test appropriate?",
+     "a": [
+      {
+       "text": "No, the Wilcoxon signed-rank test is used instead. This is because the same patients are measured under both conditions, while the Mann-Whitney test needs two groups of different subjects.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "Pain ratings on a 0 to 10 scale are compared among three groups of different patients. Why is the Mann-Whitney test not the right choice?",
+     "a": [
+      {
+       "text": "The Kruskal-Wallis test is the right choice. This is because there are three groups, and the Mann-Whitney test compares only two groups.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "The final has a long section on choosing the test, and the homework list pairs Mann-Whitney with Wilcoxon and Kruskal-Wallis. Telling these apart by design and data type earns points before any calculation."
+  },
+  {
+   "objective": "Rank all values together, handle ties and compute T from the smaller group",
+   "questions": [
+    {
+     "q": "Group A has values 4, 7, 7, 10 and group B has values 2, 5, 7, 9, 12, 15. Compute T.",
+     "a": [
+      {
+       "text": "T = 20. This is because the three 7s fill ranks 4, 5 and 6 and each gets 5, so group A, the smaller group, has ranks 2, 5, 5 and 8.",
+       "math": [
+        "T=2+5+5+8=20"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "How can the ranking be checked before T is used?",
+     "a": [
+      {
+       "text": "The two rank sums must add to N(N+1)/2. This is because the ranks 1 to N are all used exactly once, even when ties share an average rank.",
+       "math": [
+        "T+T_{\\text{other}}=\\frac{N(N+1)}{2}"
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The supplemental final question gives points for ranking regardless of group and for handling the tied values. An error in the ranks carries into every later number."
+  },
+  {
+   "objective": "Choose the T table or the Normal approximation and read the cutoff and P range",
+   "questions": [
+    {
+     "q": "The smaller group has 6 subjects and the bigger group has 9 subjects. Should the T table be used?",
+     "a": [
+      {
+       "text": "No, the Normal approximation is used. This is because the T table covers only a bigger group of 8 or fewer, and here \\(n_B\\) is 9.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "With 4 subjects in one group and 8 in the other, T = 13. Is this difference statistically significant at a level of significance of 0.05?",
+     "a": [
+      {
+       "text": "Yes, the null hypothesis is rejected with 0.016 < P < 0.048. This is because the row for 4 and 8 prints 14 and 38 with P = .048, and 12 and 40 with P = .016. T = 13 is below 14 but above 12.",
+       "math": [
+        "(4,8)\\Rightarrow14,\\ 38\\ (P=.048),\\quad 12,\\ 40\\ (P=.016)"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "A value of z_T = 2.41 is found. What is the P range?",
+     "a": [
+      {
+       "text": "The P range is 0.01 < P < 0.02. This is because 2.41 lies between the infinity row values 2.3263 for 0.02 and 2.5758 for 0.01.",
+       "math": [
+        "t_{0.02}(\\infty)=2.3263<2.41<t_{0.01}(\\infty)=2.5758"
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The size of the bigger group decides which method is used, and the final can change the group sizes slightly to cross the cutoff of 8. Reading the P range from printed columns is graded in every rank test."
+  },
+  {
+   "objective": "Compute the mean and standard deviation of T with the tie correction and the statistic \\(z_T\\)",
+   "questions": [
+    {
+     "q": "Find the mean of T when the smaller group has 10 subjects and the bigger group has 12 subjects.",
+     "a": [
+      {
+       "text": "The mean of T is 115. This is because \\(\\mu_T\\) is the smaller group size times N + 1, divided by 2.",
+       "math": [
+        "\\mu_T=\\frac{10(10+12+1)}{2}=115"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "In a sample with N = 20, one set of three values and one set of two values are tied. What is the tie sum used in the standard deviation of T?",
+     "a": [
+      {
+       "text": "The tie sum is 30. This is because a set of three contributes 2 times 3 times 4 and a set of two contributes 1 times 2 times 3.",
+       "math": [
+        "(3-1)(3)(3+1)+(2-1)(2)(2+1)=24+6=30"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Why is one half subtracted in the numerator of z_T?",
+     "a": [
+      {
+       "text": "One half is a continuity correction. This is because T can only take separate values, while the Normal curve it is compared with is smooth.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "The supplemental final question uses 13 and 15 subjects with five tied values, so the tie-corrected standard deviation and \\(z_T\\) carry most of the points. The tie term uses N minus 1 in its denominator, not N plus 1."
+  },
+  {
+   "objective": "Run the unpaired t test on the same data and discuss which conclusion to trust",
+   "questions": [
+    {
+     "q": "Use the corresponding parametric test on the mindfulness data (13 subjects with mean 62.077 min and variance 697.910 min squared, 15 subjects with mean 29.600 min and variance 618.971 min squared). Is the difference significant?",
+     "a": [
+      {
+       "text": "Yes, t = 3.348 with 26 degrees of freedom, so the null hypothesis is rejected with 0.002 < P < 0.005. This is because 3.348 lies between 3.067 and 3.435 in row 26.",
+       "math": [
+        "s^2=\\frac{12(697.910)+14(618.971)}{26}=655.405,\\quad s=25.601",
+        "t=\\frac{62.077-29.600}{25.601\\sqrt{\\frac{1}{13}+\\frac{1}{15}}}=3.348"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Both tests reject the null hypothesis for the mindfulness data. Which test is appropriate, and why?",
+     "a": [
+      {
+       "text": "The Mann-Whitney test is the appropriate one. This is because the mindfulness group shows two peaks and the music group has one extreme value of 115 minutes, so neither group looks Normal.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "Every rank-test question on the homework and the supplemental final question asks for the nonparametric test, the parametric test and a discussion. The discussion points come from naming the assumption that fails."
+  }
+ ],
+ "ask": [
+  {
+   "kind": "concept",
+   "q": "Why does ranking the data protect the Mann-Whitney test from one extreme observation?",
+   "a": [
+    {
+     "text": "An extreme value just gets the highest or lowest rank. This is because a rank records only order, so a value of 115 counts the same as a value of 36 if both are the largest.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "State the null hypothesis in words for the mindfulness and classical music question.",
+   "a": [
+    {
+     "text": "There is no difference in the amount of focused time between people who did mindfulness training and people who listened to classical music. This is because the test asks whether the two groups come from the same distribution.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "What does T near its mean tell you, and what does T far from its mean tell you?",
+   "a": [
+    {
+     "text": "T near \\(\\mu_T\\) means low and high ranks are mixed evenly in both groups. This is because under the null hypothesis every set of ranks is equally likely. T far from \\(\\mu_T\\) means one group holds mostly low or mostly high ranks, which is evidence of a difference.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "A question uses 7 subjects in one group and 9 in the other instead of 7 and 8. What changes in the solution?",
+   "a": [
+    {
+     "text": "The T table can no longer be used, so T is converted to \\(z_T\\). This is because \\(n_B\\) is now 9, which is above 8.",
+     "math": [
+      "\\mu_T=\\frac{7(17)}{2}=59.5,\\quad \\sigma_T=\\sqrt{\\frac{7(9)(17)}{12}}=9.4472"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "Both groups have 7 subjects. Which group should be used to compute T?",
+   "a": [
+    {
+     "text": "Either group can be used. This is because both rank sums sit the same distance from \\(\\mu_T\\) = 52.5, so they lead to the same decision with the printed values 37 and 68.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "With 4 and 5 subjects, T = 11. Is this difference statistically significant at a level of significance of 0.05?",
+   "a": [
+    {
+     "text": "Yes, the null hypothesis is rejected with P = 0.032. This is because T equals the printed lower value 11 for the row 4 and 5, and a T at a critical value counts as rejection.",
+     "math": [
+      "(4,5)\\Rightarrow11,\\ 29\\ (P=.032)"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "calculation",
+   "q": "Two groups of different subjects have 10 and 12 observations with no ties, and the smaller group has a rank sum of T = 141. Is there evidence of a difference at a level of significance of 0.05?",
+   "a": [
+    {
+     "text": "No, \\(z_T\\) = 1.681 is below 1.9600, so the null hypothesis is not rejected with 0.05 < P < 0.10. This is because \\(z_T\\) falls between the infinity row values 1.6449 for 0.10 and 1.9600 for 0.05.",
+     "math": []
+    }
+   ],
+   "steps": [
+    {
+     "title": "Mean of T",
+     "general": [
+      "\\mu_T=\\frac{n_S(n_S+n_B+1)}{2}"
+     ],
+     "work": [
+      "\\mu_T=\\frac{10(23)}{2}=115"
+     ],
+     "words": "The expected rank sum of the smaller group is 115."
+    },
+    {
+     "title": "Standard deviation of T",
+     "general": [
+      "\\sigma_T=\\sqrt{\\frac{n_Sn_B(n_S+n_B+1)}{12}}"
+     ],
+     "work": [
+      "\\sigma_T=\\sqrt{\\frac{10(12)(23)}{12}}=\\sqrt{230}=15.1658"
+     ],
+     "words": "There are no ties, so the simple form is used."
+    },
+    {
+     "title": "Standardize and decide",
+     "general": [
+      "z_T=\\frac{|T-\\mu_T|-\\frac12}{\\sigma_T}"
+     ],
+     "work": [
+      "z_T=\\frac{|141-115|-0.5}{15.1658}=1.6814<1.9600",
+      "t_{0.10}(\\infty)=1.6449<1.6814<t_{0.05}(\\infty)=1.9600\\Rightarrow0.05<P<0.10"
+     ],
+     "words": "The statistic falls between the 0.10 and 0.05 columns, so the null hypothesis is not rejected and P lies between 0.05 and 0.10."
+    }
+   ]
+  },
+  {
+   "kind": "calculation",
+   "q": "Recompute the standard deviation of T for the mindfulness data (13 and 15 subjects, five tied values of 27) and compare it with the value without the tie correction.",
+   "a": [
+    {
+     "text": "With the correction the standard deviation of T is 21.6488, and without it the value is 21.7083. This is because the five tied values remove 2.5794 from the variance of 471.25.",
+     "math": [
+      "\\sigma_T=\\sqrt{471.25-\\frac{13(15)}{12(28)(27)}(120)}=\\sqrt{468.6706}=21.6488",
+      "\\sqrt{471.25}=21.7083"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "read-output",
+   "q": "The output of shapiro.test() for the vehicle group reads W = 0.49043, p-value = 2.809e-06, and for the drug group W = 0.9677, p-value = 0.8743. Which test should be used to compare the groups?",
+   "a": [
+    {
+     "text": "The Mann-Whitney rank-sum test should be used. This is because the vehicle P value is far below 0.05, so Normality is rejected for that group and the unpaired t test assumption fails.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "Satisfaction ratings from 1 to 10 are collected from 12 patients treated at one clinic and 15 different patients treated at another clinic. You want to know whether satisfaction differs between the clinics. Which test should be used?",
+   "a": [
+    {
+     "text": "The Mann-Whitney rank-sum test is used. This is because the ratings are ordinal and the two groups contain different patients.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "Reaction times are measured in 20 subjects before and after caffeine, and the differences are clearly skewed. Is the Mann-Whitney test appropriate?",
+   "a": [
+    {
+     "text": "No, the Wilcoxon signed-rank test is used. This is because the same subjects are measured twice, so the data are paired.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "When the group sizes are 13 and 15, what critical value is used for z_T at a level of significance of 0.05, and where does it come from?",
+   "a": [
+    {
+     "text": "The critical value is 1.9600. This is because \\(z_T\\) is approximately standard Normal, and the infinity row of the two-tailed t table gives the Normal cutoffs.",
+     "math": [
+      "z_{0.05}=t_{0.05}(\\infty)=1.9600"
+     ]
+    }
+   ]
+  }
+ ]
+}

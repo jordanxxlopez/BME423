@@ -1,0 +1,1168 @@
+{
+ "id": "slr",
+ "variations": [
+  {
+   "name": "Mean at a given x versus one new observation",
+   "changes": {
+    "text": "The question asks for two intervals at the same x. The interval for the mean uses \\(s_{\\hat y}\\) and describes where the line of means lies. The interval for one new observation uses \\(s_{Y_{new}}\\), which adds the scatter of single individuals, so it is always wider.",
+    "math": [
+     "s_{\\hat y}=s_{y|x}\\sqrt{\\frac1n+\\frac{(x-\\bar x)^2}{(n-1)s_x^2}}",
+     "s_{Y_{new}}=s_{y|x}\\sqrt{1+\\frac1n+\\frac{(x-\\bar x)^2}{(n-1)s_x^2}}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Fitted line",
+     "general": [
+      "b=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sum(x_i-\\bar x)^2}",
+      "a=\\bar y-b\\bar x"
+     ],
+     "work": [],
+     "words": "The slope comes from the deviation sums and the intercept from the two means, so the line passes through the point of means."
+    },
+    {
+     "title": "Scatter about the line",
+     "general": [
+      "s_{y|x}=\\sqrt{\\frac{n-1}{n-2}\\left(s_y^2-b^2s_x^2\\right)}"
+     ],
+     "work": [],
+     "words": "The standard error of the estimate divides by \\(n-2\\), because a and b were estimated first."
+    },
+    {
+     "title": "Predicted value at x",
+     "general": [
+      "\\hat y=a+bx"
+     ],
+     "work": [],
+     "words": "The same predicted value is the center of both intervals."
+    },
+    {
+     "title": "Two standard errors",
+     "general": [
+      "s_{\\hat y}=s_{y|x}\\sqrt{\\frac1n+\\frac{(x-\\bar x)^2}{(n-1)s_x^2}}",
+      "s_{Y_{new}}=s_{y|x}\\sqrt{1+\\frac1n+\\frac{(x-\\bar x)^2}{(n-1)s_x^2}}"
+     ],
+     "work": [],
+     "words": "The new observation adds 1 inside the root, which carries the scatter \\(s_{y|x}^2\\) of single individuals about the line."
+    },
+    {
+     "title": "Cutoff and intervals",
+     "general": [
+      "t_{0.05}(n-2)",
+      "\\hat y-t_\\alpha(\\nu)\\,s_{\\hat y}<\\mu_{y|x}<\\hat y+t_\\alpha(\\nu)\\,s_{\\hat y}",
+      "\\hat y-t_\\alpha(\\nu)\\,s_{Y_{new}}<y<\\hat y+t_\\alpha(\\nu)\\,s_{Y_{new}}"
+     ],
+     "work": [],
+     "words": "Both intervals use \\(n-2\\) degrees of freedom and the same cutoff, so only the standard error differs."
+    }
+   ],
+   "example": {
+    "question": "In a study of 20 adults, age (years) and systolic blood pressure (SBP, mm Hg) were recorded. The mean age was 50 years and the mean SBP was 120 mm Hg. Some useful summations have already been calculated: the sum of (x − x̄)² is 4,000, the sum of (y − ȳ)² is 5,200 and the sum of (x − x̄)(y − ȳ) is 3,600. Do not use R. (i) Find the linear regression relationship between age (independent variable) and SBP (dependent variable). (ii) Based on your calculations for b, is the trend statistically significant? (iii) What is the 95% Confidence Interval for the mean SBP at an age of 60 years? (iv) What is the 95% Confidence Interval for an observation of SBP at an age of 60 years?",
+    "steps": [
+     {
+      "title": "Slope and intercept",
+      "general": [
+       "b=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sum(x_i-\\bar x)^2}",
+       "a=\\bar y-b\\bar x"
+      ],
+      "work": [
+       "b=\\frac{3600}{4000}=0.900\\ \\text{mm Hg/year}",
+       "a=120-0.900(50)=75.0\\ \\text{mm Hg}",
+       "\\hat y=75.0+0.900x"
+      ],
+      "words": "Mean SBP is estimated to rise by 0.9 mm Hg for each year of age."
+     },
+     {
+      "title": "Sample variances",
+      "general": [
+       "s_x^2=\\frac{\\sum(x_i-\\bar x)^2}{n-1},\\quad s_y^2=\\frac{\\sum(y_i-\\bar y)^2}{n-1}"
+      ],
+      "work": [
+       "s_x^2=\\frac{4000}{19}=210.526,\\qquad s_y^2=\\frac{5200}{19}=273.684"
+      ],
+      "words": "Both variances divide by 19, which is one less than the number of adults."
+     },
+     {
+      "title": "Scatter about the line",
+      "general": [
+       "s_{y|x}=\\sqrt{\\frac{n-1}{n-2}\\left(s_y^2-b^2s_x^2\\right)}"
+      ],
+      "work": [
+       "s_{y|x}^2=\\frac{19}{18}\\left(273.684-0.900^2(210.526)\\right)=108.889",
+       "s_{y|x}=10.435\\ \\text{mm Hg}"
+      ],
+      "words": "The estimate of the variance about the line of means is 108.889 mm Hg squared."
+     },
+     {
+      "title": "Slope test",
+      "general": [
+       "s_b=\\frac{1}{\\sqrt{n-1}}\\frac{s_{y|x}}{s_x}",
+       "t=\\frac{b}{s_b},\\quad \\nu=n-2"
+      ],
+      "work": [
+       "s_b=\\frac{1}{\\sqrt{19}}\\cdot\\frac{10.435}{14.5095}=0.16499",
+       "t=\\frac{0.900}{0.16499}=5.455,\\qquad \\nu=18",
+       "5.455>t_{0.001}(18)=3.922\\Rightarrow P<0.001"
+      ],
+      "words": "The null hypothesis is that there is no relationship between age and SBP. The statistic passes the 0.001 cutoff, so the trend is significant."
+     },
+     {
+      "title": "Mean SBP at 60 years",
+      "general": [
+       "\\hat y=a+bx",
+       "s_{\\hat y}=s_{y|x}\\sqrt{\\frac1n+\\frac{(x-\\bar x)^2}{(n-1)s_x^2}}"
+      ],
+      "work": [
+       "\\hat y=75.0+0.900(60)=129.0\\ \\text{mm Hg}",
+       "s_{\\hat y}=10.435\\sqrt{\\frac{1}{20}+\\frac{(60-50)^2}{4000}}=10.435\\sqrt{0.075}=2.8577"
+      ],
+      "words": "The denominator \\((n-1)s_x^2\\) equals the deviation sum 4,000."
+     },
+     {
+      "title": "Interval for the mean",
+      "general": [
+       "\\hat y-t_\\alpha(\\nu)\\,s_{\\hat y}<\\mu_{y|x}<\\hat y+t_\\alpha(\\nu)\\,s_{\\hat y}"
+      ],
+      "work": [
+       "t_{0.05}(18)=2.101",
+       "129.0\\pm2.101(2.8577)=129.0\\pm6.004",
+       "123.00<\\mu_{y|60}<135.00\\ \\text{mm Hg}"
+      ],
+      "words": "This interval describes the mean SBP of all 60-year-olds."
+     },
+     {
+      "title": "Interval for one observation",
+      "general": [
+       "s_{Y_{new}}=s_{y|x}\\sqrt{1+\\frac1n+\\frac{(x-\\bar x)^2}{(n-1)s_x^2}}",
+       "\\hat y-t_\\alpha(\\nu)\\,s_{Y_{new}}<y<\\hat y+t_\\alpha(\\nu)\\,s_{Y_{new}}"
+      ],
+      "work": [
+       "s_{Y_{new}}=10.435\\sqrt{1+0.075}=10.819",
+       "129.0\\pm2.101(10.819)=129.0\\pm22.73",
+       "106.27<y<151.73\\ \\text{mm Hg}"
+      ],
+      "words": "This interval is almost four times as wide, because one person scatters about the line of means."
+     }
+    ],
+    "answer": "The line is \\(\\hat y\\) = 75.0 + 0.900x, and the trend is significant with P below 0.001. At 60 years the 95% interval for mean SBP is 123.00 to 135.00 mm Hg, and for one person it is 106.27 to 151.73 mm Hg.",
+    "verify": [
+     {
+      "expr": "3600/4000",
+      "equals": 0.9,
+      "tol": 0.001
+     },
+     {
+      "expr": "(5200-0.9**2*4000)/18",
+      "equals": 108.889,
+      "tol": 0.001
+     },
+     {
+      "expr": "0.9/(math.sqrt((5200-0.81*4000)/18)/math.sqrt(4000))",
+      "equals": 5.455,
+      "tol": 0.001
+     },
+     {
+      "expr": "math.sqrt((5200-0.81*4000)/18)*math.sqrt(1/20+100/4000)",
+      "equals": 2.8577,
+      "tol": 0.0001
+     },
+     {
+      "expr": "129-2.101*2.85774",
+      "equals": 123.0,
+      "tol": 0.001
+     },
+     {
+      "expr": "129+2.101*10.81922",
+      "equals": 151.73,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Testing the intercept, or a slope against a value other than 0",
+   "changes": {
+    "text": "The null hypothesis is about the intercept, for example that a calibration line passes through 0, or that the slope equals 1. The statistic is still the estimate minus the hypothesized value over its standard error, with \\(n-2\\) degrees of freedom.",
+    "math": [
+     "t=\\frac{a-\\alpha_0}{s_a},\\qquad t=\\frac{b-\\beta_0}{s_b},\\qquad \\nu=n-2"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Null value",
+     "general": [
+      "H_0:\\ \\alpha=\\alpha_0\\quad\\text{or}\\quad H_0:\\ \\beta=\\beta_0"
+     ],
+     "work": [],
+     "words": "The hypothesized value comes from the question. For a test of the intercept against 0 it is 0, and for agreement with a reference method the slope value is 1."
+    },
+    {
+     "title": "Statistic",
+     "general": [
+      "t=\\frac{a-\\alpha_0}{s_a}"
+     ],
+     "work": [],
+     "words": "The estimate and its standard error are read from the Estimate and Std. Error columns."
+    },
+    {
+     "title": "Degrees of freedom and cutoffs",
+     "general": [
+      "\\nu=n-2"
+     ],
+     "work": [],
+     "words": "The cutoffs in the 0.05, 0.02, 0.01 and 0.001 columns bracket the statistic to give the P range."
+    },
+    {
+     "title": "Interval as a check",
+     "general": [
+      "a-t_\\alpha(\\nu)\\,s_a<\\alpha<a+t_\\alpha(\\nu)\\,s_a"
+     ],
+     "work": [],
+     "words": "The interval for the intercept excludes the null value exactly when the test rejects at the matching level."
+    }
+   ],
+   "example": {
+    "question": "A new handheld glucose meter was compared with the hospital laboratory method in 14 blood samples. The meter reading (y, mg/dL) was regressed on the laboratory value (x, mg/dL) with lm(Meter ~ Lab), giving the output below. Coefficients: (Intercept) Estimate -12.40, Std. Error 5.10, t value -2.431, Pr(>|t|) 0.0317. Lab Estimate 1.062, Std. Error 0.041, t value 25.902, Pr(>|t|) 6.69e-12. Multiple R-squared 0.9824. Is the intercept of the line of means different from zero at a level of significance of 0.05? Find the 95% confidence interval of the intercept. Is the slope different from 1?",
+    "steps": [
+     {
+      "title": "Null hypothesis for the intercept",
+      "general": [
+       "H_0:\\ \\alpha=0"
+      ],
+      "work": [],
+      "words": "The null hypothesis is that a sample with a laboratory glucose of 0 would have a mean meter reading of 0, so the meter has no constant offset."
+     },
+     {
+      "title": "Statistic",
+      "general": [
+       "t=\\frac{a}{s_a}"
+      ],
+      "work": [
+       "t=\\frac{-12.40}{5.10}=-2.431"
+      ],
+      "words": "The value matches the t value column of the output."
+     },
+     {
+      "title": "Cutoffs and P range",
+      "general": [
+       "\\nu=n-2"
+      ],
+      "work": [
+       "\\nu=14-2=12",
+       "t_{0.05}(12)=2.179<|t|=2.431<t_{0.02}(12)=2.681",
+       "0.02<P<0.05"
+      ],
+      "words": "The statistic passes the 0.05 cutoff but not the 0.02 cutoff, which agrees with the printed P of 0.0317."
+     },
+     {
+      "title": "Interval for the intercept",
+      "general": [
+       "a-t_\\alpha(\\nu)\\,s_a<\\alpha<a+t_\\alpha(\\nu)\\,s_a"
+      ],
+      "work": [
+       "-12.40\\pm2.179(5.10)=-12.40\\pm11.113",
+       "-23.51<\\alpha<-1.29\\ \\text{mg/dL}"
+      ],
+      "words": "The interval lies below 0, which agrees with the test."
+     },
+     {
+      "title": "Slope against 1",
+      "general": [
+       "t=\\frac{b-1}{s_b}"
+      ],
+      "work": [
+       "t=\\frac{1.062-1}{0.041}=1.512<t_{0.05}(12)=2.179"
+      ],
+      "words": "The printed t of 25.902 tests the slope against 0, so the test against 1 is computed by hand. It is not significant."
+     }
+    ],
+    "answer": "The intercept differs from 0 with P between 0.02 and 0.05, and its 95% interval is \\(-23.51\\) to \\(-1.29\\) mg/dL. The slope is not shown to differ from 1, so the data point to a constant offset in the meter rather than an error that grows with glucose level.",
+    "verify": [
+     {
+      "expr": "-12.40/5.10",
+      "equals": -2.431,
+      "tol": 0.001
+     },
+     {
+      "expr": "-12.40-2.179*5.10",
+      "equals": -23.51,
+      "tol": 0.001
+     },
+     {
+      "expr": "-12.40+2.179*5.10",
+      "equals": -1.29,
+      "tol": 0.005
+     },
+     {
+      "expr": "(1.062-1)/0.041",
+      "equals": 1.512,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Confidence interval for the slope from lm() output",
+   "changes": {
+    "text": "The data are not given, only the lm() coefficient table. The slope and its standard error are read from the Estimate and Std. Error columns, the degrees of freedom are \\(n-2\\), and the interval is built by hand. R gives the same limits with confint().",
+    "math": [
+     "b-t_\\alpha(\\nu)\\,s_b<\\beta<b+t_\\alpha(\\nu)\\,s_b"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Read the slope row",
+     "general": [
+      "b,\\quad s_b"
+     ],
+     "work": [],
+     "words": "The slope row is the row named after the independent variable, not the Intercept row."
+    },
+    {
+     "title": "Degrees of freedom and cutoff",
+     "general": [
+      "\\nu=n-2",
+      "t_\\alpha(\\nu)"
+     ],
+     "work": [],
+     "words": "The residual degrees of freedom printed by R equal \\(n-2\\) for one independent variable."
+    },
+    {
+     "title": "Interval",
+     "general": [
+      "b-t_\\alpha(\\nu)\\,s_b<\\beta<b+t_\\alpha(\\nu)\\,s_b"
+     ],
+     "work": [],
+     "words": "The margin is the cutoff times \\(s_b\\)."
+    },
+    {
+     "title": "Agreement with the test",
+     "general": [
+      "0\\notin\\text{CI}\\iff |t|>t_\\alpha(\\nu)"
+     ],
+     "work": [],
+     "words": "An interval for \\(\\beta\\) that excludes 0 agrees with rejecting a zero slope at the matching level."
+    }
+   ],
+   "example": {
+    "question": "Systolic blood pressure (mm Hg) and daily sodium intake (g/day) were measured in 22 adults. The R call lm(SBP ~ Sodium) printed the coefficients below. (Intercept) Estimate 98.60, Std. Error 6.20, t value 15.903, Pr(>|t|) 8.15e-13. Sodium Estimate 4.21, Std. Error 1.075, t value 3.916, Pr(>|t|) 0.000856. Residual standard error on 20 degrees of freedom, Multiple R-squared 0.434. Find the 95% confidence interval of the slope. Is there a significant relationship between sodium intake and SBP?",
+    "steps": [
+     {
+      "title": "Slope and standard error",
+      "general": [
+       "b,\\ s_b"
+      ],
+      "work": [
+       "b=4.21\\ \\frac{\\text{mm Hg}}{\\text{g/day}},\\qquad s_b=1.075"
+      ],
+      "words": "The Sodium row holds the slope."
+     },
+     {
+      "title": "Degrees of freedom and cutoff",
+      "general": [
+       "\\nu=n-2"
+      ],
+      "work": [
+       "\\nu=22-2=20,\\qquad t_{0.05}(20)=2.086"
+      ],
+      "words": "Row 20 of the two-tailed table in the 0.05 column."
+     },
+     {
+      "title": "Interval",
+      "general": [
+       "b-t_\\alpha(\\nu)\\,s_b<\\beta<b+t_\\alpha(\\nu)\\,s_b"
+      ],
+      "work": [
+       "4.21\\pm2.086(1.075)=4.21\\pm2.2425",
+       "1.968<\\beta<6.452"
+      ],
+      "words": "Each extra gram of sodium per day goes with 2.0 to 6.5 mm Hg higher mean SBP."
+     },
+     {
+      "title": "Test of the slope",
+      "general": [
+       "t=\\frac{b}{s_b},\\quad \\nu=n-2"
+      ],
+      "work": [
+       "t=\\frac{4.21}{1.075}=3.916>t_{0.001}(20)=3.850",
+       "P<0.001"
+      ],
+      "words": "The null hypothesis is that there is no relationship between sodium intake and SBP. It is rejected, and the interval excludes 0 in agreement."
+     }
+    ],
+    "answer": "The 95% confidence interval of the slope is 1.968 to 6.452 mm Hg per g/day. It excludes 0, and t is 3.916 on 20 degrees of freedom, so SBP rises with sodium intake with P below 0.001.",
+    "verify": [
+     {
+      "expr": "4.21-2.086*1.075",
+      "equals": 1.968,
+      "tol": 0.0005
+     },
+     {
+      "expr": "4.21+2.086*1.075",
+      "equals": 6.452,
+      "tol": 0.0005
+     },
+     {
+      "expr": "4.21/1.075",
+      "equals": 3.916,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Correlation coefficient r and its t test",
+   "changes": {
+    "text": "The question asks how strongly two variables are associated, not for a prediction. The coefficient r uses the deviation sums, has no units and lies between \\(-1\\) and +1. Its t test has \\(n-2\\) degrees of freedom and gives the same t as the slope test.",
+    "math": [
+     "r=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sqrt{\\sum(x_i-\\bar x)^2\\sum(y_i-\\bar y)^2}}",
+     "t=r\\sqrt{\\frac{n-2}{1-r^2}},\\quad \\nu=n-2"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Correlation from deviation sums",
+     "general": [
+      "r=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sqrt{\\sum(x_i-\\bar x)^2\\sum(y_i-\\bar y)^2}}"
+     ],
+     "work": [],
+     "words": "The numerator carries the sign of the relationship, and the denominator scales it so r has no units."
+    },
+    {
+     "title": "Statistic",
+     "general": [
+      "t=r\\sqrt{\\frac{n-2}{1-r^2}},\\quad \\nu=n-2"
+     ],
+     "work": [],
+     "words": "The null hypothesis is that there is no linear relationship, so the population correlation is 0."
+    },
+    {
+     "title": "Cutoff and P range",
+     "general": [
+      "t_\\alpha(n-2)"
+     ],
+     "work": [],
+     "words": "The cutoffs are read from row \\(n-2\\) of the two-tailed t table."
+    },
+    {
+     "title": "Link to the slope test",
+     "general": [
+      "r\\sqrt{\\frac{n-2}{1-r^2}}=\\frac{b}{s_b}"
+     ],
+     "work": [],
+     "words": "The two statistics are equal, so the two tests always reach the same decision."
+    }
+   ],
+   "example": {
+    "question": "In a study of reaction times under the influence of a sedative, the dose (mg) and reaction time (ms) of 48 participants were recorded. The sum of (x − x̄)² is 2,938.667, the sum of (y − ȳ)² is 759,884.525 and the sum of (x − x̄)(y − ȳ) is 34,769.655. Calculate the correlation (Pearson coefficient) between reaction time and dose. Is the correlation statistically significant?",
+    "steps": [
+     {
+      "title": "Correlation",
+      "general": [
+       "r=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sqrt{\\sum(x_i-\\bar x)^2\\sum(y_i-\\bar y)^2}}"
+      ],
+      "work": [
+       "r=\\frac{34769.655}{\\sqrt{(2938.667)(759884.525)}}=0.73579"
+      ],
+      "words": "The correlation is positive, so reaction time is longer at higher doses."
+     },
+     {
+      "title": "Statistic",
+      "general": [
+       "t=r\\sqrt{\\frac{n-2}{1-r^2}},\\quad \\nu=n-2"
+      ],
+      "work": [
+       "t=0.73579\\sqrt{\\frac{48-2}{1-0.73579^2}}=0.73579\\sqrt{\\frac{46}{0.45862}}=7.369"
+      ],
+      "words": "The null hypothesis is that there is no association between dose and reaction time."
+     },
+     {
+      "title": "Cutoff and P range",
+      "general": [
+       "\\nu=n-2"
+      ],
+      "work": [
+       "\\nu=46,\\qquad 7.369>t_{0.001}(46)=3.515",
+       "P<0.001"
+      ],
+      "words": "Row 46 is printed in the table, and the statistic passes the 0.001 cutoff."
+     },
+     {
+      "title": "Agreement with the slope test",
+      "general": [
+       "t=\\frac{b}{s_b}"
+      ],
+      "work": [
+       "\\frac{11.8318}{1.60563}=7.369"
+      ],
+      "words": "The slope test on the same data gives the same t."
+     }
+    ],
+    "answer": "The correlation is 0.736, and t is 7.369 on 46 degrees of freedom. Reaction time and dose are significantly and positively correlated, with P below 0.001.",
+    "verify": [
+     {
+      "expr": "34769.655/math.sqrt(2938.667*759884.525)",
+      "equals": 0.73579,
+      "tol": 1e-05
+     },
+     {
+      "expr": "0.7357858*math.sqrt(46/(1-0.7357858**2))",
+      "equals": 7.369,
+      "tol": 0.001
+     },
+     {
+      "expr": "11.8318/1.60563",
+      "equals": 7.369,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Comparing two slopes with unequal group sizes",
+   "changes": {
+    "text": "Two independent groups each have their own regression line, and the question asks whether the slopes differ. With equal group sizes the two slope variances simply add. With unequal sizes the residual variances about both lines are pooled first. Either way the degrees of freedom are \\(n_1+n_2-4\\).",
+    "math": [
+     "s_{y|x_p}^2=\\frac{(n_1-2)s_{y|x_1}^2+(n_2-2)s_{y|x_2}^2}{n_1+n_2-4}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Each slope on its own",
+     "general": [
+      "t=\\frac{b_i}{s_{b_i}}"
+     ],
+     "work": [],
+     "words": "Each slope is first shown to differ from 0, so the comparison is meaningful."
+    },
+    {
+     "title": "Pooled scatter about the lines",
+     "general": [
+      "s_{y|x_p}^2=\\frac{(n_1-2)s_{y|x_1}^2+(n_2-2)s_{y|x_2}^2}{n_1+n_2-4}"
+     ],
+     "work": [],
+     "words": "Each line keeps \\(n-2\\) degrees of freedom, so those are the weights."
+    },
+    {
+     "title": "Standard error of the difference",
+     "general": [
+      "s_{b_1-b_2}=\\sqrt{\\frac{s_{y|x_p}^2}{(n_1-1)s_{x_1}^2}+\\frac{s_{y|x_p}^2}{(n_2-1)s_{x_2}^2}}"
+     ],
+     "work": [],
+     "words": "With equal group sizes this reduces to the root of the sum of the two squared slope standard errors."
+    },
+    {
+     "title": "Statistic and cutoff",
+     "general": [
+      "t=\\frac{b_1-b_2}{s_{b_1-b_2}},\\quad \\nu=n_1+n_2-4"
+     ],
+     "work": [],
+     "words": "Each line uses up two degrees of freedom for its intercept and slope."
+    }
+   ],
+   "example": {
+    "question": "The increase in heart rate (beats/min) was regressed on the dose of a beta agonist (µg) separately in 12 young adults and 15 older adults. For the young adults the slope was 2.10 beats/min per µg, the standard error of the estimate was 3.2 beats/min and the SD of dose was 4.0 µg. For the older adults the slope was 1.35 beats/min per µg, the standard error of the estimate was 2.9 beats/min and the SD of dose was 5.0 µg. Is the slope different between young and older adults at a level of significance of 0.05?",
+    "steps": [
+     {
+      "title": "Null hypothesis",
+      "general": [
+       "H_0:\\ \\beta_1=\\beta_2"
+      ],
+      "work": [],
+      "words": "The null hypothesis is that heart rate rises with dose at the same rate in young and older adults. Both slopes are significant on their own, with t near 8.7."
+     },
+     {
+      "title": "Pooled scatter",
+      "general": [
+       "s_{y|x_p}^2=\\frac{(n_1-2)s_{y|x_1}^2+(n_2-2)s_{y|x_2}^2}{n_1+n_2-4}"
+      ],
+      "work": [
+       "s_{y|x_p}^2=\\frac{10(3.2)^2+13(2.9)^2}{23}=\\frac{102.40+109.33}{23}=9.2057"
+      ],
+      "words": "The group sizes differ, so the unequal size formula applies."
+     },
+     {
+      "title": "Standard error of the difference",
+      "general": [
+       "s_{b_1-b_2}=\\sqrt{\\frac{s_{y|x_p}^2}{(n_1-1)s_{x_1}^2}+\\frac{s_{y|x_p}^2}{(n_2-1)s_{x_2}^2}}"
+      ],
+      "work": [
+       "s_{b_1-b_2}=\\sqrt{\\frac{9.2057}{11(16)}+\\frac{9.2057}{14(25)}}=\\sqrt{0.052305+0.026302}=0.28037"
+      ],
+      "words": "Each term divides by \\((n-1)s_x^2\\), the spread of dose in that group."
+     },
+     {
+      "title": "Statistic",
+      "general": [
+       "t=\\frac{b_1-b_2}{s_{b_1-b_2}}"
+      ],
+      "work": [
+       "t=\\frac{2.10-1.35}{0.28037}=2.675"
+      ],
+      "words": "The slopes differ by 0.75 beats/min per µg."
+     },
+     {
+      "title": "Cutoffs and P range",
+      "general": [
+       "\\nu=n_1+n_2-4"
+      ],
+      "work": [
+       "\\nu=12+15-4=23",
+       "t_{0.02}(23)=2.500<2.675<t_{0.01}(23)=2.807",
+       "0.01<P<0.02"
+      ],
+      "words": "The statistic passes the 0.05 cutoff of 2.069 and the 0.02 cutoff, but not the 0.01 cutoff."
+     }
+    ],
+    "answer": "The slopes differ, with t equal to 2.675 on 23 degrees of freedom and P between 0.01 and 0.02. Heart rate rises faster with dose in young adults than in older adults.",
+    "verify": [
+     {
+      "expr": "(10*3.2**2+13*2.9**2)/23",
+      "equals": 9.2057,
+      "tol": 0.0001
+     },
+     {
+      "expr": "math.sqrt(9.2056522/(11*16)+9.2056522/(14*25))",
+      "equals": 0.28037,
+      "tol": 1e-05
+     },
+     {
+      "expr": "0.75/0.2803689",
+      "equals": 2.675,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "A value of x far from the mean widens the intervals",
+   "changes": {
+    "text": "The prediction is asked at an x near the edge of the data instead of near \\(\\bar x\\). The term \\((x-\\bar x)^2\\) grows, so \\(s_{\\hat y}\\) and both intervals get wider. The confidence region around the line flares out at both ends.",
+    "math": [
+     "s_{\\hat y}=s_{y|x}\\sqrt{\\frac1n+\\frac{(x-\\bar x)^2}{(n-1)s_x^2}}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Distance from the mean",
+     "general": [
+      "(x-\\bar x)^2"
+     ],
+     "work": [],
+     "words": "This distance is the only piece of the standard error that changes with x."
+    },
+    {
+     "title": "Bracket",
+     "general": [
+      "B=\\frac1n+\\frac{(x-\\bar x)^2}{(n-1)s_x^2}"
+     ],
+     "work": [],
+     "words": "The bracket is smallest when x equals the mean \\(\\bar x\\), and there it is just one over n."
+    },
+    {
+     "title": "Standard errors",
+     "general": [
+      "s_{\\hat y}=s_{y|x}\\sqrt B,\\quad s_{Y_{new}}=s_{y|x}\\sqrt{1+B}"
+     ],
+     "work": [],
+     "words": "The mean interval widens strongly with distance, while the new observation interval widens less because the 1 dominates."
+    },
+    {
+     "title": "Intervals",
+     "general": [
+      "\\hat y-t_\\alpha(\\nu)\\,s_{\\hat y}<\\mu_{y|x}<\\hat y+t_\\alpha(\\nu)\\,s_{\\hat y}",
+      "\\hat y-t_\\alpha(\\nu)\\,s_{Y_{new}}<y<\\hat y+t_\\alpha(\\nu)\\,s_{Y_{new}}"
+     ],
+     "work": [],
+     "words": "Both intervals keep \\(n-2\\) degrees of freedom and the same cutoff."
+    }
+   ],
+   "example": {
+    "question": "In the sedative study with 48 participants, the regression of reaction time on dose was \\(\\hat y\\) = 363.259 + 11.8318x (ms), with a standard error of the estimate of 87.040 ms. The mean dose was 18.333 mg and the variance of dose was 62.5248 mg². What is the 95% Confidence Interval for the mean reaction time at a dose of 5 mg? How does its width compare with the interval at a dose of 18.5 mg?",
+    "steps": [
+     {
+      "title": "Predicted value",
+      "general": [
+       "\\hat y=a+bx"
+      ],
+      "work": [
+       "\\hat y=363.259+11.8318(5)=422.418\\ \\text{ms}"
+      ],
+      "words": "A dose of 5 mg is near the low end of the doses studied."
+     },
+     {
+      "title": "Bracket at 5 mg",
+      "general": [
+       "B=\\frac1n+\\frac{(x-\\bar x)^2}{(n-1)s_x^2}"
+      ],
+      "work": [
+       "B=\\frac{1}{48}+\\frac{(5-18.333)^2}{47(62.5248)}=0.020833+0.060496=0.081329"
+      ],
+      "words": "The distance term is three times the 1/n term."
+     },
+     {
+      "title": "Standard error and interval",
+      "general": [
+       "s_{\\hat y}=s_{y|x}\\sqrt{\\frac1n+\\frac{(x-\\bar x)^2}{(n-1)s_x^2}}",
+       "\\hat y-t_\\alpha(\\nu)\\,s_{\\hat y}<\\mu_{y|x}<\\hat y+t_\\alpha(\\nu)\\,s_{\\hat y}"
+      ],
+      "work": [
+       "s_{\\hat y}=87.040\\sqrt{0.081329}=24.822\\ \\text{ms}",
+       "t_{0.05}(46)=2.013",
+       "422.418\\pm2.013(24.822)=422.418\\pm49.968",
+       "372.45<\\mu_{y|5}<472.39\\ \\text{ms}"
+      ],
+      "words": "Row 46 is printed in the t table."
+     },
+     {
+      "title": "Comparison with 18.5 mg",
+      "general": [
+       "\\frac{s_{\\hat y}(5)}{s_{\\hat y}(18.5)}"
+      ],
+      "work": [
+       "s_{\\hat y}(18.5)=87.040\\sqrt{0.020843}=12.566\\ \\text{ms}",
+       "\\frac{24.822}{12.566}=1.98"
+      ],
+      "words": "At 18.5 mg the dose is almost at the mean, so the interval is about half as wide."
+     }
+    ],
+    "answer": "The 95% interval for mean reaction time at 5 mg is 372.45 to 472.39 ms, a margin of about 50 ms. That is about twice the margin of 25.3 ms at 18.5 mg, because 5 mg lies far from the mean dose.",
+    "verify": [
+     {
+      "expr": "363.259+11.8318*5",
+      "equals": 422.418,
+      "tol": 0.001
+     },
+     {
+      "expr": "87.040*math.sqrt(1/48+(5-18.3333)**2/(47*62.5248))",
+      "equals": 24.822,
+      "tol": 0.0001
+     },
+     {
+      "expr": "422.418-2.013*24.822",
+      "equals": 372.45,
+      "tol": 0.001
+     },
+     {
+      "expr": "422.418+2.013*24.822",
+      "equals": 472.39,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Reading b, s_b, t and P from R output",
+   "changes": {
+    "text": "The question prints an lm() summary and asks for the equation, the test of the slope, the scatter and the correlation. Every piece is already in the output, and the by hand formulas only confirm it.",
+    "math": [
+     "t=\\frac{b}{s_b},\\qquad s_{y|x}=\\text{Residual standard error},\\qquad r=\\pm\\sqrt{R^2}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Equation from the Estimate column",
+     "general": [
+      "\\hat y=a+bx"
+     ],
+     "work": [],
+     "words": "The Intercept row gives a and the row named after x gives b."
+    },
+    {
+     "title": "Slope test from its row",
+     "general": [
+      "t=\\frac{b}{s_b},\\quad \\nu=n-2"
+     ],
+     "work": [],
+     "words": "The t value is Estimate over Std. Error, and Pr(>|t|) is the two-sided P value for a zero slope."
+    },
+    {
+     "title": "Scatter from the residual line",
+     "general": [
+      "s_{y|x}"
+     ],
+     "work": [],
+     "words": "R prints \\(s_{y|x}\\) as the residual standard error, on \\(n-2\\) degrees of freedom."
+    },
+    {
+     "title": "Correlation from R squared",
+     "general": [
+      "r=\\pm\\sqrt{R^2}"
+     ],
+     "work": [],
+     "words": "The sign of r is the sign of the slope."
+    }
+   ],
+   "example": {
+    "question": "Forced expiratory volume in one second (FEV1, L) and height (cm) were measured in 30 children. The R call lm(FEV1 ~ Height) printed the output below. (Intercept) Estimate -3.10, Std. Error 1.30, t value -2.385, Pr(>|t|) 0.0241. Height Estimate 0.0412, Std. Error 0.0089, t value 4.629, Pr(>|t|) 7.64e-05. Residual standard error: 0.42 on 28 degrees of freedom. Multiple R-squared: 0.4335. Write the regression equation. Is there a significant relationship between height and FEV1? What is the correlation coefficient? Estimate the mean FEV1 of children 150 cm tall.",
+    "steps": [
+     {
+      "title": "Equation",
+      "general": [
+       "\\hat y=a+bx"
+      ],
+      "work": [
+       "\\hat y=-3.10+0.0412x"
+      ],
+      "words": "Mean FEV1 rises by 0.0412 L for each centimeter of height."
+     },
+     {
+      "title": "Slope test",
+      "general": [
+       "t=\\frac{b}{s_b},\\quad \\nu=n-2"
+      ],
+      "work": [
+       "t=\\frac{0.0412}{0.0089}=4.629,\\qquad \\nu=30-2=28",
+       "4.629>t_{0.001}(28)=3.674\\Rightarrow P<0.001"
+      ],
+      "words": "The null hypothesis is that there is no relationship between height and FEV1. The table P range agrees with the printed P of 7.64e-05."
+     },
+     {
+      "title": "Correlation",
+      "general": [
+       "r=\\pm\\sqrt{R^2}"
+      ],
+      "work": [
+       "r=+\\sqrt{0.4335}=0.658"
+      ],
+      "words": "The slope is positive, so r is positive."
+     },
+     {
+      "title": "Prediction",
+      "general": [
+       "\\hat y=a+bx"
+      ],
+      "work": [
+       "\\hat y=-3.10+0.0412(150)=3.08\\ \\text{L}"
+      ],
+      "words": "The predicted value is the estimated mean FEV1 of all children 150 cm tall."
+     }
+    ],
+    "answer": "The equation is \\(\\hat y\\) = \\(-3.10\\) + 0.0412x. FEV1 rises significantly with height, with t equal to 4.629 on 28 degrees of freedom and P below 0.001. The correlation is 0.658, and the predicted mean FEV1 at 150 cm is 3.08 L.",
+    "verify": [
+     {
+      "expr": "0.0412/0.0089",
+      "equals": 4.629,
+      "tol": 0.001
+     },
+     {
+      "expr": "math.sqrt(0.4335)",
+      "equals": 0.658,
+      "tol": 0.0005
+     },
+     {
+      "expr": "-3.10+0.0412*150",
+      "equals": 3.08,
+      "tol": 0.001
+     },
+     {
+      "expr": "4.629**2/(4.629**2+28)",
+      "equals": 0.4335,
+      "tol": 0.0005
+     }
+    ]
+   }
+  }
+ ],
+ "objectives": [
+  {
+   "objective": "Compute the regression line, the scatter about it and the standard errors of a and b by hand from sums.",
+   "questions": [
+    {
+     "q": "With 48 participants, the sum of x is 880 mg, the sum of y is 27,848.404 ms, the sum of x² is 19,072 mg² and the sum of xy is 545,323.728 mg·ms. Find the linear regression relationship between dose and reaction time.",
+     "a": [
+      {
+       "text": "The line is \\(\\hat y\\) = 363.26 + 11.832x in ms. This is because the slope comes from the raw sums and the intercept is the mean of y minus the slope times the mean of x.",
+       "math": [
+        "b=\\frac{n\\sum x_iy_i-\\sum x_i\\sum y_i}{n\\sum x_i^2-(\\sum x_i)^2}",
+        "b=\\frac{48(545323.728)-880(27848.404)}{48(19072)-880^2}=\\frac{1668943.4}{141056}=11.8318",
+        "a=580.175-11.8318(18.333)=363.259"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Calculate the estimate of the variance of the line of means for these data, given that the variance of x is 62.5248 mg² and the variance of y is 16,167.756 ms².",
+     "a": [
+      {
+       "text": "It is 7,576.0 ms squared. This is because the shortcut subtracts the part of the variance of y explained by the line and rescales by \\((n-1)/(n-2)\\).",
+       "math": [
+        "s_{y|x}^2=\\frac{47}{46}\\left(16167.756-11.8318^2(62.5248)\\right)=7576.0"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Why does the standard error of the estimate divide by n − 2?",
+     "a": [
+      {
+       "text": "Two quantities, a and b, were estimated from the same data first. This is because each estimated coefficient uses up one degree of freedom.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "The homework regression question was done entirely by hand from sums. The final can give the sums in raw or deviation form."
+  },
+  {
+   "objective": "Decide whether the trend is significant with the slope t test, give the P range, and build intervals for the slope and intercept.",
+   "questions": [
+    {
+     "q": "Based on your calculations for b, is the trend between reaction time and dose statistically significant? The slope is 11.8318 ms/mg with standard error 1.6056 ms/mg and 48 participants.",
+     "a": [
+      {
+       "text": "Yes, the trend is significant with P below 0.001. This is because t is 7.369 on 46 degrees of freedom, which passes the 0.001 cutoff of 3.515.",
+       "math": [
+        "t=\\frac{11.8318}{1.6056}=7.369>t_{0.001}(46)=3.515"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "What does it mean if the null hypothesis of zero slope is not rejected?",
+     "a": [
+      {
+       "text": "The regression equation is of no use for prediction. This is because the data are then compatible with a line of means that does not change with x.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "The review called the zero slope test the fundamental inference of regression. It appeared in the homework and on every regression output."
+  },
+  {
+   "objective": "Compute and tell apart the confidence interval for the mean at a given x and the interval for one new observation.",
+   "questions": [
+    {
+     "q": "What is the 95% Confidence Interval for the mean reaction time at a dose of 18.5 mg? Use \\(\\hat y\\) = 582.147 ms and \\(s_{\\hat y}\\) = 12.566 ms.",
+     "a": [
+      {
+       "text": "The interval is 556.85 to 607.44 ms. This is because the margin is 2.013 times 12.566, which is 25.30 ms.",
+       "math": [
+        "582.147\\pm2.013(12.566)"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Why is the interval for an observation of reaction time wider than the interval for the mean reaction time?",
+     "a": [
+      {
+       "text": "It adds the scatter of single individuals about the line of means. This is because even a perfectly known line leaves each person about \\(s_{y|x}\\) away from it.",
+       "math": [
+        "s_{Y_{new}}=s_{y|x}\\sqrt{1+\\frac1n+\\frac{(x-\\bar x)^2}{(n-1)s_x^2}}"
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Both intervals were separate homework parts and the review singled out the difference between them. Mixing up the two standard errors is the most common lost point."
+  },
+  {
+   "objective": "Compute the correlation coefficient and test it, and explain how it relates to the slope.",
+   "questions": [
+    {
+     "q": "Calculate the correlation (Pearson coefficient) for the Martian data, where the sum of (x − x̄)(y − ȳ) is 99.9, the sum of (x − x̄)² is 224.9 and the sum of (y − ȳ)² is 51.8.",
+     "a": [
+      {
+       "text": "The correlation is 0.926. This is because the deviation product sum is divided by the root of the product of the two squared deviation sums.",
+       "math": [
+        "r=\\frac{99.9}{\\sqrt{224.9(51.8)}}=0.9256"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Does an r near 0 mean that the two variables are unrelated?",
+     "a": [
+      {
+       "text": "No, it rules out only a straight line relationship. This is because r measures linear association, and a curved relationship can give an r near 0.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "The correlation was a homework part and a review topic. Its t test and its link to the slope test are easy written questions."
+  },
+  {
+   "objective": "Read lm() output to write the equation, test each coefficient and compare two regression lines.",
+   "questions": [
+    {
+     "q": "The male Plutonian slope is 3.2833 lb/in with standard error 0.2041, and the female slope is 2.029 lb/in with standard error 0.4708, with 18 of each. Is the slope different between males and females?",
+     "a": [
+      {
+       "text": "Yes, with P between 0.02 and 0.05. This is because t is 2.444 on 32 degrees of freedom, which passes 2.037 but not 2.449.",
+       "math": [
+        "t=\\frac{3.2833-2.029}{\\sqrt{0.2041^2+0.4708^2}}=2.444,\\qquad \\nu=18+18-4=32"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Which line of the lm() summary gives the standard error of the estimate?",
+     "a": [
+      {
+       "text": "The residual standard error line. This is because R reports \\(s_{y|x}\\) under that name, with \\(n-2\\) degrees of freedom.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "The review said the final mostly needs interpretation of R code, and comparing two lines was shown with lm() output."
+  }
+ ],
+ "ask": [
+  {
+   "kind": "calculation",
+   "q": "In a study of 20 adults, the mean age was 50 years and the mean SBP was 120 mm Hg, with the sum of (x − x̄)² equal to 4,000 and the sum of (x − x̄)(y − ȳ) equal to 3,600. Find the linear regression relationship between age and SBP.",
+   "a": [
+    {
+     "text": "The line is \\(\\hat y\\) = 75.0 + 0.900x in mm Hg. This is because the slope is the deviation product sum over the squared deviation sum of x, and the line passes through the means.",
+     "math": [
+      "b=\\frac{3600}{4000}=0.900,\\qquad a=120-0.900(50)=75.0"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "calculation",
+   "q": "The Martian regression has slope 0.44 g/cm with standard error 0.064 g/cm from 10 Martians. Find the 95% confidence interval of the slope.",
+   "a": [
+    {
+     "text": "The interval is 0.292 to 0.588 g/cm. This is because the cutoff for 8 degrees of freedom is 2.306, so the margin is 0.1476.",
+     "math": [
+      "0.44\\pm2.306(0.064)=0.44\\pm0.1476"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "title": "Degrees of freedom and cutoff",
+     "general": [
+      "\\nu=n-2"
+     ],
+     "work": [
+      "\\nu=8,\\qquad t_{0.05}(8)=2.306"
+     ],
+     "words": "Row 8 in the 0.05 column."
+    },
+    {
+     "title": "Interval",
+     "general": [
+      "b-t_\\alpha(\\nu)\\,s_b<\\beta<b+t_\\alpha(\\nu)\\,s_b"
+     ],
+     "work": [
+      "0.2924<\\beta<0.5876"
+     ],
+     "words": "The interval excludes 0, which agrees with the slope test."
+    }
+   ]
+  },
+  {
+   "kind": "read-output",
+   "q": "In lm(Weight.lbs ~ Height.in) for 18 male Plutonians, the Height.in row shows Estimate 3.2833, Std. Error 0.2041, t value 16.088 and Pr(>|t|) 2.66e-11. What do these numbers tell you?",
+   "a": [
+    {
+     "text": "Weight rises by 3.28 lb per inch, and the relationship is highly significant. This is because t equals 3.2833 over 0.2041 on 16 degrees of freedom, and its P value is far below 0.001.",
+     "math": [
+      "t=\\frac{3.2833}{0.2041}=16.088>t_{0.001}(16)=4.015"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "read-output",
+   "q": "The same output reports Multiple R-squared 0.9418. What is the correlation coefficient between height and weight?",
+   "a": [
+    {
+     "text": "It is 0.970. This is because r is the square root of R squared, with the sign of the slope, which is positive.",
+     "math": [
+      "r=\\sqrt{0.9418}=0.9705"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "The question asks for the 95% Confidence Interval for an observation of SBP at an age of 60 years instead of the mean. What changes?",
+   "a": [
+    {
+     "text": "Only the standard error changes, from \\(s_{\\hat y}\\) to \\(s_{Y_{new}}\\), which adds 1 inside the root. This is because one person scatters about the line of means as well as the line being uncertain.",
+     "math": [
+      "s_{Y_{new}}=s_{y|x}\\sqrt{1+\\frac1n+\\frac{(x-\\bar x)^2}{(n-1)s_x^2}}"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "Two regression lines have 12 and 15 points. Why can the two slope standard errors not simply be squared and added?",
+   "a": [
+    {
+     "text": "With unequal group sizes the residual variances about the two lines are pooled first. This is because the course formula for unequal sizes weights each line's scatter by its \\(n-2\\) degrees of freedom.",
+     "math": [
+      "s_{y|x_p}^2=\\frac{(n_1-2)s_{y|x_1}^2+(n_2-2)s_{y|x_2}^2}{n_1+n_2-4}"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "What three things make the standard error of the slope smaller?",
+   "a": [
+    {
+     "text": "More points, less scatter about the line and a wider spread of x values. This is because \\(s_b\\) divides \\(s_{y|x}\\) by the root of \\(n-1\\) and by \\(s_x\\).",
+     "math": [
+      "s_b=\\frac{1}{\\sqrt{n-1}}\\frac{s_{y|x}}{s_x}"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "What is the line of means, and what does the regression model assume about the scatter of y around it?",
+   "a": [
+    {
+     "text": "The line of means joins the population mean of y at each x. This is because at every x the values of y are assumed Normally distributed about that mean with the same standard deviation \\(\\sigma_{y|x}\\).",
+     "math": [
+      "\\mu_{y|x}=\\alpha+\\beta x"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "Why is the standard error of the intercept usually much larger than the standard error of the slope?",
+   "a": [
+    {
+     "text": "The intercept is a prediction at x equal to 0, which is often far from the data. This is because \\(s_a\\) grows with \\(\\bar x^2\\), the squared distance of the data from 0.",
+     "math": [
+      "s_a=s_{y|x}\\sqrt{\\frac1n+\\frac{\\bar x^2}{(n-1)s_x^2}}"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "calculation",
+   "q": "For 10 Martians, the correlation between height and weight is 0.925. Is the correlation statistically significant?",
+   "a": [
+    {
+     "text": "Yes, with P below 0.001. This is because t is about 6.88 on 8 degrees of freedom, which passes the 0.001 cutoff of 5.041.",
+     "math": [
+      "t=0.925\\sqrt{\\frac{8}{1-0.925^2}}=6.88>t_{0.001}(8)=5.041"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "A researcher measured both brain volume and IQ in 40 adults and wants to know how strongly they are associated, without treating either as dependent on the other. Which analysis fits?",
+   "a": [
+    {
+     "text": "The Pearson correlation coefficient with its t test. This is because r measures the strength of a linear association and does not need one variable to depend on the other.",
+     "math": []
+    }
+   ]
+  }
+ ]
+}

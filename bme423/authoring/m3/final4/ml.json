@@ -1,0 +1,575 @@
+{
+ "id": "ml",
+ "variations": [
+  {
+   "name": "Choosing the number of clusters from tot.withinss",
+   "changes": {
+    "text": "The question prints tot.withinss from kmeans() for several values of k and asks how many clusters to keep. The smallest value is never the answer, because tot.withinss always falls as k grows.",
+    "math": [
+     "SS_{\\text{within total}}=\\sum_{j=1}^{k}SS_j=\\sum_{j=1}^{k}\\sum_{i:y_i=j}(x_i-c_j)^2"
+    ]
+   },
+   "solve": [
+    {
+     "title": "List tot.withinss against k",
+     "general": [
+      "SS_{\\text{within total}}(k),\\quad k=1,2,3,\\dots"
+     ],
+     "work": [],
+     "words": "With one cluster, tot.withinss equals the total sum of squares about the overall mean. It drops toward 0 as clusters are added."
+    },
+    {
+     "title": "Find the drop at each step",
+     "general": [
+      "\\Delta(k)=SS_{\\text{within total}}(k-1)-SS_{\\text{within total}}(k)"
+     ],
+     "work": [],
+     "words": "Each drop shows how much one more cluster improves the fit."
+    },
+    {
+     "title": "Choose k where the drops level off",
+     "general": [
+      "\\text{choose }k\\text{ where further gains are modest}"
+     ],
+     "work": [],
+     "words": "The chosen k is the last one that gives a large drop. Later clusters split groups that already belong together."
+    }
+   ],
+   "example": {
+    "question": "The ages of ten subjects (20, 21, 22, 28, 35, 40, 41, 42, 43 and 44 years) were clustered with kmeans() in R for k = 1, 2, 3 and 4 clusters. The values of tot.withinss were 874.4, 89.58333, 36.5 and 12. For k = 2 the output also printed withinss 38.75 and 50.83333 and betweenss 784.8167. How many clusters should be chosen? Explain your answer.",
+    "steps": [
+     {
+      "title": "Total sum of squares",
+      "general": [
+       "SS_{\\text{total}}=\\sum_i(x_i-\\bar x)^2=SS_{\\text{within total}}+SS_{\\text{between}}"
+      ],
+      "work": [
+       "89.58333+784.8167=874.4"
+      ],
+      "words": "At k of 2, tot.withinss and betweenss add to the total of 874.4, which is also tot.withinss at k of 1."
+     },
+     {
+      "title": "Drops between successive k",
+      "general": [
+       "\\Delta(k)=SS_{\\text{within total}}(k-1)-SS_{\\text{within total}}(k)"
+      ],
+      "work": [
+       "874.4-89.58=784.82",
+       "89.58-36.5=53.08",
+       "36.5-12=24.5"
+      ],
+      "words": "The first extra cluster removes about 785, and the next two remove only about 53 and 24.5."
+     },
+     {
+      "title": "Choose k",
+      "general": [
+       "\\text{choose }k\\text{ where further gains are modest}"
+      ],
+      "work": [
+       "k=2"
+      ],
+      "words": "The large drop stops after 2 clusters, so 2 clusters are chosen, the young ages near 22.75 and the older ages near 40.83."
+     }
+    ],
+    "answer": "Two clusters should be chosen. Going from 1 to 2 clusters cuts tot.withinss from 874.4 to 89.58, while going to 3 or 4 clusters gives only modest further drops.",
+    "verify": [
+     {
+      "expr": "sum([(x-33.6)**2 for x in [20,21,22,28,35,40,41,42,43,44]])",
+      "equals": 874.4,
+      "tol": 0.001
+     },
+     {
+      "expr": "sum([(x-22.75)**2 for x in [20,21,22,28]])",
+      "equals": 38.75,
+      "tol": 0.001
+     },
+     {
+      "expr": "sum([(x-245/6)**2 for x in [35,40,41,42,43,44]])",
+      "equals": 50.8333,
+      "tol": 0.001
+     },
+     {
+      "expr": "874.4-89.58333",
+      "equals": 784.8167,
+      "tol": 0.001
+     },
+     {
+      "expr": "89.58333-36.5",
+      "equals": 53.0833,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "K-NN with a different K or a tie in the vote",
+   "changes": {
+    "text": "The same new sample can get a different label when K changes, because more distant neighbors join the vote. An even K can also split the vote evenly between two classes, and knn() in R then breaks the tie at random.",
+    "math": [
+     "P(\\text{label})=\\frac{\\#\\text{ of the }K\\text{ neighbors with that label}}{K}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Distance to every training sample",
+     "general": [
+      "d(q,r)=\\sqrt{\\sum_{i=1}^{m}(q_i-r_i)^2}"
+     ],
+     "work": [],
+     "words": "The Euclidean distance from the new sample to each labeled sample is computed once."
+    },
+    {
+     "title": "Rank the distances",
+     "general": [
+      "\\text{rank }d(q,r)\\text{ from smallest}"
+     ],
+     "work": [],
+     "words": "The ranking does not depend on K, so the same list serves every K."
+    },
+    {
+     "title": "Vote among the K nearest",
+     "general": [
+      "\\hat y=\\text{plurality label among the }K\\text{ nearest}"
+     ],
+     "work": [],
+     "words": "The label held by the most of the K neighbors wins, and its share of the votes is reported as prob."
+    },
+    {
+     "title": "Check for a tie",
+     "general": [
+      "\\text{tie}\\Rightarrow\\text{broken at random by knn()}"
+     ],
+     "work": [],
+     "words": "With two classes an odd K avoids a tied vote, which is why odd values such as 3, 5 or 21 are used."
+    }
+   ],
+   "example": {
+    "question": "Seven tumor samples have known diagnoses and two dimensionless image scores (size, irregularity): A (4, 3) benign, B (3, 3) benign, C (4, 5) malignant, D (6, 4) malignant, E (5, 6) malignant, F (1, 3) benign, G (7, 7) malignant. A new sample has scores (4, 4). Classify the new sample with K-NN using the Euclidean distance and K = 3, then with K = 5, and give the probability of each classification. What happens with K = 4?",
+    "steps": [
+     {
+      "title": "Distances",
+      "general": [
+       "d(q,r)=\\sqrt{(q_1-r_1)^2+(q_2-r_2)^2}"
+      ],
+      "work": [
+       "d_A=1,\\quad d_C=1,\\quad d_B=\\sqrt2=1.414,\\quad d_D=2",
+       "d_E=\\sqrt5=2.236,\\quad d_F=\\sqrt{10}=3.162,\\quad d_G=\\sqrt{18}=4.243"
+      ],
+      "words": "A and C tie for nearest, followed by B, D and E."
+     },
+     {
+      "title": "Vote with K of 3",
+      "general": [
+       "P(\\text{benign})=\\frac{\\#\\text{ benign}}{K}"
+      ],
+      "work": [
+       "A,\\ C,\\ B\\Rightarrow\\text{benign, malignant, benign}",
+       "P(\\text{benign})=\\frac{2}{3}=0.667"
+      ],
+      "words": "Two of the three nearest are benign, so the new sample is called benign."
+     },
+     {
+      "title": "Vote with K of 5",
+      "general": [
+       "P(\\text{malignant})=\\frac{\\#\\text{ malignant}}{K}"
+      ],
+      "work": [
+       "A,\\ C,\\ B,\\ D,\\ E\\Rightarrow2\\ \\text{benign},\\ 3\\ \\text{malignant}",
+       "P(\\text{malignant})=\\frac{3}{5}=0.6"
+      ],
+      "words": "Adding D and E, both malignant, flips the label to malignant."
+     },
+     {
+      "title": "Vote with K of 4",
+      "general": [
+       "\\text{tie}\\Rightarrow\\text{random}"
+      ],
+      "work": [
+       "A,\\ C,\\ B,\\ D\\Rightarrow2\\ \\text{benign},\\ 2\\ \\text{malignant}"
+      ],
+      "words": "With four neighbors the vote splits 2 to 2, so the label would be decided at random."
+     }
+    ],
+    "answer": "With K = 3 the new sample is benign with probability 2/3, and with K = 5 it is malignant with probability 0.6. With K = 4 the vote ties 2 to 2, which shows that the choice of K matters.",
+    "verify": [
+     {
+      "expr": "math.sqrt((4-3)**2+(4-3)**2)",
+      "equals": 1.41421,
+      "tol": 0.001
+     },
+     {
+      "expr": "math.sqrt((4-5)**2+(4-6)**2)",
+      "equals": 2.23607,
+      "tol": 0.001
+     },
+     {
+      "expr": "math.sqrt((4-1)**2+(4-3)**2)",
+      "equals": 3.16228,
+      "tol": 0.001
+     },
+     {
+      "expr": "2/3",
+      "equals": 0.66667,
+      "tol": 0.001
+     },
+     {
+      "expr": "3/5",
+      "equals": 0.6,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Scaling the features changes the nearest neighbor",
+   "changes": {
+    "text": "When one feature has a much larger range than another, the raw Euclidean distance is decided by that feature alone. Min-max scaling or z-scores put the features on the same footing, and the nearest neighbor can change.",
+    "math": [
+     "w_{\\text{scaled}}=\\frac{w-\\min(w)}{\\max(w)-\\min(w)},\\qquad z=\\frac{w-\\bar w}{s_w}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Compare the feature ranges",
+     "general": [
+      "\\max(w)-\\min(w)\\ \\text{for each feature}"
+     ],
+     "work": [],
+     "words": "A feature measured in hundreds swamps one measured in hundredths, because the distance keeps the units of each feature."
+    },
+    {
+     "title": "Scale each feature",
+     "general": [
+      "w_{\\text{scaled}}=\\frac{w-\\min(w)}{\\max(w)-\\min(w)}"
+     ],
+     "work": [],
+     "words": "Min-max scaling maps every feature to the range 0 to 1, using the training minimum and maximum."
+    },
+    {
+     "title": "Recompute the distances",
+     "general": [
+      "d(q,r)=\\sqrt{\\sum_i(q_i-r_i)^2}"
+     ],
+     "work": [],
+     "words": "The distances on the scaled features decide the neighbors."
+    }
+   ],
+   "example": {
+    "question": "A K-NN classifier with K = 1 uses two features of a tumor sample: mean area (square micrometers) and smoothness (no units). In the training set, area ranges from 400 to 1200 and smoothness from 0.06 to 0.14. Training sample P has area 700 and smoothness 0.130 and is malignant; training sample Q has area 760 and smoothness 0.070 and is benign. A new sample has area 740 and smoothness 0.125. Which sample is its nearest neighbor without scaling and with min-max scaling, and how is the new sample classified?",
+    "steps": [
+     {
+      "title": "Raw distances",
+      "general": [
+       "d(q,r)=\\sqrt{(q_1-r_1)^2+(q_2-r_2)^2}"
+      ],
+      "work": [
+       "d_P=\\sqrt{(740-700)^2+(0.125-0.130)^2}=40.0",
+       "d_Q=\\sqrt{(740-760)^2+(0.125-0.070)^2}=20.0"
+      ],
+      "words": "Without scaling, Q is nearer, and the smoothness difference adds almost nothing."
+     },
+     {
+      "title": "Min-max scaling",
+      "general": [
+       "w_{\\text{scaled}}=\\frac{w-\\min(w)}{\\max(w)-\\min(w)}"
+      ],
+      "work": [
+       "\\text{new}=\\left(\\frac{740-400}{800},\\frac{0.125-0.06}{0.08}\\right)=(0.425,\\ 0.8125)",
+       "P=(0.375,\\ 0.875),\\qquad Q=(0.45,\\ 0.125)"
+      ],
+      "words": "Both features now run from 0 to 1."
+     },
+     {
+      "title": "Scaled distances",
+      "general": [
+       "d(q,r)=\\sqrt{(q_1-r_1)^2+(q_2-r_2)^2}"
+      ],
+      "work": [
+       "d_P=\\sqrt{0.05^2+0.0625^2}=0.080",
+       "d_Q=\\sqrt{0.025^2+0.6875^2}=0.688"
+      ],
+      "words": "After scaling, P is much nearer, because its smoothness matches the new sample."
+     }
+    ],
+    "answer": "Without scaling the nearest neighbor is Q and the new sample is called benign, but with min-max scaling the nearest neighbor is P and it is called malignant. Area dominated the raw distance only because of its larger units.",
+    "verify": [
+     {
+      "expr": "math.sqrt((740-700)**2+(0.125-0.130)**2)",
+      "equals": 40.0,
+      "tol": 0.001
+     },
+     {
+      "expr": "math.sqrt((740-760)**2+(0.125-0.070)**2)",
+      "equals": 20.0,
+      "tol": 0.001
+     },
+     {
+      "expr": "math.sqrt(((740-700)/800)**2+((0.125-0.130)/0.08)**2)",
+      "equals": 0.08004,
+      "tol": 0.001
+     },
+     {
+      "expr": "math.sqrt(((740-760)/800)**2+((0.125-0.070)/0.08)**2)",
+      "equals": 0.68796,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Confusion matrix laid out the other way",
+   "changes": {
+    "text": "The confusion matrix can put the predicted class in the rows and the actual class in the columns, or list the positive class first. The rates are defined by actual class, so sensitivity and specificity use the actual columns in that layout.",
+    "math": [
+     "\\text{sensitivity}=\\frac{TP}{TP+FN},\\qquad \\text{specificity}=\\frac{TN}{TN+FP}",
+     "\\text{accuracy}=\\frac{TP+TN}{TP+TN+FP+FN},\\qquad \\text{error rate}=1-\\text{accuracy}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Name the positive class and the layout",
+     "general": [
+      "\\text{positive}=\\text{the condition being detected}"
+     ],
+     "work": [],
+     "words": "The labels of the rows and columns show which holds the actual class and which holds the prediction."
+    },
+    {
+     "title": "Fill the four cells",
+     "general": [
+      "TP,\\ TN,\\ FP,\\ FN"
+     ],
+     "work": [],
+     "words": "A true positive is actually positive and predicted positive. A false negative is actually positive but predicted negative."
+    },
+    {
+     "title": "Accuracy and error rate",
+     "general": [
+      "\\text{accuracy}=\\frac{TP+TN}{\\text{all}},\\qquad \\text{error rate}=\\frac{FP+FN}{\\text{all}}"
+     ],
+     "work": [],
+     "words": "Accuracy uses the correct cells and the error rate uses the wrong cells, and the two add to 1."
+    },
+    {
+     "title": "Sensitivity and specificity",
+     "general": [
+      "\\text{sensitivity}=\\frac{TP}{\\text{actual positives}},\\qquad \\text{specificity}=\\frac{TN}{\\text{actual negatives}}"
+     ],
+     "work": [],
+     "words": "Each rate is computed within one actual class, never within a predicted class."
+    }
+   ],
+   "example": {
+    "question": "A K-NN classifier was built to detect diabetic retinopathy in retinal images, with retinopathy as the positive class. For 200 test images, the confusion matrix has the predicted class in the rows and the actual class in the columns: predicted retinopathy and actual retinopathy 45, predicted retinopathy and actual normal 12, predicted normal and actual retinopathy 5, predicted normal and actual normal 138. What are the accuracy, error rate, sensitivity and specificity of the classifier?",
+    "steps": [
+     {
+      "title": "Fill the four cells",
+      "general": [
+       "TP,\\ FP,\\ FN,\\ TN"
+      ],
+      "work": [
+       "TP=45,\\quad FP=12,\\quad FN=5,\\quad TN=138"
+      ],
+      "words": "The 12 normal images called retinopathy are false positives, and the 5 retinopathy images called normal are false negatives."
+     },
+     {
+      "title": "Accuracy and error rate",
+      "general": [
+       "\\text{accuracy}=\\frac{TP+TN}{TP+TN+FP+FN}"
+      ],
+      "work": [
+       "\\text{accuracy}=\\frac{45+138}{200}=0.915",
+       "\\text{error rate}=\\frac{12+5}{200}=0.085"
+      ],
+      "words": "The classifier is right on 183 of the 200 images."
+     },
+     {
+      "title": "Sensitivity",
+      "general": [
+       "\\text{sensitivity}=\\frac{TP}{TP+FN}"
+      ],
+      "work": [
+       "\\text{sensitivity}=\\frac{45}{45+5}=0.90"
+      ],
+      "words": "The actual retinopathy column holds 50 images, and 45 of them are detected."
+     },
+     {
+      "title": "Specificity",
+      "general": [
+       "\\text{specificity}=\\frac{TN}{TN+FP}"
+      ],
+      "work": [
+       "\\text{specificity}=\\frac{138}{138+12}=0.92"
+      ],
+      "words": "The actual normal column holds 150 images, and 138 of them are called normal."
+     }
+    ],
+    "answer": "The accuracy is 0.915 and the error rate is 0.085. The sensitivity is 0.90 and the specificity is 0.92, both computed within the actual classes in the columns.",
+    "verify": [
+     {
+      "expr": "(45+138)/200",
+      "equals": 0.915,
+      "tol": 0.001
+     },
+     {
+      "expr": "(12+5)/200",
+      "equals": 0.085,
+      "tol": 0.001
+     },
+     {
+      "expr": "45/(45+5)",
+      "equals": 0.9,
+      "tol": 0.001
+     },
+     {
+      "expr": "138/(138+12)",
+      "equals": 0.92,
+      "tol": 0.001
+     }
+    ]
+   }
+  }
+ ],
+ "objectives": [
+  {
+   "objective": "Choose between k-means clustering and K-nearest neighbors classification from a problem description",
+   "questions": [
+    {
+     "q": "Gene expression profiles from 300 tumors have no diagnosis attached. You want to find groups of tumors with similar profiles. Which machine learning approach should be used?",
+     "a": [
+      {
+       "text": "k-means clustering should be used. This is because the data have no labels, so the task is to find groups rather than to predict a known class.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "Biopsy samples with known benign or malignant diagnoses are used to diagnose a new sample from its image features. Which approach should be used?",
+     "a": [
+      {
+       "text": "K-nearest neighbors classification should be used. This is because the training samples carry known labels, and the new sample is assigned to one of those classes.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "Machine learning on the final is limited to selecting an approach in the select the test question and reading output, so this choice is the main thing tested."
+  },
+  {
+   "objective": "Read kmeans() and knn() output, including tot.withinss, centers, size and prob",
+   "questions": [
+    {
+     "q": "The kmeans() output for k = 2 prints size 4 6, centers 22.75 and 40.83333, withinss 38.75 50.83333 and tot.withinss 89.58333. What does each line mean?",
+     "a": [
+      {
+       "text": "Size gives the members per cluster, centers gives each cluster mean, withinss gives each cluster's sum of squares about its center, and tot.withinss is their total. This is because k-means assigns each entry to its nearest center and measures the spread inside each cluster.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "The knn() output with prob = TRUE and K = 21 reports prob 0.7619048 for a sample predicted malignant. What does this value mean?",
+     "a": [
+      {
+       "text": "It means 16 of the 21 nearest neighbors were malignant. This is because prob is the share of the K votes held by the winning label.",
+       "math": [
+        "\\frac{16}{21}=0.7619048"
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The R output named for the final includes kmeans() and knn(), and the only machine learning reading asked is of these lines."
+  },
+  {
+   "objective": "Compute accuracy, error rate, sensitivity and specificity from a confusion matrix in either layout",
+   "questions": [
+    {
+     "q": "With actual classes in the rows, 61 benign samples are all predicted benign and 34 of 39 malignant samples are predicted malignant. What are the sensitivity and specificity, with malignant as the positive class?",
+     "a": [
+      {
+       "text": "The sensitivity is 0.872 and the specificity is 1.00. This is because sensitivity uses only the 39 actual malignant samples and specificity uses only the 61 actual benign samples.",
+       "math": [
+        "\\text{sensitivity}=\\frac{34}{39}=0.872,\\qquad \\text{specificity}=\\frac{61}{61}=1.00"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "A test that always predicts no defect is correct for 99,990 of 100,000 newborns. Why is its accuracy misleading?",
+     "a": [
+      {
+       "text": "Its accuracy is 0.9999, yet its sensitivity is 0 because it misses all 10 babies with the defect. This is because accuracy is dominated by the common class when the condition is rare.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "Confusion matrix rates are the only machine learning calculation expected on the final, and they connect to false positives and false negatives from inference."
+  }
+ ],
+ "ask": [
+  {
+   "kind": "choose",
+   "q": "A hospital has blood test results for 2,000 patients with no diagnoses attached and wants to know whether the patients fall into natural groups. Choose the appropriate approach from the list: k-Means, K-Nearest Neighbors, Logistic Regression.",
+   "a": [
+    {
+     "text": "k-means should be chosen. This is because there are no labels, so the task is clustering.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "Surgical mesh from four vendors was graded Pass or Fail by surgeons using strength and flexibility. You want to grade a new vendor's mesh from its strength and flexibility. Which approach should be used?",
+   "a": [
+    {
+     "text": "K-nearest neighbors should be used. This is because the existing vendors carry known Pass or Fail labels, and the new mesh is assigned to one of them by its nearest neighbors.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "read-output",
+   "q": "R prints tot.withinss of 874.4, 89.58333, 36.5 and 12 for k = 1, 2, 3 and 4. A student chooses k = 4 because it has the smallest value. Is this correct?",
+   "a": [
+    {
+     "text": "No, k should be 2. This is because tot.withinss always falls as k grows and reaches 0 with one cluster per entry, so k is chosen where the drop levels off, which happens after 2.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "calculation",
+   "q": "With malignant as the positive class, a K-NN model on 100 test samples gives 37 true positives, 61 true negatives, 0 false positives and 2 false negatives. What are the accuracy and the error rate?",
+   "a": [
+    {
+     "text": "The accuracy is 0.98 and the error rate is 0.02. This is because 98 of the 100 predictions sit on the diagonal and 2 sit off it.",
+     "math": [
+      "\\text{accuracy}=\\frac{37+61}{100}=0.98,\\qquad \\text{error rate}=\\frac{0+2}{100}=0.02"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "Why are the features scaled before K-NN classification?",
+   "a": [
+    {
+     "text": "They are scaled so that no single wide-ranging feature decides every distance. This is because the Euclidean distance keeps the units of each feature, so area in the hundreds would swamp smoothness below 0.2.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "What is the difference between lowercase k in k-means and capital K in K-NN?",
+   "a": [
+    {
+     "text": "Lowercase k is the number of clusters, and capital K is the number of nearest neighbors that vote. This is because k-means splits unlabeled data into k groups, while K-NN labels a new case from its K closest labeled cases.",
+     "math": []
+    }
+   ]
+  }
+ ]
+}

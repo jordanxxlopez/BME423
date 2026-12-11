@@ -1,0 +1,1017 @@
+{
+ "id": "wilcoxon",
+ "variations": [
+  {
+   "name": "Eight or fewer nonzero differences, read the W table",
+   "changes": {
+    "text": "When n is 8 or less, the magnitude of W is compared directly with the printed critical value for that n. This is because the exact distribution of W is printed for small n, so the Normal approximation is not used.",
+    "math": [
+     "n\\le8\\Rightarrow|W|\\ \\text{vs}\\ W_{\\text{critical}}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Choose the test and state the null hypothesis",
+     "general": [
+      "\\text{same subjects, two conditions, data not Normal}\\Rightarrow\\text{Wilcoxon signed-rank}"
+     ],
+     "work": [],
+     "words": "The Wilcoxon signed-rank test is used when the same subjects are measured under two conditions and the differences are ordinal or not Normal. The null hypothesis is that there is no difference between the two conditions."
+    },
+    {
+     "title": "Compute each difference",
+     "general": [
+      "d_i=\\text{after}_i-\\text{before}_i"
+     ],
+     "work": [],
+     "words": "One difference is formed for each subject, always in the same order."
+    },
+    {
+     "title": "Rank the magnitudes and attach the signs",
+     "general": [
+      "\\operatorname{rank}|d_i|,\\quad \\text{signed rank}=\\operatorname{sign}(d_i)\\operatorname{rank}|d_i|"
+     ],
+     "work": [],
+     "words": "The absolute differences are ranked from smallest to largest, with tied magnitudes sharing the average rank. Each rank then takes the sign of its difference."
+    },
+    {
+     "title": "Compute W",
+     "general": [
+      "W=\\sum\\operatorname{sign}(d_i)\\operatorname{rank}|d_i|",
+      "W=\\frac{n(n+1)}{2}-2\\times(\\text{sum of negative ranks})"
+     ],
+     "work": [],
+     "words": "W is the sum of the signed ranks. The shortcut with the negative ranks gives the same value and checks the addition."
+    },
+    {
+     "title": "Read the W table",
+     "general": [
+      "n\\le8\\Rightarrow W_{\\text{critical}}\\ (P)"
+     ],
+     "work": [],
+     "words": "The row for n gives one or two critical values of the magnitude of W, each with its exact two-tailed P."
+    },
+    {
+     "title": "Decide and bracket P",
+     "general": [
+      "|W|\\ge W_{\\text{critical}}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [],
+     "words": "The null hypothesis is rejected when the magnitude of W reaches the critical value whose P does not exceed 0.05. The printed P values on either side of the magnitude give the P range."
+    }
+   ],
+   "example": {
+    "question": "Finger-tapping rate (taps per 10 seconds) was measured in seven patients with Parkinson's disease with deep brain stimulation turned off (before) and then turned on (after). Before: 32, 28, 35, 30, 26, 33, 29. After: 41, 34, 34, 45, 38, 37, 31. Is there any evidence of a difference in tapping rate between the two conditions? You cannot assume that the differences are Normally distributed.",
+    "steps": [
+     {
+      "title": "Choose the test and state the null hypothesis",
+      "general": [
+       "n\\le8\\Rightarrow\\text{W table}"
+      ],
+      "work": [
+       "n=7"
+      ],
+      "words": "The same patients are measured twice and Normality cannot be assumed, so the test is the Wilcoxon signed-rank test. The null hypothesis is that there is no difference in tapping rate with stimulation off and on."
+     },
+     {
+      "title": "Compute the differences",
+      "general": [
+       "d_i=\\text{after}_i-\\text{before}_i"
+      ],
+      "work": [
+       "d=(+9,+6,-1,+15,+12,+4,+2)"
+      ],
+      "words": "No difference is zero, so all seven patients are kept."
+     },
+     {
+      "title": "Rank the magnitudes and attach the signs",
+      "general": [
+       "\\operatorname{sign}(d_i)\\operatorname{rank}|d_i|"
+      ],
+      "work": [
+       "|d|\\ \\text{sorted}=1,2,4,6,9,12,15\\to1,2,3,4,5,6,7",
+       "\\text{signed ranks}=(+5,+4,-1,+7,+6,+3,+2)"
+      ],
+      "words": "The smallest magnitude, 1, belongs to the only patient whose rate fell, so the single negative rank is 1."
+     },
+     {
+      "title": "Compute W",
+      "general": [
+       "W=\\sum\\operatorname{sign}(d_i)\\operatorname{rank}|d_i|"
+      ],
+      "work": [
+       "W=5+4-1+7+6+3+2=26",
+       "\\text{check: }\\frac{7(8)}{2}-2(1)=26"
+      ],
+      "words": "The positive ranks add to 27 and the negative rank is 1."
+     },
+     {
+      "title": "Read the W table",
+      "general": [
+       "W_{\\text{critical}}\\ \\text{for}\\ n"
+      ],
+      "work": [
+       "n=7\\Rightarrow24\\ (P=.046),\\quad28\\ (P=.016)"
+      ],
+      "words": "The row for n = 7 prints 24 with P = .046 and 28 with P = .016."
+     },
+     {
+      "title": "Decide and bracket P",
+      "general": [
+       "|W|\\ge W_{\\text{critical}}\\Rightarrow\\text{reject }H_0"
+      ],
+      "work": [
+       "|W|=26\\ge24\\Rightarrow\\text{reject }H_0",
+       "24<26<28\\Rightarrow0.016<P<0.046"
+      ],
+      "words": "The magnitude 26 reaches 24, so the null hypothesis is rejected. It does not reach 28, so P lies between 0.016 and 0.046."
+     }
+    ],
+    "answer": "W = 26 with n = 7 reaches the critical value 24, so the null hypothesis is rejected with 0.016 < P < 0.046. Tapping rate is higher with deep brain stimulation turned on.",
+    "verify": [
+     {
+      "expr": "5+4-1+7+6+3+2",
+      "equals": 26,
+      "tol": 0.001
+     },
+     {
+      "expr": "7*8/2-2*1",
+      "equals": 26,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Zero differences dropped, so n shrinks",
+   "changes": {
+    "text": "When some subjects show no change, their zero differences are dropped and n becomes the number of nonzero differences. This is because a zero has no sign to attach. The smaller n can move the problem from the Normal approximation to the W table.",
+    "math": [
+     "n=n_{\\text{subjects}}-n_{\\text{zero}}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Choose the test and state the null hypothesis",
+     "general": [
+      "\\text{same subjects, two conditions, data not Normal}\\Rightarrow\\text{Wilcoxon signed-rank}"
+     ],
+     "work": [],
+     "words": "The Wilcoxon signed-rank test is used when the same subjects are measured under two conditions and the differences are ordinal or not Normal. The null hypothesis is that there is no difference between the two conditions."
+    },
+    {
+     "title": "Compute each difference",
+     "general": [
+      "d_i=\\text{after}_i-\\text{before}_i"
+     ],
+     "work": [],
+     "words": "One difference is formed for each subject, always in the same order."
+    },
+    {
+     "title": "Drop zero differences and recount n",
+     "general": [
+      "d_i=0\\Rightarrow\\text{dropped},\\quad n=\\text{number of nonzero differences}"
+     ],
+     "work": [],
+     "words": "A zero difference has no sign, so it is removed before ranking. The count n that decides between the W table and the Normal approximation is the count after the drop."
+    },
+    {
+     "title": "Rank the magnitudes and attach the signs",
+     "general": [
+      "\\operatorname{rank}|d_i|,\\quad \\text{signed rank}=\\operatorname{sign}(d_i)\\operatorname{rank}|d_i|"
+     ],
+     "work": [],
+     "words": "The absolute differences are ranked from smallest to largest, with tied magnitudes sharing the average rank. Each rank then takes the sign of its difference."
+    },
+    {
+     "title": "Compute W",
+     "general": [
+      "W=\\sum\\operatorname{sign}(d_i)\\operatorname{rank}|d_i|",
+      "W=\\frac{n(n+1)}{2}-2\\times(\\text{sum of negative ranks})"
+     ],
+     "work": [],
+     "words": "W is the sum of the signed ranks. The shortcut with the negative ranks gives the same value and checks the addition."
+    },
+    {
+     "title": "Read the W table",
+     "general": [
+      "n\\le8\\Rightarrow W_{\\text{critical}}\\ (P)"
+     ],
+     "work": [],
+     "words": "The row for n gives one or two critical values of the magnitude of W, each with its exact two-tailed P."
+    },
+    {
+     "title": "Decide and bracket P",
+     "general": [
+      "|W|\\ge W_{\\text{critical}}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [],
+     "words": "The null hypothesis is rejected when the magnitude of W reaches the critical value whose P does not exceed 0.05. The printed P values on either side of the magnitude give the P range."
+    }
+   ],
+   "example": {
+    "question": "Ten volunteers recalled as many words as possible from a 30-word list before and after a four-week memory training program. Before: 14, 18, 16, 16, 15, 17, 11, 19, 13, 15. After: 17, 17, 16, 11, 21, 19, 19, 19, 23, 26. Is there any evidence of a difference in the number of words recalled before and after training? You cannot assume that the differences are Normally distributed.",
+    "steps": [
+     {
+      "title": "Choose the test and state the null hypothesis",
+      "general": [
+       "\\text{same subjects, two conditions}\\Rightarrow\\text{Wilcoxon signed-rank}"
+      ],
+      "work": [
+       "10\\ \\text{volunteers}"
+      ],
+      "words": "The same volunteers are measured twice and Normality cannot be assumed, so the test is the Wilcoxon signed-rank test. The null hypothesis is that there is no difference in words recalled before and after training."
+     },
+     {
+      "title": "Compute the differences",
+      "general": [
+       "d_i=\\text{after}_i-\\text{before}_i"
+      ],
+      "work": [
+       "d=(+3,-1,0,-5,+6,+2,+8,0,+10,+11)"
+      ],
+      "words": "Volunteers 3 and 8 recall the same number of words both times."
+     },
+     {
+      "title": "Drop the zero differences",
+      "general": [
+       "d_i=0\\Rightarrow\\text{dropped}"
+      ],
+      "work": [
+       "n=10-2=8\\le8"
+      ],
+      "words": "The two zero differences are removed, so n = 8. The W table now applies even though ten volunteers were tested."
+     },
+     {
+      "title": "Rank the magnitudes and attach the signs",
+      "general": [
+       "\\operatorname{sign}(d_i)\\operatorname{rank}|d_i|"
+      ],
+      "work": [
+       "|d|\\ \\text{sorted}=1,2,3,5,6,8,10,11\\to1,\\dots,8",
+       "\\text{signed ranks}=(+3,-1,-4,+5,+2,+6,+7,+8)"
+      ],
+      "words": "The changes of -1 and -5 have ranks 1 and 4, and they carry negative signs."
+     },
+     {
+      "title": "Compute W",
+      "general": [
+       "W=\\frac{n(n+1)}{2}-2\\times(\\text{sum of negative ranks})"
+      ],
+      "work": [
+       "W=\\frac{8(9)}{2}-2(1+4)=36-10=26"
+      ],
+      "words": "The positive ranks add to 31 and the negative ranks add to 5, so W = 26."
+     },
+     {
+      "title": "Read the W table",
+      "general": [
+       "W_{\\text{critical}}\\ \\text{for}\\ n"
+      ],
+      "work": [
+       "n=8\\Rightarrow32\\ (P=.024),\\quad28\\ (P=.054)"
+      ],
+      "words": "The row for n = 8 prints 32 with P = .024 and 28 with P = .054. The value 32 is the one whose P does not exceed 0.05."
+     },
+     {
+      "title": "Decide and bracket P",
+      "general": [
+       "|W|\\ge W_{\\text{critical}}\\Rightarrow\\text{reject }H_0"
+      ],
+      "work": [
+       "|W|=26<28<32\\Rightarrow\\text{do not reject }H_0",
+       "P>0.054"
+      ],
+      "words": "The magnitude 26 is below both printed values, so the null hypothesis is not rejected and P is above 0.054."
+     }
+    ],
+    "answer": "After the two zero differences are dropped, n = 8 and W = 26. This is below the critical value 32 and below 28, so the null hypothesis is not rejected with P > 0.054. These data do not show a difference in words recalled before and after training.",
+    "verify": [
+     {
+      "expr": "3+5+6+7+8+2",
+      "equals": 31,
+      "tol": 0.001
+     },
+     {
+      "expr": "8*9/2-2*(1+4)",
+      "equals": 26,
+      "tol": 0.001
+     },
+     {
+      "expr": "10-2",
+      "equals": 8,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Tied magnitudes and more than 8 differences, Normal approximation",
+   "changes": {
+    "text": "When n is more than 8, W is converted to \\(z_W\\) and compared with the infinity row of the t table. When magnitudes tie, they share an average rank and the tie term reduces \\(\\sigma_W\\). This is because ties leave W less room to vary.",
+    "math": [
+     "\\sigma_W=\\sqrt{\\frac{n(n+1)(2n+1)}{6}-\\sum\\frac{(\\tau_i-1)\\tau_i(\\tau_i+1)}{12}}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Choose the test and the Normal approximation",
+     "general": [
+      "n>8\\Rightarrow W\\sim N(0,\\sigma_W^2)"
+     ],
+     "work": [],
+     "words": "With more than 8 nonzero differences, W is close to Normal with mean 0. The W table no longer applies."
+    },
+    {
+     "title": "Compute the differences and drop zeros",
+     "general": [
+      "d_i=\\text{first}_i-\\text{second}_i,\\quad d_i=0\\Rightarrow\\text{dropped}"
+     ],
+     "work": [],
+     "words": "Zero differences are removed, and n is the number that remain."
+    },
+    {
+     "title": "Rank the magnitudes with ties and compute W",
+     "general": [
+      "W=\\sum\\operatorname{sign}(d_i)\\operatorname{rank}|d_i|"
+     ],
+     "work": [],
+     "words": "Tied magnitudes share the average of the ranks they would occupy. The signs are attached after ranking."
+    },
+    {
+     "title": "Tie-corrected standard deviation of W",
+     "general": [
+      "\\sigma_W=\\sqrt{\\frac{n(n+1)(2n+1)}{6}-\\sum\\frac{(\\tau_i-1)\\tau_i(\\tau_i+1)}{12}}"
+     ],
+     "work": [],
+     "words": "Each set of \\(\\tau\\) tied magnitudes removes \\((\\tau-1)\\tau(\\tau+1)/12\\) from the variance. A pair removes 0.5 and a set of three removes 2."
+    },
+    {
+     "title": "Standardize W",
+     "general": [
+      "z_W=\\frac{|W|-\\frac12}{\\sigma_W}"
+     ],
+     "work": [],
+     "words": "The mean of W is 0, so only the continuity correction of one half is subtracted from the magnitude of W."
+    },
+    {
+     "title": "Compare with the infinity row of the t table",
+     "general": [
+      "z_{0.05}=t_{0.05}(\\infty)=1.9600",
+      "t_{0.02}(\\infty)=2.3263,\\ t_{0.01}(\\infty)=2.5758,\\ t_{0.005}(\\infty)=2.8070"
+     ],
+     "work": [],
+     "words": "The null hypothesis is rejected when \\(z_W\\) exceeds 1.9600, and the printed columns on either side give the P range."
+    }
+   ],
+   "example": {
+    "question": "Twelve subjects diagnosed with cardiac failure were enrolled in a study to evaluate the effects of a combination of several drugs on mitigating stress on the heart, and brain natriuretic peptide (BNP, in pg/mL) was used as a biomarker. BNP was measured in each subject before treatment began and after one month on the drugs. Before: 712, 745, 930, 488, 1090, 897, 659, 846, 923, 1157, 539, 623. After: 507, 615, 702, 573, 914, 767, 659, 716, 718, 954, 561, 600. Is there any evidence of a difference in BNP levels between the two observation events? Use an appropriate nonparametric test.",
+    "steps": [
+     {
+      "title": "Choose the test and state the null hypothesis",
+      "general": [
+       "\\text{same subjects, two conditions}\\Rightarrow\\text{Wilcoxon signed-rank}"
+      ],
+      "work": [
+       "12\\ \\text{subjects}"
+      ],
+      "words": "The same subjects are measured before and after treatment, so the nonparametric test is the Wilcoxon signed-rank test. The null hypothesis is that there is no difference in BNP concentrations before and after treatment."
+     },
+     {
+      "title": "Compute the differences and drop the zero",
+      "general": [
+       "d_i=\\text{before}_i-\\text{after}_i"
+      ],
+      "work": [
+       "d=(+205,+130,+228,-85,+176,+130,0,+130,+205,+203,-22,+23)",
+       "n=12-1=11>8"
+      ],
+      "words": "Subject 7 has the same BNP both times, so that subject is removed and n = 11. With n above 8, the Normal approximation is used."
+     },
+     {
+      "title": "Rank the magnitudes with ties",
+      "general": [
+       "\\text{tied magnitudes}\\to\\text{average of their ranks}"
+      ],
+      "work": [
+       "22\\to1,\\ 23\\to2,\\ 85\\to3,\\ 130,130,130\\to\\frac{4+5+6}{3}=5",
+       "176\\to7,\\ 203\\to8,\\ 205,205\\to\\frac{9+10}{2}=9.5,\\ 228\\to11"
+      ],
+      "words": "Three differences of 130 share ranks 4 to 6, and two differences of 205 share ranks 9 and 10."
+     },
+     {
+      "title": "Compute W",
+      "general": [
+       "W=\\frac{n(n+1)}{2}-2\\times(\\text{sum of negative ranks})"
+      ],
+      "work": [
+       "\\text{negative ranks}=1\\ (-22),\\ 3\\ (-85)",
+       "W=\\frac{11(12)}{2}-2(1+3)=66-8=58"
+      ],
+      "words": "Only the changes of -22 and -85 are negative, with ranks 1 and 3."
+     },
+     {
+      "title": "Tie-corrected standard deviation of W",
+      "general": [
+       "\\sigma_W=\\sqrt{\\frac{n(n+1)(2n+1)}{6}-\\sum\\frac{(\\tau_i-1)\\tau_i(\\tau_i+1)}{12}}"
+      ],
+      "work": [
+       "\\tau_1=3,\\ \\tau_2=2\\Rightarrow\\frac{(2)(3)(4)+(1)(2)(3)}{12}=\\frac{30}{12}=2.5",
+       "\\sigma_W=\\sqrt{\\frac{11(12)(23)}{6}-2.5}=\\sqrt{506-2.5}=22.4388"
+      ],
+      "words": "The set of three ties removes 2 from the variance and the pair removes 0.5."
+     },
+     {
+      "title": "Standardize W",
+      "general": [
+       "z_W=\\frac{|W|-\\frac12}{\\sigma_W}"
+      ],
+      "work": [
+       "z_W=\\frac{58-0.5}{22.4388}=2.5625"
+      ],
+      "words": "The magnitude of W is reduced by one half and divided by the standard deviation."
+     },
+     {
+      "title": "Compare and bracket P",
+      "general": [
+       "z_{0.05}=t_{0.05}(\\infty)=1.9600"
+      ],
+      "work": [
+       "z_W=2.5625>1.9600\\Rightarrow\\text{reject }H_0",
+       "t_{0.02}(\\infty)=2.3263<2.5625<t_{0.01}(\\infty)=2.5758\\Rightarrow0.01<P<0.02"
+      ],
+      "words": "The statistic exceeds 1.9600, so the null hypothesis is rejected. It lies between the 0.02 and 0.01 columns, so P is between 0.01 and 0.02."
+     }
+    ],
+    "answer": "W = 58 with n = 11 gives \\(z_W\\) = 2.563, which exceeds 1.9600, so the null hypothesis is rejected (0.01 < P < 0.02, so P < 0.05). There is a difference in BNP concentrations before and after treatment.",
+    "verify": [
+     {
+      "expr": "11*12/2-2*(1+3)",
+      "equals": 58,
+      "tol": 0.001
+     },
+     {
+      "expr": "((3-1)*3*(3+1)+(2-1)*2*(2+1))/12",
+      "equals": 2.5,
+      "tol": 0.001
+     },
+     {
+      "expr": "math.sqrt(11*12*23/6-2.5)",
+      "equals": 22.4388,
+      "tol": 0.001
+     },
+     {
+      "expr": "(58-0.5)/math.sqrt(11*12*23/6-2.5)",
+      "equals": 2.5625,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Differences taken in the other order",
+   "changes": {
+    "text": "Taking before minus after instead of after minus before flips every sign, so W changes sign but keeps its magnitude. This is because the ranks of the magnitudes do not change. The decision uses the magnitude of W, so it is the same either way.",
+    "math": [
+     "W_{\\text{before}-\\text{after}}=-W_{\\text{after}-\\text{before}}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Choose the test and state the null hypothesis",
+     "general": [
+      "\\text{same subjects, two conditions, data not Normal}\\Rightarrow\\text{Wilcoxon signed-rank}"
+     ],
+     "work": [],
+     "words": "The Wilcoxon signed-rank test is used when the same subjects are measured under two conditions and the differences are ordinal or not Normal. The null hypothesis is that there is no difference between the two conditions."
+    },
+    {
+     "title": "Compute each difference",
+     "general": [
+      "d_i=\\text{after}_i-\\text{before}_i"
+     ],
+     "work": [],
+     "words": "One difference is formed for each subject, always in the same order."
+    },
+    {
+     "title": "Note the order used",
+     "general": [
+      "d_i=\\text{before}_i-\\text{after}_i\\ \\text{or}\\ d_i=\\text{after}_i-\\text{before}_i"
+     ],
+     "work": [],
+     "words": "Either order is allowed as long as it is the same for every subject. The sign of W then tells which condition tends to be larger."
+    },
+    {
+     "title": "Rank the magnitudes and attach the signs",
+     "general": [
+      "\\operatorname{rank}|d_i|,\\quad \\text{signed rank}=\\operatorname{sign}(d_i)\\operatorname{rank}|d_i|"
+     ],
+     "work": [],
+     "words": "The absolute differences are ranked from smallest to largest, with tied magnitudes sharing the average rank. Each rank then takes the sign of its difference."
+    },
+    {
+     "title": "Compute W",
+     "general": [
+      "W=\\sum\\operatorname{sign}(d_i)\\operatorname{rank}|d_i|",
+      "W=\\frac{n(n+1)}{2}-2\\times(\\text{sum of negative ranks})"
+     ],
+     "work": [],
+     "words": "W is the sum of the signed ranks. The shortcut with the negative ranks gives the same value and checks the addition."
+    },
+    {
+     "title": "Read the W table",
+     "general": [
+      "n\\le8\\Rightarrow W_{\\text{critical}}\\ (P)"
+     ],
+     "work": [],
+     "words": "The row for n gives one or two critical values of the magnitude of W, each with its exact two-tailed P."
+    },
+    {
+     "title": "Decide and bracket P",
+     "general": [
+      "|W|\\ge W_{\\text{critical}}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [],
+     "words": "The null hypothesis is rejected when the magnitude of W reaches the critical value whose P does not exceed 0.05. The printed P values on either side of the magnitude give the P range."
+    }
+   ],
+   "example": {
+    "question": "Resting heart rate (beats per minute) was measured in eight patients before and after four weeks of treatment with a beta-blocker. Before: 78, 84, 72, 90, 88, 75, 95, 82. After: 72, 75, 73, 87, 76, 72, 81, 74. Is there any evidence of a difference in resting heart rate before and after treatment? Compute W with the differences taken as after minus before, and then as before minus after. You cannot assume that the differences are Normally distributed.",
+    "steps": [
+     {
+      "title": "Choose the test and state the null hypothesis",
+      "general": [
+       "n\\le8\\Rightarrow\\text{W table}"
+      ],
+      "work": [
+       "n=8"
+      ],
+      "words": "The same patients are measured twice and Normality cannot be assumed, so the test is the Wilcoxon signed-rank test. The null hypothesis is that there is no difference in resting heart rate before and after treatment."
+     },
+     {
+      "title": "Differences as after minus before",
+      "general": [
+       "d_i=\\text{after}_i-\\text{before}_i"
+      ],
+      "work": [
+       "d=(-6,-9,+1,-3,-12,-3,-14,-8)"
+      ],
+      "words": "Seven of the eight patients have a lower rate after treatment."
+     },
+     {
+      "title": "Rank the magnitudes with the tie",
+      "general": [
+       "\\operatorname{rank}|d_i|"
+      ],
+      "work": [
+       "1\\to1,\\ 3,3\\to\\frac{2+3}{2}=2.5,\\ 6\\to4,\\ 8\\to5,\\ 9\\to6,\\ 12\\to7,\\ 14\\to8"
+      ],
+      "words": "The two magnitudes of 3 share ranks 2 and 3, so each gets 2.5."
+     },
+     {
+      "title": "Compute W in both orders",
+      "general": [
+       "W=\\sum\\operatorname{sign}(d_i)\\operatorname{rank}|d_i|"
+      ],
+      "work": [
+       "W_{\\text{after}-\\text{before}}=+1-(4+6+2.5+7+2.5+8+5)=1-35=-34",
+       "W_{\\text{before}-\\text{after}}=-1+35=+34"
+      ],
+      "words": "Reversing the order flips each sign, so W changes from -34 to +34. The magnitude stays 34."
+     },
+     {
+      "title": "Read the W table",
+      "general": [
+       "W_{\\text{critical}}\\ \\text{for}\\ n"
+      ],
+      "work": [
+       "n=8\\Rightarrow32\\ (P=.024),\\quad28\\ (P=.054)"
+      ],
+      "words": "The row for n = 8 prints 32 with P = .024 and 28 with P = .054."
+     },
+     {
+      "title": "Decide and bracket P",
+      "general": [
+       "|W|\\ge W_{\\text{critical}}\\Rightarrow\\text{reject }H_0"
+      ],
+      "work": [
+       "|W|=34\\ge32\\Rightarrow\\text{reject }H_0",
+       "P<0.024"
+      ],
+      "words": "The magnitude 34 is beyond the largest printed value for n = 8, so the null hypothesis is rejected with P below 0.024 in either order."
+     }
+    ],
+    "answer": "W = -34 with after minus before and W = +34 with before minus after. Both have a magnitude of 34, which exceeds the critical value 32, so the null hypothesis is rejected with P < 0.024. Resting heart rate is lower after the beta-blocker.",
+    "verify": [
+     {
+      "expr": "1-(4+6+2.5+7+2.5+8+5)",
+      "equals": -34,
+      "tol": 0.001
+     },
+     {
+      "expr": "8*9/2-2*1",
+      "equals": 34,
+      "tol": 0.001
+     },
+     {
+      "expr": "8*9/2",
+      "equals": 36,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Also running the paired t test on the same data",
+   "changes": {
+    "text": "The same pairs are tested a second time with the paired t test, which uses the mean of the differences and assumes they are Normal. The zero difference stays in, so n counts every subject. This is because a zero is a real value for a mean.",
+    "math": [
+     "t=\\frac{\\bar d}{s_{\\bar d}},\\quad s_{\\bar d}=\\frac{s_d}{\\sqrt n},\\quad \\nu=n-1"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Run the Wilcoxon signed-rank test",
+     "general": [
+      "z_W=\\frac{|W|-\\frac12}{\\sigma_W}\\ \\text{or the W table}"
+     ],
+     "work": [],
+     "words": "The rank test is run first, with zero differences dropped."
+    },
+    {
+     "title": "Mean and standard deviation of the differences",
+     "general": [
+      "\\bar d=\\frac{1}{n}\\sum d_i,\\quad s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}"
+     ],
+     "work": [],
+     "words": "All differences are used here, including any zeros."
+    },
+    {
+     "title": "Standard error and t",
+     "general": [
+      "s_{\\bar d}=\\frac{s_d}{\\sqrt n},\\quad t=\\frac{\\bar d}{s_{\\bar d}}"
+     ],
+     "work": [],
+     "words": "The mean difference is divided by its standard error."
+    },
+    {
+     "title": "Compare with the t table",
+     "general": [
+      "\\nu=n-1,\\quad |t|>t_{\\alpha}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [],
+     "words": "The critical value and the P range come from the row for n minus 1 degrees of freedom in the two-tailed t table."
+    },
+    {
+     "title": "Discuss the two conclusions",
+     "general": [
+      "\\text{Normal differences}\\Rightarrow\\text{paired t is more powerful}"
+     ],
+     "work": [],
+     "words": "When both tests agree, the conclusion is firm. When the differences are Normal the paired t test is the better test, and when they are not the signed-rank result is the one to trust."
+    }
+   ],
+   "example": {
+    "question": "For the same BNP data (before: 712, 745, 930, 488, 1090, 897, 659, 846, 923, 1157, 539, 623 pg/mL; after: 507, 615, 702, 573, 914, 767, 659, 716, 718, 954, 561, 600 pg/mL), use the corresponding parametric test. Is there any evidence of a difference in BNP levels between the two observation events? Discuss any differences between the conclusions of the nonparametric and parametric tests.",
+    "steps": [
+     {
+      "title": "Choose the test",
+      "general": [
+       "\\text{same subjects, Normal differences}\\Rightarrow\\text{paired t}"
+      ],
+      "work": [
+       "n=12"
+      ],
+      "words": "The parametric partner of the Wilcoxon signed-rank test is the paired t test. All 12 subjects are used, including the one with no change."
+     },
+     {
+      "title": "Mean and standard deviation of the differences",
+      "general": [
+       "\\bar d=\\frac{1}{n}\\sum d_i,\\quad s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}"
+      ],
+      "work": [
+       "\\bar d=\\frac{1323}{12}=110.25\\ \\text{pg/mL}",
+       "s_d=105.009\\ \\text{pg/mL}"
+      ],
+      "words": "The twelve differences, before minus after, add to 1323."
+     },
+     {
+      "title": "Standard error and t",
+      "general": [
+       "s_{\\bar d}=\\frac{s_d}{\\sqrt n},\\quad t=\\frac{\\bar d}{s_{\\bar d}}"
+      ],
+      "work": [
+       "s_{\\bar d}=\\frac{105.009}{\\sqrt{12}}=30.3135",
+       "t=\\frac{110.25}{30.3135}=3.637"
+      ],
+      "words": "The mean difference is about 3.6 standard errors above zero."
+     },
+     {
+      "title": "Compare with the t table",
+      "general": [
+       "\\nu=n-1"
+      ],
+      "work": [
+       "\\nu=12-1=11",
+       "t_{0.005}(11)=3.497<3.637<t_{0.002}(11)=4.025",
+       "0.002<P<0.005\\Rightarrow\\text{reject }H_0"
+      ],
+      "words": "The statistic passes 3.497 but not 4.025 in row 11, so the null hypothesis is rejected with P between 0.002 and 0.005."
+     },
+     {
+      "title": "Discuss the two conclusions",
+      "general": [
+       "\\text{Wilcoxon}\\ 0.01<P<0.02,\\quad \\text{paired t}\\ 0.002<P<0.005"
+      ],
+      "work": [],
+      "words": "Both tests reject the null hypothesis, with different P values. BNP is measured on an interval scale, so if the differences are Normal the paired t test is the more powerful test."
+     }
+    ],
+    "answer": "The paired t test gives t = 3.637 with 11 degrees of freedom, so the null hypothesis is rejected with P < 0.005. Both tests find a difference in BNP before and after treatment, and the paired t test is preferred if the differences are Normal.",
+    "verify": [
+     {
+      "expr": "(205+130+228-85+176+130+0+130+205+203-22+23)/12",
+      "equals": 110.25,
+      "tol": 0.001
+     },
+     {
+      "expr": "105.009199/math.sqrt(12)",
+      "equals": 30.3135,
+      "tol": 0.001
+     },
+     {
+      "expr": "110.25/(105.009199/math.sqrt(12))",
+      "equals": 3.637,
+      "tol": 0.001
+     }
+    ]
+   }
+  }
+ ],
+ "objectives": [
+  {
+   "objective": "Decide when the Wilcoxon signed-rank test is the right test",
+   "questions": [
+    {
+     "q": "Finger length is measured in the same girls at age 12 and at age 18, and the data are not Normally distributed. Which test should be used to decide whether finger length changes?",
+     "a": [
+      {
+       "text": "The Wilcoxon signed-rank test is used. This is because the same girls are measured twice and the data are not Normal.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "Pain ratings from 1 to 5 are recorded in 14 patients before and after a nerve block. Which test fits, and what is its parametric partner?",
+     "a": [
+      {
+       "text": "The Wilcoxon signed-rank test fits, and its parametric partner is the paired t test. This is because the ratings are ordinal and each patient gives two ratings.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "The choose-the-test section of the final lists both rank tests for two conditions, and the review worked the finger length example aloud. The deciding feature is same subjects versus different subjects."
+  },
+  {
+   "objective": "Compute W after dropping zero differences, ranking tied magnitudes and attaching signs",
+   "questions": [
+    {
+     "q": "The differences are +4, -2, 0, +4, +7, -1, +9. Compute W.",
+     "a": [
+      {
+       "text": "W = 15. This is because the zero is dropped to leave n = 6, the two magnitudes of 4 share rank 3.5, and the negative ranks are 1 and 2.",
+       "math": [
+        "W=\\frac{6(7)}{2}-2(1+2)=21-6=15"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Why is a difference of zero dropped rather than ranked?",
+     "a": [
+      {
+       "text": "A zero difference is dropped because it has no sign. This is because W adds ranks that carry a plus or minus sign, and a zero gives evidence for neither condition.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "The homework problem has one zero difference and two sets of tied magnitudes. Dropping the zero changes n, and n decides both the tie-corrected variance and the method."
+  },
+  {
+   "objective": "Choose the W table or the Normal approximation and compute the tie-corrected \\(z_W\\)",
+   "questions": [
+    {
+     "q": "There are 11 nonzero differences with no ties and W = 40. Is this difference statistically significant at a level of significance of 0.05?",
+     "a": [
+      {
+       "text": "No, the null hypothesis is not rejected with 0.05 < P < 0.10. This is because n is above 8, so \\(z_W\\) is used, and 1.7560 lies between 1.6449 and 1.9600.",
+       "math": [
+        "\\sigma_W=\\sqrt{\\frac{11(12)(23)}{6}}=\\sqrt{506}=22.4944",
+        "z_W=\\frac{40-0.5}{22.4944}=1.7560"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "With n = 6 and W = 19, what is the decision at a level of significance of 0.05?",
+     "a": [
+      {
+       "text": "The null hypothesis is not rejected, with P = 0.062. This is because the row for n = 6 prints 21 with P = .032 and 19 with P = .062, and only 21 has a P below 0.05.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "Twelve nonzero differences include one set of three tied magnitudes. Find the standard deviation of W.",
+     "a": [
+      {
+       "text": "The standard deviation of W is 25.4558. This is because the variance 650 is reduced by 24/12 = 2 for the set of three.",
+       "math": [
+        "\\sigma_W=\\sqrt{\\frac{12(13)(25)}{6}-\\frac{(3-1)(3)(3+1)}{12}}=\\sqrt{648}=25.4558"
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The homework solution moves to the Normal approximation because n is 11, and the review said small experiments use the W table. The final can change n by one or two to cross that line."
+  },
+  {
+   "objective": "Run the paired t test on the same data and discuss the two conclusions",
+   "questions": [
+    {
+     "q": "For the platelet aggregation data, the Wilcoxon signed-rank test gives z_W = 2.826 and the paired t test gives t = 4.27 with 10 degrees of freedom. Do the conclusions differ?",
+     "a": [
+      {
+       "text": "No, both reject the null hypothesis. This is because 2.826 exceeds 1.9600 with 0.002 < P < 0.005, and 4.27 exceeds 4.144 in row 10, so P < 0.002 for the paired t test.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "Why is the paired t test called the better test when the differences are Normally distributed?",
+     "a": [
+      {
+       "text": "The paired t test is more powerful when its assumptions hold. This is because it uses the actual sizes of the differences, while the signed-rank test keeps only their order.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "Homework problem 1 asks for the nonparametric test, then the parametric test, then a discussion. The discussion points depend on naming which test is more powerful and when."
+  }
+ ],
+ "ask": [
+  {
+   "kind": "concept",
+   "q": "Why is W expected to be near zero when the null hypothesis is true?",
+   "a": [
+    {
+     "text": "W is expected near zero because positive and negative signs are equally likely for each rank. This is because, with no treatment effect, each difference is as likely to be an increase as a decrease.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "An experiment has only 5 subjects, and all five differences are positive. Can the null hypothesis be rejected at a level of significance of 0.05?",
+   "a": [
+    {
+     "text": "No, the null hypothesis cannot be rejected. This is because the largest possible magnitude is W = 15, and the W table prints 15 with P = .062 for n = 5.",
+     "math": [
+      "W_{\\max}=\\frac{5(6)}{2}=15"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "Ten subjects are measured before and after treatment, and two of them show no change. Which method is used to test W?",
+   "a": [
+    {
+     "text": "The W table is used with n = 8. This is because the two zero differences are dropped, leaving 8 nonzero differences.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "One student computes W = -28 using after minus before, and another computes W = +28 using before minus after on the same data. Who is right?",
+   "a": [
+    {
+     "text": "Both are right. This is because reversing the order only flips each sign, and the decision uses the magnitude 28 in both cases.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "calculation",
+   "q": "There are 12 nonzero differences with one set of three tied magnitudes, and W = 52. Is there any evidence of a difference at a level of significance of 0.05?",
+   "a": [
+    {
+     "text": "Yes, \\(z_W\\) = 2.023 exceeds 1.9600, so the null hypothesis is rejected with 0.02 < P < 0.05. This is because 2.023 lies between the 0.05 and 0.02 columns of the infinity row.",
+     "math": []
+    }
+   ],
+   "steps": [
+    {
+     "title": "Tie-corrected standard deviation",
+     "general": [
+      "\\sigma_W=\\sqrt{\\frac{n(n+1)(2n+1)}{6}-\\sum\\frac{(\\tau_i-1)\\tau_i(\\tau_i+1)}{12}}"
+     ],
+     "work": [
+      "\\sigma_W=\\sqrt{650-2}=\\sqrt{648}=25.4558"
+     ],
+     "words": "The set of three ties removes 2 from the variance."
+    },
+    {
+     "title": "Standardize and decide",
+     "general": [
+      "z_W=\\frac{|W|-\\frac12}{\\sigma_W}"
+     ],
+     "work": [
+      "z_W=\\frac{52-0.5}{25.4558}=2.0231",
+      "1.9600<2.0231<2.3263\\Rightarrow0.02<P<0.05"
+     ],
+     "words": "The statistic passes 1.9600 but not 2.3263."
+    }
+   ]
+  },
+  {
+   "kind": "calculation",
+   "q": "Eleven people have platelet aggregation measured before and after smoking one cigarette. The signed ranks are 2, 3.5, 6, 7, 10, 8.5, 3.5, 11, 5, -1, 8.5, with two pairs of tied magnitudes. Is the difference statistically significant at a level of significance of 0.05?",
+   "a": [
+    {
+     "text": "Yes, W = 64 gives \\(z_W\\) = 2.826, so the null hypothesis is rejected with 0.002 < P < 0.005. This is because 2.826 passes 2.8070 but not 3.0902 in the infinity row.",
+     "math": []
+    }
+   ],
+   "steps": [
+    {
+     "title": "Compute W",
+     "general": [
+      "W=\\frac{n(n+1)}{2}-2\\times(\\text{sum of negative ranks})"
+     ],
+     "work": [
+      "W=66-2(1)=64"
+     ],
+     "words": "Only one rank is negative."
+    },
+    {
+     "title": "Tie-corrected standard deviation",
+     "general": [
+      "\\sigma_W=\\sqrt{\\frac{n(n+1)(2n+1)}{6}-\\sum\\frac{(\\tau_i-1)\\tau_i(\\tau_i+1)}{12}}"
+     ],
+     "work": [
+      "\\sigma_W=\\sqrt{506-\\frac{6+6}{12}}=\\sqrt{505}=22.4722"
+     ],
+     "words": "Each pair of ties removes 0.5 from the variance."
+    },
+    {
+     "title": "Standardize and decide",
+     "general": [
+      "z_W=\\frac{|W|-\\frac12}{\\sigma_W}"
+     ],
+     "work": [
+      "z_W=\\frac{64-0.5}{22.4722}=2.8257",
+      "2.8070<2.8257<3.0902\\Rightarrow0.002<P<0.005"
+     ],
+     "words": "The statistic passes the 0.005 column."
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "The blood pressure of 15 subjects is measured while sitting and while standing, and the differences are skewed. You want to know whether posture changes blood pressure. Which test should be used?",
+   "a": [
+    {
+     "text": "The Wilcoxon signed-rank test is used. This is because the same subjects are measured under two conditions and the differences are not Normal.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "Anxiety ratings are collected from 10 patients given a drug and 10 different patients given a placebo. Is the Wilcoxon signed-rank test appropriate?",
+   "a": [
+    {
+     "text": "No, the Mann-Whitney rank-sum test is used. This is because the two groups contain different patients, so there are no pairs to subtract.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "How can W be checked using only the negative ranks?",
+   "a": [
+    {
+     "text": "W equals n(n+1)/2 minus twice the sum of the negative ranks. This is because all ranks add to n(n+1)/2, and each negative rank is counted once with the wrong sign.",
+     "math": [
+      "W=\\frac{n(n+1)}{2}-2\\times(\\text{sum of negative ranks})"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,744 @@
+{
+ "id": "select",
+ "variations": [
+  {
+   "name": "Ordinal data in two groups or in the same subjects twice",
+   "changes": {
+    "text": "Ordinal data in two groups of different subjects go to the Mann-Whitney rank-sum test, number 3. The same ordinal scale measured twice in the same subjects goes to the Wilcoxon signed-rank test, number 10. Only the design wording changes.",
+    "math": []
+   },
+   "solve": [
+    {
+     "title": "Count the groups or variables",
+     "general": [],
+     "work": [],
+     "words": "The first question is whether the study has two groups, three or more groups, or two variables that may be associated."
+    },
+    {
+     "title": "Check same or different subjects",
+     "general": [],
+     "work": [],
+     "words": "Before and after, with and without, or every subject under every condition mean the same subjects. Separate groups mean different subjects."
+    },
+    {
+     "title": "Name the scale of the data",
+     "general": [],
+     "work": [],
+     "words": "The data are interval and Normal, interval and not Normal, ordinal, nominal, or time to an event with censoring. Interval data are taken as Normal unless the description says otherwise."
+    },
+    {
+     "title": "Match the name to the number",
+     "general": [],
+     "work": [],
+     "words": "The test is named first and then matched to its number on the printed list. Only one number is written for each description."
+    }
+   ],
+   "example": {
+    "question": "Fifteen patients with chronic migraine rate their headache severity on a scale of 1 to 10 during the month before and the month after starting a daily magnesium supplement. You want to know whether headache severity changes after starting the supplement.",
+    "steps": [
+     {
+      "title": "Groups or variables",
+      "general": [],
+      "work": [],
+      "words": "There are two sets of ratings to compare, before and after."
+     },
+     {
+      "title": "Same or different subjects",
+      "general": [],
+      "work": [],
+      "words": "Before and after in the same fifteen patients means the same subjects."
+     },
+     {
+      "title": "Scale of the data",
+      "general": [],
+      "work": [],
+      "words": "A 1 to 10 rating is ordinal, so a rank test is needed."
+     },
+     {
+      "title": "Test from the list",
+      "general": [],
+      "work": [],
+      "words": "Two observations in the same subjects with ordinal data give the Wilcoxon signed-rank test."
+     }
+    ],
+    "answer": "Test 10, the Wilcoxon Signed-Rank Test. This is because the same patients are rated twice and the ratings are ordinal. With two separate groups of patients the answer would be test 3, the Mann-Whitney Rank-Sum Test."
+   }
+  },
+  {
+   "name": "Nominal data paired or unpaired",
+   "changes": {
+    "text": "A yes or no result from two groups of different subjects goes to the chi-square analysis of contingency, number 7. The same yes or no result recorded twice in the same subjects, or under two tests in the same subjects, goes to McNemar's test, number 9.",
+    "math": []
+   },
+   "solve": [
+    {
+     "title": "Count the groups or variables",
+     "general": [],
+     "work": [],
+     "words": "The first question is whether the study has two groups, three or more groups, or two variables that may be associated."
+    },
+    {
+     "title": "Check same or different subjects",
+     "general": [],
+     "work": [],
+     "words": "Before and after, with and without, or every subject under every condition mean the same subjects. Separate groups mean different subjects."
+    },
+    {
+     "title": "Name the scale of the data",
+     "general": [],
+     "work": [],
+     "words": "The data are interval and Normal, interval and not Normal, ordinal, nominal, or time to an event with censoring. Interval data are taken as Normal unless the description says otherwise."
+    },
+    {
+     "title": "Match the name to the number",
+     "general": [],
+     "work": [],
+     "words": "The test is named first and then matched to its number on the printed list. Only one number is written for each description."
+    }
+   ],
+   "example": {
+    "question": "In 90 patients with suspected deep vein thrombosis, both a D-dimer blood test and a compression ultrasound are performed, and each result is recorded as positive or negative. You want to know whether the two tests give a positive result at different rates.",
+    "steps": [
+     {
+      "title": "Groups or variables",
+      "general": [],
+      "work": [],
+      "words": "There are two tests to compare."
+     },
+     {
+      "title": "Same or different subjects",
+      "general": [],
+      "work": [],
+      "words": "Both tests are done on the same 90 patients, so the results are paired."
+     },
+     {
+      "title": "Scale of the data",
+      "general": [],
+      "work": [],
+      "words": "Positive or negative is nominal."
+     },
+     {
+      "title": "Test from the list",
+      "general": [],
+      "work": [],
+      "words": "Paired nominal data give McNemar's test, which uses only the patients on whom the two tests disagree."
+     }
+    ],
+    "answer": "Test 9, McNemar's Test. This is because each patient gives a positive or negative result on both tests. If 90 patients had one test and 90 different patients had the other, the answer would be test 7."
+   }
+  },
+  {
+   "name": "Time to event described for one group or compared between groups",
+   "changes": {
+    "text": "Time to an event with censored subjects goes to survival analysis. Describing one group's survival curve or median is survival analysis, number 13. Comparing the survival of two groups is the log-rank test, number 2.",
+    "math": []
+   },
+   "solve": [
+    {
+     "title": "Count the groups or variables",
+     "general": [],
+     "work": [],
+     "words": "The first question is whether the study has two groups, three or more groups, or two variables that may be associated."
+    },
+    {
+     "title": "Check same or different subjects",
+     "general": [],
+     "work": [],
+     "words": "Before and after, with and without, or every subject under every condition mean the same subjects. Separate groups mean different subjects."
+    },
+    {
+     "title": "Name the scale of the data",
+     "general": [],
+     "work": [],
+     "words": "The data are interval and Normal, interval and not Normal, ordinal, nominal, or time to an event with censoring. Interval data are taken as Normal unless the description says otherwise."
+    },
+    {
+     "title": "Match the name to the number",
+     "general": [],
+     "work": [],
+     "words": "The test is named first and then matched to its number on the printed list. Only one number is written for each description."
+    }
+   ],
+   "example": {
+    "question": "Sixty patients who receive a hip replacement are followed for up to ten years, and the time until the implant needs revision surgery is recorded. Some patients move away or die of other causes before the study ends. You want to estimate the fraction of implants still in place over time and the median time to revision.",
+    "steps": [
+     {
+      "title": "Groups or variables",
+      "general": [],
+      "work": [],
+      "words": "There is one group of patients and no comparison."
+     },
+     {
+      "title": "Same or different subjects",
+      "general": [],
+      "work": [],
+      "words": "The design question does not apply, because only one group is described."
+     },
+     {
+      "title": "Scale of the data",
+      "general": [],
+      "work": [],
+      "words": "Time to revision with some patients lost to follow-up is time-to-event data with censoring."
+     },
+     {
+      "title": "Test from the list",
+      "general": [],
+      "work": [],
+      "words": "Describing one survival curve and its median is survival analysis with the Kaplan-Meier estimate."
+     }
+    ],
+    "answer": "Test 13, Survival Analysis. This is because the question describes the survival curve and median of one group with censored times. A comparison with a second implant type would be test 2, the Log-Rank Test."
+   }
+  },
+  {
+   "name": "Prediction or association with one, several, or a yes or no outcome",
+   "changes": {
+    "text": "When the question links variables instead of comparing groups, the outcome decides the method. One interval predictor gives simple linear regression, number 12, and several give multiple linear regression, number 16. A yes or no outcome gives logistic regression.",
+    "math": []
+   },
+   "solve": [
+    {
+     "title": "Count the groups or variables",
+     "general": [],
+     "work": [],
+     "words": "The first question is whether the study has two groups, three or more groups, or two variables that may be associated."
+    },
+    {
+     "title": "Check same or different subjects",
+     "general": [],
+     "work": [],
+     "words": "Before and after, with and without, or every subject under every condition mean the same subjects. Separate groups mean different subjects."
+    },
+    {
+     "title": "Name the scale of the data",
+     "general": [],
+     "work": [],
+     "words": "The data are interval and Normal, interval and not Normal, ordinal, nominal, or time to an event with censoring. Interval data are taken as Normal unless the description says otherwise."
+    },
+    {
+     "title": "Match the name to the number",
+     "general": [],
+     "work": [],
+     "words": "The test is named first and then matched to its number on the printed list. Only one number is written for each description."
+    }
+   ],
+   "example": {
+    "question": "You want to estimate the probability that a patient is readmitted to the hospital within 30 days of discharge (yes or no) from the patient's age.",
+    "steps": [
+     {
+      "title": "Groups or variables",
+      "general": [],
+      "work": [],
+      "words": "There are two variables that may be associated, age and readmission."
+     },
+     {
+      "title": "Same or different subjects",
+      "general": [],
+      "work": [],
+      "words": "There are no groups to compare, so the design question does not apply."
+     },
+     {
+      "title": "Scale of the data",
+      "general": [],
+      "work": [],
+      "words": "The outcome, readmitted or not, is nominal with two values, and age is interval."
+     },
+     {
+      "title": "Test from the list",
+      "general": [],
+      "work": [],
+      "words": "A probability of a yes or no outcome modeled from an explanatory variable is logistic regression."
+     }
+    ],
+    "answer": "Logistic Regression, entry 21 on the extended list. This is because the outcome is yes or no and its probability is modeled from age. Linear regression would give fitted values above 1."
+   }
+  },
+  {
+   "name": "Cohort study or case-control study",
+   "changes": {
+    "text": "A cohort study follows exposed and unexposed people forward, so the risk in each group is real and the relative risk, number 4, applies. A case-control study picks people by disease and looks back at exposure, so only the odds ratio, number 11, applies.",
+    "math": []
+   },
+   "solve": [
+    {
+     "title": "Count the groups or variables",
+     "general": [],
+     "work": [],
+     "words": "The first question is whether the study has two groups, three or more groups, or two variables that may be associated."
+    },
+    {
+     "title": "Check same or different subjects",
+     "general": [],
+     "work": [],
+     "words": "Before and after, with and without, or every subject under every condition mean the same subjects. Separate groups mean different subjects."
+    },
+    {
+     "title": "Name the scale of the data",
+     "general": [],
+     "work": [],
+     "words": "The data are interval and Normal, interval and not Normal, ordinal, nominal, or time to an event with censoring. Interval data are taken as Normal unless the description says otherwise."
+    },
+    {
+     "title": "Match the name to the number",
+     "general": [],
+     "work": [],
+     "words": "The test is named first and then matched to its number on the printed list. Only one number is written for each description."
+    }
+   ],
+   "example": {
+    "question": "Two hundred children with leukemia and 400 children without leukemia from the same hospitals are asked whether their homes were treated with pesticides during pregnancy. You want to describe the strength of the association between pesticide exposure and leukemia.",
+    "steps": [
+     {
+      "title": "Groups or variables",
+      "general": [],
+      "work": [],
+      "words": "There are two nominal variables, exposure and disease."
+     },
+     {
+      "title": "Same or different subjects",
+      "general": [],
+      "work": [],
+      "words": "The children with and without leukemia are different subjects."
+     },
+     {
+      "title": "Scale of the data",
+      "general": [],
+      "work": [],
+      "words": "Exposed or not and leukemia or not are both nominal."
+     },
+     {
+      "title": "Test from the list",
+      "general": [],
+      "work": [],
+      "words": "The study starts from the disease and looks back at exposure, which is a case-control design."
+     }
+    ],
+    "answer": "Test 11, the Odds Ratio. This is because the researchers fixed the number of cases, so the risk of leukemia cannot be computed and the relative risk does not apply."
+   }
+  },
+  {
+   "name": "Clustering or classification",
+   "changes": {
+    "text": "Grouping data that carry no labels is clustering, and k-means is the method. Assigning a new case to a known category from labeled examples is classification, and K-nearest neighbors is the method. Both appear only in the longer list.",
+    "math": []
+   },
+   "solve": [
+    {
+     "title": "Count the groups or variables",
+     "general": [],
+     "work": [],
+     "words": "The first question is whether the study has two groups, three or more groups, or two variables that may be associated."
+    },
+    {
+     "title": "Check same or different subjects",
+     "general": [],
+     "work": [],
+     "words": "Before and after, with and without, or every subject under every condition mean the same subjects. Separate groups mean different subjects."
+    },
+    {
+     "title": "Name the scale of the data",
+     "general": [],
+     "work": [],
+     "words": "The data are interval and Normal, interval and not Normal, ordinal, nominal, or time to an event with censoring. Interval data are taken as Normal unless the description says otherwise."
+    },
+    {
+     "title": "Match the name to the number",
+     "general": [],
+     "work": [],
+     "words": "The test is named first and then matched to its number on the printed list. Only one number is written for each description."
+    }
+   ],
+   "example": {
+    "question": "Heart-rate variability features are recorded from 300 wearable-device users, and no diagnosis is attached to any user. You want to sort the users into a chosen number of groups with similar patterns.",
+    "steps": [
+     {
+      "title": "Groups or variables",
+      "general": [],
+      "work": [],
+      "words": "There are many variables and no comparison of groups."
+     },
+     {
+      "title": "Same or different subjects",
+      "general": [],
+      "work": [],
+      "words": "No groups are defined in advance."
+     },
+     {
+      "title": "Scale of the data",
+      "general": [],
+      "work": [],
+      "words": "The features are interval, and no labels are attached."
+     },
+     {
+      "title": "Test from the list",
+      "general": [],
+      "work": [],
+      "words": "Grouping unlabeled data into a number of clusters chosen in advance is k-means clustering."
+     }
+    ],
+    "answer": "k-Means, entry 19 on the extended list. This is because the users carry no labels and the goal is to find groups. With diagnoses attached and a new user to label, the answer would be K-Nearest Neighbors."
+   }
+  },
+  {
+   "name": "Planning a study instead of testing data",
+   "changes": {
+    "text": "A question about how many subjects are needed, or how likely a planned study is to detect a difference, has no data to test yet. It is a power and sample size question, not a test of a difference.",
+    "math": []
+   },
+   "solve": [
+    {
+     "title": "Count the groups or variables",
+     "general": [],
+     "work": [],
+     "words": "The first question is whether the study has two groups, three or more groups, or two variables that may be associated."
+    },
+    {
+     "title": "Check same or different subjects",
+     "general": [],
+     "work": [],
+     "words": "Before and after, with and without, or every subject under every condition mean the same subjects. Separate groups mean different subjects."
+    },
+    {
+     "title": "Name the scale of the data",
+     "general": [],
+     "work": [],
+     "words": "The data are interval and Normal, interval and not Normal, ordinal, nominal, or time to an event with censoring. Interval data are taken as Normal unless the description says otherwise."
+    },
+    {
+     "title": "Match the name to the number",
+     "general": [],
+     "work": [],
+     "words": "The test is named first and then matched to its number on the printed list. Only one number is written for each description."
+    }
+   ],
+   "example": {
+    "question": "A planned trial will enroll 20 patients on a new antihypertensive and 20 different patients on placebo. You want to know how likely the trial is to detect a 10 mmHg difference in systolic blood pressure.",
+    "steps": [
+     {
+      "title": "Groups or variables",
+      "general": [],
+      "work": [],
+      "words": "There are two groups in the planned trial."
+     },
+     {
+      "title": "Same or different subjects",
+      "general": [],
+      "work": [],
+      "words": "The groups will hold different patients."
+     },
+     {
+      "title": "Scale of the data",
+      "general": [],
+      "work": [],
+      "words": "Systolic blood pressure is interval data."
+     },
+     {
+      "title": "Test from the list",
+      "general": [],
+      "work": [],
+      "words": "The question asks for the chance of detecting a difference before the data exist, which is power."
+     }
+    ],
+    "answer": "Power/Sample Size, entry 22 on the extended list. This is because the question is about the probability of detecting a difference in a planned study. The unpaired t test would analyze the data after the trial."
+   }
+  },
+  {
+   "name": "Two proportions with the z test or the chi-square test",
+   "changes": {
+    "text": "Two proportions from two groups of different subjects can be compared with the z test, number 15, or with the chi-square analysis of a 2 by 2 table, number 7. With three or more groups, or more than two outcomes, only the chi-square test applies.",
+    "math": []
+   },
+   "solve": [
+    {
+     "title": "Count the groups or variables",
+     "general": [],
+     "work": [],
+     "words": "The first question is whether the study has two groups, three or more groups, or two variables that may be associated."
+    },
+    {
+     "title": "Check same or different subjects",
+     "general": [],
+     "work": [],
+     "words": "Before and after, with and without, or every subject under every condition mean the same subjects. Separate groups mean different subjects."
+    },
+    {
+     "title": "Name the scale of the data",
+     "general": [],
+     "work": [],
+     "words": "The data are interval and Normal, interval and not Normal, ordinal, nominal, or time to an event with censoring. Interval data are taken as Normal unless the description says otherwise."
+    },
+    {
+     "title": "Match the name to the number",
+     "general": [],
+     "work": [],
+     "words": "The test is named first and then matched to its number on the printed list. Only one number is written for each description."
+    }
+   ],
+   "example": {
+    "question": "Surgical-site infection is recorded as present or absent in 220 patients whose skin was prepared with chlorhexidine and in 210 different patients whose skin was prepared with povidone-iodine. You want to know whether the proportion of patients with an infection differs between the two skin preparations.",
+    "steps": [
+     {
+      "title": "Groups or variables",
+      "general": [],
+      "work": [],
+      "words": "There are two groups."
+     },
+     {
+      "title": "Same or different subjects",
+      "general": [],
+      "work": [],
+      "words": "The two groups hold different patients."
+     },
+     {
+      "title": "Scale of the data",
+      "general": [],
+      "work": [],
+      "words": "Infection present or absent is nominal, summarized as a proportion in each group."
+     },
+     {
+      "title": "Test from the list",
+      "general": [],
+      "work": [],
+      "words": "Two proportions from two independent groups are compared with the z test, which gives the same answer as the chi-square test of the 2 by 2 table."
+     }
+    ],
+    "answer": "Test 15, the z Test (test 7 is also accepted). This is because two proportions from different patients are compared. With a third skin preparation only test 7 would fit."
+   }
+  }
+ ],
+ "objectives": [
+  {
+   "objective": "Classify any study description by the number of groups, same or different subjects, and the scale of the data.",
+   "questions": [
+    {
+     "q": "Patient satisfaction (very unsatisfied to very satisfied) is recorded for patients at three different clinics. Which three features of this description decide the test?",
+     "a": [
+      {
+       "text": "The features are three groups, different patients in each group, and ordinal data. This is because satisfaction levels are ordered categories, which together with three independent groups point to the Kruskal-Wallis test.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "What does the statement \"The data are found not to be Normally distributed\" change in a description of interval data?",
+     "a": [
+      {
+       "text": "It changes the answer from a parametric test to its rank version. This is because interval data are otherwise taken as Normal with equal variances, so this statement is the cue for a rank test.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "One exam question gives 10 to 15 descriptions to match to tests, and the final review worked three of them live. The same three features decide every answer."
+  },
+  {
+   "objective": "Separate look-alike designs that change the answer with one word.",
+   "questions": [
+    {
+     "q": "Grip strength is measured in the same 9 patients after each of three splints, and the data are not Normally distributed. Which test applies, and which test would apply if 27 patients were split into three groups?",
+     "a": [
+      {
+       "text": "The Friedman test applies to the same 9 patients, and the Kruskal-Wallis test applies to three separate groups. This is because the same subjects are ranked within each subject, while different subjects are ranked all together.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "Why does the Wilcoxon signed-rank test, and not the Friedman test, fit two non-Normal measurements in the same subjects?",
+     "a": [
+      {
+       "text": "The Wilcoxon signed-rank test fits because there are only two observations per subject. This is because the Friedman table has no entries for two treatments.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "Survival times with censoring are recorded for two groups. Why is the answer the log-rank test and not survival analysis?",
+     "a": [
+      {
+       "text": "The log-rank test is the answer because the question compares two survival curves. This is because survival analysis alone describes one curve and its median without testing a difference.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "Most wrong answers on this question come from pairs that differ by one feature, such as paired or unpaired and Normal or not. Homework 4 accepted only one number for each description."
+  },
+  {
+   "objective": "Recognize the approaches on the list that are not tests of a difference.",
+   "questions": [
+    {
+     "q": "Which entries on the list describe the size of an effect rather than test for a difference?",
+     "a": [
+      {
+       "text": "Relative risk and the odds ratio describe the size of an association, and number needed to treat describes the benefit of a treatment. This is because each gives a single measure of effect instead of a P value for a difference.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "A question asks how many patients per group are needed to detect a difference. Which entry applies?",
+     "a": [
+      {
+       "text": "Power and sample size applies. This is because the question plans a study before any data are collected.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "The list mixes tests with measures of association, regression and machine learning methods. The review said the last question might ask for a machine learning approach."
+  }
+ ],
+ "ask": [
+  {
+   "kind": "choose",
+   "q": "Twelve patients with Parkinson's disease have their tremor graded as none, mild, moderate or severe, once while taking a new medication and once while off it. You want to know whether tremor severity differs on and off the medication.",
+   "a": [
+    {
+     "text": "Test 10, the Wilcoxon Signed-Rank Test. This is because the same patients are graded twice and the grades are ordinal.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "Pain relief is recorded as none, partial or complete in 25 patients given drug A and in 25 different patients given drug B after knee surgery. You want to know whether pain relief differs between the two drugs.",
+   "a": [
+    {
+     "text": "Test 3, the Mann-Whitney Rank-Sum Test. This is because the grades are ordinal and the two groups hold different patients.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "Serum creatinine is measured in the same 15 kidney transplant patients at 1, 3, 6 and 12 months after transplant. The data are not Normally distributed. You want to know whether creatinine differs across the four times.",
+   "a": [
+    {
+     "text": "Test 14, the Friedman Test. This is because there are four measurements in the same patients and the interval data are not Normal.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "LDL cholesterol is measured in three different groups of 10 patients, each placed on a different diet for eight weeks. You want to know whether mean LDL cholesterol differs among the diets.",
+   "a": [
+    {
+     "text": "Test 5, Analysis of Variance. This is because there are three groups of different patients and the interval data are taken as Normal.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "In 120 patients with suspected appendicitis, both an ultrasound and a CT scan are read, and each result is recorded as appendicitis or no appendicitis. You want to know whether the two imaging methods diagnose appendicitis at different rates.",
+   "a": [
+    {
+     "text": "Test 9, McNemar's Test. This is because both methods are applied to the same patients and each result is nominal, so the results are paired.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "Patients at four hospitals who had cardiac arrest in the hospital are classified as surviving to discharge or not. You want to know whether survival to discharge differs among the four hospitals.",
+   "a": [
+    {
+     "text": "Test 7, the χ² Analysis of Contingency. This is because the outcome is nominal and there are four groups of different patients, which the z test cannot handle.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "Children with asthma are given either a new controller inhaler or the standard inhaler and followed for one year for the time until their first severe attack. Several children never have an attack during the year. You want to compare the two inhalers.",
+   "a": [
+    {
+     "text": "Test 2, the Log-Rank Test. This is because the outcome is time to an event with censored children, and two survival curves are compared.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "Patients who had surgery for colon cancer are followed for up to five years, and some are lost to follow-up. You want to estimate the fraction of patients free of recurrence over time and the median recurrence-free time.",
+   "a": [
+    {
+     "text": "Test 13, Survival Analysis. This is because the question describes one group's survival curve and median with censored times, without comparing groups.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "In a cohort study, 1,500 shipyard workers exposed to asbestos and 3,000 unexposed workers are followed for 20 years, and each worker either develops lung disease or does not. You want to describe how much more likely exposed workers are to develop lung disease.",
+   "a": [
+    {
+     "text": "Test 4, Relative Risk. This is because a cohort study follows exposed and unexposed people forward, so the risk in each group can be computed.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "One hundred patients with hip fractures and 200 patients without fractures are asked whether they used a particular sleep medication in the past year. You want to describe the strength of the association between the medication and hip fracture.",
+   "a": [
+    {
+     "text": "Test 11, the Odds Ratio. This is because the study starts from patients with and without the outcome, which is a case-control design.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "You want to know how well forced expiratory volume can be predicted from height in 80 healthy adults.",
+   "a": [
+    {
+     "text": "Test 12, Simple Linear Regression. This is because one interval variable is used to predict another interval variable.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "You want to predict a hospital's infection risk from the average length of patient stay, the average patient age and the number of X-rays performed per day.",
+   "a": [
+    {
+     "text": "Test 16, Multiple Linear Regression. This is because one interval outcome is predicted from several explanatory variables.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "Heart rate is measured in 20 volunteers before and 30 minutes after drinking a cup of coffee. You want to know whether heart rate changes after the coffee.",
+   "a": [
+    {
+     "text": "Test 8, the Paired t Test. This is because the same volunteers are measured twice and the interval data are taken as Normal.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "Reaction times, which are clearly skewed, are measured in three different groups of drivers: well rested, after 18 hours awake and after 24 hours awake. You want to know whether reaction time differs among the three groups.",
+   "a": [
+    {
+     "text": "Test 17, the Kruskal-Wallis Test. This is because there are three groups of different drivers and the interval data are not Normal.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "A new patient's symptoms and lab values are compared with those of 1,000 earlier patients whose diagnosis (influenza or not) is known, and the new patient is given the diagnosis held by most of the 5 most similar patients. Which approach is this?",
+   "a": [
+    {
+     "text": "K-Nearest Neighbors, entry 18 on the extended list. This is because a new case is classified by the majority label of its nearest labeled neighbors.",
+     "math": []
+    }
+   ]
+  }
+ ]
+}

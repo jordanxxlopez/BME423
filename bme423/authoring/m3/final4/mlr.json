@@ -1,0 +1,842 @@
+{
+ "id": "mlr",
+ "variations": [
+  {
+   "name": "F statistic from R squared",
+   "changes": {
+    "text": "The output or the question gives R squared but the F statistic must be found or checked. F compares the explained fraction per model degree of freedom with the unexplained fraction per residual degree of freedom. The cutoff comes from the F table with k and \\(n-k-1\\) degrees of freedom.",
+    "math": [
+     "F=\\frac{R^2/k}{(1-R^2)/(n-k-1)}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Hypotheses",
+     "general": [
+      "H_0:\\ \\beta_1=\\beta_2=\\dots=\\beta_k=0",
+      "H_A:\\ \\beta_j\\ne0\\ \\text{for at least one }j"
+     ],
+     "work": [],
+     "words": "The null hypothesis is that y has no relationship with any of the independent variables."
+    },
+    {
+     "title": "Degrees of freedom",
+     "general": [
+      "\\nu_n=k,\\qquad \\nu_d=n-k-1"
+     ],
+     "work": [],
+     "words": "The model has k slopes, and one more degree of freedom goes to the intercept."
+    },
+    {
+     "title": "F from R squared",
+     "general": [
+      "F=\\frac{R^2/k}{(1-R^2)/(n-k-1)}"
+     ],
+     "work": [],
+     "words": "This is the same F as the ratio of mean squares, because R squared is the model share of the total sum of squares."
+    },
+    {
+     "title": "Cutoff and decision",
+     "general": [
+      "F>F_\\alpha(\\nu_n,\\nu_d)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [],
+     "words": "The F table prints the 0.05 value in lightface and the 0.01 value in boldface. A missing denominator row is replaced by the nearest smaller printed row."
+    }
+   ],
+   "example": {
+    "question": "Infection risk (infected patients per 100 patients hospitalized) was regressed on average length of patient stay (Stay, days), average patient age (Age, years) and number of X-Rays performed (XRay, X-Rays per day) in 113 hospitals with lm(Infection.Risk ~ Stay + Age + XRay). The summary() output shows (Intercept) Estimate 1.001162, Std. Error 1.314724, t value 0.761, Pr(>|t|) 0.448. Stay 0.308181, 0.059396, 5.189, 9.88e-07. Age -0.023005, 0.023516, -0.978, 0.330. XRay 0.019661, 0.005759, 3.414, 0.000899. Residual standard error: 1.085 on 109 degrees of freedom. Multiple R-squared: 0.363. F-statistic: 20.7 on 3 and 109 DF, p-value: 1.087e-10. Based on the R results, show how you would reject the null hypothesis of no relation between infection risk and all of the variables above. Provide the alternate hypothesis as part of your answer. Confirm the F statistic from R-squared.",
+    "steps": [
+     {
+      "title": "Hypotheses",
+      "general": [
+       "H_0:\\ \\beta_1=\\beta_2=\\beta_3=0"
+      ],
+      "work": [
+       "H_A:\\ \\beta_j\\ne0\\ \\text{for at least one }j"
+      ],
+      "words": "The null hypothesis is that there is no relationship between a hospital's infection risk and any of stay, age or X-Ray rate."
+     },
+     {
+      "title": "Degrees of freedom",
+      "general": [
+       "\\nu_n=k,\\quad \\nu_d=n-k-1"
+      ],
+      "work": [
+       "\\nu_n=3,\\qquad \\nu_d=113-3-1=109"
+      ],
+      "words": "These match the 3 and 109 DF printed by R."
+     },
+     {
+      "title": "F from R squared",
+      "general": [
+       "F=\\frac{R^2/k}{(1-R^2)/(n-k-1)}"
+      ],
+      "work": [
+       "F=\\frac{0.363/3}{(1-0.363)/109}=\\frac{0.12100}{0.0058440}=20.70"
+      ],
+      "words": "The by hand value matches the printed 20.7."
+     },
+     {
+      "title": "Cutoff and decision",
+      "general": [
+       "F>F_{0.01}(\\nu_n,\\nu_d)"
+      ],
+      "work": [
+       "F_{0.05}(3,100)=2.70,\\qquad F_{0.01}(3,100)=3.98",
+       "20.70>3.98\\Rightarrow P<0.01"
+      ],
+      "words": "Row 109 is not printed, so row 100 gives slightly larger, safe cutoffs. R gives P equal to 1.087e-10."
+     }
+    ],
+    "answer": "F is 20.70 on 3 and 109 degrees of freedom, far above the 0.01 cutoff of 3.98. The null hypothesis is rejected, so infection risk is related to at least one of the three variables, with P below 0.01 (R gives about 1e-10).",
+    "verify": [
+     {
+      "expr": "(0.363/3)/((1-0.363)/109)",
+      "equals": 20.7,
+      "tol": 0.001
+     },
+     {
+      "expr": "113-3-1",
+      "equals": 109,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "A coefficient not significant and the model refit",
+   "changes": {
+    "text": "A significant F does not mean every variable matters. Each coefficient has its own t test on \\(n-k-1\\) degrees of freedom. A variable whose test is not significant, and whose interval contains 0, is dropped and the model is refit before predicting.",
+    "math": [
+     "t=\\frac{b_j}{s_{b_j}},\\quad \\nu=n-k-1"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Test each coefficient",
+     "general": [
+      "H_0:\\ \\beta_j=0",
+      "t=\\frac{b_j}{s_{b_j}},\\quad \\nu=n-k-1"
+     ],
+     "work": [],
+     "words": "The t value and Pr(>|t|) columns give each test directly."
+    },
+    {
+     "title": "Check with the intervals",
+     "general": [
+      "b_j-t_\\alpha(\\nu)\\,s_{b_j}<\\beta_j<b_j+t_\\alpha(\\nu)\\,s_{b_j}"
+     ],
+     "work": [],
+     "words": "A coefficient whose 95% interval contains 0 is not significant at 0.05, which matches its t test."
+    },
+    {
+     "title": "Refit without the variable",
+     "general": [
+      "\\hat y=b_0+b_1x_1+b_3x_3"
+     ],
+     "work": [],
+     "words": "The refit changes every remaining coefficient a little, so the new Estimate column is used, not the old one."
+    },
+    {
+     "title": "Predict from the refit",
+     "general": [
+      "\\hat y=b_0+\\sum b_jx_j"
+     ],
+     "work": [],
+     "words": "Values given for the dropped variable are not used."
+    }
+   ],
+   "example": {
+    "question": "Infection risk (infected patients per 100 patients hospitalized) was regressed on average length of patient stay (Stay, days), average patient age (Age, years) and number of X-Rays performed (XRay, X-Rays per day) in 113 hospitals with lm(Infection.Risk ~ Stay + Age + XRay). The summary() output shows (Intercept) Estimate 1.001162, Std. Error 1.314724, t value 0.761, Pr(>|t|) 0.448. Stay 0.308181, 0.059396, 5.189, 9.88e-07. Age -0.023005, 0.023516, -0.978, 0.330. XRay 0.019661, 0.005759, 3.414, 0.000899. Residual standard error: 1.085 on 109 degrees of freedom. Multiple R-squared: 0.363. F-statistic: 20.7 on 3 and 109 DF, p-value: 1.087e-10. Which explanatory variables are statistically significant? If not all are, the refit lm(Infection.Risk ~ Stay + XRay) gives (Intercept) -0.150603, Stay 0.295845 and XRay 0.020227. Estimate the infection risk of a hospital that has an average patient stay of 8 days, an average patient age of 55 years, and an X-Ray rate of 95 X-Rays per day.",
+    "steps": [
+     {
+      "title": "Stay",
+      "general": [
+       "t=\\frac{b_j}{s_{b_j}},\\quad \\nu=n-k-1"
+      ],
+      "work": [
+       "t=\\frac{0.308181}{0.059396}=5.189,\\qquad P=9.88\\times10^{-7}"
+      ],
+      "words": "The null hypothesis is that there is no relationship between infection risk and average length of stay. It is rejected."
+     },
+     {
+      "title": "Age",
+      "general": [
+       "t=\\frac{b_j}{s_{b_j}},\\quad \\nu=n-k-1"
+      ],
+      "work": [
+       "t=\\frac{-0.023005}{0.023516}=-0.978,\\qquad P=0.330"
+      ],
+      "words": "Age is not a significant predictor, because P is above 0.05. Its interval from confint() runs from \\(-0.0696\\) to 0.0236 and contains 0."
+     },
+     {
+      "title": "XRay",
+      "general": [
+       "t=\\frac{b_j}{s_{b_j}},\\quad \\nu=n-k-1"
+      ],
+      "work": [
+       "t=\\frac{0.019661}{0.005759}=3.414,\\qquad P=0.000899"
+      ],
+      "words": "X-Ray rate is a significant predictor."
+     },
+     {
+      "title": "Refit equation",
+      "general": [
+       "\\hat y=b_0+b_1x_1+b_2x_2"
+      ],
+      "work": [
+       "\\hat y=-0.150603+0.295845\\,\\text{Stay}+0.020227\\,\\text{XRay}"
+      ],
+      "words": "Age is dropped, so the refit uses only Stay and XRay."
+     },
+     {
+      "title": "Prediction",
+      "general": [
+       "\\hat y=b_0+b_1x_1+b_2x_2"
+      ],
+      "work": [
+       "\\hat y=-0.150603+0.295845(8)+0.020227(95)=4.138"
+      ],
+      "words": "The age of 55 years is not used, because Age is no longer in the model."
+     }
+    ],
+    "answer": "Stay and XRay are significant and Age is not. The refit equation predicts an infection risk of about 4.14 infected patients per 100 patients hospitalized.",
+    "verify": [
+     {
+      "expr": "-0.023005/0.023516",
+      "equals": -0.978,
+      "tol": 0.001
+     },
+     {
+      "expr": "0.308181/0.059396",
+      "equals": 5.189,
+      "tol": 0.001
+     },
+     {
+      "expr": "-0.150603+0.295845*8+0.020227*95",
+      "equals": 4.1377,
+      "tol": 0.0001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Predicting from the fitted equation and an interval for one coefficient",
+   "changes": {
+    "text": "The question gives the summary and asks for a prediction at stated values, or for a 95% interval of one coefficient by hand. Each coefficient is the change in mean y for one unit of its variable with the others held fixed. Its interval uses \\(n-k-1\\) degrees of freedom.",
+    "math": [
+     "b_j-t_\\alpha(\\nu)\\,s_{b_j}<\\beta_j<b_j+t_\\alpha(\\nu)\\,s_{b_j}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Fitted equation",
+     "general": [
+      "\\hat y=b_0+b_1x_1+\\dots+b_kx_k"
+     ],
+     "work": [],
+     "words": "Every estimate comes from the Estimate column, with its units."
+    },
+    {
+     "title": "Prediction",
+     "general": [
+      "\\hat y=b_0+b_1x_1+b_2x_2"
+     ],
+     "work": [],
+     "words": "Each given value is placed in its own term and the terms are added."
+    },
+    {
+     "title": "Degrees of freedom and cutoff",
+     "general": [
+      "\\nu=n-k-1"
+     ],
+     "work": [],
+     "words": "The residual degrees of freedom are printed beside the residual standard error."
+    },
+    {
+     "title": "Interval for a coefficient",
+     "general": [
+      "b_j-t_\\alpha(\\nu)\\,s_{b_j}<\\beta_j<b_j+t_\\alpha(\\nu)\\,s_{b_j}"
+     ],
+     "work": [],
+     "words": "If the interval excludes 0, the variable is significant at 0.05."
+    }
+   ],
+   "example": {
+    "question": "The systolic blood pressure (SBP, mm Hg) of the first-born child was regressed on the SBP of the mother and of the father in 20 families with lm(SBPchild ~ SBPmother + SBPfather). The summary() shows (Intercept) Estimate -15.6892, Std. Error 23.6503. SBPmother 0.4225, 0.1185. SBPfather 0.4150, 0.1248. Residual standard error: 10.67 on 17 degrees of freedom. Multiple R-squared: 0.5973. Estimate the mean SBP of a first-born child whose mother's SBP is 120 mm Hg and whose father's SBP is 160 mm Hg. Find the 95% confidence interval of the coefficient for the mother's SBP.",
+    "steps": [
+     {
+      "title": "Fitted equation",
+      "general": [
+       "\\hat y=b_0+b_1x_1+b_2x_2"
+      ],
+      "work": [
+       "\\hat y=-15.6892+0.4225x_1+0.4150x_2"
+      ],
+      "words": "Each 1 mm Hg of the mother's SBP adds 0.4225 mm Hg to the child's mean SBP with the father's SBP held fixed."
+     },
+     {
+      "title": "Prediction",
+      "general": [
+       "\\hat y=b_0+b_1x_1+b_2x_2"
+      ],
+      "work": [
+       "\\hat y=-15.6892+0.4225(120)+0.4150(160)=101.41\\ \\text{mm Hg}"
+      ],
+      "words": "This is the estimated mean SBP of all first-born children with these parents' values."
+     },
+     {
+      "title": "Degrees of freedom and cutoff",
+      "general": [
+       "\\nu=n-k-1"
+      ],
+      "work": [
+       "\\nu=20-2-1=17,\\qquad t_{0.05}(17)=2.110"
+      ],
+      "words": "Two slopes and an intercept were estimated, so 17 degrees of freedom remain."
+     },
+     {
+      "title": "Interval for the mother coefficient",
+      "general": [
+       "b_j-t_\\alpha(\\nu)\\,s_{b_j}<\\beta_j<b_j+t_\\alpha(\\nu)\\,s_{b_j}"
+      ],
+      "work": [
+       "0.4225\\pm2.110(0.1185)=0.4225\\pm0.2500",
+       "0.1725<\\beta_1<0.6725"
+      ],
+      "words": "The interval excludes 0, so the mother's SBP is a significant predictor."
+     }
+    ],
+    "answer": "The predicted mean SBP of the child is 101.41 mm Hg. The 95% confidence interval of the mother's coefficient is 0.1725 to 0.6725, which excludes 0.",
+    "verify": [
+     {
+      "expr": "-15.6892+0.4225*120+0.4150*160",
+      "equals": 101.41,
+      "tol": 0.001
+     },
+     {
+      "expr": "0.4225-2.110*0.1185",
+      "equals": 0.1725,
+      "tol": 0.0001
+     },
+     {
+      "expr": "0.4225+2.110*0.1185",
+      "equals": 0.6725,
+      "tol": 0.0001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Logistic probability at a given x",
+   "changes": {
+    "text": "The outcome is yes or no, so the fitted value is a probability and not a mean. The linear predictor \\(b_0+b_1x\\) is computed first and then passed through the logistic function, which keeps the result between 0 and 1.",
+    "math": [
+     "p=\\frac{1}{1+e^{-(b_0+b_1x)}}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Linear predictor",
+     "general": [
+      "\\eta=b_0+b_1x"
+     ],
+     "work": [],
+     "words": "The estimates come from the glm() Estimate column."
+    },
+    {
+     "title": "Probability",
+     "general": [
+      "p=\\frac{1}{1+e^{-(b_0+b_1x)}}"
+     ],
+     "work": [
+      "p=\\frac{1}{1+e^{-\\eta}}"
+     ],
+     "words": "A negative linear predictor gives a probability below one half and a positive one gives a probability above one half."
+    },
+    {
+     "title": "Direction",
+     "general": [
+      "b_1>0\\Rightarrow p\\uparrow\\ \\text{with }x"
+     ],
+     "work": [],
+     "words": "A positive coefficient means the probability rises with x."
+    },
+    {
+     "title": "Odds if asked",
+     "general": [
+      "\\text{odds}=\\frac{p}{1-p}=e^{b_0+b_1x}"
+     ],
+     "work": [],
+     "words": "The odds are the exponential of the linear predictor, or p over \\(1-p\\)."
+    }
+   ],
+   "example": {
+    "question": "Age (years) and the presence of coronary heart disease (CHD, 1 for present and 0 for absent) were recorded for 100 subjects. R fitted glm(CHD ~ AGE, family = \"binomial\") and printed (Intercept) Estimate -5.30945, Std. Error 1.13365, z value -4.683, Pr(>|z|) 2.82e-06. AGE Estimate 0.11092, Std. Error 0.02406, z value 4.610, Pr(>|z|) 4.02e-06. What is the estimated probability of CHD for a subject who is 45 years old? Compare it with the probability at 60 years.",
+    "steps": [
+     {
+      "title": "Linear predictor at 45",
+      "general": [
+       "\\eta=b_0+b_1x"
+      ],
+      "work": [
+       "\\eta=-5.30945+0.11092(45)=-0.31805"
+      ],
+      "words": "The linear predictor is slightly negative at age 45."
+     },
+     {
+      "title": "Probability at 45",
+      "general": [
+       "p=\\frac{1}{1+e^{-(b_0+b_1x)}}"
+      ],
+      "work": [
+       "p=\\frac{1}{1+e^{0.31805}}=\\frac{1}{1+1.37444}=0.4212"
+      ],
+      "words": "A negative linear predictor gives a probability just below one half."
+     },
+     {
+      "title": "Probability at 60",
+      "general": [
+       "p=\\frac{1}{1+e^{-(b_0+b_1x)}}"
+      ],
+      "work": [
+       "\\eta=-5.30945+0.11092(60)=1.34575",
+       "p=\\frac{1}{1+e^{-1.34575}}=0.7934"
+      ],
+      "words": "The age coefficient is positive, so the probability rises with age."
+     }
+    ],
+    "answer": "The estimated probability of CHD is 0.421 at age 45 and 0.793 at age 60. The positive age coefficient makes the probability rise with age.",
+    "verify": [
+     {
+      "expr": "-5.30945+0.11092*45",
+      "equals": -0.31805,
+      "tol": 1e-05
+     },
+     {
+      "expr": "1/(1+math.exp(-(-5.30945+0.11092*45)))",
+      "equals": 0.4212,
+      "tol": 0.0001
+     },
+     {
+      "expr": "1/(1+math.exp(-(-5.30945+0.11092*60)))",
+      "equals": 0.7934,
+      "tol": 0.0001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Odds and the odds ratio e to the b",
+   "changes": {
+    "text": "The question asks for odds or for how the odds change, not for a probability. The odds are the exponential of the linear predictor. One unit more of x multiplies the odds by \\(e^{b_1}\\), and c units multiply them by \\(e^{cb_1}\\).",
+    "math": [
+     "\\text{odds}=\\frac{p}{1-p}=e^{b_0+b_1x}",
+     "\\frac{\\text{odds}(x+1)}{\\text{odds}(x)}=e^{b_1}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Odds at one value",
+     "general": [
+      "\\text{odds}=\\frac{p}{1-p}=e^{b_0+b_1x}"
+     ],
+     "work": [],
+     "words": "The odds compare the chance the event happens with the chance it does not."
+    },
+    {
+     "title": "Odds ratio for one unit",
+     "general": [
+      "\\frac{\\text{odds}(x+1)}{\\text{odds}(x)}=e^{b_1}"
+     ],
+     "work": [],
+     "words": "The intercept cancels in the ratio, so only the slope matters."
+    },
+    {
+     "title": "Odds ratio for c units",
+     "general": [
+      "\\frac{\\text{odds}(x+c)}{\\text{odds}(x)}=e^{c\\,b_1}"
+     ],
+     "work": [],
+     "words": "The multipliers for each unit multiply together, which is why the slope is multiplied by c inside the exponential."
+    },
+    {
+     "title": "Reading the ratio",
+     "general": [
+      "e^{b_1}>1\\Rightarrow\\text{odds rise},\\quad e^{b_1}<1\\Rightarrow\\text{odds fall}"
+     ],
+     "work": [],
+     "words": "An odds ratio of 1 means x has no effect on the odds."
+    }
+   ],
+   "example": {
+    "question": "Age (years) and the presence of coronary heart disease (CHD, 1 for present and 0 for absent) were recorded for 100 subjects. R fitted glm(CHD ~ AGE, family = \"binomial\") and printed (Intercept) Estimate -5.30945, Std. Error 1.13365, z value -4.683, Pr(>|z|) 2.82e-06. AGE Estimate 0.11092, Std. Error 0.02406, z value 4.610, Pr(>|z|) 4.02e-06. What are the odds of CHD for a 50-year-old and for a 40-year-old? By what factor are the odds of CHD multiplied for each additional year of age, and for each additional 10 years?",
+    "steps": [
+     {
+      "title": "Odds at 50 and 40",
+      "general": [
+       "\\text{odds}=\\frac{p}{1-p}=e^{b_0+b_1x}"
+      ],
+      "work": [
+       "\\text{odds}(50)=e^{-5.30945+0.11092(50)}=e^{0.23655}=1.2669",
+       "\\text{odds}(40)=e^{-5.30945+0.11092(40)}=e^{-0.87265}=0.4178"
+      ],
+      "words": "At 50 years CHD is slightly more likely than not, and at 40 years it is less likely."
+     },
+     {
+      "title": "Odds ratio per year",
+      "general": [
+       "\\frac{\\text{odds}(x+1)}{\\text{odds}(x)}=e^{b_1}"
+      ],
+      "work": [
+       "e^{0.11092}=1.1173"
+      ],
+      "words": "Each year of age multiplies the odds of CHD by about 1.12."
+     },
+     {
+      "title": "Odds ratio per 10 years",
+      "general": [
+       "e^{c\\,b_1}"
+      ],
+      "work": [
+       "e^{10(0.11092)}=e^{1.1092}=3.032",
+       "\\frac{1.2669}{0.4178}=3.032"
+      ],
+      "words": "The ratio of the two odds equals the 10-year multiplier, which checks the calculation."
+     }
+    ],
+    "answer": "The odds of CHD are 1.27 at age 50 and 0.418 at age 40. Each year multiplies the odds by 1.117, and each 10 years multiplies them by 3.03.",
+    "verify": [
+     {
+      "expr": "math.exp(-5.30945+0.11092*50)",
+      "equals": 1.2669,
+      "tol": 0.0001
+     },
+     {
+      "expr": "math.exp(-5.30945+0.11092*40)",
+      "equals": 0.4178,
+      "tol": 0.0001
+     },
+     {
+      "expr": "math.exp(0.11092)",
+      "equals": 1.1173,
+      "tol": 0.0001
+     },
+     {
+      "expr": "math.exp(10*0.11092)",
+      "equals": 3.032,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Reading glm() output with a negative coefficient",
+   "changes": {
+    "text": "The coefficient is negative, so the probability falls as x rises. Each glm() coefficient is tested with z, the estimate over its standard error, against the Normal cutoffs in the infinity row. The output gives estimates on the log odds scale, so a probability needs the logistic function.",
+    "math": [
+     "z=\\frac{b_j}{s_{b_j}}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Which column is which",
+     "general": [
+      "b_j,\\ s_{b_j},\\ z,\\ P"
+     ],
+     "work": [],
+     "words": "Estimate, Std. Error, z value and Pr(>|z|) give the coefficient, its standard error, the statistic and its two-sided P."
+    },
+    {
+     "title": "Test of the coefficient",
+     "general": [
+      "z=\\frac{b_j}{s_{b_j}}"
+     ],
+     "work": [],
+     "words": "The null hypothesis is that x has no effect on the probability of the outcome."
+    },
+    {
+     "title": "P range from the infinity row",
+     "general": [
+      "z_{0.05}=1.9600,\\quad z_{0.02}=2.3263,\\quad z_{0.01}=2.5758"
+     ],
+     "work": [],
+     "words": "The z cutoffs are the infinity row of the two-tailed t table."
+    },
+    {
+     "title": "Probability and direction",
+     "general": [
+      "p=\\frac{1}{1+e^{-(b_0+b_1x)}}"
+     ],
+     "work": [],
+     "words": "A negative slope makes the linear predictor, and the probability, fall as x rises."
+    }
+   ],
+   "example": {
+    "question": "O-ring failure (1 for failure and 0 for no failure) and launch temperature (°F) were recorded for 24 shuttle launches. R fitted glm(Failure ~ Temp, family = \"binomial\") and printed (Intercept) Estimate 9.83198, Std. Error 5.39833, z value 1.821, Pr(>|z|) 0.0686. Temp Estimate -0.15500, Std. Error 0.07883, z value -1.966, Pr(>|z|) 0.0493. Is temperature a significant predictor of O-ring failure? What is the estimated probability of O-ring failure at a launch temperature of 31 °F?",
+    "steps": [
+     {
+      "title": "Test of temperature",
+      "general": [
+       "z=\\frac{b_j}{s_{b_j}}"
+      ],
+      "work": [
+       "z=\\frac{-0.15500}{0.07883}=-1.966"
+      ],
+      "words": "The null hypothesis is that launch temperature has no effect on the probability of O-ring failure."
+     },
+     {
+      "title": "P range",
+      "general": [
+       "z_{0.05}<|z|<z_{0.02}"
+      ],
+      "work": [
+       "1.9600<1.966<2.3263\\Rightarrow 0.02<P<0.05"
+      ],
+      "words": "The statistic barely passes the 0.05 cutoff, which agrees with the printed P of 0.0493."
+     },
+     {
+      "title": "Probability at 31 °F",
+      "general": [
+       "p=\\frac{1}{1+e^{-(b_0+b_1x)}}"
+      ],
+      "work": [
+       "\\eta=9.83198-0.155(31)=5.02698",
+       "p=\\frac{1}{1+e^{-5.02698}}=0.9935"
+      ],
+      "words": "The coefficient is negative, so cold launches have the highest probability of failure."
+     },
+     {
+      "title": "Odds multiplier per degree",
+      "general": [
+       "\\frac{\\text{odds}(x+1)}{\\text{odds}(x)}=e^{b_1}"
+      ],
+      "work": [
+       "e^{-0.155}=0.8564"
+      ],
+      "words": "Each extra degree multiplies the odds of failure by 0.856, so warmer launches have lower odds."
+     }
+    ],
+    "answer": "Temperature is a significant predictor of O-ring failure, with z equal to \\(-1.966\\) and P between 0.02 and 0.05. The estimated probability of failure at 31 °F is 0.993.",
+    "verify": [
+     {
+      "expr": "-0.155/0.07883",
+      "equals": -1.966,
+      "tol": 0.001
+     },
+     {
+      "expr": "1/(1+math.exp(-(9.83198-0.155*31)))",
+      "equals": 0.9935,
+      "tol": 0.0001
+     },
+     {
+      "expr": "math.exp(-0.155)",
+      "equals": 0.8564,
+      "tol": 0.0001
+     }
+    ]
+   }
+  }
+ ],
+ "objectives": [
+  {
+   "objective": "Test whether the independent variables together predict y, with F on k and n − k − 1 degrees of freedom.",
+   "questions": [
+    {
+     "q": "The lm() summary for child SBP on mother and father SBP in 20 families reports F-statistic 12.61 on 2 and 17 DF. Is there a relationship between the child's SBP and the parents' SBPs?",
+     "a": [
+      {
+       "text": "Yes, with P below 0.01. This is because 12.61 is larger than the 0.01 cutoff 6.11 for 2 and 17 degrees of freedom.",
+       "math": [
+        "12.61>F_{0.01}(2,17)=6.11"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "A multiple regression with 3 independent variables on 32 subjects has R-squared 0.6611. What is the F statistic and its degrees of freedom?",
+     "a": [
+      {
+       "text": "F is 18.21 on 3 and 28 degrees of freedom. This is because the explained fraction per model degree of freedom is divided by the unexplained fraction per residual degree of freedom.",
+       "math": [
+        "F=\\frac{0.6611/3}{(1-0.6611)/28}=18.21"
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The homework asked for exactly this rejection of the all slopes zero null hypothesis, and the review named the F test first for multiple regression."
+  },
+  {
+   "objective": "Test each coefficient with its t value or interval, drop variables that are not significant, refit and predict.",
+   "questions": [
+    {
+     "q": "Based on the R results, is average patient age a significant predictor of infection risk when its t value is -0.978 and its 95% confidence interval is -0.0696 to 0.0236?",
+     "a": [
+      {
+       "text": "No, age is not a significant predictor. This is because P is 0.330, above 0.05, and the interval contains 0.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "Why is a dropped variable's value not used when predicting from the refit model?",
+     "a": [
+      {
+       "text": "The refit equation no longer contains that variable. This is because the refit estimates new coefficients for the remaining variables only, so the dropped variable has no term.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "The homework refit question and the review both stressed testing each predictor and dropping the ones that fail. A prediction from the refit equation follows."
+  },
+  {
+   "objective": "Compute a probability, odds and an odds ratio from glm() output, and explain why logistic regression replaces linear regression for a yes or no outcome.",
+   "questions": [
+    {
+     "q": "Why is linear regression not appropriate when the dependent variable is CHD present or absent?",
+     "a": [
+      {
+       "text": "A straight line gives fitted values below 0 and above 1, which are impossible probabilities. This is because the outcome takes only the values 0 and 1, so it is not Normally scattered about a line.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "Using glm(CHD ~ AGE) with intercept -5.30945 and age coefficient 0.11092, what are the probability and the odds of CHD at age 60?",
+     "a": [
+      {
+       "text": "The probability is 0.793 and the odds are about 3.84 to 1. This is because the linear predictor is 1.34575, the logistic function turns it into a probability, and its exponential gives the odds.",
+       "math": [
+        "p=\\frac{1}{1+e^{-1.34575}}=0.7934,\\qquad \\text{odds}=e^{1.34575}=3.84"
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The review spent ten lines on logistic regression and the glm() output. A probability at a given x is the most direct calculation it allows."
+  },
+  {
+   "objective": "Read each line of lm() and glm() output and say which by hand quantity it gives.",
+   "questions": [
+    {
+     "q": "In an lm() summary, what do Residual standard error and Multiple R-squared give?",
+     "a": [
+      {
+       "text": "They give \\(s_{y|x}\\) and the fraction of the variation in y explained by the model. This is because the residual standard error is the root of the residual sum of squares over \\(n-k-1\\).",
+       "math": [
+        "s_{y|x}=\\sqrt{\\frac{SS_{res}}{n-k-1}},\\qquad R^2=1-\\frac{SS_{res}}{SS_{tot}}"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Why does glm() output show a z value instead of a t value?",
+     "a": [
+      {
+       "text": "Maximum likelihood estimates are compared with the Normal distribution. This is because the logistic coefficients are tested with z equal to estimate over standard error and the Normal cutoffs of the infinity row.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "The review said the final mostly needs interpretation of R code, naming lm() and glm() first."
+  }
+ ],
+ "ask": [
+  {
+   "kind": "read-output",
+   "q": "In lm(Infection.Risk ~ Stay + Age + XRay), the XRay row shows Estimate 0.019661 and Std. Error 0.005759 on 109 residual degrees of freedom. What does the coefficient mean, and is it significant?",
+   "a": [
+    {
+     "text": "Each extra X-Ray per day goes with 0.0197 more infected patients per 100 hospitalized, with stay and age held fixed. It is significant, because t is 3.414 and P is 0.000899.",
+     "math": [
+      "t=\\frac{0.019661}{0.005759}=3.414"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "calculation",
+   "q": "Using the refit equation for child SBP, \\(\\hat y\\) = -15.6892 + 0.4225 SBPmother + 0.4150 SBPfather, estimate the child's mean SBP when the mother's SBP is 130 mm Hg and the father's SBP is 150 mm Hg.",
+   "a": [
+    {
+     "text": "The estimate is 101.49 mm Hg. This is because each parent value is multiplied by its own coefficient and added to the intercept.",
+     "math": [
+      "\\hat y=-15.6892+0.4225(130)+0.4150(150)=101.49"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "The F test for a multiple regression is significant. Does this mean every independent variable is a significant predictor?",
+   "a": [
+    {
+     "text": "No, it means at least one slope is not zero. This is because the F test checks all slopes together, so each coefficient still needs its own t test.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "The same multiple regression is fit with 4 independent variables on 30 subjects. What are the degrees of freedom for the F test and for each coefficient's t test?",
+   "a": [
+    {
+     "text": "The F test has 4 and 25 degrees of freedom, and each t test has 25. This is because the residual degrees of freedom subtract one for each of the 4 slopes and one for the intercept.",
+     "math": [
+      "\\nu_n=k=4,\\qquad \\nu_d=n-k-1=30-4-1=25"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "calculation",
+   "q": "Using glm(Failure ~ Temp) with intercept 9.83198 and temperature coefficient -0.15500, what is the estimated probability of O-ring failure at 65 °F?",
+   "a": [
+    {
+     "text": "The probability is 0.440. This is because the linear predictor is \\(-0.24302\\), which is slightly negative, so the probability is just under one half.",
+     "math": [
+      "p=\\frac{1}{1+e^{-(9.83198-0.155(65))}}=\\frac{1}{1+e^{0.24302}}=0.4395"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "What is the difference between a probability of 0.79 and odds of 3.76?",
+   "a": [
+    {
+     "text": "They describe the same chance on different scales. This is because the odds divide the probability that the event happens by the probability that it does not.",
+     "math": [
+      "\\text{odds}=\\frac{0.79}{1-0.79}=3.76"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "A glm() age coefficient is 0.11092. By what factor do the odds of CHD change over 5 years of age?",
+   "a": [
+    {
+     "text": "The odds are multiplied by 1.74. This is because 5 years multiply the odds by the exponential of 5 times the coefficient.",
+     "math": [
+      "e^{5(0.11092)}=e^{0.5546}=1.741"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "Researchers want to predict whether a patient will be readmitted within 30 days (yes or no) from age, length of stay and number of prior admissions, with a probability for each patient. Which analysis fits?",
+   "a": [
+    {
+     "text": "Logistic regression. This is because the dependent variable is yes or no, and logistic regression models its probability from several independent variables while keeping it between 0 and 1.",
+     "math": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1262 @@
+{
+ "id": "paired",
+ "variations": [
+  {
+   "name": "Standard paired t test with the P range read across the row",
+   "changes": {
+    "text": "The standard question gives one row per subject with two interval measurements, such as awake and asleep. The test runs on the differences, and after rejecting at 0.05 the same row of the t table is read across to bracket P.",
+    "math": [
+     "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Name the test and the null hypothesis",
+     "general": [
+      "H_0:\\delta=0"
+     ],
+     "work": [],
+     "words": "The procedure is the paired t test, because the same subjects are measured under both conditions on an interval scale. The null hypothesis says the true mean difference \\(\\delta\\) is zero."
+    },
+    {
+     "title": "Form one difference per subject",
+     "general": [
+      "d_i=x1_i-x2_i"
+     ],
+     "work": [],
+     "words": "Each subject gives one difference, always subtracted in the same order. These differences are the new random variable, so the test becomes a one sample t test on them."
+    },
+    {
+     "title": "Mean and SD of the differences",
+     "general": [
+      "\\bar d=\\frac{1}{n}\\sum_{i=1}^{n}d_i",
+      "s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}"
+     ],
+     "work": [],
+     "words": "The mean difference estimates the true mean change. The SD of the differences divides by \\(n-1\\), because one degree of freedom is used by the mean."
+    },
+    {
+     "title": "Standard error and t",
+     "general": [
+      "s_{\\bar d}=\\frac{s_d}{\\sqrt n}",
+      "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1"
+     ],
+     "work": [],
+     "words": "The standard error of the mean difference divides the SD of the differences by the root of the number of subjects. The statistic is the mean difference over that standard error."
+    },
+    {
+     "title": "Cutoff, decision and P range",
+     "general": [
+      "|t|>t_{0.05}(\\nu)\\Rightarrow\\text{reject }H_0",
+      "t_{\\alpha_1}(\\nu)<|t|<t_{\\alpha_2}(\\nu)\\Rightarrow\\alpha_2<P<\\alpha_1"
+     ],
+     "work": [],
+     "words": "The size of t is compared with the two-tailed cutoff in row \\(\\nu\\). After rejecting, P lies between the last column that t passes and the first column it does not pass."
+    }
+   ],
+   "example": {
+    "question": "Researchers interested in the cleansing or \"housekeeping\" effects of sleep on the brain evaluated the volumetric flow rate of cerebrospinal fluid (CSF) through the ventricles of the brain using fMRI. Each subject was evaluated for 15 minutes while awake (measurement 1) and again for 15 minutes while asleep (measurement 2). Volumetric flow rate of CSF (mL/min), subjects 1 to 10, awake: 0.20, 0.41, 0.32, 0.18, 0.25, 0.36, 0.20, 0.46, 0.25, 0.57; asleep: 0.44, 0.47, 0.54, 0.27, 0.59, 0.53, 0.56, 0.59, 0.49, 0.74. Based on the recorded data, is there evidence that the volumetric flow rate of CSF is different in these two states? Assume that any quantities of interest are Normally distributed.",
+    "steps": [
+     {
+      "title": "Name the test and the null hypothesis",
+      "general": [
+       "H_0:\\delta=0"
+      ],
+      "work": [
+       "\\delta=\\mu_{\\text{asleep}}-\\mu_{\\text{awake}}"
+      ],
+      "words": "The procedure is the paired t test, because the same 10 subjects are measured awake and asleep. The null hypothesis is that there is no difference in the volumetric flow rate of CSF between the sleeping and waking states."
+     },
+     {
+      "title": "Form the differences",
+      "general": [
+       "d_i=x_{\\text{asleep},i}-x_{\\text{awake},i}"
+      ],
+      "work": [
+       "d_1=0.44-0.20=0.24",
+       "d_i=(0.24,0.06,0.22,0.09,0.34,0.17,0.36,0.13,0.24,0.17)"
+      ],
+      "words": "Every subject is subtracted in the same order, asleep minus awake. The ten differences are now the only data the test uses."
+     },
+     {
+      "title": "Mean difference",
+      "general": [
+       "\\bar d=\\frac{1}{n}\\sum d_i"
+      ],
+      "work": [
+       "\\bar d=\\frac{2.02}{10}=0.2020\\ \\text{mL/min}"
+      ],
+      "words": "The mean difference is 0.2020 mL/min, and it estimates the true mean change \\(\\delta\\)."
+     },
+     {
+      "title": "SD of the differences",
+      "general": [
+       "s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}"
+      ],
+      "work": [
+       "s_d=\\sqrt{\\frac{0.08716}{9}}=0.09841\\ \\text{mL/min}"
+      ],
+      "words": "The squared deviations of the differences from their mean add to 0.08716. Dividing by 9 and taking the root gives 0.09841 mL/min."
+     },
+     {
+      "title": "Standard error and t",
+      "general": [
+       "s_{\\bar d}=\\frac{s_d}{\\sqrt n}",
+       "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1"
+      ],
+      "work": [
+       "s_{\\bar d}=\\frac{0.09841}{\\sqrt{10}}=0.03112\\ \\text{mL/min}",
+       "t=\\frac{0.2020}{0.03112}=6.491,\\qquad \\nu=10-1=9"
+      ],
+      "words": "The standard error is 0.03112 mL/min, so t is 6.491 on 9 degrees of freedom."
+     },
+     {
+      "title": "Cutoff, decision and P range",
+      "general": [
+       "|t|>t_{0.05}(\\nu)"
+      ],
+      "work": [
+       "t_{0.05}(9)=2.262",
+       "|t|=6.491>t_{0.001}(9)=4.781",
+       "P<0.001"
+      ],
+      "words": "The statistic passes the 0.05 cutoff of 2.262, so the null hypothesis is rejected. Reading across row 9, it also passes 4.781 in the last column, so P is below 0.001."
+     }
+    ],
+    "answer": "The mean difference is 0.2020 mL/min, asleep minus awake, and t is 6.491 on 9 degrees of freedom. There is a difference in the volumetric flow rate of CSF between sleeping and waking states, higher during sleep (P < 0.001).",
+    "verify": [
+     {
+      "expr": "sum([0.44-0.20,0.47-0.41,0.54-0.32,0.27-0.18,0.59-0.25,0.53-0.36,0.56-0.20,0.59-0.46,0.49-0.25,0.74-0.57])/10",
+      "equals": 0.202,
+      "tol": 0.001
+     },
+     {
+      "expr": "math.sqrt(sum([(x-0.202)**2 for x in [0.44-0.20,0.47-0.41,0.54-0.32,0.27-0.18,0.59-0.25,0.53-0.36,0.56-0.20,0.59-0.46,0.49-0.25,0.74-0.57]])/9)",
+      "equals": 0.09841,
+      "tol": 0.001
+     },
+     {
+      "expr": "math.sqrt(sum([(x-0.202)**2 for x in [0.44-0.20,0.47-0.41,0.54-0.32,0.27-0.18,0.59-0.25,0.53-0.36,0.56-0.20,0.59-0.46,0.49-0.25,0.74-0.57]])/9)/math.sqrt(10)",
+      "equals": 0.03112,
+      "tol": 0.001
+     },
+     {
+      "expr": "0.202/(math.sqrt(sum([(x-0.202)**2 for x in [0.44-0.20,0.47-0.41,0.54-0.32,0.27-0.18,0.59-0.25,0.53-0.36,0.56-0.20,0.59-0.46,0.49-0.25,0.74-0.57]])/9)/math.sqrt(10))",
+      "equals": 6.491,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Differences taken in the other order",
+   "changes": {
+    "text": "The question or the output subtracts in the other order, such as without minus with. Every difference flips sign, so the mean difference and t flip sign, while the size of t, the degrees of freedom and the P range stay the same.",
+    "math": [
+     "d_i'=-d_i\\ \\Rightarrow\\ \\bar d'=-\\bar d,\\quad s_{d'}=s_d,\\quad t'=-t"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Keep one order for every subject",
+     "general": [
+      "d_i=x1_i-x2_i"
+     ],
+     "work": [],
+     "words": "One order is chosen and used for every subject. Mixing the order between subjects would ruin the differences."
+    },
+    {
+     "title": "Compute t as usual",
+     "general": [
+      "t=\\frac{\\bar d}{s_{\\bar d}}"
+     ],
+     "work": [],
+     "words": "The SD of the differences is unchanged by the flip, because squaring removes the sign. So only the sign of the mean difference and of t changes."
+    },
+    {
+     "title": "Compare the size of t",
+     "general": [
+      "|t|>t_{0.05}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [],
+     "words": "The two-tailed table is read with the size of t, so a negative t is handled exactly like a positive one."
+    },
+    {
+     "title": "Read the direction from the sign",
+     "general": [
+      "\\bar d<0\\ \\text{for}\\ x1-x2\\ \\Rightarrow\\ \\mu_2>\\mu_1"
+     ],
+     "work": [],
+     "words": "A negative mean difference for first minus second means the second condition is higher on average. The conclusion states that direction in the words of the problem."
+    }
+   ],
+   "example": {
+    "question": "Ten women had systolic blood pressure measured while not using oral contraceptives and again while using them. Systolic blood pressure (mmHg), women 1 to 10, without oral contraceptives: 115, 112, 107, 119, 115, 138, 126, 105, 104, 115; with oral contraceptives: 128, 115, 106, 128, 122, 145, 132, 109, 102, 117. Using the differences without minus with, is there evidence that systolic blood pressure changes with oral contraceptive use? Assume the differences are Normally distributed.",
+    "steps": [
+     {
+      "title": "Name the test and the null hypothesis",
+      "general": [
+       "H_0:\\delta=0"
+      ],
+      "work": [
+       "\\delta=\\mu_{\\text{without}}-\\mu_{\\text{with}}"
+      ],
+      "words": "The procedure is the paired t test, because the same ten women are measured under both conditions. The null hypothesis is that oral contraceptive use produces no change in mean systolic blood pressure."
+     },
+     {
+      "title": "Form the differences without minus with",
+      "general": [
+       "d_i=x_{\\text{without},i}-x_{\\text{with},i}"
+      ],
+      "work": [
+       "d_i=(-13,-3,1,-9,-7,-7,-6,-4,2,-2)"
+      ],
+      "words": "Every woman is subtracted in the requested order, so most differences are negative."
+     },
+     {
+      "title": "Mean, SD and standard error",
+      "general": [
+       "\\bar d=\\frac{1}{n}\\sum d_i",
+       "s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}",
+       "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+      ],
+      "work": [
+       "\\bar d=\\frac{-48}{10}=-4.8\\ \\text{mmHg}",
+       "s_d=\\sqrt{\\frac{187.6}{9}}=4.566\\ \\text{mmHg}",
+       "s_{\\bar d}=\\frac{4.566}{\\sqrt{10}}=1.444\\ \\text{mmHg}"
+      ],
+      "words": "The mean difference is negative, but the SD and the standard error are the same as for with minus without."
+     },
+     {
+      "title": "t and degrees of freedom",
+      "general": [
+       "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1"
+      ],
+      "work": [
+       "t=\\frac{-4.8}{1.444}=-3.325,\\qquad \\nu=9"
+      ],
+      "words": "The statistic is negative 3.325, the same size as for the other order."
+     },
+     {
+      "title": "Cutoff, decision and P range",
+      "general": [
+       "|t|>t_{0.05}(\\nu)"
+      ],
+      "work": [
+       "|t|=3.325>t_{0.05}(9)=2.262",
+       "t_{0.01}(9)=3.250<3.325<t_{0.005}(9)=3.690",
+       "0.005<P<0.01"
+      ],
+      "words": "The size of t passes 2.262, so the null hypothesis is rejected. In row 9 it passes 3.250 but not 3.690, so P lies between 0.005 and 0.01."
+     },
+     {
+      "title": "State the direction",
+      "general": [
+       "\\bar d<0\\Rightarrow\\mu_{\\text{with}}>\\mu_{\\text{without}}"
+      ],
+      "work": [
+       "\\bar d=-4.8\\ \\text{mmHg}"
+      ],
+      "words": "Without minus with is negative, so blood pressure is higher with oral contraceptives."
+     }
+    ],
+    "answer": "The mean difference without minus with is negative 4.8 mmHg and t is negative 3.325 on 9 degrees of freedom. Systolic blood pressure is higher with oral contraceptive use (0.005 < P < 0.01), the same conclusion as with minus without.",
+    "verify": [
+     {
+      "expr": "sum([115-128,112-115,107-106,119-128,115-122,138-145,126-132,105-109,104-102,115-117])/10",
+      "equals": -4.8,
+      "tol": 0.001
+     },
+     {
+      "expr": "math.sqrt(sum([(x+4.8)**2 for x in [115-128,112-115,107-106,119-128,115-122,138-145,126-132,105-109,104-102,115-117]])/9)",
+      "equals": 4.5656,
+      "tol": 0.001
+     },
+     {
+      "expr": "-4.8/(math.sqrt(sum([(x+4.8)**2 for x in [115-128,112-115,107-106,119-128,115-122,138-145,126-132,105-109,104-102,115-117]])/9)/math.sqrt(10))",
+      "equals": -3.3247,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Few subjects and a large cutoff",
+   "changes": {
+    "text": "With only a few subjects the degrees of freedom are small, and the cutoff in that row is far above 2. The mean change must be large compared with its standard error before the test rejects.",
+    "math": [
+     "\\nu=n-1,\\qquad t_{0.05}(3)=3.182"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Count the subjects, not the measurements",
+     "general": [
+      "\\nu=n-1"
+     ],
+     "work": [],
+     "words": "The degrees of freedom are one less than the number of subjects. Counting both columns would wrongly give \\(2n-2\\)."
+    },
+    {
+     "title": "Compute the statistic as usual",
+     "general": [
+      "t=\\frac{\\bar d}{s_d/\\sqrt n}"
+     ],
+     "work": [],
+     "words": "A small n makes the root of n small, so the standard error stays large unless the differences are very consistent."
+    },
+    {
+     "title": "Read the small row of the t table",
+     "general": [
+      "|t|>t_{0.05}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [],
+     "words": "The cutoffs in rows 3 to 5 are much larger than in row 30. So the same t can reject with many subjects and fail with few."
+    }
+   ],
+   "example": {
+    "question": "Four patients with asthma had peak expiratory flow measured before and 15 minutes after an inhaled bronchodilator. Peak expiratory flow (L/min), patients 1 to 4, before: 310, 280, 350, 400; after: 338, 292, 390, 416. Is there evidence that peak expiratory flow changes after the bronchodilator? Assume the differences are Normally distributed.",
+    "steps": [
+     {
+      "title": "Name the test and the null hypothesis",
+      "general": [
+       "H_0:\\delta=0"
+      ],
+      "work": [
+       "\\delta=\\mu_{\\text{after}}-\\mu_{\\text{before}}"
+      ],
+      "words": "The procedure is the paired t test, because each patient is measured before and after. The null hypothesis is that the bronchodilator produces no change in mean peak expiratory flow."
+     },
+     {
+      "title": "Form the differences after minus before",
+      "general": [
+       "d_i=x_{\\text{after},i}-x_{\\text{before},i}"
+      ],
+      "work": [
+       "d_i=(28,12,40,16)"
+      ],
+      "words": "Every patient improves, but there are only four differences."
+     },
+     {
+      "title": "Mean, SD and standard error",
+      "general": [
+       "\\bar d=\\frac{1}{n}\\sum d_i",
+       "s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}",
+       "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+      ],
+      "work": [
+       "\\bar d=\\frac{96}{4}=24\\ \\text{L/min}",
+       "s_d=\\sqrt{\\frac{480}{3}}=12.65\\ \\text{L/min}",
+       "s_{\\bar d}=\\frac{12.65}{\\sqrt4}=6.325\\ \\text{L/min}"
+      ],
+      "words": "Dividing by the root of 4 halves the SD, so the standard error is still 6.325 L/min."
+     },
+     {
+      "title": "t and degrees of freedom",
+      "general": [
+       "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1"
+      ],
+      "work": [
+       "t=\\frac{24}{6.325}=3.795,\\qquad \\nu=4-1=3"
+      ],
+      "words": "The statistic is 3.795 on only 3 degrees of freedom."
+     },
+     {
+      "title": "Cutoff, decision and P range",
+      "general": [
+       "|t|>t_{0.05}(\\nu)"
+      ],
+      "work": [
+       "t_{0.05}(3)=3.182<3.795<t_{0.02}(3)=4.541",
+       "0.02<P<0.05"
+      ],
+      "words": "The statistic passes 3.182 in row 3, so the null hypothesis is rejected. It does not pass 4.541 in the 0.02 column, so P lies between 0.02 and 0.05."
+     }
+    ],
+    "answer": "The mean increase is 24 L/min and t is 3.795 on 3 degrees of freedom, just past the cutoff of 3.182. Peak expiratory flow increases after the bronchodilator (0.02 < P < 0.05).",
+    "verify": [
+     {
+      "expr": "sum([338-310,292-280,390-350,416-400])/4",
+      "equals": 24,
+      "tol": 0.001
+     },
+     {
+      "expr": "math.sqrt(sum([(x-24)**2 for x in [28,12,40,16]])/3)",
+      "equals": 12.649,
+      "tol": 0.001
+     },
+     {
+      "expr": "24/(math.sqrt(sum([(x-24)**2 for x in [28,12,40,16]])/3)/math.sqrt(4))",
+      "equals": 3.795,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "The statistic falls below the 0.05 cutoff",
+   "changes": {
+    "text": "When the size of t stays below the 0.05 cutoff, the null hypothesis is not rejected. No P range is needed, and the conclusion says the data give no evidence of a change, not that the two conditions are equal.",
+    "math": [
+     "|t|<t_{0.05}(\\nu)\\Rightarrow P>0.05"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Compute t as usual",
+     "general": [
+      "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1"
+     ],
+     "work": [],
+     "words": "The calculation is the same as for a significant result."
+    },
+    {
+     "title": "Compare with the 0.05 cutoff",
+     "general": [
+      "|t|<t_{0.05}(\\nu)\\Rightarrow\\text{do not reject }H_0"
+     ],
+     "work": [],
+     "words": "A statistic below the cutoff in row \\(\\nu\\) is not unusual enough under the null hypothesis, so the decision is to not reject."
+    },
+    {
+     "title": "Word the conclusion",
+     "general": [
+      "P>0.05"
+     ],
+     "work": [],
+     "words": "The conclusion says there is no evidence of a difference. Failing to reject never proves that the true mean difference is exactly zero."
+    }
+   ],
+   "example": {
+    "question": "Seven volunteers had dominant-hand grip strength measured in the morning and again in the evening of the same day. Grip strength (kg), volunteers 1 to 7, morning: 38, 42, 30, 45, 36, 40, 33; evening: 39, 41, 32, 44, 38, 41, 33. Is there evidence that grip strength differs between morning and evening? Assume the differences are Normally distributed.",
+    "steps": [
+     {
+      "title": "Name the test and the null hypothesis",
+      "general": [
+       "H_0:\\delta=0"
+      ],
+      "work": [
+       "\\delta=\\mu_{\\text{evening}}-\\mu_{\\text{morning}}"
+      ],
+      "words": "The procedure is the paired t test, because the same volunteers are measured twice. The null hypothesis is that time of day produces no change in mean grip strength."
+     },
+     {
+      "title": "Form the differences evening minus morning",
+      "general": [
+       "d_i=x_{\\text{evening},i}-x_{\\text{morning},i}"
+      ],
+      "work": [
+       "d_i=(1,-1,2,-1,2,1,0)"
+      ],
+      "words": "The differences go both ways and include a zero."
+     },
+     {
+      "title": "Mean, SD and standard error",
+      "general": [
+       "\\bar d=\\frac{1}{n}\\sum d_i",
+       "s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}",
+       "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+      ],
+      "work": [
+       "\\bar d=\\frac{4}{7}=0.5714\\ \\text{kg}",
+       "s_d=\\sqrt{\\frac{9.714}{6}}=1.272\\ \\text{kg}",
+       "s_{\\bar d}=\\frac{1.272}{\\sqrt7}=0.4809\\ \\text{kg}"
+      ],
+      "words": "The mean change of 0.5714 kg is small next to the spread of the differences."
+     },
+     {
+      "title": "t, cutoff and decision",
+      "general": [
+       "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1"
+      ],
+      "work": [
+       "t=\\frac{0.5714}{0.4809}=1.188,\\qquad \\nu=6",
+       "|t|=1.188<t_{0.05}(6)=2.447"
+      ],
+      "words": "The statistic 1.188 is below the cutoff 2.447 in row 6, so the null hypothesis is not rejected."
+     }
+    ],
+    "answer": "The mean evening minus morning difference is 0.571 kg and t is 1.188 on 6 degrees of freedom, below 2.447. These data give no evidence that grip strength differs between morning and evening (P > 0.05).",
+    "verify": [
+     {
+      "expr": "sum([39-38,41-42,32-30,44-45,38-36,41-40,33-33])/7",
+      "equals": 0.5714,
+      "tol": 0.001
+     },
+     {
+      "expr": "(4/7)/(math.sqrt(sum([(x-4/7)**2 for x in [1,-1,2,-1,2,1,0]])/6)/math.sqrt(7))",
+      "equals": 1.1882,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Only the summary values of the differences are given",
+   "changes": {
+    "text": "Some questions give only the number of subjects, the mean difference and the SD of the differences. The raw data are then not needed, and the calculation starts at the standard error.",
+    "math": [
+     "s_{\\bar d}=\\frac{s_d}{\\sqrt n},\\qquad t=\\frac{\\bar d}{s_{\\bar d}}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Check which SD is given",
+     "general": [
+      "s_d=\\text{SD of the differences}"
+     ],
+     "work": [],
+     "words": "The SD must be the SD of the differences. The SDs of the two separate columns cannot give \\(s_d\\), because they ignore how the two values in one subject move together."
+    },
+    {
+     "title": "Standard error",
+     "general": [
+      "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+     ],
+     "work": [],
+     "words": "The SD of the differences is divided by the root of the number of subjects."
+    },
+    {
+     "title": "t, degrees of freedom and decision",
+     "general": [
+      "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1",
+      "|t|>t_{0.05}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [],
+     "words": "The statistic and the P range follow exactly as with raw data."
+    }
+   ],
+   "example": {
+    "question": "Sixteen adults with mild hypertension had systolic blood pressure measured before and after 8 weeks on a low-sodium diet. The mean decrease (before minus after) was 4.1 mmHg, and the standard deviation of the differences was 6.2 mmHg. Is there evidence that systolic blood pressure changes on the diet? Assume the differences are Normally distributed.",
+    "steps": [
+     {
+      "title": "Name the test and the null hypothesis",
+      "general": [
+       "H_0:\\delta=0"
+      ],
+      "work": [
+       "\\delta=\\mu_{\\text{before}}-\\mu_{\\text{after}}"
+      ],
+      "words": "The procedure is the paired t test, because each adult is measured before and after the diet. The null hypothesis is that the diet produces no change in mean systolic blood pressure."
+     },
+     {
+      "title": "Standard error from the summary values",
+      "general": [
+       "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+      ],
+      "work": [
+       "s_{\\bar d}=\\frac{6.2}{\\sqrt{16}}=1.55\\ \\text{mmHg}"
+      ],
+      "words": "The given SD is the SD of the differences, so it goes straight into the standard error."
+     },
+     {
+      "title": "t and degrees of freedom",
+      "general": [
+       "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1"
+      ],
+      "work": [
+       "t=\\frac{4.1}{1.55}=2.645,\\qquad \\nu=16-1=15"
+      ],
+      "words": "The statistic is 2.645 on 15 degrees of freedom."
+     },
+     {
+      "title": "Cutoff, decision and P range",
+      "general": [
+       "|t|>t_{0.05}(\\nu)"
+      ],
+      "work": [
+       "t_{0.05}(15)=2.131",
+       "t_{0.02}(15)=2.602<2.645<t_{0.01}(15)=2.947",
+       "0.01<P<0.02"
+      ],
+      "words": "The statistic passes 2.131, so the null hypothesis is rejected. In row 15 it passes 2.602 but not 2.947, so P lies between 0.01 and 0.02."
+     }
+    ],
+    "answer": "The standard error is 1.55 mmHg and t is 2.645 on 15 degrees of freedom. Systolic blood pressure falls on the low-sodium diet (0.01 < P < 0.02).",
+    "verify": [
+     {
+      "expr": "6.2/math.sqrt(16)",
+      "equals": 1.55,
+      "tol": 0.001
+     },
+     {
+      "expr": "4.1/(6.2/math.sqrt(16))",
+      "equals": 2.6452,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Matching the R paired t test output",
+   "changes": {
+    "text": "The question shows t.test output with the paired option and asks which lines match the hand calculation, or asks for a value R does not print. Every printed line comes from the same differences used by hand.",
+    "math": [
+     "\\texttt{t.test(x1, x2, paired = TRUE)}",
+     "s_{\\bar d}=\\frac{\\bar d}{t}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Read the order of subtraction",
+     "general": [
+      "\\texttt{t.test(x1, x2, paired = TRUE)}\\ \\Rightarrow\\ d_i=x1_i-x2_i"
+     ],
+     "work": [],
+     "words": "R subtracts the second argument from the first. A negative t only means the first argument is smaller on average."
+    },
+    {
+     "title": "Match each line",
+     "general": [
+      "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\text{df}=n-1,\\qquad \\text{mean difference}=\\bar d"
+     ],
+     "work": [],
+     "words": "The t line matches the hand t, df matches \\(n-1\\), and the mean difference under sample estimates matches \\(\\bar d\\)."
+    },
+    {
+     "title": "Use the p-value",
+     "general": [
+      "P<0.05\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [],
+     "words": "The p-value is exact, so it falls inside the P range read from the table by hand."
+    },
+    {
+     "title": "Recover the standard error and the interval",
+     "general": [
+      "s_{\\bar d}=\\frac{\\bar d}{t}",
+      "\\bar d\\pm t_{0.05}(\\nu)\\,s_{\\bar d}"
+     ],
+     "work": [],
+     "words": "R does not print the standard error, but the mean difference divided by t gives it back. The printed 95 percent interval is the mean difference plus or minus the cutoff times that standard error."
+    }
+   ],
+   "example": {
+    "question": "Eight volunteers had resting heart rate recorded for 5 minutes while seated and again for 5 minutes while standing. The data were analyzed in R with t.test(standing, seated, paired = TRUE), which printed: Paired t-test, data: standing and seated, t = 2.9503, df = 7, p-value = 0.0214, alternative hypothesis: true mean difference is not equal to 0, 95 percent confidence interval: 1.066971 9.683029, sample estimates: mean difference 5.375. Mark the lines of the output that correspond to the hand calculation of the paired t test, find the standard error of the mean difference, and state whether the difference is statistically significant at a level of significance of 0.05.",
+    "steps": [
+     {
+      "title": "Order of subtraction",
+      "general": [
+       "d_i=x1_i-x2_i"
+      ],
+      "work": [
+       "d_i=x_{\\text{standing},i}-x_{\\text{seated},i}"
+      ],
+      "words": "Standing is the first argument, so every difference is standing minus seated."
+     },
+     {
+      "title": "t and df lines",
+      "general": [
+       "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1"
+      ],
+      "work": [
+       "t=2.9503",
+       "\\nu=8-1=7"
+      ],
+      "words": "The t line is the hand statistic and the df line is the number of volunteers minus 1."
+     },
+     {
+      "title": "Mean difference and standard error",
+      "general": [
+       "s_{\\bar d}=\\frac{\\bar d}{t}"
+      ],
+      "work": [
+       "\\bar d=5.375\\ \\text{beats/min}",
+       "s_{\\bar d}=\\frac{5.375}{2.9503}=1.822\\ \\text{beats/min}"
+      ],
+      "words": "The mean difference line is \\(\\bar d\\), and dividing it by t gives the standard error that R does not print."
+     },
+     {
+      "title": "p-value against the table",
+      "general": [
+       "t_{0.05}(\\nu)<|t|<t_{0.02}(\\nu)\\Rightarrow0.02<P<0.05"
+      ],
+      "work": [
+       "t_{0.05}(7)=2.365<2.950<t_{0.02}(7)=2.998",
+       "P=0.0214"
+      ],
+      "words": "By hand, 2.950 passes 2.365 but not 2.998 in row 7, so P lies between 0.02 and 0.05. The exact p-value 0.0214 falls inside that range."
+     },
+     {
+      "title": "Interval line",
+      "general": [
+       "\\bar d\\pm t_{0.05}(\\nu)\\,s_{\\bar d}"
+      ],
+      "work": [
+       "5.375\\pm2.365(1.822)=1.066\\ \\text{to}\\ 9.684"
+      ],
+      "words": "The printed interval of 1.067 to 9.683 matches the hand interval to rounding, and it excludes 0."
+     }
+    ],
+    "answer": "The t, df, p-value and mean difference lines match the hand t of 2.950, 7 degrees of freedom, a P range of 0.02 to 0.05 and a mean difference of 5.375 beats/min. The standard error is 1.822 beats/min. Resting heart rate is higher standing than seated (P = 0.0214).",
+    "verify": [
+     {
+      "expr": "5.375/2.9503",
+      "equals": 1.8219,
+      "tol": 0.001
+     },
+     {
+      "expr": "5.375-2.365*5.375/2.9503",
+      "equals": 1.0662,
+      "tol": 0.001
+     },
+     {
+      "expr": "5.375+2.365*5.375/2.9503",
+      "equals": 9.6838,
+      "tol": 0.001
+     },
+     {
+      "expr": "43/8/(math.sqrt(sum([(x-43/8)**2 for x in [11,-2,8,3,5,12,-1,7]])/7)/math.sqrt(8))",
+      "equals": 2.9503,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "The same data wrongly analyzed with the unpaired t test",
+   "changes": {
+    "text": "A question can run the unpaired t test on paired data, or ask why it gives a different answer. The numerator is the same mean difference, but the standard error now carries the large differences between subjects, so t shrinks.",
+    "math": [
+     "t_{\\text{unpaired}}=\\frac{\\bar x_1-\\bar x_2}{\\sqrt{s^2/n_1+s^2/n_2}},\\qquad \\nu=n_1+n_2-2"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Pool the two column variances",
+     "general": [
+      "s^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}"
+     ],
+     "work": [],
+     "words": "The unpaired test treats the columns as two groups of different people, so it pools their variances."
+    },
+    {
+     "title": "Unpaired t",
+     "general": [
+      "t=\\frac{\\bar x_1-\\bar x_2}{\\sqrt{s^2/n_1+s^2/n_2}}"
+     ],
+     "work": [],
+     "words": "The numerator equals the paired mean difference, but the denominator now includes the spread between subjects."
+    },
+    {
+     "title": "Degrees of freedom and cutoff",
+     "general": [
+      "\\nu=n_1+n_2-2"
+     ],
+     "work": [],
+     "words": "The unpaired test uses \\(2n-2\\) degrees of freedom, which is only correct for two independent groups."
+    },
+    {
+     "title": "Compare with the paired result",
+     "general": [
+      "t_{\\text{paired}}=\\frac{\\bar d}{s_d/\\sqrt n},\\qquad \\nu=n-1"
+     ],
+     "work": [],
+     "words": "The paired test removes each subject's overall level, so its standard error is far smaller and it can find an effect the unpaired test misses."
+    }
+   ],
+   "example": {
+    "question": "The systolic blood pressures of ten women measured without and with oral contraceptives were analyzed by a student as if they came from two independent groups. With oral contraceptives the mean is 120.4 mmHg and the standard deviation is 13.23 mmHg; without them the mean is 115.6 mmHg and the standard deviation is 10.31 mmHg, with 10 values in each column. Carry out the unpaired t test at a level of significance of 0.05. Then explain why the paired t test on the same data (t = 3.325 with 9 degrees of freedom) reaches a different conclusion.",
+    "steps": [
+     {
+      "title": "Pooled variance",
+      "general": [
+       "s^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}"
+      ],
+      "work": [
+       "s^2=\\frac{9(13.23)^2+9(10.31)^2}{18}=140.6\\ \\text{mmHg}^2"
+      ],
+      "words": "With equal group sizes the pooled variance is the average of the two column variances."
+     },
+     {
+      "title": "Unpaired t",
+      "general": [
+       "t=\\frac{\\bar x_1-\\bar x_2}{\\sqrt{s^2/n_1+s^2/n_2}}"
+      ],
+      "work": [
+       "\\sqrt{\\frac{140.6}{10}+\\frac{140.6}{10}}=5.303\\ \\text{mmHg}",
+       "t=\\frac{120.4-115.6}{5.303}=0.905"
+      ],
+      "words": "The difference of 4.8 mmHg is divided by a standard error of 5.303 mmHg, so t is only 0.905."
+     },
+     {
+      "title": "Cutoff and decision",
+      "general": [
+       "\\nu=n_1+n_2-2"
+      ],
+      "work": [
+       "\\nu=18",
+       "|t|=0.905<t_{0.05}(18)=2.101"
+      ],
+      "words": "The unpaired statistic is below 2.101, so the unpaired test does not reject."
+     },
+     {
+      "title": "Why the paired test differs",
+      "general": [
+       "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+      ],
+      "work": [
+       "s_{\\bar d}=\\frac{4.566}{\\sqrt{10}}=1.444\\ \\text{mmHg}",
+       "t_{\\text{paired}}=\\frac{4.8}{1.444}=3.325>t_{0.05}(9)=2.262"
+      ],
+      "words": "The paired standard error is 1.444 mmHg instead of 5.303 mmHg. This is because pairing removes the large differences in baseline blood pressure between women."
+     }
+    ],
+    "answer": "The unpaired t is 0.905 on 18 degrees of freedom, below 2.101, so it finds no difference (P > 0.05). The paired t test rejects (0.005 < P < 0.01) because each woman serves as her own control, and the unpaired analysis is wrong for this design.",
+    "verify": [
+     {
+      "expr": "(9*13.2262**2+9*10.3086**2)/18",
+      "equals": 140.6,
+      "tol": 0.001
+     },
+     {
+      "expr": "(120.4-115.6)/math.sqrt(140.6/10+140.6/10)",
+      "equals": 0.90518,
+      "tol": 0.001
+     },
+     {
+      "expr": "4.8/(4.56557/math.sqrt(10))",
+      "equals": 3.3247,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Confidence interval for the mean difference",
+   "changes": {
+    "text": "The question asks for the 95% confidence interval of the true mean change instead of, or as well as, a test. The interval uses the same mean difference and standard error with the 0.05 cutoff on \\(n-1\\) degrees of freedom.",
+    "math": [
+     "\\bar d-t_{0.05}(\\nu)\\,s_{\\bar d}<\\delta<\\bar d+t_{0.05}(\\nu)\\,s_{\\bar d}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Mean difference and standard error",
+     "general": [
+      "\\bar d=\\frac{1}{n}\\sum d_i",
+      "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+     ],
+     "work": [],
+     "words": "These are the same two quantities the paired t test uses."
+    },
+    {
+     "title": "Cutoff for the confidence level",
+     "general": [
+      "t_{0.05}(\\nu)\\ \\text{for 95\\%},\\qquad t_{0.01}(\\nu)\\ \\text{for 99\\%},\\qquad \\nu=n-1"
+     ],
+     "work": [],
+     "words": "A 95% interval uses the 0.05 column and a 99% interval uses the 0.01 column of row \\(n-1\\)."
+    },
+    {
+     "title": "Build the interval",
+     "general": [
+      "\\bar d\\pm t_{\\alpha}(\\nu)\\,s_{\\bar d}"
+     ],
+     "work": [],
+     "words": "The interval is the mean difference plus or minus the cutoff times its standard error."
+    },
+    {
+     "title": "Read significance from the interval",
+     "general": [
+      "0\\notin\\text{interval}\\Leftrightarrow P<\\alpha"
+     ],
+     "work": [],
+     "words": "An interval that excludes 0 matches rejecting the null hypothesis at the same level."
+    }
+   ],
+   "example": {
+    "question": "Eleven people had maximum percent platelet aggregation measured before and after smoking one cigarette. The changes (after minus before, percentage points) were 2, 4, 10, 12, 16, 15, 4, 27, 9, -1 and 15. Find the 95% confidence interval of the mean change in platelet aggregation. Is this change statistically significant at a level of significance of 0.05? Assume the differences are Normally distributed.",
+    "steps": [
+     {
+      "title": "Mean difference",
+      "general": [
+       "\\bar d=\\frac{1}{n}\\sum d_i"
+      ],
+      "work": [
+       "\\bar d=\\frac{113}{11}=10.27\\ \\text{percentage points}"
+      ],
+      "words": "The eleven changes average 10.27 percentage points."
+     },
+     {
+      "title": "SD and standard error",
+      "general": [
+       "s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}",
+       "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+      ],
+      "work": [
+       "s_d=\\sqrt{\\frac{636.18}{10}}=7.976",
+       "s_{\\bar d}=\\frac{7.976}{\\sqrt{11}}=2.405"
+      ],
+      "words": "The standard error of the mean change is 2.405 percentage points."
+     },
+     {
+      "title": "Cutoff",
+      "general": [
+       "\\nu=n-1"
+      ],
+      "work": [
+       "\\nu=10,\\qquad t_{0.05}(10)=2.228"
+      ],
+      "words": "The 95% interval uses row 10 and the 0.05 column."
+     },
+     {
+      "title": "Interval",
+      "general": [
+       "\\bar d-t_{0.05}(\\nu)\\,s_{\\bar d}<\\delta<\\bar d+t_{0.05}(\\nu)\\,s_{\\bar d}"
+      ],
+      "work": [
+       "10.27-2.228(2.405)<\\delta<10.27+2.228(2.405)",
+       "4.91<\\delta<15.63\\ \\text{percentage points}"
+      ],
+      "words": "The interval runs from 4.91 to 15.63 percentage points and does not include 0."
+     }
+    ],
+    "answer": "The 95% confidence interval of the mean change is 4.91 to 15.63 percentage points. It excludes 0, so smoking one cigarette increases platelet aggregation (P < 0.05).",
+    "verify": [
+     {
+      "expr": "sum([2,4,10,12,16,15,4,27,9,-1,15])/11",
+      "equals": 10.2727,
+      "tol": 0.001
+     },
+     {
+      "expr": "sum([2,4,10,12,16,15,4,27,9,-1,15])/11-2.228*math.sqrt(sum([(x-113/11)**2 for x in [2,4,10,12,16,15,4,27,9,-1,15]])/10)/math.sqrt(11)",
+      "equals": 4.9146,
+      "tol": 0.001
+     },
+     {
+      "expr": "sum([2,4,10,12,16,15,4,27,9,-1,15])/11+2.228*math.sqrt(sum([(x-113/11)**2 for x in [2,4,10,12,16,15,4,27,9,-1,15]])/10)/math.sqrt(11)",
+      "equals": 15.6308,
+      "tol": 0.001
+     }
+    ]
+   }
+  }
+ ],
+ "objectives": [
+  {
+   "objective": "Decide when the paired t test applies and state its null hypothesis in the words of the problem",
+   "questions": [
+    {
+     "q": "Each subject was evaluated for 15 minutes while awake and again for 15 minutes while asleep. Which statistical procedure is appropriate, and why not the unpaired t test?",
+     "a": [
+      {
+       "text": "The paired t test is appropriate. This is because the same subjects are measured under both conditions on an interval scale, so the two values in a subject are not independent and the within-subject difference becomes the variable.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "State the null hypothesis for a study that measures systolic blood pressure in the same ten women without and with oral contraceptives.",
+     "a": [
+      {
+       "text": "The null hypothesis is that oral contraceptive use produces no change in mean systolic blood pressure. This is because the paired t test asks whether the true mean of the within-subject differences is zero.",
+       "math": [
+        "H_0:\\delta=0"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "You cannot assume that the differences are Normally distributed. Which test replaces the paired t test?",
+     "a": [
+      {
+       "text": "The Wilcoxon signed-rank test replaces it. This is because the paired t test needs Normally distributed differences, and the signed-rank test works on the ranks of the differences instead.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "A supplemental practice question for the final and Homework 3 both ask for this test on the CSF data. Naming the procedure and the null hypothesis earns credit before any number is computed."
+  },
+  {
+   "objective": "Compute the mean difference, its standard error, t and the degrees of freedom, then bracket P from the t table",
+   "questions": [
+    {
+     "q": "For 11 smokers the mean change in platelet aggregation is 10.27 percentage points, and the standard deviation of the differences is 7.98. What are t and the P range?",
+     "a": [
+      {
+       "text": "The statistic t is 4.27 on 10 degrees of freedom, and P lies between 0.001 and 0.002. This is because the standard error is 7.98 over the root of 11, and row 10 places 4.27 between 4.144 and 4.587.",
+       "math": [
+        "s_{\\bar d}=\\frac{7.98}{\\sqrt{11}}=2.406",
+        "t=\\frac{10.27}{2.406}=4.27",
+        "t_{0.002}(10)=4.144<4.27<t_{0.001}(10)=4.587"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Why are the degrees of freedom for the paired t test n - 1 and not 2n - 2?",
+     "a": [
+      {
+       "text": "They are \\(n-1\\) because the test works on one difference per subject. This is because pairing turns two columns of n values into a single column of n differences.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "A student divides the mean difference by the standard deviation of the differences. What goes wrong?",
+     "a": [
+      {
+       "text": "The statistic comes out far too small. This is because the denominator must be the standard error, which divides the SD of the differences by the root of n.",
+       "math": [
+        "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Every paired question is graded on the general equations, the intermediate values, the printed cutoff with its degrees of freedom and, after rejecting, the P range."
+  },
+  {
+   "objective": "Handle the order of subtraction and state the direction of the change",
+   "questions": [
+    {
+     "q": "The differences are taken as awake minus asleep, and t = -6.491. Does the conclusion change compared with asleep minus awake?",
+     "a": [
+      {
+       "text": "The conclusion does not change, and P stays below 0.001. This is because flipping the order flips the sign of every difference and of t, while the size of t and the degrees of freedom stay the same.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "The mean difference for with minus without oral contraceptives is 4.8 mmHg. Which condition has the higher systolic blood pressure?",
+     "a": [
+      {
+       "text": "Blood pressure is higher with oral contraceptives. This is because a positive mean difference for first minus second means the first condition is higher on average.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "Hand work and R output often subtract in opposite orders, so a negative t is a common small change in a question that must not alter the decision."
+  },
+  {
+   "objective": "Read paired t test output from R and match each line to the hand calculation",
+   "questions": [
+    {
+     "q": "The output of t.test(standing, seated, paired = TRUE) prints t = 2.9503, df = 7, p-value = 0.0214 and mean difference 5.375. Which hand values do these lines correspond to?",
+     "a": [
+      {
+       "text": "They correspond to the hand t of 2.950, the \\(n-1\\) degrees of freedom of 7, the table range of 0.02 to 0.05, and the mean difference of 5.375 beats/min. This is because R runs the same one sample t test on the differences.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "How is the standard error of the mean difference recovered from that output?",
+     "a": [
+      {
+       "text": "It is the mean difference divided by t, which gives 1.822 beats/min. This is because t is defined as the mean difference over its standard error.",
+       "math": [
+        "s_{\\bar d}=\\frac{\\bar d}{t}=\\frac{5.375}{2.9503}=1.822"
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Homework 3 asked for the R paired test with each output line marked against the hand work, and reading R output is a named skill for the final."
+  },
+  {
+   "objective": "Explain why an unpaired t test on paired data can miss a real effect",
+   "questions": [
+    {
+     "q": "The oral contraceptive data give t = 0.905 when analyzed as two independent groups and t = 3.325 when analyzed as paired data. Why do the two tests disagree?",
+     "a": [
+      {
+       "text": "The unpaired test leaves the large differences between women in its standard error, so the same 4.8 mmHg change looks small. This is because pairing removes each woman's overall level and keeps only her own change.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "For the same number of measurements, which design is more sensitive to a treatment effect, and why?",
+     "a": [
+      {
+       "text": "Measuring the same subjects under both conditions is more sensitive. This is because each subject acts as their own control, so the variability between subjects no longer enters the standard error.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "The urine production and oral contraceptive examples introduced the paired test through this contrast, so a discussion part can ask for it."
+  }
+ ],
+ "ask": [
+  {
+   "kind": "concept",
+   "q": "Why does the paired t test analyze the within-subject differences instead of the two columns of measurements?",
+   "a": [
+    {
+     "text": "It analyzes the differences because the two measurements in one subject are not independent. This is because a subject who is high in one condition tends to be high in the other, and the difference removes that shared level.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "Twelve patients have resting heart rate measured before and after one month of aerobic training. The data are Normally distributed. You want to know whether training changes resting heart rate. Which test should be used?",
+   "a": [
+    {
+     "text": "The paired t test should be used. This is because the same patients are measured twice and the data are Normally distributed interval data.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "Twenty patients are randomly assigned, ten to a new analgesic and ten to placebo, and their systolic blood pressure is measured once. The data are Normally distributed. Which test should be used to compare the groups?",
+   "a": [
+    {
+     "text": "The unpaired t test should be used. This is because the two groups contain different patients, so there are no pairs to subtract.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "The same eight subjects have blood pressure measured while asleep, while meditating and while watching television. All the data are Normally distributed. Which test should be used?",
+   "a": [
+    {
+     "text": "Repeated measures ANOVA should be used. This is because there are three conditions in the same subjects, and the paired t test handles only two.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "calculation",
+   "q": "Ten subjects were measured before and after a treatment. The mean difference is 3.2 units and the standard deviation of the differences is 4.0 units. Is this difference statistically significant at a level of significance of 0.05? Assume the differences are Normally distributed.",
+   "a": [
+    {
+     "text": "Yes, t is 2.530 on 9 degrees of freedom and P lies between 0.02 and 0.05. This is because 2.530 passes 2.262 but not 2.821 in row 9.",
+     "math": []
+    }
+   ],
+   "steps": [
+    {
+     "title": "Standard error",
+     "general": [
+      "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+     ],
+     "work": [
+      "s_{\\bar d}=\\frac{4.0}{\\sqrt{10}}=1.265"
+     ],
+     "words": "The SD of the differences is divided by the root of 10."
+    },
+    {
+     "title": "t and degrees of freedom",
+     "general": [
+      "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1"
+     ],
+     "work": [
+      "t=\\frac{3.2}{1.265}=2.530,\\qquad \\nu=9"
+     ],
+     "words": "The statistic is 2.530 on 9 degrees of freedom."
+    },
+    {
+     "title": "Cutoff and P range",
+     "general": [
+      "|t|>t_{0.05}(\\nu)"
+     ],
+     "work": [
+      "t_{0.05}(9)=2.262<2.530<t_{0.02}(9)=2.821",
+      "0.02<P<0.05"
+     ],
+     "words": "The null hypothesis is rejected, and P lies between 0.02 and 0.05."
+    }
+   ]
+  },
+  {
+   "kind": "calculation",
+   "q": "For the CSF data, the mean difference (asleep minus awake) is 0.2020 mL/min and its standard error is 0.03112 mL/min with 10 subjects. Find the 95% confidence interval of the mean difference in volumetric flow rate of CSF.",
+   "a": [
+    {
+     "text": "The interval is 0.1316 to 0.2724 mL/min. This is because the cutoff in row 9 is 2.262, and the interval excludes 0, which agrees with rejecting the null hypothesis.",
+     "math": []
+    }
+   ],
+   "steps": [
+    {
+     "title": "Cutoff",
+     "general": [
+      "\\nu=n-1"
+     ],
+     "work": [
+      "t_{0.05}(9)=2.262"
+     ],
+     "words": "The 95% interval uses the 0.05 column of row 9."
+    },
+    {
+     "title": "Interval",
+     "general": [
+      "\\bar d\\pm t_{0.05}(\\nu)\\,s_{\\bar d}"
+     ],
+     "work": [
+      "0.2020\\pm2.262(0.03112)=0.2020\\pm0.0704",
+      "0.1316<\\delta<0.2724\\ \\text{mL/min}"
+     ],
+     "words": "The interval is the mean difference plus or minus the cutoff times the standard error."
+    }
+   ]
+  },
+  {
+   "kind": "read-output",
+   "q": "The CSF data were run in R as t.test(awake, asleep, paired = TRUE), which printed t = -6.491, df = 9, p-value = 0.0001126, 95 percent confidence interval: -0.2723976 -0.1316024, mean difference -0.202. Interpret each line.",
+   "a": [
+    {
+     "text": "The output shows the same result as the hand calculation, with flow higher during sleep (P < 0.001). This is because R subtracts asleep from awake, so the mean difference and t are negative while the size of t, 6.491 on 9 degrees of freedom, is unchanged.",
+     "math": [
+      "\\bar d=-0.202,\\quad t=-6.491,\\quad \\nu=9,\\quad P=0.0001126"
+     ]
+    },
+    {
+     "text": "The interval runs from negative 0.272 to negative 0.132 mL/min and excludes 0. This is because it is the hand interval with both signs flipped.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "What changes if the question asks for the 99% confidence interval of the mean difference instead of the 95% interval?",
+   "a": [
+    {
+     "text": "The 0.01 column of row \\(n-1\\) replaces the 0.05 column, so the interval is wider. This is because a higher confidence level needs a larger cutoff, while the mean difference and its standard error stay the same.",
+     "math": [
+      "\\bar d\\pm t_{0.01}(\\nu)\\,s_{\\bar d}"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "A question gives the mean and standard deviation of each condition but not the standard deviation of the differences. Can the paired t statistic be computed from those values alone?",
+   "a": [
+    {
+     "text": "No, the paired t statistic cannot be computed from them alone. This is because the SD of the differences depends on how the two values in each subject move together, which the separate SDs do not show.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "What does the paired t test assume about the data?",
+   "a": [
+    {
+     "text": "It assumes interval data whose within-subject differences are Normally distributed. This is because it is a one sample t test on the differences.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "The paired t statistic is far beyond the 0.05 cutoff. Why is reporting only P < 0.05 incomplete?",
+   "a": [
+    {
+     "text": "It is incomplete because a rejection must report the P range from the table. This is because the row is read across to the smallest level that t still passes, which gives the P value the answer needs.",
+     "math": []
+    }
+   ]
+  }
+ ]
+}

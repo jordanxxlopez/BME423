@@ -1,0 +1,1308 @@
+{
+ "id": "friedman",
+ "variations": [
+  {
+   "name": "Three treatments with nine or ten subjects",
+   "changes": {
+    "text": "The design is the standard one, but the number of subjects moves the row of the Friedman table. For three treatments the rows for 8, 9 and 10 subjects print slightly different critical values, each with its own exact P.",
+    "math": [
+     "k=3,\\ n=8\\colon\\ 6.25\\ (P=.047),\\ 9.00\\ (P=.010)",
+     "k=3,\\ n=9\\colon\\ 6.22\\ (P=.048),\\ 8.67\\ (P=.010)",
+     "k=3,\\ n=10\\colon\\ 6.20\\ (P=.046),\\ 8.60\\ (P=.012)"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Name the test and the null hypothesis",
+     "general": [],
+     "work": [],
+     "words": "The procedure is the Friedman test, because the same subjects receive every treatment and the data are ordinal or not Normal. The null hypothesis states in words that the treatments do not differ."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\text{expected }R_t=\\frac{n(k+1)}{2}"
+     ],
+     "work": [],
+     "words": "Each subject's values are ranked from 1 to \\(k\\) against each other only, and each treatment's ranks are added over the subjects. With no treatment effect, every rank sum sits near its expected value."
+    },
+    {
+     "title": "Compute the Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [],
+     "words": "The computing form needs only the rank sums, the number of subjects \\(n\\) and the number of treatments \\(k\\). The statistic grows as the rank sums spread away from their expected value."
+    },
+    {
+     "title": "Read the critical values",
+     "general": [
+      "k=3,\\ n\\le15\\colon\\ \\text{Friedman table, row }n"
+     ],
+     "work": [],
+     "words": "With three treatments and at most 15 subjects, the critical values come from the Friedman table in the row for \\(n\\). A statistic between the two printed values rejects the null hypothesis with P < 0.05 but not with P < 0.01."
+    },
+    {
+     "title": "Decide and conclude",
+     "general": [],
+     "work": [],
+     "words": "A statistic at or above a critical value rejects the null hypothesis with that P. The conclusion is written in words about the treatments, with the P range."
+    }
+   ],
+   "example": {
+    "question": "Ten patients with chronic insomnia each slept for one week under each of three conditions: no sleep aid, a white-noise machine, and a weighted blanket. At the end of each week the patient rated sleep quality on a scale of 0 to 100 (0: worst, 100: best). The data, listed in the order no aid, white noise, weighted blanket, are as follows. Subject 1: 52, 61, 58; Subject 2: 56, 55, 60; Subject 3: 63, 70, 66; Subject 4: 40, 49, 45; Subject 5: 58, 57, 64; Subject 6: 54, 53, 59; Subject 7: 61, 68, 72; Subject 8: 50, 48, 55; Subject 9: 55, 62, 67; Subject 10: 44, 51, 49. Is there evidence of a difference in sleep-quality rating among the three conditions? You cannot assume that the ratings are Normally distributed, and you can assume there were no carry-over effects between conditions.",
+    "steps": [
+     {
+      "title": "State the test and the null hypothesis",
+      "general": [],
+      "work": [],
+      "words": "The procedure is the Friedman test, because the same ten patients slept under all three conditions and the ratings are ordinal. The null hypothesis is that sleep-quality ratings do not differ among the three conditions."
+     },
+     {
+      "title": "Rank within each patient",
+      "general": [
+       "R_t=\\sum_{s=1}^{n}R_{ts}"
+      ],
+      "work": [
+       "\\text{Patient 1: }52,61,58\\ \\to\\ 1,3,2",
+       "\\text{Patient 2: }56,55,60\\ \\to\\ 2,1,3",
+       "R_1=14,\\quad R_2=20,\\quad R_3=26"
+      ],
+      "words": "Each patient's three ratings are ranked from 1 to 3, with no ties in any patient. Adding the ranks of each condition over the ten patients gives the rank sums."
+     },
+     {
+      "title": "Compare with the expected rank sum",
+      "general": [
+       "\\text{expected }R_t=\\frac{n(k+1)}{2}"
+      ],
+      "work": [
+       "\\frac{10(3+1)}{2}=20"
+      ],
+      "words": "With no effect each rank sum would be near 20. The weighted blanket at 26 and no aid at 14 sit furthest from it."
+     },
+     {
+      "title": "Compute the Friedman statistic",
+      "general": [
+       "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+      ],
+      "work": [
+       "\\chi_r^2=\\frac{12}{10\\cdot3\\cdot4}\\left(14^2+20^2+26^2\\right)-3\\cdot10\\cdot4",
+       "\\chi_r^2=\\frac{12}{120}(1272)-120=7.20"
+      ],
+      "words": "The squared rank sums add to 1272. Scaling by 12 over 120 and subtracting 120 gives the statistic."
+     },
+     {
+      "title": "Read the Friedman table",
+      "general": [
+       "k=3,\\ n\\le15\\colon\\ \\text{Friedman table}"
+      ],
+      "work": [
+       "k=3,\\ n=10\\colon\\ 6.20\\ (P=.046),\\quad 8.60\\ (P=.012)",
+       "6.20<7.20<8.60"
+      ],
+      "words": "Three treatments and ten subjects fall inside the Friedman table, so the row for ten subjects is used. The statistic passes 6.20 but not 8.60."
+     },
+     {
+      "title": "Conclude",
+      "general": [],
+      "work": [
+       "P<0.05"
+      ],
+      "words": "The null hypothesis is rejected with P < 0.05. There is a difference in sleep-quality rating among the three conditions."
+     }
+    ],
+    "answer": "The Friedman statistic is 7.20, which exceeds the critical value 6.20 for three treatments and ten subjects. There is a difference in sleep-quality rating among the three conditions (P < 0.05).",
+    "verify": [
+     {
+      "expr": "12/(10*3*4)*(14**2+20**2+26**2)-3*10*4",
+      "equals": 7.2,
+      "tol": 0.001
+     },
+     {
+      "expr": "14**2+20**2+26**2",
+      "equals": 1272,
+      "tol": 0.001
+     },
+     {
+      "expr": "10*(3+1)/2",
+      "equals": 20,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Four treatments with few subjects",
+   "changes": {
+    "text": "With four treatments the block of the Friedman table changes, and it covers only 2 to 8 subjects. The expected rank sum also changes, because each subject now gives ranks 1 to 4.",
+    "math": [
+     "k=4,\\ n=5\\colon\\ 7.80\\ (P=.049),\\ 9.96\\ (P=.009)",
+     "k=4,\\ n=6\\colon\\ 7.60\\ (P=.043),\\ 10.20\\ (P=.010)",
+     "k=4,\\ n=8\\colon\\ 7.65\\ (P=.049),\\ 10.35\\ (P=.010)"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Name the test and the null hypothesis",
+     "general": [],
+     "work": [],
+     "words": "The procedure is the Friedman test, because the same subjects receive every treatment and the data are ordinal or not Normal. The null hypothesis states in words that the treatments do not differ."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\text{expected }R_t=\\frac{n(k+1)}{2}"
+     ],
+     "work": [],
+     "words": "Each subject's values are ranked from 1 to \\(k\\) against each other only, and each treatment's ranks are added over the subjects. With no treatment effect, every rank sum sits near its expected value."
+    },
+    {
+     "title": "Compute the Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [],
+     "words": "The computing form needs only the rank sums, the number of subjects \\(n\\) and the number of treatments \\(k\\). The statistic grows as the rank sums spread away from their expected value."
+    },
+    {
+     "title": "Read the critical values",
+     "general": [
+      "k=4,\\ n\\le8\\colon\\ \\text{Friedman table, row }n"
+     ],
+     "work": [],
+     "words": "With four treatments and at most 8 subjects, the critical values come from the four-treatment block of the Friedman table in the row for \\(n\\)."
+    },
+    {
+     "title": "Decide and conclude",
+     "general": [],
+     "work": [],
+     "words": "A statistic at or above a critical value rejects the null hypothesis with that P. The conclusion is written in words about the treatments, with the P range."
+    }
+   ],
+   "example": {
+    "question": "Five patients with rheumatoid arthritis were each treated for two weeks with each of four regimens: placebo, ibuprofen, naproxen and prednisone, in random order with a washout between regimens. The duration of morning stiffness (in minutes) was recorded at the end of each regimen. The data, listed in the order placebo, ibuprofen, naproxen, prednisone, are as follows. Subject 1: 34, 28, 25, 22; Subject 2: 41, 30, 33, 27; Subject 3: 29, 31, 22, 24; Subject 4: 38, 31, 25, 27; Subject 5: 45, 30, 39, 36. Are there differences in the duration of morning stiffness among the four regimens? You cannot assume that the stiffness durations are Normally distributed.",
+    "steps": [
+     {
+      "title": "State the test and the null hypothesis",
+      "general": [],
+      "work": [],
+      "words": "The procedure is the Friedman test, because the same five patients received all four regimens and the durations are not Normal. The null hypothesis is that the duration of morning stiffness does not differ among the four regimens."
+     },
+     {
+      "title": "Rank within each patient",
+      "general": [
+       "R_t=\\sum_{s=1}^{n}R_{ts}"
+      ],
+      "work": [
+       "\\text{Patient 3: }29,31,22,24\\ \\to\\ 3,4,1,2",
+       "R_1=19,\\quad R_2=13,\\quad R_3=10,\\quad R_4=8"
+      ],
+      "words": "Each patient's four durations are ranked from 1 to 4, and there are no ties. The rank sums show placebo with the longest stiffness."
+     },
+     {
+      "title": "Compare with the expected rank sum",
+      "general": [
+       "\\text{expected }R_t=\\frac{n(k+1)}{2}"
+      ],
+      "work": [
+       "\\frac{5(4+1)}{2}=12.5"
+      ],
+      "words": "With no effect each rank sum would be near 12.5. Placebo at 19 and prednisone at 8 sit furthest from it."
+     },
+     {
+      "title": "Compute the Friedman statistic",
+      "general": [
+       "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+      ],
+      "work": [
+       "\\chi_r^2=\\frac{12}{5\\cdot4\\cdot5}\\left(19^2+13^2+10^2+8^2\\right)-3\\cdot5\\cdot5",
+       "\\chi_r^2=\\frac{12}{100}(694)-75=8.28"
+      ],
+      "words": "The squared rank sums add to 694. The statistic is 0.12 times that sum minus 75."
+     },
+     {
+      "title": "Read the Friedman table",
+      "general": [
+       "k=4,\\ n\\le8\\colon\\ \\text{Friedman table}"
+      ],
+      "work": [
+       "k=4,\\ n=5\\colon\\ 7.80\\ (P=.049),\\quad 9.96\\ (P=.009)",
+       "7.80<8.28<9.96"
+      ],
+      "words": "Four treatments and five subjects fall inside the table. The statistic passes 7.80 but not 9.96."
+     },
+     {
+      "title": "Conclude",
+      "general": [],
+      "work": [
+       "P<0.05"
+      ],
+      "words": "The null hypothesis is rejected with P < 0.05. The duration of morning stiffness differs among the four regimens."
+     }
+    ],
+    "answer": "The Friedman statistic is 8.28, above 7.80 and below 9.96 for four treatments and five subjects. There is a difference in morning stiffness among the four regimens (P < 0.05).",
+    "verify": [
+     {
+      "expr": "12/(5*4*5)*(19**2+13**2+10**2+8**2)-3*5*5",
+      "equals": 8.28,
+      "tol": 0.001
+     },
+     {
+      "expr": "5*(4+1)/2",
+      "equals": 12.5,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Ties within a subject and the correction factor",
+   "changes": {
+    "text": "When a subject gives the same value under two or more treatments, the tied values share the average of the ranks they would take. The statistic is then divided by the correction factor \\(CF\\), which makes it slightly larger.",
+    "math": [
+     "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)}",
+     "\\tau=2\\to6,\\qquad \\tau=3\\to24,\\qquad \\tau=4\\to60"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Name the test and the null hypothesis",
+     "general": [],
+     "work": [],
+     "words": "The procedure is the Friedman test, because the same subjects receive every treatment and the data are ordinal or not Normal. The null hypothesis states in words that the treatments do not differ."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\text{expected }R_t=\\frac{n(k+1)}{2}"
+     ],
+     "work": [],
+     "words": "Each subject's values are ranked from 1 to \\(k\\) against each other only, and each treatment's ranks are added over the subjects. With no treatment effect, every rank sum sits near its expected value."
+    },
+    {
+     "title": "Compute the Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [],
+     "words": "The computing form needs only the rank sums, the number of subjects \\(n\\) and the number of treatments \\(k\\). The statistic grows as the rank sums spread away from their expected value."
+    },
+    {
+     "title": "Correct for ties",
+     "general": [
+      "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)},\\qquad \\chi^2_{r,\\text{corrected}}=\\frac{\\chi_r^2}{CF}"
+     ],
+     "work": [],
+     "words": "Each set of ties inside a subject adds its own term, where \\(\\tau_{ij}\\) is the number of values in that tie. Ties between different subjects do not count, because ranking happens only within each subject."
+    },
+    {
+     "title": "Read the critical values",
+     "general": [
+      "k=3,\\ n\\le15\\ \\text{or}\\ k=4,\\ n\\le8\\colon\\ \\text{Friedman table}"
+     ],
+     "work": [],
+     "words": "The corrected statistic is compared with the same Friedman table row, or with the chi-square table when the study is outside the table."
+    },
+    {
+     "title": "Decide and conclude",
+     "general": [],
+     "work": [],
+     "words": "A statistic at or above a critical value rejects the null hypothesis with that P. The conclusion is written in words about the treatments, with the P range."
+    }
+   ],
+   "example": {
+    "question": "Six subjects who have chronic pain participated in a study to evaluate three treatment approaches for pain management. Each subject received each of the following three treatments: aspirin every 4 hours for one week, the antidepressant Prozac daily for one week, and acupuncture treatments daily for one week. The subjects were asked to assess the degree of their pain before treatment (control) and after each of the three treatments using a scale of 0 to 15 (0: no pain, 15: most severe pain). The data, listed in the order control, aspirin, Prozac, acupuncture, are as follows. Subject 1: 12, 10, 7, 8; Subject 2: 13, 11, 7, 6; Subject 3: 15, 10, 10, 7; Subject 4: 13, 13, 9, 8; Subject 5: 12, 8, 8, 8; Subject 6: 12, 11, 5, 7. Are there differences in pain score between control, aspirin, Prozac and acupuncture? You can assume there were no carry-over effects between treatment conditions.",
+    "steps": [
+     {
+      "title": "State the test and the null hypothesis",
+      "general": [],
+      "work": [],
+      "words": "The procedure is the Friedman test, because there are four observations in the same subjects and the pain scores are ordinal. The null hypothesis is that there is no difference in pain scores across the four treatment conditions."
+     },
+     {
+      "title": "Rank within each subject, with midranks for ties",
+      "general": [
+       "R_t=\\sum_{s=1}^{n}R_{ts}"
+      ],
+      "work": [
+       "\\text{Subject 3: }15,10,10,7\\ \\to\\ 4,2.5,2.5,1",
+       "\\text{Subject 4: }13,13,9,8\\ \\to\\ 3.5,3.5,2,1",
+       "\\text{Subject 5: }12,8,8,8\\ \\to\\ 4,2,2,2",
+       "R_1=23.5,\\quad R_2=17,\\quad R_3=10.5,\\quad R_4=9"
+      ],
+      "words": "Subjects 3 and 4 each have one tie of two values, and subject 5 has one tie of three values. Each tied value gets the average of the ranks it would have taken."
+     },
+     {
+      "title": "Compute the Friedman statistic",
+      "general": [
+       "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+      ],
+      "work": [
+       "\\sum R_t^2=552.25+289+110.25+81=1032.5",
+       "\\chi_r^2=\\frac{12}{6\\cdot4\\cdot5}(1032.5)-3\\cdot6\\cdot5=13.25"
+      ],
+      "words": "The squared rank sums add to 1032.5. Scaling and subtracting gives 13.25 before the correction."
+     },
+     {
+      "title": "Correct for ties",
+      "general": [
+       "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)},\\qquad \\chi^2_{r,\\text{corrected}}=\\frac{\\chi_r^2}{CF}"
+      ],
+      "work": [
+       "\\sum\\sum(\\tau-1)\\tau(\\tau+1)=2\\cdot(1\\cdot2\\cdot3)+(2\\cdot3\\cdot4)=36",
+       "CF=1-\\frac{36}{6\\cdot4\\cdot(4^2-1)}=0.900",
+       "\\chi^2_{r,\\text{corrected}}=\\frac{13.25}{0.900}=14.722"
+      ],
+      "words": "The two ties of two add 6 each and the tie of three adds 24. Dividing by 0.900 raises the statistic to 14.722."
+     },
+     {
+      "title": "Read the Friedman table",
+      "general": [
+       "k=4,\\ n\\le8\\colon\\ \\text{Friedman table}"
+      ],
+      "work": [
+       "k=4,\\ n=6\\colon\\ 7.60\\ (P=.043),\\quad 10.20\\ (P=.010)",
+       "14.722>10.20"
+      ],
+      "words": "Four treatments and six subjects fall inside the table. The corrected statistic passes both printed values."
+     },
+     {
+      "title": "Conclude",
+      "general": [],
+      "work": [
+       "P<0.010"
+      ],
+      "words": "The null hypothesis is rejected with P < 0.010. There is a difference in pain scores across the four treatment conditions."
+     }
+    ],
+    "answer": "The corrected Friedman statistic is 14.722, above the critical value 10.20 for four treatments and six subjects. There is a difference in pain scores across the four treatment conditions (P < 0.010).",
+    "verify": [
+     {
+      "expr": "12/(6*4*5)*(23.5**2+17**2+10.5**2+9**2)-3*6*5",
+      "equals": 13.25,
+      "tol": 0.001
+     },
+     {
+      "expr": "1-36/(6*4*(4**2-1))",
+      "equals": 0.9,
+      "tol": 0.001
+     },
+     {
+      "expr": "(12/(6*4*5)*(23.5**2+17**2+10.5**2+9**2)-3*6*5)/(1-36/(6*4*15))",
+      "equals": 14.722,
+      "tol": 0.001
+     },
+     {
+      "expr": "2*(1*2*3)+2*3*4",
+      "equals": 36,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Tie correction moving the statistic past a printed value",
+   "changes": {
+    "text": "Here the uncorrected statistic falls between the two printed values, but the corrected statistic reaches the larger one. The P range in the conclusion then changes from P < 0.05 to P < 0.010, so the correction cannot be skipped.",
+    "math": []
+   },
+   "solve": [
+    {
+     "title": "Name the test and the null hypothesis",
+     "general": [],
+     "work": [],
+     "words": "The procedure is the Friedman test, because the same subjects receive every treatment and the data are ordinal or not Normal. The null hypothesis states in words that the treatments do not differ."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\text{expected }R_t=\\frac{n(k+1)}{2}"
+     ],
+     "work": [],
+     "words": "Each subject's values are ranked from 1 to \\(k\\) against each other only, and each treatment's ranks are added over the subjects. With no treatment effect, every rank sum sits near its expected value."
+    },
+    {
+     "title": "Compute the Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [],
+     "words": "The computing form needs only the rank sums, the number of subjects \\(n\\) and the number of treatments \\(k\\). The statistic grows as the rank sums spread away from their expected value."
+    },
+    {
+     "title": "Correct for ties before reading the table",
+     "general": [
+      "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)},\\qquad \\chi^2_{r,\\text{corrected}}=\\frac{\\chi_r^2}{CF}"
+     ],
+     "work": [],
+     "words": "Every set of ties inside a subject adds its term to the double sum. The statistic is divided by \\(CF\\) before it is compared with any critical value."
+    },
+    {
+     "title": "Read the critical values",
+     "general": [
+      "k=3,\\ n\\le15\\colon\\ \\text{Friedman table}"
+     ],
+     "work": [],
+     "words": "The decision uses the corrected statistic, not the uncorrected one. The corrected value is compared with both printed values in the row, and the larger value passed sets the P range."
+    },
+    {
+     "title": "Decide and conclude",
+     "general": [],
+     "work": [],
+     "words": "A statistic at or above a critical value rejects the null hypothesis with that P. The conclusion is written in words about the treatments, with the P range."
+    }
+   ],
+   "example": {
+    "question": "Nine patients with eczema each applied three creams for one week at a time, in random order: a plain moisturizing cream (control), hydrocortisone cream and tacrolimus ointment. At the end of each week the patient rated itching on a scale of 0 to 10 (0: no itch, 10: worst itch imaginable). The data, listed in the order control, hydrocortisone, tacrolimus, are as follows. Subject 1: 4, 4, 2; Subject 2: 8, 0, 5; Subject 3: 2, 4, 1; Subject 4: 7, 1, 0; Subject 5: 9, 3, 4; Subject 6: 7, 3, 5; Subject 7: 4, 0, 0; Subject 8: 5, 0, 5; Subject 9: 6, 0, 5. Based on the data, is there evidence that itching differs among the three creams? You can assume there were no carry-over effects between treatments.",
+    "steps": [
+     {
+      "title": "State the test and the null hypothesis",
+      "general": [],
+      "work": [],
+      "words": "The procedure is the Friedman test, because the same nine patients used all three creams and the itch ratings are ordinal. The null hypothesis is that itch ratings do not differ among the three creams."
+     },
+     {
+      "title": "Rank within each patient, with midranks for ties",
+      "general": [
+       "R_t=\\sum_{s=1}^{n}R_{ts}"
+      ],
+      "work": [
+       "\\text{Patient 1: }4,4,2\\ \\to\\ 2.5,2.5,1",
+       "\\text{Patient 7: }4,0,0\\ \\to\\ 3,1.5,1.5",
+       "\\text{Patient 8: }5,0,5\\ \\to\\ 2.5,1,2.5",
+       "R_1=25,\\quad R_2=14,\\quad R_3=15"
+      ],
+      "words": "Patients 1, 7 and 8 each have one tie of two values. The control cream collects the highest ranks, which means the most itching."
+     },
+     {
+      "title": "Compute the Friedman statistic",
+      "general": [
+       "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+      ],
+      "work": [
+       "\\chi_r^2=\\frac{12}{9\\cdot3\\cdot4}\\left(25^2+14^2+15^2\\right)-3\\cdot9\\cdot4",
+       "\\chi_r^2=\\frac{12}{108}(1046)-108=8.222"
+      ],
+      "words": "The squared rank sums add to 1046. The uncorrected statistic is 8.222."
+     },
+     {
+      "title": "Correct for ties",
+      "general": [
+       "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)},\\qquad \\chi^2_{r,\\text{corrected}}=\\frac{\\chi_r^2}{CF}"
+      ],
+      "work": [
+       "\\sum\\sum(\\tau-1)\\tau(\\tau+1)=3(1\\cdot2\\cdot3)=18",
+       "CF=1-\\frac{18}{9\\cdot3\\cdot(3^2-1)}=1-\\frac{18}{216}=0.9167",
+       "\\chi^2_{r,\\text{corrected}}=\\frac{8.222}{0.9167}=8.970"
+      ],
+      "words": "Three ties of two values add 6 each. Dividing by 0.9167 raises the statistic to 8.970."
+     },
+     {
+      "title": "Read the Friedman table",
+      "general": [
+       "k=3,\\ n\\le15\\colon\\ \\text{Friedman table}"
+      ],
+      "work": [
+       "k=3,\\ n=9\\colon\\ 6.22\\ (P=.048),\\quad 8.67\\ (P=.010)",
+       "8.222<8.67<8.970"
+      ],
+      "words": "The uncorrected 8.222 would pass only 6.22. The corrected 8.970 passes 8.67 as well, so the P range tightens."
+     },
+     {
+      "title": "Conclude",
+      "general": [],
+      "work": [
+       "P<0.010"
+      ],
+      "words": "The null hypothesis is rejected with P < 0.010. Itch ratings differ among the three creams."
+     }
+    ],
+    "answer": "The corrected Friedman statistic is 8.970, which reaches beyond the critical value 8.67 for three treatments and nine subjects. Itching differs among the three creams (P < 0.010), while the uncorrected 8.222 would have supported only P < 0.05.",
+    "verify": [
+     {
+      "expr": "12/(9*3*4)*(25**2+14**2+15**2)-3*9*4",
+      "equals": 8.2222,
+      "tol": 0.001
+     },
+     {
+      "expr": "1-18/(9*3*(3**2-1))",
+      "equals": 0.91667,
+      "tol": 0.001
+     },
+     {
+      "expr": "(12/(9*3*4)*(25**2+14**2+15**2)-3*9*4)/(1-18/216)",
+      "equals": 8.9697,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Three treatments with more than 15 subjects",
+   "changes": {
+    "text": "The Friedman table stops at 15 subjects for three treatments. Beyond it the statistic is compared with the ordinary chi-square table at \\(\\nu\\) degrees of freedom, one less than the number of treatments.",
+    "math": [
+     "\\nu=k-1=2",
+     "\\chi^2_{0.05}(2)=5.991,\\quad \\chi^2_{0.025}(2)=7.378,\\quad \\chi^2_{0.01}(2)=9.210,\\quad \\chi^2_{0.005}(2)=10.597"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Name the test and the null hypothesis",
+     "general": [],
+     "work": [],
+     "words": "The procedure is the Friedman test, because the same subjects receive every treatment and the data are ordinal or not Normal. The null hypothesis states in words that the treatments do not differ."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\text{expected }R_t=\\frac{n(k+1)}{2}"
+     ],
+     "work": [],
+     "words": "Each subject's values are ranked from 1 to \\(k\\) against each other only, and each treatment's ranks are added over the subjects. With no treatment effect, every rank sum sits near its expected value."
+    },
+    {
+     "title": "Compute the Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [],
+     "words": "The computing form needs only the rank sums, the number of subjects \\(n\\) and the number of treatments \\(k\\). The statistic grows as the rank sums spread away from their expected value."
+    },
+    {
+     "title": "Read the critical values",
+     "general": [
+      "\\chi_r^2\\sim\\chi^2(\\nu),\\quad \\nu=k-1",
+      "k=3,\\ n>15\\ \\text{or}\\ k=4,\\ n>8\\ \\text{or}\\ k\\ge5"
+     ],
+     "work": [],
+     "words": "Outside the table the statistic follows the chi-square distribution with one less degree of freedom than the number of treatments. The two printed columns that bracket the statistic give the P range."
+    },
+    {
+     "title": "Decide and conclude",
+     "general": [],
+     "work": [],
+     "words": "A statistic at or above a critical value rejects the null hypothesis with that P. The conclusion is written in words about the treatments, with the P range."
+    }
+   ],
+   "example": {
+    "question": "Sixteen patients on hemodialysis each spent one month on each of three dialysis schedules: standard (three sessions per week), extended (longer sessions three times per week) and nocturnal (overnight sessions). At the end of each month the patient rated quality of life on a scale of 0 to 20 (0: worst, 20: best). The data, listed in the order standard, extended, nocturnal, are as follows. Subject 1: 15, 16, 17; Subject 2: 1, 6, 4; Subject 3: 5, 9, 8; Subject 4: 12, 13, 16; Subject 5: 15, 18, 20; Subject 6: 15, 16, 20; Subject 7: 13, 17, 19; Subject 8: 18, 13, 14; Subject 9: 8, 11, 12; Subject 10: 16, 14, 13; Subject 11: 9, 15, 12; Subject 12: 18, 15, 16; Subject 13: 11, 9, 13; Subject 14: 5, 8, 11; Subject 15: 7, 10, 8; Subject 16: 2, 8, 4. Are there differences in quality-of-life rating among the three dialysis schedules? You can assume there were no carry-over effects between schedules.",
+    "steps": [
+     {
+      "title": "State the test and the null hypothesis",
+      "general": [],
+      "work": [],
+      "words": "The procedure is the Friedman test, because the same sixteen patients used all three schedules and the ratings are ordinal. The null hypothesis is that quality-of-life ratings do not differ among the three schedules."
+     },
+     {
+      "title": "Rank within each patient",
+      "general": [
+       "R_t=\\sum_{s=1}^{n}R_{ts}"
+      ],
+      "work": [
+       "R_1=23,\\quad R_2=34,\\quad R_3=39",
+       "\\text{expected }R_t=\\frac{16(3+1)}{2}=32"
+      ],
+      "words": "Each patient's three ratings are ranked from 1 to 3, with no ties. The standard schedule sits well below the expected rank sum of 32."
+     },
+     {
+      "title": "Compute the Friedman statistic",
+      "general": [
+       "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+      ],
+      "work": [
+       "\\chi_r^2=\\frac{12}{16\\cdot3\\cdot4}\\left(23^2+34^2+39^2\\right)-3\\cdot16\\cdot4",
+       "\\chi_r^2=\\frac{12}{192}(3206)-192=8.375"
+      ],
+      "words": "The squared rank sums add to 3206, and the statistic is 8.375."
+     },
+     {
+      "title": "Read the chi-square table",
+      "general": [
+       "\\chi_r^2\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+      ],
+      "work": [
+       "\\nu=3-1=2",
+       "\\chi^2_{0.025}(2)=7.378,\\quad \\chi^2_{0.01}(2)=9.210",
+       "7.378<8.375<9.210"
+      ],
+      "words": "Sixteen subjects with three treatments lies beyond the Friedman table, so the chi-square table at 2 degrees of freedom is used. The statistic falls between the 0.025 and 0.01 columns."
+     },
+     {
+      "title": "Conclude",
+      "general": [],
+      "work": [
+       "0.01<P<0.025"
+      ],
+      "words": "The null hypothesis is rejected with P < 0.025. Quality-of-life ratings differ among the three dialysis schedules."
+     }
+    ],
+    "answer": "The Friedman statistic is 8.375, compared with the chi-square table at 2 degrees of freedom because 16 subjects is beyond the Friedman table. Quality-of-life ratings differ among the three schedules (0.01 < P < 0.025).",
+    "verify": [
+     {
+      "expr": "12/(16*3*4)*(23**2+34**2+39**2)-3*16*4",
+      "equals": 8.375,
+      "tol": 0.001
+     },
+     {
+      "expr": "23+34+39",
+      "equals": 96,
+      "tol": 0.001
+     },
+     {
+      "expr": "16*(3+1)/2",
+      "equals": 32,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Four treatments with more than 8 subjects",
+   "changes": {
+    "text": "For four treatments the Friedman table stops at 8 subjects. With more subjects the statistic is compared with the chi-square table at 3 degrees of freedom, whose cutoffs are larger than those at 2 degrees of freedom.",
+    "math": [
+     "\\nu=k-1=3",
+     "\\chi^2_{0.05}(3)=7.815,\\quad \\chi^2_{0.025}(3)=9.348,\\quad \\chi^2_{0.01}(3)=11.345,\\quad \\chi^2_{0.005}(3)=12.838"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Name the test and the null hypothesis",
+     "general": [],
+     "work": [],
+     "words": "The procedure is the Friedman test, because the same subjects receive every treatment and the data are ordinal or not Normal. The null hypothesis states in words that the treatments do not differ."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\text{expected }R_t=\\frac{n(k+1)}{2}"
+     ],
+     "work": [],
+     "words": "Each subject's values are ranked from 1 to \\(k\\) against each other only, and each treatment's ranks are added over the subjects. With no treatment effect, every rank sum sits near its expected value."
+    },
+    {
+     "title": "Compute the Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [],
+     "words": "The computing form needs only the rank sums, the number of subjects \\(n\\) and the number of treatments \\(k\\). The statistic grows as the rank sums spread away from their expected value."
+    },
+    {
+     "title": "Read the critical values",
+     "general": [
+      "\\chi_r^2\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+     ],
+     "work": [],
+     "words": "With four treatments and more than 8 subjects, the chi-square table at 3 degrees of freedom gives the critical values. The bracketing columns give the P range."
+    },
+    {
+     "title": "Decide and conclude",
+     "general": [],
+     "work": [],
+     "words": "A statistic at or above a critical value rejects the null hypothesis with that P. The conclusion is written in words about the treatments, with the P range."
+    }
+   ],
+   "example": {
+    "question": "Ten adults with insomnia each took four treatments at bedtime for one week at a time, in random order: placebo, melatonin, zolpidem and diphenhydramine. The time to fall asleep (in minutes) was recorded on the last night of each week. The data, listed in the order placebo, melatonin, zolpidem, diphenhydramine, are as follows. Subject 1: 22, 18, 23, 20; Subject 2: 32, 30, 24, 27; Subject 3: 26, 27, 25, 24; Subject 4: 15, 14, 11, 13; Subject 5: 12, 9, 5, 10; Subject 6: 11, 4, 7, 6; Subject 7: 6, 4, 5, 7; Subject 8: 25, 20, 21, 23; Subject 9: 9, 2, 1, 4; Subject 10: 19, 17, 20, 18. Is there evidence of a difference in time to fall asleep among the four treatments? You cannot assume that the times are Normally distributed.",
+    "steps": [
+     {
+      "title": "State the test and the null hypothesis",
+      "general": [],
+      "work": [],
+      "words": "The procedure is the Friedman test, because the same ten adults received all four treatments and the times are not Normal. The null hypothesis is that the time to fall asleep does not differ among the four treatments."
+     },
+     {
+      "title": "Rank within each adult",
+      "general": [
+       "R_t=\\sum_{s=1}^{n}R_{ts}"
+      ],
+      "work": [
+       "R_1=36,\\quad R_2=19,\\quad R_3=21,\\quad R_4=24",
+       "\\text{expected }R_t=\\frac{10(4+1)}{2}=25"
+      ],
+      "words": "Each adult's four times are ranked from 1 to 4, with no ties. Placebo collects the most high ranks, the longest times to fall asleep."
+     },
+     {
+      "title": "Compute the Friedman statistic",
+      "general": [
+       "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+      ],
+      "work": [
+       "\\chi_r^2=\\frac{12}{10\\cdot4\\cdot5}\\left(36^2+19^2+21^2+24^2\\right)-3\\cdot10\\cdot5",
+       "\\chi_r^2=\\frac{12}{200}(2674)-150=10.44"
+      ],
+      "words": "The squared rank sums add to 2674, and the statistic is 10.44."
+     },
+     {
+      "title": "Read the chi-square table",
+      "general": [
+       "\\chi_r^2\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+      ],
+      "work": [
+       "\\nu=4-1=3",
+       "\\chi^2_{0.025}(3)=9.348,\\quad \\chi^2_{0.01}(3)=11.345",
+       "9.348<10.44<11.345"
+      ],
+      "words": "Ten subjects with four treatments lies beyond the Friedman table, so the chi-square table at 3 degrees of freedom is used. The statistic falls between the 0.025 and 0.01 columns."
+     },
+     {
+      "title": "Conclude",
+      "general": [],
+      "work": [
+       "0.01<P<0.025"
+      ],
+      "words": "The null hypothesis is rejected with P < 0.025. The time to fall asleep differs among the four treatments."
+     }
+    ],
+    "answer": "The Friedman statistic is 10.44, above the chi-square critical value 9.348 at 3 degrees of freedom and below 11.345. The time to fall asleep differs among the four treatments (0.01 < P < 0.025).",
+    "verify": [
+     {
+      "expr": "12/(10*4*5)*(36**2+19**2+21**2+24**2)-3*10*5",
+      "equals": 10.44,
+      "tol": 0.001
+     },
+     {
+      "expr": "36+19+21+24",
+      "equals": 100,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Statistic below the smaller printed value",
+   "changes": {
+    "text": "Sometimes the rank sums differ a little but the statistic stays below the smaller printed value. The null hypothesis is then not rejected, and the conclusion states that no difference was detected with P > 0.05.",
+    "math": []
+   },
+   "solve": [
+    {
+     "title": "Name the test and the null hypothesis",
+     "general": [],
+     "work": [],
+     "words": "The procedure is the Friedman test, because the same subjects receive every treatment and the data are ordinal or not Normal. The null hypothesis states in words that the treatments do not differ."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\text{expected }R_t=\\frac{n(k+1)}{2}"
+     ],
+     "work": [],
+     "words": "Each subject's values are ranked from 1 to \\(k\\) against each other only, and each treatment's ranks are added over the subjects. With no treatment effect, every rank sum sits near its expected value."
+    },
+    {
+     "title": "Compute the Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [],
+     "words": "The computing form needs only the rank sums, the number of subjects \\(n\\) and the number of treatments \\(k\\). The statistic grows as the rank sums spread away from their expected value."
+    },
+    {
+     "title": "Read the critical values",
+     "general": [
+      "k=4,\\ n\\le8\\colon\\ \\text{Friedman table}"
+     ],
+     "work": [],
+     "words": "The statistic is compared with the smaller printed value in the row. A statistic below it does not reject the null hypothesis, and the printed P of that value bounds P from below."
+    },
+    {
+     "title": "Decide and conclude",
+     "general": [],
+     "work": [],
+     "words": "A statistic at or above a critical value rejects the null hypothesis with that P. The conclusion is written in words about the treatments, with the P range."
+    }
+   ],
+   "example": {
+    "question": "Eight volunteers each completed a memory test after drinking each of four beverages on separate days, in random order: water, coffee, green tea and an energy drink. The score was the number of words recalled out of 30. The data, listed in the order water, coffee, green tea, energy drink, are as follows. Subject 1: 14, 13, 12, 16; Subject 2: 17, 16, 23, 22; Subject 3: 14, 13, 17, 11; Subject 4: 12, 10, 13, 7; Subject 5: 14, 10, 13, 12; Subject 6: 17, 16, 20, 14; Subject 7: 11, 14, 13, 12; Subject 8: 27, 21, 25, 24. Is there evidence that the number of words recalled differs among the four beverages? You cannot assume that the scores are Normally distributed.",
+    "steps": [
+     {
+      "title": "State the test and the null hypothesis",
+      "general": [],
+      "work": [],
+      "words": "The procedure is the Friedman test, because the same eight volunteers drank all four beverages and the scores cannot be taken as Normal. The null hypothesis is that recall does not differ among the four beverages."
+     },
+     {
+      "title": "Rank within each volunteer",
+      "general": [
+       "R_t=\\sum_{s=1}^{n}R_{ts}"
+      ],
+      "work": [
+       "R_1=23,\\quad R_2=15,\\quad R_3=26,\\quad R_4=16",
+       "\\text{expected }R_t=\\frac{8(4+1)}{2}=20"
+      ],
+      "words": "Each volunteer's four scores are ranked from 1 to 4, with no ties. The rank sums sit within 6 of the expected value of 20."
+     },
+     {
+      "title": "Compute the Friedman statistic",
+      "general": [
+       "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+      ],
+      "work": [
+       "\\chi_r^2=\\frac{12}{8\\cdot4\\cdot5}\\left(23^2+15^2+26^2+16^2\\right)-3\\cdot8\\cdot5",
+       "\\chi_r^2=\\frac{12}{160}(1686)-120=6.45"
+      ],
+      "words": "The squared rank sums add to 1686, and the statistic is 6.45."
+     },
+     {
+      "title": "Read the Friedman table",
+      "general": [
+       "k=4,\\ n\\le8\\colon\\ \\text{Friedman table}"
+      ],
+      "work": [
+       "k=4,\\ n=8\\colon\\ 7.65\\ (P=.049),\\quad 10.35\\ (P=.010)",
+       "6.45<7.65"
+      ],
+      "words": "Four treatments and eight subjects is the last row of the four-treatment block. The statistic does not reach the smaller value 7.65."
+     },
+     {
+      "title": "Conclude",
+      "general": [],
+      "work": [
+       "P>0.05"
+      ],
+      "words": "The null hypothesis is not rejected. There is no evidence of a difference in recall among the four beverages."
+     }
+    ],
+    "answer": "The Friedman statistic is 6.45, below the critical value 7.65 for four treatments and eight subjects. There is no evidence that recall differs among the four beverages (P > 0.05).",
+    "verify": [
+     {
+      "expr": "12/(8*4*5)*(23**2+15**2+26**2+16**2)-3*8*5",
+      "equals": 6.45,
+      "tol": 0.001
+     },
+     {
+      "expr": "8*(4+1)/2",
+      "equals": 20,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Five treatments",
+   "changes": {
+    "text": "The Friedman table has blocks only for three and four treatments. With five or more treatments the chi-square table is used for any number of subjects, here at 4 degrees of freedom.",
+    "math": [
+     "\\nu=5-1=4",
+     "\\chi^2_{0.05}(4)=9.488,\\quad \\chi^2_{0.025}(4)=11.143,\\quad \\chi^2_{0.01}(4)=13.277"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Name the test and the null hypothesis",
+     "general": [],
+     "work": [],
+     "words": "The procedure is the Friedman test, because the same subjects receive every treatment and the data are ordinal or not Normal. The null hypothesis states in words that the treatments do not differ."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\text{expected }R_t=\\frac{n(k+1)}{2}"
+     ],
+     "work": [],
+     "words": "Each subject's values are ranked from 1 to \\(k\\) against each other only, and each treatment's ranks are added over the subjects. With no treatment effect, every rank sum sits near its expected value."
+    },
+    {
+     "title": "Compute the Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [],
+     "words": "The computing form needs only the rank sums, the number of subjects \\(n\\) and the number of treatments \\(k\\). The statistic grows as the rank sums spread away from their expected value."
+    },
+    {
+     "title": "Read the critical values",
+     "general": [
+      "\\chi_r^2\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+     ],
+     "work": [],
+     "words": "With five or more treatments the chi-square table at one less than the number of treatments gives the critical values, even for a small number of subjects."
+    },
+    {
+     "title": "Decide and conclude",
+     "general": [],
+     "work": [],
+     "words": "A statistic at or above a critical value rejects the null hypothesis with that P. The conclusion is written in words about the treatments, with the P range."
+    }
+   ],
+   "example": {
+    "question": "Six volunteers each tasted five flavorings of a children's cough syrup, in random order with water between samples, and rated taste on a scale of 0 to 40 (0: very unpleasant, 40: very pleasant). The flavorings were cherry, grape, unflavored, orange and bubble gum. The data, listed in the order cherry, grape, unflavored, orange, bubble gum, are as follows. Subject 1: 27, 23, 22, 25, 26; Subject 2: 19, 18, 16, 17, 23; Subject 3: 7, 3, 5, 6, 4; Subject 4: 10, 9, 13, 12, 15; Subject 5: 33, 30, 32, 29, 31; Subject 6: 17, 14, 10, 15, 18. Are there differences in taste rating among the five flavorings?",
+    "steps": [
+     {
+      "title": "State the test and the null hypothesis",
+      "general": [],
+      "work": [],
+      "words": "The procedure is the Friedman test, because the same six volunteers tasted all five flavorings and the ratings are ordinal. The null hypothesis is that taste ratings do not differ among the five flavorings."
+     },
+     {
+      "title": "Rank within each volunteer",
+      "general": [
+       "R_t=\\sum_{s=1}^{n}R_{ts}"
+      ],
+      "work": [
+       "R_1=25,\\quad R_2=11,\\quad R_3=14,\\quad R_4=16,\\quad R_5=24",
+       "\\text{expected }R_t=\\frac{6(5+1)}{2}=18"
+      ],
+      "words": "Each volunteer's five ratings are ranked from 1 to 5, with no ties. The expected rank sum is 18, because the average rank is now 3."
+     },
+     {
+      "title": "Compute the Friedman statistic",
+      "general": [
+       "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+      ],
+      "work": [
+       "\\chi_r^2=\\frac{12}{6\\cdot5\\cdot6}\\left(25^2+11^2+14^2+16^2+24^2\\right)-3\\cdot6\\cdot6",
+       "\\chi_r^2=\\frac{12}{180}(1774)-108=10.267"
+      ],
+      "words": "The squared rank sums add to 1774, and the statistic is 10.267."
+     },
+     {
+      "title": "Read the chi-square table",
+      "general": [
+       "\\chi_r^2\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+      ],
+      "work": [
+       "\\nu=5-1=4",
+       "\\chi^2_{0.05}(4)=9.488,\\quad \\chi^2_{0.025}(4)=11.143",
+       "9.488<10.267<11.143"
+      ],
+      "words": "Five treatments always use the chi-square table. The statistic falls between the 0.05 and 0.025 columns at 4 degrees of freedom."
+     },
+     {
+      "title": "Conclude",
+      "general": [],
+      "work": [
+       "0.025<P<0.05"
+      ],
+      "words": "The null hypothesis is rejected with P < 0.05. Taste ratings differ among the five flavorings."
+     }
+    ],
+    "answer": "The Friedman statistic is 10.267, above the chi-square critical value 9.488 at 4 degrees of freedom. Taste ratings differ among the five flavorings (0.025 < P < 0.05).",
+    "verify": [
+     {
+      "expr": "12/(6*5*6)*(25**2+11**2+14**2+16**2+24**2)-3*6*6",
+      "equals": 10.2667,
+      "tol": 0.001
+     },
+     {
+      "expr": "6*(5+1)/2",
+      "equals": 18,
+      "tol": 0.001
+     }
+    ]
+   }
+  }
+ ],
+ "objectives": [
+  {
+   "objective": "Decide when a study calls for the Friedman test instead of a related test.",
+   "questions": [
+    {
+     "q": "Eight patients each rate their nausea from 0 to 10 after each of three antiemetics, given on different days. Which test should be used to decide whether nausea differs among the antiemetics, and why?",
+     "a": [
+      {
+       "text": "The Friedman test should be used. This is because the same patients receive all three drugs and a 0 to 10 rating is ordinal, so the values are ranked within each patient.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "The same nausea question is studied with three separate groups of eight patients, one group per drug. Which test applies now?",
+     "a": [
+      {
+       "text": "The Kruskal-Wallis test applies. This is because the groups hold different patients, so all 24 ratings are ranked together instead of within each patient.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "Grip strength is measured in the same 10 patients after each of three splints, and the data are Normally distributed. Which test applies?",
+     "a": [
+      {
+       "text": "Repeated measures analysis of variance applies. This is because the data are Normal interval data in the same subjects, and the Friedman test is its rank version for ordinal or non-Normal data.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "Choosing the test is graded before any arithmetic, and the select question asks for exactly this choice. The Friedman test is easy to confuse with the Kruskal-Wallis test and with repeated measures analysis of variance."
+  },
+  {
+   "objective": "Compute the rank sums and the Friedman statistic from a table of values ranked within each subject.",
+   "questions": [
+    {
+     "q": "Four subjects are ranked within subject under three treatments, giving rank sums of 8, 4 and 12. Find the Friedman statistic.",
+     "a": [
+      {
+       "text": "The Friedman statistic is 8.0. This is because the squared rank sums add to 224 and the computing form scales and shifts that sum.",
+       "math": [
+        "\\chi_r^2=\\frac{12}{4\\cdot3\\cdot4}(64+16+144)-3\\cdot4\\cdot4=8.0"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "With four treatments and six subjects, what rank sum is expected for each treatment if the treatments have no effect?",
+     "a": [
+      {
+       "text": "Each rank sum is expected to be 15. This is because the average rank within a subject is 2.5, and six subjects give six times that.",
+       "math": [
+        "\\frac{n(k+1)}{2}=\\frac{6\\cdot5}{2}=15"
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The supplemental final question is a full Friedman calculation, and the statistic carries most of the points. Ranking across subjects instead of within them is the most common error."
+  },
+  {
+   "objective": "Choose between the Friedman table and the chi-square table and read the P range.",
+   "questions": [
+    {
+     "q": "A Friedman statistic of 9.30 comes from three treatments and nine subjects. Is the difference statistically significant, and what is the P range?",
+     "a": [
+      {
+       "text": "Yes, it is significant with P < 0.010. This is because three treatments with nine subjects use the Friedman table, and 9.30 passes both printed values 6.22 and 8.67.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "A Friedman statistic of 6.80 comes from four treatments and twelve subjects. Is the difference statistically significant at a level of significance of 0.05?",
+     "a": [
+      {
+       "text": "No, it is not significant. This is because twelve subjects with four treatments lies beyond the Friedman table, and 6.80 is below the chi-square critical value at 3 degrees of freedom.",
+       "math": [
+        "\\chi^2_{0.05}(3)=7.815"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "A Friedman statistic of 6.40 comes from three treatments and twenty subjects. What critical value applies at 0.05?",
+     "a": [
+      {
+       "text": "The critical value is 5.991, so the difference is significant with P < 0.05. This is because twenty subjects with three treatments lies beyond the Friedman table, so the chi-square table at 2 degrees of freedom applies.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "The table choice changes with both the number of treatments and the number of subjects, which makes it an easy place for a question to change slightly. Reading the wrong row or table gives the wrong P range."
+  },
+  {
+   "objective": "Apply the tie correction and explain its effect on the statistic.",
+   "questions": [
+    {
+     "q": "Six subjects receive four treatments. One subject has a tie of two values and another has a tie of three values. Find the correction factor.",
+     "a": [
+      {
+       "text": "The correction factor is 0.9167. This is because the ties add 6 and 24 to the double sum, and that sum is divided by 360.",
+       "math": [
+        "CF=1-\\frac{6+24}{6\\cdot4\\cdot(4^2-1)}=1-\\frac{30}{360}=0.9167"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Why is the corrected Friedman statistic larger than the uncorrected one?",
+     "a": [
+      {
+       "text": "The corrected statistic is larger because it is divided by a correction factor below 1. This is because tied values share a middle rank, which shrinks the spread of the ranks, so the uncorrected statistic is slightly too small.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "The supplemental question has ties in three subjects, so the correction is expected. A correction can also move the statistic past a printed value and change the P range."
+  },
+  {
+   "objective": "State the null hypothesis and the conclusion in words about the treatments.",
+   "questions": [
+    {
+     "q": "What is the null hypothesis for a Friedman test on pain scores under control, aspirin, Prozac and acupuncture?",
+     "a": [
+      {
+       "text": "The null hypothesis is that there is no difference in pain scores across the four treatment conditions. This is because the test asks whether the within-subject ranks differ by more than chance.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "After rejecting the null hypothesis in a Friedman test, can it be concluded that acupuncture lowers pain more than aspirin?",
+     "a": [
+      {
+       "text": "No, only that pain scores differ somewhere among the treatments. This is because the Friedman test does not isolate which treatments differ from each other.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "Points are given for the null hypothesis and for a complete conclusion with the P range. A conclusion that claims more than the test shows loses points."
+  }
+ ],
+ "ask": [
+  {
+   "kind": "concept",
+   "q": "Why are the observations ranked within each subject in the Friedman test, rather than ranking all observations together?",
+   "a": [
+    {
+     "text": "Ranking within each subject removes the differences between individuals. This is because each subject contributes only the ranks 1 to \\(k\\), so a subject with high values overall does not dominate. Ranking everyone together is the Kruskal-Wallis method for different subjects.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "In the mood study, eight subjects ranked three exercise regimens with rank 1 for the lowest mood, giving rank sums of 10, 16 and 22. Suppose instead that rank 1 had been given to the highest mood. What would the Friedman statistic be?",
+   "a": [
+    {
+     "text": "The statistic is still 9. This is because reversing the ranks turns each rank sum into 32 minus the old sum, which only mirrors the sums about the expected value of 16.",
+     "math": [
+      "\\chi_r^2=\\frac{12}{8\\cdot3\\cdot4}\\left(22^2+16^2+10^2\\right)-3\\cdot8\\cdot4=105-96=9"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "calculation",
+   "q": "Nine subjects each receive three treatments, and the rank sums are 12, 18 and 24. Is there evidence of a difference among the treatments at a level of significance of 0.05?",
+   "a": [
+    {
+     "text": "Yes, there is a difference among the treatments with P < 0.05. This is because the statistic 8.0 passes 6.22 but not 8.67 in the Friedman table row for nine subjects.",
+     "math": []
+    }
+   ],
+   "steps": [
+    {
+     "title": "Compute the statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [
+      "\\chi_r^2=\\frac{12}{9\\cdot3\\cdot4}\\left(12^2+18^2+24^2\\right)-3\\cdot9\\cdot4=\\frac{1044}{9}-108=8.0"
+     ],
+     "words": "The squared rank sums add to 1044, which gives a statistic of 8.0."
+    },
+    {
+     "title": "Read the table",
+     "general": [
+      "k=3,\\ n\\le15\\colon\\ \\text{Friedman table}"
+     ],
+     "work": [
+      "k=3,\\ n=9\\colon\\ 6.22\\ (P=.048),\\quad 8.67\\ (P=.010)",
+      "6.22<8.0<8.67"
+     ],
+     "words": "The statistic lies between the two printed values, so P < 0.05 but not P < 0.010."
+    }
+   ]
+  },
+  {
+   "kind": "calculation",
+   "q": "Twelve subjects each receive three treatments. What rank sum is expected for each treatment under the null hypothesis?",
+   "a": [
+    {
+     "text": "Each rank sum is expected to be 24. This is because the average of the ranks 1, 2 and 3 is 2, and twelve subjects give twelve times that.",
+     "math": [
+      "\\frac{n(k+1)}{2}=\\frac{12\\cdot4}{2}=24"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "A Friedman study has three treatments and 20 subjects, and the statistic is 6.90. Find the critical value at a level of significance of 0.05 and state the P range.",
+   "a": [
+    {
+     "text": "The critical value is 5.991 at 2 degrees of freedom, and 0.025 < P < 0.05. This is because twenty subjects is beyond the Friedman table for three treatments, and 6.90 lies between 5.991 and 7.378.",
+     "math": [
+      "\\nu=k-1=2,\\qquad \\chi^2_{0.05}(2)=5.991,\\qquad \\chi^2_{0.025}(2)=7.378"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "A Friedman test on four pain treatments rejects the null hypothesis. Which treatments differ from each other?",
+   "a": [
+    {
+     "text": "The test alone does not say which treatments differ. This is because the Friedman statistic measures only how far all the rank sums spread from their expected value, so it shows only that some treatments differ.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "The same 15 subjects are measured before and after a single treatment, and the data are not Normally distributed. Should the Friedman test be used?",
+   "a": [
+    {
+     "text": "No, the Wilcoxon signed-rank test should be used. This is because there are only two observations per subject, and the Friedman table has no entries for two treatments.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "calculation",
+   "q": "Eight subjects each receive four treatments. One subject gives the same value under all four treatments, and there are no other ties. Find the correction factor.",
+   "a": [
+    {
+     "text": "The correction factor is 0.875. This is because a tie of four values adds 60 to the double sum, and the denominator is 480.",
+     "math": [
+      "CF=1-\\frac{(4-1)\\cdot4\\cdot(4+1)}{8\\cdot4\\cdot(4^2-1)}=1-\\frac{60}{480}=0.875"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "In the Friedman test, why are ties between different subjects not counted in the correction factor?",
+   "a": [
+    {
+     "text": "Ties between different subjects never share a rank. This is because ranking is done only within each subject, so only values tied inside the same subject receive a midrank and shrink the spread.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "The mood of eight subjects is rated after each of three exercise regimens, and the Friedman statistic is exactly 9.00. Is the difference statistically significant, and what P value is reported?",
+   "a": [
+    {
+     "text": "Yes, the null hypothesis is rejected with P = 0.010. This is because a statistic at or above a printed value rejects with that printed P, and the row for three treatments and eight subjects prints 9.00 with P of .010.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "Eight subjects each receive four treatments and the Friedman statistic is 8.10. Is there evidence of a difference among the treatments?",
+   "a": [
+    {
+     "text": "Yes, there is a difference with P < 0.05. This is because 8.10 passes 7.65 but not 10.35 in the Friedman table row for four treatments and eight subjects.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "What is the parametric test that corresponds to the Friedman test, and when is it preferred?",
+   "a": [
+    {
+     "text": "The corresponding parametric test is repeated measures analysis of variance. This is because both compare three or more treatments in the same subjects, and the parametric test is preferred when the data are Normal interval data because it is more powerful.",
+     "math": []
+    }
+   ]
+  }
+ ]
+}

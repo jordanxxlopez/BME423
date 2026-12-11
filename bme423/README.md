@@ -309,3 +309,13 @@ Module III is the final exam workspace (Sessions 17–26 only). `authoring/build
 ### MODULE III rebuilt in the Module II format (2026-12-10)
 
 Module III now runs on the Module II screens. `m3-scope.js` swaps in the Module III lists when Module III is opened, and the data comes from `m3-scope-data.js`, built by `authoring/build_m3_scope.py`. Each unit is a collection of lesson cards with the teaching and the worked case inside the card. New final-exam neuroscience problems are in `authoring/m3/neuro/part_a.json` and `part_b.json`, with their check scripts. `m3-final.js` was removed. `build_m3.py` still builds `m3-data.js`, which is now an input to `build_m3_scope.py` only.
+
+### MODULE III · final-exam pages (2026-12-11)
+
+These four workspace pages are laid out like the cumulative-final workspace of the other courses:
+- Study this first · Final exam
+- Notes by topic · Sessions 17–26
+- What to know by the end · final exam
+- What you can be asked
+
+`m3-final4.js` draws them from `m3-final4-data.js`, which `authoring/build_m3_final4.py` builds. The content comes from `authoring/m3/final4/*.json`, checked by `check_final4.py` per `FINAL4_SPEC.md`. It covers variations of each problem type with solving steps and verified worked examples, goals with questions and answers, and every question type. Topics load when opened.

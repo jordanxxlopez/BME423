@@ -1,0 +1,724 @@
+{
+ "id": "mcnemar",
+ "variations": [
+  {
+   "name": "Standard question with two treatments on the same subjects",
+   "changes": {
+    "text": "The standard question gives a 2 x 2 table whose rows are one treatment and whose columns are the other treatment on the same subjects. Only the two discordant cells enter the statistic, and the cutoff comes from the df 1 row of the chi-square table.",
+    "math": [
+     "E=\\frac{b+c}{2}",
+     "\\chi^2=\\frac{(|b-E|-\\frac12)^2}{E}+\\frac{(|c-E|-\\frac12)^2}{E},\\qquad \\nu=1"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Name the test and the null hypothesis",
+     "general": [
+      "H_0:P(\\text{O1}\\to\\text{O2})=P(\\text{O2}\\to\\text{O1})"
+     ],
+     "work": [],
+     "words": "The procedure is McNemar's test, because the same subjects are classified twice and the outcome is nominal. The null hypothesis says the two treatments do not differ, so a disagreement is equally likely in either direction."
+    },
+    {
+     "title": "Find the discordant cells",
+     "general": [
+      "b=\\text{yes under 1, no under 2},\\qquad c=\\text{no under 1, yes under 2}"
+     ],
+     "work": [],
+     "words": "The discordant cells hold the subjects whose outcome differs between the two treatments. Subjects with the same outcome under both say nothing about which treatment is better."
+    },
+    {
+     "title": "Expected count",
+     "general": [
+      "E=\\frac{b+c}{2}"
+     ],
+     "work": [],
+     "words": "Under the null hypothesis the discordant subjects split evenly, so each discordant cell expects half of them."
+    },
+    {
+     "title": "Statistic with the Yates correction",
+     "general": [
+      "\\chi^2=\\frac{(|b-E|-\\frac12)^2}{E}+\\frac{(|c-E|-\\frac12)^2}{E},\\qquad \\nu=1"
+     ],
+     "work": [],
+     "words": "One half is subtracted from each absolute difference before squaring, because the table is 2 x 2."
+    },
+    {
+     "title": "Cutoff and P range",
+     "general": [
+      "\\chi^2>\\chi^2_{0.05}(1)=3.841\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [],
+     "words": "The df 1 row prints 3.841 at 0.05, 5.024 at 0.025, 6.635 at 0.01 and 7.879 at 0.005. P lies between the last column passed and the next one."
+    }
+   ],
+   "example": {
+    "question": "A study done at a military medical center sought to compare the efficacy of duct tape versus cryotherapy (i.e., freezing) for removing warts. Subjects who had more than one wart had duct tape placed over one wart while liquid nitrogen was applied to a separate wart. Two months after treatment, subjects were assessed for complete resolution of the treated warts. Rows are cryotherapy and columns are duct tape: cryotherapy wart gone with duct tape wart gone 47, cryotherapy wart gone with duct tape wart remained 11, cryotherapy wart remained with duct tape wart gone 28, cryotherapy wart remained with duct tape wart remained 52. Based on the data, is there evidence that there is a difference in treatment efficacy?",
+    "steps": [
+     {
+      "title": "Name the test and the null hypothesis",
+      "general": [
+       "H_0:P(\\text{cryo gone, tape remained})=P(\\text{cryo remained, tape gone})"
+      ],
+      "work": [
+       "a=47,\\quad b=11,\\quad c=28,\\quad d=52"
+      ],
+      "words": "The procedure is McNemar's test, because each subject received both treatments on different warts and the outcome is nominal. The null hypothesis is that there is no difference in wart removal efficacy between duct tape and cryotherapy."
+     },
+     {
+      "title": "Discordant cells",
+      "general": [
+       "b+c=\\text{discordant total}"
+      ],
+      "work": [
+       "b=11,\\quad c=28,\\quad b+c=39"
+      ],
+      "words": "The 47 subjects with both warts gone and the 52 with both remaining do not enter the statistic."
+     },
+     {
+      "title": "Expected count",
+      "general": [
+       "E=\\frac{b+c}{2}"
+      ],
+      "work": [
+       "E=\\frac{11+28}{2}=19.5"
+      ],
+      "words": "Under the null hypothesis 19.5 subjects are expected in each discordant cell."
+     },
+     {
+      "title": "Statistic",
+      "general": [
+       "\\chi^2=\\frac{(|b-E|-\\frac12)^2}{E}+\\frac{(|c-E|-\\frac12)^2}{E},\\qquad \\nu=1"
+      ],
+      "work": [
+       "\\chi^2=\\frac{(|11-19.5|-\\frac12)^2}{19.5}+\\frac{(|28-19.5|-\\frac12)^2}{19.5}=3.282+3.282=6.564"
+      ],
+      "words": "The two contributions are equal, as they always are in McNemar's test."
+     },
+     {
+      "title": "Cutoff and P range",
+      "general": [
+       "\\chi^2>\\chi^2_{0.05}(1)"
+      ],
+      "work": [
+       "\\chi^2_{0.025}(1)=5.024<6.564<\\chi^2_{0.01}(1)=6.635",
+       "0.01<P<0.025"
+      ],
+      "words": "The statistic passes 3.841 and 5.024 but not 6.635, so the null hypothesis is rejected with P between 0.01 and 0.025."
+     }
+    ],
+    "answer": "The McNemar statistic is 6.564 with 1 degree of freedom, above 5.024. There is a difference in wart removal rates between the two treatments (P < 0.025), with more warts cleared by duct tape alone than by cryotherapy alone.",
+    "verify": [
+     {
+      "expr": "(11+28)/2",
+      "equals": 19.5,
+      "tol": 0.001
+     },
+     {
+      "expr": "(abs(11-19.5)-0.5)**2/19.5+(abs(28-19.5)-0.5)**2/19.5",
+      "equals": 6.5641,
+      "tol": 0.001
+     },
+     {
+      "expr": "(abs(11-28)-1)**2/(11+28)",
+      "equals": 6.5641,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Table laid out the other way, so the discordant cells move",
+   "changes": {
+    "text": "The columns or rows can be listed in the opposite order, such as negative before positive. The discordant cells then sit on the main diagonal instead of off it, so they are found by meaning, not by position.",
+    "math": [
+     "\\text{discordant}=\\text{outcome under 1}\\ne\\text{outcome under 2}"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Read the row and column labels",
+     "general": [
+      "\\text{row label}\\ \\text{vs}\\ \\text{column label}"
+     ],
+     "work": [],
+     "words": "Each cell is read as a pair of outcomes, one from the row and one from the column."
+    },
+    {
+     "title": "Mark the cells where the outcome changes",
+     "general": [
+      "b,\\ c=\\text{cells with different outcomes}"
+     ],
+     "work": [],
+     "words": "A cell is discordant when its row outcome and column outcome differ, wherever it sits in the table."
+    },
+    {
+     "title": "Compute as usual",
+     "general": [
+      "E=\\frac{b+c}{2}",
+      "\\chi^2=\\frac{(|b-E|-\\frac12)^2}{E}+\\frac{(|c-E|-\\frac12)^2}{E},\\qquad \\nu=1"
+     ],
+     "work": [],
+     "words": "Once the two discordant counts are found, the expected count, the statistic and the cutoff do not depend on the layout."
+    }
+   ],
+   "example": {
+    "question": "Breast cancer tumor cells from 30 women were tested for the p7 antigen before and after chemotherapy. The results are arranged with rows for status before chemotherapy and columns for status after, with the negative column listed first: before positive and after negative 0, before positive and after positive 4, before negative and after negative 14, before negative and after positive 12. Is there evidence that p7 antigen status changes after chemotherapy?",
+    "steps": [
+     {
+      "title": "Name the test and the null hypothesis",
+      "general": [
+       "H_0:P(+\\to-)=P(-\\to+)"
+      ],
+      "work": [],
+      "words": "The procedure is McNemar's test, because each woman is classified before and after treatment. The null hypothesis is that chemotherapy has no effect on p7 antigen status."
+     },
+     {
+      "title": "Find the discordant cells by meaning",
+      "general": [
+       "b=n(+\\to-),\\qquad c=n(-\\to+)"
+      ],
+      "work": [
+       "b=0,\\quad c=12,\\quad b+c=12"
+      ],
+      "words": "With the negative column first, the changes sit at the top left and the bottom right. The 4 women positive both times and the 14 negative both times are concordant."
+     },
+     {
+      "title": "Expected count and statistic",
+      "general": [
+       "E=\\frac{b+c}{2}",
+       "\\chi^2=\\frac{(|b-E|-\\frac12)^2}{E}+\\frac{(|c-E|-\\frac12)^2}{E},\\qquad \\nu=1"
+      ],
+      "work": [
+       "E=\\frac{0+12}{2}=6",
+       "\\chi^2=\\frac{(|0-6|-\\frac12)^2}{6}+\\frac{(|12-6|-\\frac12)^2}{6}=10.08"
+      ],
+      "words": "The statistic is 10.08 with 1 degree of freedom."
+     },
+     {
+      "title": "Cutoff and P range",
+      "general": [
+       "\\chi^2>\\chi^2_{0.05}(1)"
+      ],
+      "work": [
+       "\\chi^2=10.08>\\chi^2_{0.005}(1)=7.879",
+       "P<0.005"
+      ],
+      "words": "The statistic passes the last printed cutoff in the df 1 row, so P is below 0.005."
+     }
+    ],
+    "answer": "The discordant counts are 0 and 12, and the McNemar statistic is 10.08 with 1 degree of freedom. P7 antigen status changes after chemotherapy (P < 0.005), and every woman who changed went from negative to positive.",
+    "verify": [
+     {
+      "expr": "(0+12)/2",
+      "equals": 6,
+      "tol": 0.001
+     },
+     {
+      "expr": "(abs(0-6)-0.5)**2/6+(abs(12-6)-0.5)**2/6",
+      "equals": 10.0833,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Small discordant counts that do not reach the cutoff",
+   "changes": {
+    "text": "When few subjects are discordant, even a lopsided split can fall short of 3.841. The null hypothesis is then not rejected, and the conclusion says there is no evidence of a difference.",
+    "math": [
+     "\\chi^2=\\frac{(|b-c|-1)^2}{b+c}<3.841\\Rightarrow P>0.05"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Count the discordant subjects",
+     "general": [
+      "b+c"
+     ],
+     "work": [],
+     "words": "A small discordant total gives the statistic little room to grow, however uneven the split looks."
+    },
+    {
+     "title": "Compute with the Yates correction",
+     "general": [
+      "E=\\frac{b+c}{2}",
+      "\\chi^2=\\frac{(|b-E|-\\frac12)^2}{E}+\\frac{(|c-E|-\\frac12)^2}{E},\\qquad \\nu=1"
+     ],
+     "work": [],
+     "words": "The correction matters most when the counts are small, because one half is a large share of a small difference."
+    },
+    {
+     "title": "Compare and conclude",
+     "general": [
+      "\\chi^2<\\chi^2_{0.05}(1)\\Rightarrow\\text{do not reject }H_0"
+     ],
+     "work": [],
+     "words": "A statistic below 3.841 means the split could easily arise by chance, so no P range is reported."
+    }
+   ],
+   "example": {
+    "question": "Twenty subjects had hypertension status judged by an automated blood pressure machine and by an experienced person. According to the gold standard, none of the 20 subjects has hypertension. Machine positive and person positive 3, machine positive and person negative 7, machine negative and person positive 1, machine negative and person negative 9. Is there evidence of a difference in specificity between the machine and the experienced person?",
+    "steps": [
+     {
+      "title": "Name the test and the null hypothesis",
+      "general": [
+       "H_0:P(\\text{machine}+,\\ \\text{person}-)=P(\\text{machine}-,\\ \\text{person}+)"
+      ],
+      "work": [],
+      "words": "The procedure is McNemar's test, because both methods judge the same 20 subjects. The null hypothesis is that there is no difference in specificity between the machine and the person."
+     },
+     {
+      "title": "Discordant cells",
+      "general": [
+       "b+c"
+      ],
+      "work": [
+       "b=7,\\quad c=1,\\quad b+c=8"
+      ],
+      "words": "Only 8 subjects are judged differently by the two methods."
+     },
+     {
+      "title": "Expected count and statistic",
+      "general": [
+       "E=\\frac{b+c}{2}",
+       "\\chi^2=\\frac{(|b-E|-\\frac12)^2}{E}+\\frac{(|c-E|-\\frac12)^2}{E},\\qquad \\nu=1"
+      ],
+      "work": [
+       "E=\\frac{7+1}{2}=4",
+       "\\chi^2=\\frac{(|7-4|-\\frac12)^2}{4}+\\frac{(|1-4|-\\frac12)^2}{4}=3.125"
+      ],
+      "words": "The split of 7 against 1 looks uneven, yet the statistic is only 3.125."
+     },
+     {
+      "title": "Cutoff and decision",
+      "general": [
+       "\\chi^2<\\chi^2_{0.05}(1)"
+      ],
+      "work": [
+       "\\chi^2=3.125<3.841"
+      ],
+      "words": "The statistic is below 3.841, so the null hypothesis is not rejected."
+     }
+    ],
+    "answer": "The McNemar statistic is 3.125 with 1 degree of freedom, below 3.841. There is no evidence of a difference in specificity between the machine and the experienced person (P > 0.05), even though the machine gives 7 false positives against 1.",
+    "verify": [
+     {
+      "expr": "(7+1)/2",
+      "equals": 4,
+      "tol": 0.001
+     },
+     {
+      "expr": "(abs(7-4)-0.5)**2/4+(abs(1-4)-0.5)**2/4",
+      "equals": 3.125,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Two diagnostic tests on the same samples",
+   "changes": {
+    "text": "Instead of two treatments, two diagnostic tests are applied to the same samples. The discordant cells are the samples positive on only one test, and the null hypothesis says each test gives a positive result equally often.",
+    "math": [
+     "H_0:P(A+,B-)=P(A-,B+)"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Recognize the pairing",
+     "general": [
+      "\\text{same samples}\\Rightarrow\\text{paired nominal data}"
+     ],
+     "work": [],
+     "words": "Each sample is tested twice, so the two results are paired, just as two measurements in one subject are."
+    },
+    {
+     "title": "Discordant cells",
+     "general": [
+      "b=n(A+,B-),\\qquad c=n(A-,B+)"
+     ],
+     "work": [],
+     "words": "Samples where both tests agree do not show which test calls positive more often."
+    },
+    {
+     "title": "Statistic, cutoff and direction",
+     "general": [
+      "E=\\frac{b+c}{2}",
+      "\\chi^2=\\frac{(|b-E|-\\frac12)^2}{E}+\\frac{(|c-E|-\\frac12)^2}{E},\\qquad \\nu=1"
+     ],
+     "work": [],
+     "words": "After rejecting, the larger discordant cell shows which test is positive more often."
+    }
+   ],
+   "example": {
+    "question": "Two rapid strep tests, A and B, were run on the same 40 throat swabs. Test A positive and test B positive 10, test A positive and test B negative 2, test A negative and test B positive 14, test A negative and test B negative 14. Is there evidence that the two tests differ in how often they give a positive result?",
+    "steps": [
+     {
+      "title": "Name the test and the null hypothesis",
+      "general": [
+       "H_0:P(A+,B-)=P(A-,B+)"
+      ],
+      "work": [],
+      "words": "The procedure is McNemar's test, because both tests are run on the same swabs. The null hypothesis is that the two rapid tests have the same probability of a positive result."
+     },
+     {
+      "title": "Discordant cells",
+      "general": [
+       "b+c"
+      ],
+      "work": [
+       "b=2,\\quad c=14,\\quad b+c=16"
+      ],
+      "words": "Sixteen swabs are positive on only one test."
+     },
+     {
+      "title": "Expected count and statistic",
+      "general": [
+       "E=\\frac{b+c}{2}",
+       "\\chi^2=\\frac{(|b-E|-\\frac12)^2}{E}+\\frac{(|c-E|-\\frac12)^2}{E},\\qquad \\nu=1"
+      ],
+      "work": [
+       "E=\\frac{2+14}{2}=8",
+       "\\chi^2=\\frac{(|2-8|-\\frac12)^2}{8}+\\frac{(|14-8|-\\frac12)^2}{8}=7.5625"
+      ],
+      "words": "The statistic is 7.5625 with 1 degree of freedom."
+     },
+     {
+      "title": "Cutoff and P range",
+      "general": [
+       "\\chi^2>\\chi^2_{0.05}(1)"
+      ],
+      "work": [
+       "\\chi^2_{0.01}(1)=6.635<7.5625<\\chi^2_{0.005}(1)=7.879",
+       "0.005<P<0.01"
+      ],
+      "words": "The statistic passes 6.635 but not 7.879, so P lies between 0.005 and 0.01."
+     }
+    ],
+    "answer": "The McNemar statistic is 7.5625 with 1 degree of freedom. The two tests differ (0.005 < P < 0.01), and test B gives a positive result more often than test A on the same swabs.",
+    "verify": [
+     {
+      "expr": "(2+14)/2",
+      "equals": 8,
+      "tol": 0.001
+     },
+     {
+      "expr": "(abs(2-8)-0.5)**2/8+(abs(14-8)-0.5)**2/8",
+      "equals": 7.5625,
+      "tol": 0.001
+     }
+    ]
+   }
+  },
+  {
+   "name": "Yes or no outcome before and after a treatment",
+   "changes": {
+    "text": "The same subjects answer a yes or no question before and after a treatment. The discordant cells are the subjects who switch, yes to no or no to yes, and a statistic close to a cutoff needs care with the P range.",
+    "math": [
+     "b=n(\\text{yes}\\to\\text{no}),\\qquad c=n(\\text{no}\\to\\text{yes})"
+    ]
+   },
+   "solve": [
+    {
+     "title": "Set up the before and after table",
+     "general": [
+      "\\text{rows}=\\text{before},\\qquad \\text{columns}=\\text{after}"
+     ],
+     "work": [],
+     "words": "Each subject lands in one cell according to the answer before and the answer after."
+    },
+    {
+     "title": "Discordant cells and statistic",
+     "general": [
+      "E=\\frac{b+c}{2}",
+      "\\chi^2=\\frac{(|b-E|-\\frac12)^2}{E}+\\frac{(|c-E|-\\frac12)^2}{E},\\qquad \\nu=1"
+     ],
+     "work": [],
+     "words": "Only the subjects who switch enter the statistic."
+    },
+    {
+     "title": "Bracket P carefully",
+     "general": [
+      "\\chi^2_{\\alpha_1}(1)<\\chi^2<\\chi^2_{\\alpha_2}(1)\\Rightarrow\\alpha_2<P<\\alpha_1"
+     ],
+     "work": [],
+     "words": "When the statistic sits just above a printed value, that column is passed and the P range starts there."
+    }
+   ],
+   "example": {
+    "question": "Eighty patients with frequent migraines recorded whether they had a migraine in the month before starting a preventive drug and in the third month after starting it. Migraine before and migraine after 20, migraine before and none after 18, none before and migraine after 6, none before and none after 36. Is there evidence that the proportion of patients with a migraine changes after starting the drug?",
+    "steps": [
+     {
+      "title": "Name the test and the null hypothesis",
+      "general": [
+       "H_0:P(\\text{yes}\\to\\text{no})=P(\\text{no}\\to\\text{yes})"
+      ],
+      "work": [],
+      "words": "The procedure is McNemar's test, because each patient is classified before and after starting the drug. The null hypothesis is that the drug does not change the proportion of patients who have a migraine."
+     },
+     {
+      "title": "Discordant cells",
+      "general": [
+       "b+c"
+      ],
+      "work": [
+       "b=18,\\quad c=6,\\quad b+c=24"
+      ],
+      "words": "Eighteen patients stopped having migraines and 6 started."
+     },
+     {
+      "title": "Expected count and statistic",
+      "general": [
+       "E=\\frac{b+c}{2}",
+       "\\chi^2=\\frac{(|b-E|-\\frac12)^2}{E}+\\frac{(|c-E|-\\frac12)^2}{E},\\qquad \\nu=1"
+      ],
+      "work": [
+       "E=\\frac{18+6}{2}=12",
+       "\\chi^2=\\frac{(|18-12|-\\frac12)^2}{12}+\\frac{(|6-12|-\\frac12)^2}{12}=5.042"
+      ],
+      "words": "The statistic is 5.042 with 1 degree of freedom."
+     },
+     {
+      "title": "Cutoff and P range",
+      "general": [
+       "\\chi^2>\\chi^2_{0.05}(1)"
+      ],
+      "work": [
+       "\\chi^2_{0.025}(1)=5.024<5.042<\\chi^2_{0.01}(1)=6.635",
+       "0.01<P<0.025"
+      ],
+      "words": "The statistic passes 5.024 by a small margin, so P lies between 0.01 and 0.025."
+     }
+    ],
+    "answer": "The McNemar statistic is 5.042 with 1 degree of freedom, just above 5.024. The proportion of patients with a migraine falls after starting the drug (0.01 < P < 0.025).",
+    "verify": [
+     {
+      "expr": "(18+6)/2",
+      "equals": 12,
+      "tol": 0.001
+     },
+     {
+      "expr": "(abs(18-12)-0.5)**2/12+(abs(6-12)-0.5)**2/12",
+      "equals": 5.0417,
+      "tol": 0.001
+     }
+    ]
+   }
+  }
+ ],
+ "objectives": [
+  {
+   "objective": "Recognize paired nominal data and choose McNemar's test over the chi-square contingency test",
+   "questions": [
+    {
+     "q": "Subjects who had more than one wart had duct tape placed over one wart while liquid nitrogen was applied to a separate wart. Why is McNemar's test used instead of the chi-square analysis of contingency?",
+     "a": [
+      {
+       "text": "McNemar's test is used because each subject received both treatments, so the two outcomes in the table are paired. This is because the ordinary chi-square assumes the rows and columns come from independent subjects.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "For the p7 antigen data, the ordinary chi-square gives 2.165 while McNemar's test gives 10.08. Which is correct, and why?",
+     "a": [
+      {
+       "text": "McNemar's test is correct, and the change in antigen status is significant (P < 0.005). This is because the same women are classified before and after, and only McNemar's test looks at the change within each woman.",
+       "math": []
+      }
+     ]
+    },
+    {
+     "q": "What is the parametric partner of McNemar's test?",
+     "a": [
+      {
+       "text": "The paired t test is its partner for interval data. This is because both tests look at the change within each subject rather than at separate groups.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "A supplemental practice question for the final is the duct tape study, and the select the test question pairs McNemar's test against the ordinary chi-square."
+  },
+  {
+   "objective": "Find the discordant cells in any table layout and compute the statistic, its degrees of freedom and the P range",
+   "questions": [
+    {
+     "q": "Which cells of a McNemar table enter the statistic, and what is expected in each?",
+     "a": [
+      {
+       "text": "Only the two discordant cells enter, and each expects half of their total. This is because under the null hypothesis a change is equally likely in either direction.",
+       "math": [
+        "E=\\frac{b+c}{2}"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "The discordant counts are 11 and 28. What is the McNemar statistic and the P range?",
+     "a": [
+      {
+       "text": "The statistic is 6.564 with 1 degree of freedom, and P lies between 0.01 and 0.025. This is because 6.564 passes 5.024 but not 6.635 in the df 1 row.",
+       "math": [
+        "\\chi^2=\\frac{(|11-28|-1)^2}{11+28}=6.564"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Why is one half subtracted before squaring?",
+     "a": [
+      {
+       "text": "The one half is the Yates correction. This is because the table is 2 x 2 and the counts are whole numbers, so the correction keeps the statistic from being too large.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "The supplemental solution is graded on the expected count, the corrected statistic, the df 1 cutoff and the P range, and a reordered table is the easiest way to change the question."
+  },
+  {
+   "objective": "State the hypotheses and conclusions for before and after designs and for two tests on the same subjects",
+   "questions": [
+    {
+     "q": "State the null hypothesis for two rapid strep tests run on the same throat swabs.",
+     "a": [
+      {
+       "text": "The null hypothesis is that the two tests have the same probability of a positive result. This is because swabs on which they disagree are then equally likely to be positive on A only as on B only.",
+       "math": [
+        "H_0:P(A+,B-)=P(A-,B+)"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "The machine gives 7 false positives and the person gives 1, but the McNemar statistic is 3.125. What is the conclusion?",
+     "a": [
+      {
+       "text": "There is no evidence of a difference in specificity between the two methods (P > 0.05). This is because only 8 subjects are discordant, and 3.125 is below 3.841.",
+       "math": []
+      }
+     ]
+    }
+   ],
+   "why": "McNemar's test received little worked discussion before the final, so the two designs and the wording of the conclusion come from the worked examples and the duct tape question."
+  }
+ ],
+ "ask": [
+  {
+   "kind": "choose",
+   "q": "The same 50 patients are tested for a urinary infection with a dipstick and with a laboratory culture, each giving positive or negative. You want to know whether the two tests differ in how often they give a positive result. Which test should be used?",
+   "a": [
+    {
+     "text": "McNemar's test should be used. This is because both tests are applied to the same patients and the outcome is nominal.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "q": "Migraine patients are divided into three groups and treated with acupuncture, aspirin or indomethacin. You want to know whether the treatment affects the proportion who develop at least one migraine. Which test should be used?",
+   "a": [
+    {
+     "text": "The chi-square analysis of contingency should be used, not McNemar's test. This is because the three groups contain different patients, so nothing is paired.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "Why do subjects with the same outcome under both conditions not enter McNemar's statistic?",
+   "a": [
+    {
+     "text": "They do not enter because they show no difference between the conditions. This is because a subject cured by both treatments, or by neither, says nothing about which treatment works better.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "A McNemar table lists the negative column before the positive column. How are the discordant cells found?",
+   "a": [
+    {
+     "text": "They are the cells whose row outcome differs from the column outcome, which now sit on the main diagonal. This is because discordant means the outcome changed, not a fixed position in the table.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "calculation",
+   "q": "Of 80 patients, 18 had a migraine before a preventive drug but not after, and 6 had none before but one after. Is there evidence that the proportion with a migraine changes?",
+   "a": [
+    {
+     "text": "Yes, the statistic is 5.042 with 1 degree of freedom, and P lies between 0.01 and 0.025. This is because 5.042 passes 5.024 but not 6.635.",
+     "math": []
+    }
+   ],
+   "steps": [
+    {
+     "title": "Expected count",
+     "general": [
+      "E=\\frac{b+c}{2}"
+     ],
+     "work": [
+      "E=\\frac{18+6}{2}=12"
+     ],
+     "words": "Half of the 24 switchers are expected in each direction."
+    },
+    {
+     "title": "Statistic",
+     "general": [
+      "\\chi^2=\\frac{(|b-E|-\\frac12)^2}{E}+\\frac{(|c-E|-\\frac12)^2}{E},\\qquad \\nu=1"
+     ],
+     "work": [
+      "\\chi^2=\\frac{(|18-12|-\\frac12)^2}{12}+\\frac{(|6-12|-\\frac12)^2}{12}=5.042"
+     ],
+     "words": "Each discordant cell contributes 2.521."
+    },
+    {
+     "title": "Cutoff and P range",
+     "general": [
+      "\\chi^2>\\chi^2_{0.05}(1)"
+     ],
+     "work": [
+      "5.024<5.042<6.635\\Rightarrow0.01<P<0.025"
+     ],
+     "words": "The null hypothesis is rejected."
+    }
+   ]
+  },
+  {
+   "kind": "variation",
+   "q": "Only 5 subjects are discordant, 4 in one direction and 1 in the other. Can McNemar's test reject at the 0.05 level?",
+   "a": [
+    {
+     "text": "No, the statistic is only 0.8, far below 3.841. This is because with so few discordant subjects even a lopsided split is easily produced by chance.",
+     "math": [
+      "\\chi^2=\\frac{(|4-1|-1)^2}{4+1}=0.8"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "How many degrees of freedom does McNemar's test have, and which table gives the cutoff?",
+   "a": [
+    {
+     "text": "It has 1 degree of freedom, and the cutoff comes from the chi-square table, 3.841 at 0.05. This is because the statistic compares only two discordant cells.",
+     "math": []
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "q": "In the duct tape study, why should the two warts on each subject be of similar size?",
+   "a": [
+    {
+     "text": "They should be similar so that the comparison depends on the treatment and not on the warts. This is because McNemar's test assumes the two warts in one subject start out alike, like two measurements of one person.",
+     "math": []
+    }
+   ]
+  }
+ ]
+}
