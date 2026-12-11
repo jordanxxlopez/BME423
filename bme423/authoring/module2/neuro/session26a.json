@@ -1,0 +1,2919 @@
+{
+ "cases": [
+  {
+   "id": "n26-depression-relapse-design",
+   "title": "Weeks to relapse of depression after stopping antidepressant medication, staggered entry",
+   "topic": "s26design",
+   "context": "Researchers interested in major depressive disorder (persistent low mood with loss of interest and pleasure) did a study of relapse after antidepressant medication was stopped. Ten patients (A to J) who had recovered entered the study at different calendar weeks, when they finished tapering off their medication, and were rated every two weeks on the Hamilton Depression Rating Scale (HAM-D, a 17-item clinician-rated depression scale) until relapse (a HAM-D score of 16 or more on two visits in a row) or until the study ended at calendar week 52. Patient D moved away and was lost to follow-up at week 22. The table below shows the calendar week of entry and the calendar week of relapse, loss to follow-up or study end; censored observations are indicated by a “+” next to their entry.",
+   "unit": "weeks",
+   "table": {
+    "headers": [
+     "Patient",
+     "Entry (calendar week)",
+     "Exit (calendar week)",
+     "Outcome",
+     "Time since entering study (weeks)"
+    ],
+    "rows": [
+     [
+      "A",
+      0,
+      "18",
+      "relapse",
+      "18"
+     ],
+     [
+      "B",
+      0,
+      "52+",
+      "relapse-free at study end",
+      "52+"
+     ],
+     [
+      "C",
+      4,
+      "30",
+      "relapse",
+      "26"
+     ],
+     [
+      "D",
+      6,
+      "22+",
+      "lost to follow-up",
+      "16+"
+     ],
+     [
+      "E",
+      10,
+      "52+",
+      "relapse-free at study end",
+      "42+"
+     ],
+     [
+      "F",
+      12,
+      "38",
+      "relapse",
+      "26"
+     ],
+     [
+      "G",
+      16,
+      "24",
+      "relapse",
+      "8"
+     ],
+     [
+      "H",
+      20,
+      "52+",
+      "relapse-free at study end",
+      "32+"
+     ],
+     [
+      "I",
+      24,
+      "40",
+      "relapse",
+      "16"
+     ],
+     [
+      "J",
+      30,
+      "42",
+      "relapse",
+      "12"
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Name the statistical procedure that should be used to describe the time to relapse and give the reason. Why is the mean of the observed times not a good summary?",
+    "(ii) Convert each patient's calendar entry and exit into the time since entering the study, marking censored times with a “+”.",
+    "(iii) Order the survival times and give the interval number, the number of patients at risk at the beginning of each interval n_i and the number of relapses d_i.",
+    "(iv) How many patients are at risk at the beginning of the interval that ends at t = 18 weeks?"
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)).",
+   "steps": [
+    {
+     "title": "Identify the design",
+     "general": [
+      "T=\\text{time from entering the study to relapse}"
+     ],
+     "work": [
+      "\\text{relapses: A, C, F, G, I, J}",
+      "\\text{censored: B, D, E, H}"
+     ],
+     "words": "The outcome is the time until relapse. The patients enter at different calendar weeks, one patient is lost to follow-up and three patients are still free of relapse when the study ends, so their relapse times are censored. A mean or a t test of the observed times would treat these censored times as relapse times and make relapse look earlier than it is, so the data call for survival analysis with the Kaplan-Meier product-limit estimate."
+    },
+    {
+     "title": "Convert calendar time to time since entering the study",
+     "general": [
+      "t=\\text{exit time}-\\text{entry time}"
+     ],
+     "work": [
+      "A:\\ 18-0=18,\\quad B:\\ 52-0=52^{+},\\quad C:\\ 30-4=26",
+      "D:\\ 22-6=16^{+},\\quad E:\\ 52-10=42^{+},\\quad F:\\ 38-12=26",
+      "G:\\ 24-16=8,\\quad H:\\ 52-20=32^{+},\\quad I:\\ 40-24=16",
+      "J:\\ 42-30=12"
+     ],
+     "words": "Each patient's clock starts when that patient enters the study, so the entry time is subtracted from the exit time. A plus sign marks a censored time. Patient B is known to be free of relapse for 52 weeks, and nothing is known after that."
+    },
+    {
+     "title": "Order the times and number the intervals",
+     "general": [
+      "t_1<t_2<\\cdots,\\quad\\text{one interval per distinct death time}"
+     ],
+     "work": [
+      "8\\ (G),\\ 12\\ (J),\\ 16\\ (I),\\ 16^{+}\\ (D),\\ 18\\ (A),\\ 26\\ (C, F),\\ 32^{+}\\ (H),\\ 42^{+}\\ (E),\\ 52^{+}\\ (B)",
+      "i=1,\\dots,5\\ \\text{at}\\ t=8,12,16,18,26"
+     ],
+     "words": "The survival times are sorted from shortest to longest. At 16 weeks an event and a censored time are equal, so the event is listed first, because the censored patient was still known to be free of relapse when the event occurred. Only event times start a new interval, so the ten patients give five intervals."
+    },
+    {
+     "title": "Number at risk and events in each interval",
+     "general": [
+      "n_{i}=n_{i-1}-d_{i-1}-(\\text{censored between }t_{i-1}\\text{ and }t_i)"
+     ],
+     "work": [
+      "n_1=10,\\ d_{1}=1",
+      "n_{2}=10-1=9,\\ d_{2}=1",
+      "n_{3}=9-1=8,\\ d_{3}=1",
+      "n_{4}=8-1-1=6,\\ d_{4}=1\\quad(\\text{D lost at }16^{+})",
+      "n_{5}=6-1=5,\\ d_{5}=2"
+     ],
+     "words": "The number at risk counts the patients known to be free of relapse at the beginning of each interval. A censored patient stays in the count up to the censoring time and leaves it before the next interval, so D drops out before t = 18. B, E and H are censored after the last event, so they change no interval. Censored rows get dashes because no interval ends there."
+    }
+   ],
+   "conclusion": "The survival times since entering the study are 8, 12, 16, 16+, 18, 26, 26, 32+, 42+ and 52+ weeks. The survival table has five intervals with numbers at risk 10, 9, 8, 6 and 5 and events 1, 1, 1, 1 and 2, and the interval ending at t = 18 begins with n_4 = 6 patients at risk.",
+   "source": "Original neuroscience practice example",
+   "lookup": null,
+   "values": {
+    "plutonians": [
+     [
+      "A",
+      0,
+      18,
+      1
+     ],
+     [
+      "B",
+      0,
+      52,
+      0
+     ],
+     [
+      "C",
+      4,
+      30,
+      1
+     ],
+     [
+      "D",
+      6,
+      22,
+      0
+     ],
+     [
+      "E",
+      10,
+      52,
+      0
+     ],
+     [
+      "F",
+      12,
+      38,
+      1
+     ],
+     [
+      "G",
+      16,
+      24,
+      1
+     ],
+     [
+      "H",
+      20,
+      52,
+      0
+     ],
+     [
+      "I",
+      24,
+      40,
+      1
+     ],
+     [
+      "J",
+      30,
+      42,
+      1
+     ]
+    ],
+    "times": [
+     "18",
+     "52+",
+     "26",
+     "16+",
+     "42+",
+     "26",
+     "8",
+     "32+",
+     "16",
+     "12"
+    ],
+    "survivalTable": [
+     [
+      "G",
+      "8",
+      1,
+      10,
+      1
+     ],
+     [
+      "J",
+      "12",
+      2,
+      9,
+      1
+     ],
+     [
+      "I",
+      "16",
+      3,
+      8,
+      1
+     ],
+     [
+      "D",
+      "16+",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "A",
+      "18",
+      4,
+      6,
+      1
+     ],
+     [
+      "C and F",
+      "26",
+      5,
+      5,
+      2
+     ],
+     [
+      "H",
+      "32+",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "E",
+      "42+",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "B",
+      "52+",
+      "—",
+      "—",
+      "—"
+     ]
+    ],
+    "n": [
+     10,
+     9,
+     8,
+     6,
+     5
+    ],
+    "d": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   "module": 26,
+   "tolerance": 0.001,
+   "answerName": "Number at risk n_4 at t = 18",
+   "answer": 6
+  },
+  {
+   "id": "n26-infant-walking-km",
+   "title": "Age at first independent steps in infants followed from 9 months",
+   "topic": "s26km",
+   "context": "In a study looking at motor development, thirteen infants were enrolled at 9 months of age, and parents recorded in a video diary the age in months at which the infant first took five independent steps (walking without holding on to anything). Families who left the study were censored, and infants not yet walking at 18 months were censored at 18 months. The ages for infants 1 to 13 were 13, 11, 18+, 10, 14+, 13, 11+, 15, 12, 16+, 11, 18+ and 13; censored observations are indicated by a “+” next to their entry.",
+   "unit": "months",
+   "table": {
+    "headers": [
+     "Infant",
+     "Survival time t_i (months)",
+     "Interval i",
+     "Number at risk n_i",
+     "Events d_i",
+     "F_i = (n_i − d_i)/n_i",
+     "Cumulative Ŝ(t_i)"
+    ],
+    "rows": [
+     [
+      "4",
+      "10",
+      1,
+      13,
+      1,
+      0.923,
+      0.923
+     ],
+     [
+      "2 and 11",
+      "11",
+      2,
+      12,
+      2,
+      0.833,
+      0.769
+     ],
+     [
+      "7",
+      "11+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "9",
+      "12",
+      3,
+      9,
+      1,
+      0.889,
+      0.684
+     ],
+     [
+      "1, 6 and 13",
+      "13",
+      4,
+      8,
+      3,
+      0.625,
+      0.427
+     ],
+     [
+      "5",
+      "14+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "8",
+      "15",
+      5,
+      4,
+      1,
+      0.75,
+      0.321
+     ],
+     [
+      "10",
+      "16+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "3 and 12",
+      "18+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    ]
+   },
+   "tasks": [
+    "a. Construct a survival table (do the calculations manually – do not use R) with the age at the event, the interval number, the number of infants not yet walking at the beginning of each interval, the number who took their first steps at the end of the interval, the fraction not yet walking in the interval and the cumulative fraction not yet walking.",
+    "b. Using the data from Part (a), draw a Kaplan-Meier plot. What is the median age at first independent steps?",
+    "c. What is the estimated probability that an infant is not yet walking beyond 13 months of age?"
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)).",
+   "steps": [
+    {
+     "title": "Name the procedure",
+     "general": [
+      "\\hat S(t_j)=\\prod_{i=1}^{m}F_i=\\prod_{i=1}^{m}\\left(\\frac{n_i-d_i}{n_i}\\right),\\quad t_m\\le t_j"
+     ],
+     "work": [
+      "10,\\ 11,\\ 11,\\ 11^{+},\\ 12,\\ 13,\\ 13,\\ 13,\\ 14^{+},\\ 15,\\ 16^{+},\\ 18^{+},\\ 18^{+}",
+      "\\hat S(t_0)=1"
+     ],
+     "words": "Five infants are censored, so the surviving fraction cannot be found by dividing by the original 13. The Kaplan-Meier product-limit estimate multiplies the fraction surviving each interval, starting from \\(\\hat S(t_0)=1\\). Tied event times form one interval with \\(d_i\\) larger than 1 (two at 11 and three at 13 months). At 11 months an event and a censored time coincide, so the event is counted first and the censored infant is still at risk at 11 months."
+    },
+    {
+     "title": "Fraction surviving each interval and cumulative survival",
+     "general": [
+      "F_i=\\frac{n_i-d_i}{n_i}",
+      "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1})"
+     ],
+     "work": [
+      "i=1:\\ t=10,\\ F_{1}=\\frac{13-1}{13}=0.923,\\ \\hat S=0.923\\times1.000=0.923",
+      "i=2:\\ t=11,\\ F_{2}=\\frac{12-2}{12}=0.833,\\ \\hat S=0.833\\times0.923=0.769",
+      "i=3:\\ t=12,\\ F_{3}=\\frac{9-1}{9}=0.889,\\ \\hat S=0.889\\times0.769=0.684",
+      "i=4:\\ t=13,\\ F_{4}=\\frac{8-3}{8}=0.625,\\ \\hat S=0.625\\times0.684=0.427",
+      "i=5:\\ t=15,\\ F_{5}=\\frac{4-1}{4}=0.750,\\ \\hat S=0.750\\times0.427=0.321"
+     ],
+     "words": "The number at risk \\(n_i\\) counts the infants whose time is at or beyond \\(t_i\\). Each row's fraction surviving is \\((n_i-d_i)/n_i\\), and the cumulative survival is that fraction times the cumulative survival of the row above. The censored rows (11+, 14+, 16+, 18+) have no fraction of their own and only lower the next \\(n_i\\), so 11+ before 12 and 14+ before 15 leave the count."
+    },
+    {
+     "title": "Kaplan-Meier curve",
+     "general": [
+      "\\hat S(t)=\\hat S(t_i)\\ \\text{for}\\ t_i\\le t<t_{i+1}"
+     ],
+     "work": [
+      "\\hat S=1\\ (0\\le t<10),\\ 0.923,\\ 0.769,\\ 0.684,\\ 0.427,\\ 0.321\\ (t\\ge15)"
+     ],
+     "words": "The estimate is a step function. It stays flat between event times and drops only at an event time, and after the last event at 15 months it stays at 0.321 until the last censored time at 18 months."
+    },
+    {
+     "title": "Median survival time",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed }t_j\\text{ with }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [
+      "\\hat S(12)=0.684>0.5",
+      "\\hat S(13)=0.427\\le0.5\\Rightarrow t_{\\text{median}}=13"
+     ],
+     "words": "The cumulative survival first reaches 0.5 or less at 13 months, so the median survival time is 13 months. The estimate at 12 months is still 0.684, so 12 is not the median."
+    }
+   ],
+   "conclusion": "The cumulative survival estimates are 0.923, 0.769, 0.684, 0.427 and 0.321 at 10, 11, 12, 13 and 15 months. The median survival time is 13 months, and the estimated probability of not yet walking beyond 13 months is 0.427.",
+   "source": "Original neuroscience practice example",
+   "lookup": null,
+   "values": {
+    "times": [
+     "13",
+     "11",
+     "18+",
+     "10",
+     "14+",
+     "13",
+     "11+",
+     "15",
+     "12",
+     "16+",
+     "11",
+     "18+",
+     "13"
+    ],
+    "F": [
+     0.9230769230769231,
+     0.8333333333333334,
+     0.8888888888888888,
+     0.625,
+     0.75
+    ],
+    "S": [
+     0.9230769230769231,
+     0.7692307692307693,
+     0.6837606837606838,
+     0.4273504273504274,
+     0.32051282051282054
+    ],
+    "median": 13.0
+   },
+   "module": 26,
+   "tolerance": 0.001,
+   "answerName": "Cumulative survival Ŝ(13)",
+   "answer": 0.42735
+  },
+  {
+   "id": "n26-rat-reversal-km",
+   "title": "Sessions to criterion on a reversed lever rule in aged rats",
+   "topic": "s26km",
+   "context": "Researchers interested in cognitive flexibility (the ability to switch to a new rule) did a study of reversal learning in aged rats. Eleven 24-month-old rats were trained in an operant chamber (a box with two levers and a food cup) to press the left lever for a sugar pellet, and then the rewarded lever was switched. The number of daily sessions until each rat reached criterion (9 correct presses in 10 trials) on the reversed rule was recorded for up to 12 sessions. Rats that had not reached criterion after 12 sessions, and one rat removed for illness after 6 sessions, were censored. The numbers of sessions for rats 1 to 11 were 12+, 6, 12+, 10, 6+, 12+, 4, 12+, 8, 12+ and 12+.",
+   "unit": "sessions",
+   "table": {
+    "headers": [
+     "Rat",
+     "Survival time t_i (sessions)",
+     "Interval i",
+     "Number at risk n_i",
+     "Events d_i",
+     "F_i = (n_i − d_i)/n_i",
+     "Cumulative Ŝ(t_i)"
+    ],
+    "rows": [
+     [
+      "7",
+      "4",
+      1,
+      11,
+      1,
+      0.909,
+      0.909
+     ],
+     [
+      "2",
+      "6",
+      2,
+      10,
+      1,
+      0.9,
+      0.818
+     ],
+     [
+      "5",
+      "6+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "9",
+      "8",
+      3,
+      8,
+      1,
+      0.875,
+      0.716
+     ],
+     [
+      "4",
+      "10",
+      4,
+      7,
+      1,
+      0.857,
+      0.614
+     ],
+     [
+      "1, 3, 6, 8, 10 and 11",
+      "12+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Construct the survival table with the number of rats at risk, the number reaching criterion, the fraction not yet at criterion in each interval and the cumulative fraction. DO NOT use R.",
+    "(ii) Describe the Kaplan-Meier curve. What is the median number of sessions to criterion?",
+    "(iii) Give the cumulative fraction of rats not yet at criterion after 10 sessions."
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)).",
+   "steps": [
+    {
+     "title": "Name the procedure",
+     "general": [
+      "\\hat S(t_j)=\\prod_{i=1}^{m}F_i=\\prod_{i=1}^{m}\\left(\\frac{n_i-d_i}{n_i}\\right),\\quad t_m\\le t_j"
+     ],
+     "work": [
+      "4,\\ 6,\\ 6^{+},\\ 8,\\ 10,\\ 12^{+},\\ 12^{+},\\ 12^{+},\\ 12^{+},\\ 12^{+},\\ 12^{+}",
+      "\\hat S(t_0)=1"
+     ],
+     "words": "Seven rats are censored, so the surviving fraction cannot be found by dividing by the original 11. The Kaplan-Meier product-limit estimate multiplies the fraction surviving each interval, starting from \\(\\hat S(t_0)=1\\). At 6 sessions an event and a censored time coincide, so the event is counted first and the censored rat is still at risk at 6 sessions."
+    },
+    {
+     "title": "Fraction surviving each interval and cumulative survival",
+     "general": [
+      "F_i=\\frac{n_i-d_i}{n_i}",
+      "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1})"
+     ],
+     "work": [
+      "i=1:\\ t=4,\\ F_{1}=\\frac{11-1}{11}=0.909,\\ \\hat S=0.909\\times1.000=0.909",
+      "i=2:\\ t=6,\\ F_{2}=\\frac{10-1}{10}=0.900,\\ \\hat S=0.900\\times0.909=0.818",
+      "i=3:\\ t=8,\\ F_{3}=\\frac{8-1}{8}=0.875,\\ \\hat S=0.875\\times0.818=0.716",
+      "i=4:\\ t=10,\\ F_{4}=\\frac{7-1}{7}=0.857,\\ \\hat S=0.857\\times0.716=0.614"
+     ],
+     "words": "The number at risk \\(n_i\\) counts the rats whose time is at or beyond \\(t_i\\). Each row's fraction surviving is \\((n_i-d_i)/n_i\\), and the cumulative survival is that fraction times the cumulative survival of the row above. The censored rows (6+, 12+) have no fraction of their own and only lower the next \\(n_i\\), so 6+ before 8 leave the count."
+    },
+    {
+     "title": "Kaplan-Meier curve",
+     "general": [
+      "\\hat S(t)=\\hat S(t_i)\\ \\text{for}\\ t_i\\le t<t_{i+1}"
+     ],
+     "work": [
+      "\\hat S=1\\ (0\\le t<4),\\ 0.909,\\ 0.818,\\ 0.716,\\ 0.614\\ (t\\ge10)"
+     ],
+     "words": "The estimate is a step function. It stays flat between event times and drops only at an event time, and after the last event at 10 sessions it stays at 0.614 until the last censored time at 12 sessions."
+    },
+    {
+     "title": "Median survival time",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed }t_j\\text{ with }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [
+      "\\hat S(10)=0.614>0.5",
+      "\\text{no observed }t_j\\text{ with }\\hat S(t_j)\\le0.5\\Rightarrow t_{\\text{median}}\\ \\text{not reached}"
+     ],
+     "words": "The lowest value of the curve is 0.614 at 10 sessions, still above 0.5. No observed time has \\(\\hat S(t_j)\\le0.5\\), so the median survival time is not reached within the follow-up and cannot be given for these data."
+    }
+   ],
+   "conclusion": "The cumulative survival estimates are 0.909, 0.818, 0.716 and 0.614 at 4, 6, 8 and 10 sessions. The curve never falls to 0.5, so the median survival time is not reached, and the estimated probability of not yet reaching criterion beyond 10 sessions is 0.614.",
+   "source": "Original neuroscience practice example",
+   "lookup": null,
+   "values": {
+    "times": [
+     "12+",
+     "6",
+     "12+",
+     "10",
+     "6+",
+     "12+",
+     "4",
+     "12+",
+     "8",
+     "12+",
+     "12+"
+    ],
+    "F": [
+     0.9090909090909091,
+     0.9,
+     0.875,
+     0.8571428571428571
+    ],
+    "S": [
+     0.9090909090909091,
+     0.8181818181818181,
+     0.7159090909090908,
+     0.6136363636363635
+    ],
+    "median": null
+   },
+   "module": 26,
+   "tolerance": 0.001,
+   "answerName": "Cumulative survival Ŝ(10)",
+   "answer": 0.613636
+  },
+  {
+   "id": "n26-sudden-hearing-median",
+   "title": "Days to recovery of hearing after sudden sensorineural hearing loss",
+   "topic": "s26median",
+   "context": "A study was done to evaluate recovery of hearing after sudden sensorineural hearing loss (a sudden drop in hearing caused by a problem in the inner ear or the hearing nerve) treated with steroid injections through the eardrum. The table below shows the time between the start of treatment and the recovery of hearing (as determined by pure-tone audiometry, a threshold within 10 decibels hearing level (dB HL) of the other ear); censored (loss to follow-up) observations are included (indicated by a “+” next to their entry). The times for patients 1 to 14 were 10, 3, 28+, 14, 5, 10, 7+, 21, 12+, 8, 17, 30+, 5 and 10 days.",
+   "unit": "days",
+   "table": {
+    "headers": [
+     "Patient",
+     "Survival time t_i (days)",
+     "Interval i",
+     "Number without event n_i",
+     "Events d_i",
+     "F_i = (n_i − d_i)/n_i",
+     "Cumulative fraction without event Ŝ(t_i)"
+    ],
+    "rows": [
+     [
+      "2",
+      "3",
+      1,
+      14,
+      1,
+      0.92857,
+      0.92857
+     ],
+     [
+      "5 and 13",
+      "5",
+      2,
+      13,
+      2,
+      0.84615,
+      0.78571
+     ],
+     [
+      "7",
+      "7+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "10",
+      "8",
+      3,
+      10,
+      1,
+      0.9,
+      0.70714
+     ],
+     [
+      "1, 6 and 14",
+      "10",
+      4,
+      9,
+      3,
+      0.66667,
+      0.47143
+     ],
+     [
+      "9",
+      "12+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "4",
+      "14",
+      5,
+      5,
+      1,
+      0.8,
+      0.37714
+     ],
+     [
+      "11",
+      "17",
+      6,
+      4,
+      1,
+      0.75,
+      0.28286
+     ],
+     [
+      "8",
+      "21",
+      7,
+      3,
+      1,
+      0.66667,
+      0.18857
+     ],
+     [
+      "3",
+      "28+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "12",
+      "30+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    ]
+   },
+   "tasks": [
+    "a. Construct a survival table (do the calculations manually – do not use R) and show the following columns: time to event; interval number; number without an event at beginning of each interval; number who experienced an event (i.e., recovery of hearing) at end of interval; fraction who did not experience an event in interval; cumulative fraction without an event.",
+    "b. Using the data from Part (a), draw a Kaplan-Meier plot. What is the median time to event (i.e., what is the median time before hearing recovers)?"
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)).",
+   "steps": [
+    {
+     "title": "Name the procedure and order the times",
+     "general": [
+      "\\hat S(t_j)=\\prod_{i=1}^{m}\\left(\\frac{n_i-d_i}{n_i}\\right),\\quad t_m\\le t_j"
+     ],
+     "work": [
+      "3,\\ 5,\\ 5,\\ 7^{+},\\ 8,\\ 10,\\ 10,\\ 10,\\ 12^{+},\\ 14,\\ 17,\\ 21,\\ 28^{+},\\ 30^{+}"
+     ],
+     "words": "The times include four patients lost to follow-up, so the survival table and the Kaplan-Meier product-limit estimate are used. Tied event times form one interval with \\(d_i\\) larger than 1 (two at 5 and three at 10 days)."
+    },
+    {
+     "title": "Number without the event at the beginning of each interval",
+     "general": [
+      "n_i=n_{i-1}-d_{i-1}-(\\text{censored between }t_{i-1}\\text{ and }t_i)"
+     ],
+     "work": [
+      "n_1=14",
+      "n_{2}=14-1=13",
+      "n_{3}=13-2-1=10\\quad(7^{+}\\ \\text{leaves})",
+      "n_{4}=10-1=9",
+      "n_{5}=9-3-1=5\\quad(12^{+}\\ \\text{leaves})",
+      "n_{6}=5-1=4",
+      "n_{7}=4-1=3"
+     ],
+     "words": "Each censored patient stays in the count up to the censoring time and is removed before the next interval. The censored rows (7+, 12+, 28+, 30+) receive dashes in the interval columns."
+    },
+    {
+     "title": "Fraction without the event and cumulative fraction",
+     "general": [
+      "F_i=\\frac{n_i-d_i}{n_i}",
+      "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad\\hat S(t_0)=1"
+     ],
+     "work": [
+      "i=1:\\ t=3,\\ n=14,\\ d=1,\\ F=\\frac{14-1}{14}=0.92857,\\ \\hat S=0.92857\\times1.00000=0.92857",
+      "i=2:\\ t=5,\\ n=13,\\ d=2,\\ F=\\frac{13-2}{13}=0.84615,\\ \\hat S=0.84615\\times0.92857=0.78571",
+      "i=3:\\ t=8,\\ n=10,\\ d=1,\\ F=\\frac{10-1}{10}=0.90000,\\ \\hat S=0.90000\\times0.78571=0.70714",
+      "i=4:\\ t=10,\\ n=9,\\ d=3,\\ F=\\frac{9-3}{9}=0.66667,\\ \\hat S=0.66667\\times0.70714=0.47143",
+      "i=5:\\ t=14,\\ n=5,\\ d=1,\\ F=\\frac{5-1}{5}=0.80000,\\ \\hat S=0.80000\\times0.47143=0.37714",
+      "i=6:\\ t=17,\\ n=4,\\ d=1,\\ F=\\frac{4-1}{4}=0.75000,\\ \\hat S=0.75000\\times0.37714=0.28286",
+      "i=7:\\ t=21,\\ n=3,\\ d=1,\\ F=\\frac{3-1}{3}=0.66667,\\ \\hat S=0.66667\\times0.28286=0.18857"
+     ],
+     "words": "Each interval's fraction without the event is multiplied by the cumulative fraction of the row above. The last cumulative value is 0.18857 at 21 days."
+    },
+    {
+     "title": "Kaplan-Meier curve",
+     "general": [
+      "\\hat S(t)=\\hat S(t_i)\\ \\text{for}\\ t_i\\le t<t_{i+1}"
+     ],
+     "work": [
+      "1\\ (0\\le t<3),\\ 0.929,\\ 0.786,\\ 0.707,\\ 0.471,\\ 0.377,\\ 0.283,\\ 0.189\\ (t\\ge21)"
+     ],
+     "words": "The curve is a step function that drops at 3, 5, 8, 10, 14, 17 and 21 days. The censored times at 7, 12, 28 and 30 days do not produce drops, and they are marked on the curve without changing its height."
+    },
+    {
+     "title": "Median time to event",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed }t_j\\text{ with }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [
+      "\\hat S(8)=0.70714>0.5",
+      "\\hat S(10)=0.47143\\le0.5\\Rightarrow t_{\\text{median}}=10\\ \\text{days}"
+     ],
+     "words": "The cumulative fraction without the event first reaches 0.5 or less at 10 days, so the median time to recovery of hearing is 10 days. The estimate at 8 days is still 0.70714, so 8 is not the median."
+    }
+   ],
+   "conclusion": "The cumulative fraction without recovery of hearing is 0.92857, 0.78571, 0.70714, 0.47143, 0.37714, 0.28286 and 0.18857 at 3, 5, 8, 10, 14, 17 and 21 days. The median time to recovery of hearing is 10 days.",
+   "source": "Original neuroscience practice example",
+   "lookup": null,
+   "values": {
+    "times": [
+     "10",
+     "3",
+     "28+",
+     "14",
+     "5",
+     "10",
+     "7+",
+     "21",
+     "12+",
+     "8",
+     "17",
+     "30+",
+     "5",
+     "10"
+    ],
+    "n": [
+     14,
+     13,
+     10,
+     9,
+     5,
+     4,
+     3
+    ],
+    "d": [
+     1,
+     2,
+     1,
+     3,
+     1,
+     1,
+     1
+    ],
+    "S": [
+     0.9285714285714286,
+     0.7857142857142857,
+     0.7071428571428572,
+     0.4714285714285714,
+     0.37714285714285717,
+     0.28285714285714286,
+     0.18857142857142856
+    ],
+    "median": 10.0
+   },
+   "module": 26,
+   "tolerance": 0.5,
+   "answerName": "Median time to event (days)",
+   "answer": 10.0
+  },
+  {
+   "id": "n26-aphasia-naming-median",
+   "title": "Weeks to a naming criterion in post-stroke aphasia, with confidence limits",
+   "topic": "s26median",
+   "context": "In a study looking at aphasia (a language disorder caused by brain damage), twelve adults with aphasia after a left-hemisphere stroke received daily computer-based naming therapy. The time in weeks until each patient first named at least 80% of 60 trained line drawings correctly was recorded. Patients who stopped therapy before reaching the criterion were censored. The weeks for patients 1 to 12 were 12, 4, 14+, 6, 19, 9+, 10, 24+, 6, 16, 8 and 12, where a “+” marks a censored observation.",
+   "unit": "weeks",
+   "table": {
+    "headers": [
+     "Patient",
+     "Survival time t_i (weeks)",
+     "Interval i",
+     "Number without event n_i",
+     "Events d_i",
+     "F_i = (n_i − d_i)/n_i",
+     "Cumulative Ŝ(t_i)",
+     "s_Ŝ(t_i)",
+     "Lower 95% CI",
+     "Upper 95% CI"
+    ],
+    "rows": [
+     [
+      "2",
+      "4",
+      1,
+      12,
+      1,
+      0.917,
+      0.917,
+      0.08,
+      "0.760",
+      "1.000*"
+     ],
+     [
+      "4 and 9",
+      "6",
+      2,
+      11,
+      2,
+      0.818,
+      0.75,
+      0.125,
+      "0.505",
+      "0.995"
+     ],
+     [
+      "11",
+      "8",
+      3,
+      9,
+      1,
+      0.889,
+      0.667,
+      0.136,
+      "0.400",
+      "0.933"
+     ],
+     [
+      "6",
+      "9+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "7",
+      "10",
+      4,
+      7,
+      1,
+      0.857,
+      0.571,
+      0.146,
+      "0.285",
+      "0.858"
+     ],
+     [
+      "1 and 12",
+      "12",
+      5,
+      6,
+      2,
+      0.667,
+      0.381,
+      0.147,
+      "0.093",
+      "0.669"
+     ],
+     [
+      "3",
+      "14+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "10",
+      "16",
+      6,
+      3,
+      1,
+      0.667,
+      0.254,
+      0.143,
+      "0.000*",
+      "0.534"
+     ],
+     [
+      "5",
+      "19",
+      7,
+      2,
+      1,
+      0.5,
+      0.127,
+      0.115,
+      "0.000*",
+      "0.352"
+     ],
+     [
+      "8",
+      "24+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Build the survival table with every interval's n_i, d_i, fraction without the event and cumulative fraction. DO NOT use R.",
+    "(ii) Compute the standard error and the 95% confidence interval at each event time, truncating at 0 and 1.",
+    "(iii) What is the median time to the naming criterion, and what is its 95% confidence interval?"
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)), \\(s_{\\hat S(t_j)}\\) (standard error of \\(\\hat S(t_j)\\)), \\(z_\\alpha\\) (two-tailed critical value from the infinity row of the t table), \\(S(t_j)\\) (true survival function).",
+   "steps": [
+    {
+     "title": "Name the procedure and order the times",
+     "general": [
+      "\\hat S(t_j)=\\prod_{i=1}^{m}\\left(\\frac{n_i-d_i}{n_i}\\right),\\quad t_m\\le t_j"
+     ],
+     "work": [
+      "4,\\ 6,\\ 6,\\ 8,\\ 9^{+},\\ 10,\\ 12,\\ 12,\\ 14^{+},\\ 16,\\ 19,\\ 24^{+}"
+     ],
+     "words": "Three patients are censored, so the Kaplan-Meier product-limit estimate is used. Tied event times form one interval with \\(d_i\\) larger than 1 (two at 6 and two at 12 weeks)."
+    },
+    {
+     "title": "Numbers at risk",
+     "general": [
+      "n_i=n_{i-1}-d_{i-1}-(\\text{censored between }t_{i-1}\\text{ and }t_i)"
+     ],
+     "work": [
+      "n_1=12",
+      "n_{2}=12-1=11",
+      "n_{3}=11-2=9",
+      "n_{4}=9-1-1=7\\quad(9^{+}\\ \\text{leaves})",
+      "n_{5}=7-1=6",
+      "n_{6}=6-2-1=3\\quad(14^{+}\\ \\text{leaves})",
+      "n_{7}=3-1=2"
+     ],
+     "words": "The censored patients leave the count after their censoring time, so the patient censored at 9 weeks is removed before 10 weeks and the patient censored at 14 weeks is removed before 16 weeks."
+    },
+    {
+     "title": "Fraction without the event and cumulative fraction",
+     "general": [
+      "F_i=\\frac{n_i-d_i}{n_i}",
+      "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad\\hat S(t_0)=1"
+     ],
+     "work": [
+      "i=1:\\ t=4,\\ F=\\frac{12-1}{12}=0.917,\\ \\hat S=0.917\\times1.000=0.917",
+      "i=2:\\ t=6,\\ F=\\frac{11-2}{11}=0.818,\\ \\hat S=0.818\\times0.917=0.750",
+      "i=3:\\ t=8,\\ F=\\frac{9-1}{9}=0.889,\\ \\hat S=0.889\\times0.750=0.667",
+      "i=4:\\ t=10,\\ F=\\frac{7-1}{7}=0.857,\\ \\hat S=0.857\\times0.667=0.571",
+      "i=5:\\ t=12,\\ F=\\frac{6-2}{6}=0.667,\\ \\hat S=0.667\\times0.571=0.381",
+      "i=6:\\ t=16,\\ F=\\frac{3-1}{3}=0.667,\\ \\hat S=0.667\\times0.381=0.254",
+      "i=7:\\ t=19,\\ F=\\frac{2-1}{2}=0.500,\\ \\hat S=0.500\\times0.254=0.127"
+     ],
+     "words": "Each interval's fraction without the event is multiplied by the cumulative fraction of the row above. The two events at 6 weeks make the fraction for that interval 9/11."
+    },
+    {
+     "title": "Median time to event",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed }t_j\\text{ with }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [
+      "\\hat S(10)=0.571>0.5",
+      "\\hat S(12)=0.381\\le0.5\\Rightarrow t_{\\text{median}}=12\\ \\text{weeks}"
+     ],
+     "words": "The cumulative fraction without the event first reaches 0.5 or less at 12 weeks, so the median time to the naming criterion is 12 weeks. The estimate at 10 weeks is still 0.571, so 10 is not the median."
+    },
+    {
+     "title": "Read the critical value",
+     "general": [
+      "z_\\alpha=t_{\\alpha}(\\infty)"
+     ],
+     "work": [
+      "z_{0.05}=1.9600"
+     ],
+     "words": "In the infinity row of the class t table, the two-tailed 0.05 column prints 1.9600, so the 95% interval uses \\(z_{0.05}=1.96\\).",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "∞",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Standard errors and 95% confidence intervals",
+     "general": [
+      "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}",
+      "\\hat S(t_j)-z_\\alpha s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha s_{\\hat S(t_j)}"
+     ],
+     "work": [
+      "t=4:\\ s=0.917\\sqrt{0.0076}=0.080,\\ 0.917\\pm1.96(0.080)=(0.760,\\ 1.073)",
+      "t=6:\\ s=0.750\\sqrt{0.0278}=0.125,\\ 0.750\\pm1.96(0.125)=(0.505,\\ 0.995)",
+      "t=8:\\ s=0.667\\sqrt{0.0417}=0.136,\\ 0.667\\pm1.96(0.136)=(0.400,\\ 0.933)",
+      "t=10:\\ s=0.571\\sqrt{0.0655}=0.146,\\ 0.571\\pm1.96(0.146)=(0.285,\\ 0.858)",
+      "t=12:\\ s=0.381\\sqrt{0.1488}=0.147,\\ 0.381\\pm1.96(0.147)=(0.093,\\ 0.669)",
+      "t=16:\\ s=0.254\\sqrt{0.3155}=0.143,\\ 0.254\\pm1.96(0.143)=(-0.026,\\ 0.534)",
+      "t=19:\\ s=0.127\\sqrt{0.8155}=0.115,\\ 0.127\\pm1.96(0.115)=(-0.098,\\ 0.352)",
+      "t=4:\\ \\text{upper}\\to1.000,\\quad t=16:\\ \\text{lower}\\to0.000,\\quad t=19:\\ \\text{lower}\\to0.000"
+     ],
+     "words": "The running sum of \\(d_i/(n_i(n_i-d_i))\\) gives each standard error, and each interval is the estimate plus or minus 1.96 standard errors. A survival function cannot go above 1 or below 0, so the upper limit at 4 weeks is truncated at 1.000 and the lower limits at 16 and 19 weeks are truncated at 0.000."
+    },
+    {
+     "title": "95% confidence interval for the median",
+     "general": [
+      "\\text{lower limit: first }t_j\\text{ with lower CI}\\le0.5,\\quad\\text{upper limit: first }t_j\\text{ with upper CI}\\le0.5"
+     ],
+     "work": [
+      "\\text{lower CI}: 0.760,\\ 0.505,\\ 0.400\\le0.5\\Rightarrow8",
+      "\\text{upper CI}: 1.000,\\ 0.995,\\ 0.933,\\ 0.858,\\ 0.669,\\ 0.534,\\ 0.352\\le0.5\\Rightarrow19",
+      "95\\%\\ \\text{CI for the median}=[8,\\ 19]"
+     ],
+     "words": "The lower confidence curve first reaches 0.5 or below at 8 weeks (at 6 weeks it is 0.505, slightly above 0.5), and the upper curve first does so at 19 weeks."
+    }
+   ],
+   "conclusion": "The cumulative fraction still below the naming criterion is 0.917, 0.750, 0.667, 0.571, 0.381, 0.254 and 0.127 at 4, 6, 8, 10, 12, 16 and 19 weeks. The median time to the naming criterion is 12 weeks, with a 95% confidence interval of [8, 19] weeks.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "∞",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "times": [
+     "12",
+     "4",
+     "14+",
+     "6",
+     "19",
+     "9+",
+     "10",
+     "24+",
+     "6",
+     "16",
+     "8",
+     "12"
+    ],
+    "S": [
+     0.9166666666666666,
+     0.75,
+     0.6666666666666666,
+     0.5714285714285714,
+     0.38095238095238093,
+     0.25396825396825395,
+     0.12698412698412698
+    ],
+    "se": [
+     0.07978559231302818,
+     0.125,
+     0.13608276348795434,
+     0.14621894734833113,
+     0.14695557139246848,
+     0.1426470278105572,
+     0.11467139089047848
+    ],
+    "median": 12.0,
+    "medianCI": [
+     8.0,
+     19.0
+    ]
+   },
+   "module": 26,
+   "tolerance": 0.5,
+   "answerName": "Median time to event (weeks)",
+   "answer": 12.0
+  },
+  {
+   "id": "n26-smoking-relapse-ci",
+   "title": "Standard errors and 95% confidence limits for days to relapse after quitting smoking",
+   "topic": "s26ci",
+   "context": "In a study looking at nicotine addiction, thirteen adults who quit smoking with a smartphone coaching program were followed for up to 60 days. Relapse was defined as smoking on 7 days in a row, confirmed by exhaled carbon monoxide (CO) of at least 8 parts per million (ppm). The days to relapse were 2, 3, 3, 5, 8+, 9, 14, 14, 21+, 30, 38, 45 and 60+, where a “+” marks a participant lost to follow-up or still abstinent at 60 days. The Kaplan-Meier estimates are 0.923, 0.769, 0.692, 0.606, 0.433, 0.325, 0.216 and 0.108 at 2, 3, 5, 9, 14, 30, 38 and 45 days.",
+   "unit": "days",
+   "table": {
+    "headers": [
+     "t_i (days)",
+     "n_i",
+     "i",
+     "d_i",
+     "(n_i − d_i)/n_i",
+     "Ŝ(t_i)",
+     "d_i/(n_i(n_i − d_i))",
+     "s_Ŝ(t_i)",
+     "Lower 95% CI",
+     "Upper 95% CI"
+    ],
+    "rows": [
+     [
+      "2",
+      13,
+      1,
+      1,
+      0.923,
+      0.923,
+      0.006,
+      0.074,
+      "0.778",
+      "1.000*"
+     ],
+     [
+      "3",
+      12,
+      2,
+      2,
+      0.833,
+      0.769,
+      0.017,
+      0.117,
+      "0.540",
+      "0.998"
+     ],
+     [
+      "5",
+      10,
+      3,
+      1,
+      0.9,
+      0.692,
+      0.011,
+      0.128,
+      "0.441",
+      "0.943"
+     ],
+     [
+      "9",
+      8,
+      4,
+      1,
+      0.875,
+      0.606,
+      0.018,
+      0.138,
+      "0.335",
+      "0.877"
+     ],
+     [
+      "14",
+      7,
+      5,
+      2,
+      0.714,
+      0.433,
+      0.057,
+      0.143,
+      "0.152",
+      "0.713"
+     ],
+     [
+      "30",
+      4,
+      6,
+      1,
+      0.75,
+      0.325,
+      0.083,
+      0.142,
+      "0.045",
+      "0.604"
+     ],
+     [
+      "38",
+      3,
+      7,
+      1,
+      0.667,
+      0.216,
+      0.167,
+      0.13,
+      "0.000*",
+      "0.470"
+     ],
+     [
+      "45",
+      2,
+      8,
+      1,
+      0.5,
+      0.108,
+      0.5,
+      0.1,
+      "0.000*",
+      "0.305"
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Compute the standard error of Ŝ(t) at t = 5 days.",
+    "(ii) Compute the standard error and the 95% confidence interval at every relapse time, truncating at 0 and 1.",
+    "(iii) Give the 95% confidence interval for the median time to relapse."
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)), \\(s_{\\hat S(t_j)}\\) (standard error of \\(\\hat S(t_j)\\)), \\(z_\\alpha\\) (two-tailed critical value from the infinity row of the t table), \\(S(t_j)\\) (true survival function).",
+   "steps": [
+    {
+     "title": "Name the procedure",
+     "general": [
+      "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{\\text{all }t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}"
+     ],
+     "work": [
+      "\\hat S(t_j)\\ \\text{from the survival table}"
+     ],
+     "words": "\\(\\hat S(t_j)\\) is an estimate of the true survival function \\(S(t_j)\\), so it has a standard error. The standard error is the estimate times the square root of the running sum of \\(d_i/(n_i(n_i-d_i))\\) over every event time up to \\(t_j\\)."
+    },
+    {
+     "title": "Standard error at t = 5",
+     "general": [
+      "s_{\\hat S(t=5)}=\\hat S(5)\\sqrt{\\frac{d_1}{n_1(n_1-d_1)}+\\frac{d_2}{n_2(n_2-d_2)}+\\frac{d_3}{n_3(n_3-d_3)}}"
+     ],
+     "work": [
+      "s_{\\hat S(t=5)}=0.692\\sqrt{\\frac{1}{13(13-1)}+\\frac{2}{12(12-2)}+\\frac{1}{10(10-1)}}",
+      "=0.692\\sqrt{0.0064+0.0167+0.0111}=0.692\\sqrt{0.0342}=0.128"
+     ],
+     "words": "The three event times up to 5 days each add a term, and the square root of their sum is multiplied by \\(\\hat S(5)=0.692\\)."
+    },
+    {
+     "title": "Standard error at every death time",
+     "general": [
+      "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}"
+     ],
+     "work": [
+      "t=2:\\ s=0.923\\sqrt{\\frac{1}{13(13-1)}}=0.923\\sqrt{0.0064}=0.074",
+      "t=3:\\ s=0.769\\sqrt{0.0064+\\frac{2}{12(12-2)}}=0.769\\sqrt{0.0231}=0.117",
+      "t=5:\\ s=0.692\\sqrt{0.0231+\\frac{1}{10(10-1)}}=0.692\\sqrt{0.0342}=0.128",
+      "t=9:\\ s=0.606\\sqrt{0.0342+\\frac{1}{8(8-1)}}=0.606\\sqrt{0.0520}=0.138",
+      "t=14:\\ s=0.433\\sqrt{0.0520+\\frac{2}{7(7-2)}}=0.433\\sqrt{0.1092}=0.143",
+      "t=30:\\ s=0.325\\sqrt{0.1092+\\frac{1}{4(4-1)}}=0.325\\sqrt{0.1925}=0.142",
+      "t=38:\\ s=0.216\\sqrt{0.1925+\\frac{1}{3(3-1)}}=0.216\\sqrt{0.3592}=0.130",
+      "t=45:\\ s=0.108\\sqrt{0.3592+\\frac{1}{2(2-1)}}=0.108\\sqrt{0.8592}=0.100"
+     ],
+     "words": "The sum keeps growing as events accumulate while \\(\\hat S\\) keeps shrinking, so the standard error rises to 0.143 at 14 days and then falls to 0.100 at 45 days."
+    },
+    {
+     "title": "Read the critical value",
+     "general": [
+      "z_\\alpha=t_{\\alpha}(\\infty)"
+     ],
+     "work": [
+      "z_{0.05}=1.9600"
+     ],
+     "words": "In the infinity row of the class t table, the two-tailed 0.05 column prints 1.9600, so the 95% interval uses \\(z_{0.05}=1.96\\).",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "∞",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "95% confidence interval at every death time",
+     "general": [
+      "\\hat S(t_j)-z_\\alpha\\cdot s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha\\cdot s_{\\hat S(t_j)}"
+     ],
+     "work": [
+      "t=2:\\ 0.923\\pm1.96(0.074)=(0.778,\\ 1.068)\\to(0.778,\\ 1.000)",
+      "t=3:\\ 0.769\\pm1.96(0.117)=(0.540,\\ 0.998)",
+      "t=5:\\ 0.692\\pm1.96(0.128)=(0.441,\\ 0.943)",
+      "t=9:\\ 0.606\\pm1.96(0.138)=(0.335,\\ 0.877)",
+      "t=14:\\ 0.433\\pm1.96(0.143)=(0.152,\\ 0.713)",
+      "t=30:\\ 0.325\\pm1.96(0.142)=(0.045,\\ 0.604)",
+      "t=38:\\ 0.216\\pm1.96(0.130)=(-0.038,\\ 0.470)\\to(0.000,\\ 0.470)",
+      "t=45:\\ 0.108\\pm1.96(0.100)=(-0.088,\\ 0.305)\\to(0.000,\\ 0.305)"
+     ],
+     "words": "Each interval is the estimate plus or minus 1.96 standard errors. A survival function cannot go above 1 or below 0, so the upper limit at 2 days is truncated at 1.000 and the lower limits at 38 and 45 days are truncated at 0.000."
+    },
+    {
+     "title": "95% confidence interval for the median survival time",
+     "general": [
+      "\\text{lower limit: first }t_j\\text{ with lower CI}\\le0.5,\\quad\\text{upper limit: first }t_j\\text{ with upper CI}\\le0.5"
+     ],
+     "work": [
+      "\\text{lower CI}: 0.778,\\ 0.540,\\ 0.441\\le0.5\\Rightarrow5",
+      "\\text{upper CI}: 1.000,\\ 0.998,\\ 0.943,\\ 0.877,\\ 0.713,\\ 0.604,\\ 0.470\\le0.5\\Rightarrow38",
+      "95\\%\\ \\text{CI for the median}=[5,\\ 38]"
+     ],
+     "words": "The confidence interval for the median is read where the lower and upper confidence curves cross 0.5. The lower confidence curve first reaches 0.5 or below at 5 days, and the upper curve first does so at 38 days."
+    }
+   ],
+   "conclusion": "The standard error at 5 days is 0.128, and the 95% confidence interval for S(5) is 0.441 to 0.943. Across the curve the intervals run from (0.778, 1.000) at 2 days to (0.000, 0.305) at 45 days after truncation, and the 95% confidence interval for the median time to relapse of 14 days is [5, 38] days.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "∞",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "times": [
+     "2",
+     "3",
+     "3",
+     "5",
+     "8+",
+     "9",
+     "14",
+     "14",
+     "21+",
+     "30",
+     "38",
+     "45",
+     "60+"
+    ],
+    "se": [
+     0.07390530175619406,
+     0.11685454235580771,
+     0.12800773759043751,
+     0.13819663083204045,
+     0.1429771704421293,
+     0.14239013665384498,
+     0.12966122160428437,
+     0.10026821721005015
+    ],
+    "lower": [
+     0.7782225316347828,
+     0.5401958662133861,
+     0.4414125266304349,
+     0.33490383433843157,
+     0.15245705362573436,
+     0.04543456292769471,
+     0,
+     0
+    ],
+    "upper": [
+     1,
+     0.9982656722481524,
+     0.9432028579849498,
+     0.87663462720003,
+     0.7129275617588812,
+     0.603603898610767,
+     0.47048214819055123,
+     0.30469878265477524
+    ],
+    "medianCI": [
+     5.0,
+     38.0
+    ],
+    "z": 1.96
+   },
+   "module": 26,
+   "tolerance": 0.001,
+   "answerName": "Standard error s at t = 5",
+   "answer": 0.128008
+  },
+  {
+   "id": "n26-migraine-recurrence-ci",
+   "title": "Standard errors and 95% confidence limits for hours to migraine recurrence",
+   "topic": "s26ci",
+   "context": "In a clinical trial on migraine (recurring headaches often with nausea and sensitivity to light), twelve patients whose headache was relieved two hours after an acute treatment were followed for up to 48 hours (h) for headache recurrence (return of moderate or severe pain). The hours to recurrence were 6, 10, 12, 12, 16+, 20, 24, 30, 30+, 36, 42 and 48+, where a “+” marks a patient who stopped the diary or had no recurrence by 48 h. The Kaplan-Meier estimates are 0.917, 0.833, 0.667, 0.571, 0.476, 0.381, 0.254 and 0.127 at 6, 10, 12, 20, 24, 30, 36 and 42 hours.",
+   "unit": "hours",
+   "table": {
+    "headers": [
+     "t_i (hours)",
+     "n_i",
+     "i",
+     "d_i",
+     "(n_i − d_i)/n_i",
+     "Ŝ(t_i)",
+     "d_i/(n_i(n_i − d_i))",
+     "s_Ŝ(t_i)",
+     "Lower 95% CI",
+     "Upper 95% CI"
+    ],
+    "rows": [
+     [
+      "6",
+      12,
+      1,
+      1,
+      0.917,
+      0.917,
+      0.008,
+      0.08,
+      "0.760",
+      "1.000*"
+     ],
+     [
+      "10",
+      11,
+      2,
+      1,
+      0.909,
+      0.833,
+      0.009,
+      0.108,
+      "0.622",
+      "1.000*"
+     ],
+     [
+      "12",
+      10,
+      3,
+      2,
+      0.8,
+      0.667,
+      0.025,
+      0.136,
+      "0.400",
+      "0.933"
+     ],
+     [
+      "20",
+      7,
+      4,
+      1,
+      0.857,
+      0.571,
+      0.024,
+      0.146,
+      "0.285",
+      "0.858"
+     ],
+     [
+      "24",
+      6,
+      5,
+      1,
+      0.833,
+      0.476,
+      0.033,
+      0.15,
+      "0.183",
+      "0.770"
+     ],
+     [
+      "30",
+      5,
+      6,
+      1,
+      0.8,
+      0.381,
+      0.05,
+      0.147,
+      "0.093",
+      "0.669"
+     ],
+     [
+      "36",
+      3,
+      7,
+      1,
+      0.667,
+      0.254,
+      0.167,
+      0.143,
+      "0.000*",
+      "0.534"
+     ],
+     [
+      "42",
+      2,
+      8,
+      1,
+      0.5,
+      0.127,
+      0.5,
+      0.115,
+      "0.000*",
+      "0.352"
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Compute the standard error of Ŝ(t) at t = 12 h.",
+    "(ii) Compute the standard error and the 95% confidence interval at every recurrence time. Make sure to show your intermediate calculations.",
+    "(iii) What is the median time to recurrence, and what is its 95% confidence interval?"
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)), \\(s_{\\hat S(t_j)}\\) (standard error of \\(\\hat S(t_j)\\)), \\(z_\\alpha\\) (two-tailed critical value from the infinity row of the t table), \\(S(t_j)\\) (true survival function).",
+   "steps": [
+    {
+     "title": "Name the procedure",
+     "general": [
+      "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{\\text{all }t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}"
+     ],
+     "work": [
+      "\\hat S(t_j)\\ \\text{from the survival table}"
+     ],
+     "words": "\\(\\hat S(t_j)\\) is an estimate of the true survival function \\(S(t_j)\\), so it has a standard error. The standard error is the estimate times the square root of the running sum of \\(d_i/(n_i(n_i-d_i))\\) over every event time up to \\(t_j\\)."
+    },
+    {
+     "title": "Standard error at t = 12",
+     "general": [
+      "s_{\\hat S(t=12)}=\\hat S(12)\\sqrt{\\frac{d_1}{n_1(n_1-d_1)}+\\frac{d_2}{n_2(n_2-d_2)}+\\frac{d_3}{n_3(n_3-d_3)}}"
+     ],
+     "work": [
+      "s_{\\hat S(t=12)}=0.667\\sqrt{\\frac{1}{12(12-1)}+\\frac{1}{11(11-1)}+\\frac{2}{10(10-2)}}",
+      "=0.667\\sqrt{0.0076+0.0091+0.0250}=0.667\\sqrt{0.0417}=0.136"
+     ],
+     "words": "The three event times up to 12 hours each add a term, and the square root of their sum is multiplied by \\(\\hat S(12)=0.667\\)."
+    },
+    {
+     "title": "Standard error at every death time",
+     "general": [
+      "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}"
+     ],
+     "work": [
+      "t=6:\\ s=0.917\\sqrt{\\frac{1}{12(12-1)}}=0.917\\sqrt{0.0076}=0.080",
+      "t=10:\\ s=0.833\\sqrt{0.0076+\\frac{1}{11(11-1)}}=0.833\\sqrt{0.0167}=0.108",
+      "t=12:\\ s=0.667\\sqrt{0.0167+\\frac{2}{10(10-2)}}=0.667\\sqrt{0.0417}=0.136",
+      "t=20:\\ s=0.571\\sqrt{0.0417+\\frac{1}{7(7-1)}}=0.571\\sqrt{0.0655}=0.146",
+      "t=24:\\ s=0.476\\sqrt{0.0655+\\frac{1}{6(6-1)}}=0.476\\sqrt{0.0988}=0.150",
+      "t=30:\\ s=0.381\\sqrt{0.0988+\\frac{1}{5(5-1)}}=0.381\\sqrt{0.1488}=0.147",
+      "t=36:\\ s=0.254\\sqrt{0.1488+\\frac{1}{3(3-1)}}=0.254\\sqrt{0.3155}=0.143",
+      "t=42:\\ s=0.127\\sqrt{0.3155+\\frac{1}{2(2-1)}}=0.127\\sqrt{0.8155}=0.115"
+     ],
+     "words": "The sum keeps growing as events accumulate while \\(\\hat S\\) keeps shrinking, so the standard error rises to 0.150 at 24 hours and then falls to 0.115 at 42 hours."
+    },
+    {
+     "title": "Read the critical value",
+     "general": [
+      "z_\\alpha=t_{\\alpha}(\\infty)"
+     ],
+     "work": [
+      "z_{0.05}=1.9600"
+     ],
+     "words": "In the infinity row of the class t table, the two-tailed 0.05 column prints 1.9600, so the 95% interval uses \\(z_{0.05}=1.96\\).",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "∞",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "95% confidence interval at every death time",
+     "general": [
+      "\\hat S(t_j)-z_\\alpha\\cdot s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha\\cdot s_{\\hat S(t_j)}"
+     ],
+     "work": [
+      "t=6:\\ 0.917\\pm1.96(0.080)=(0.760,\\ 1.073)\\to(0.760,\\ 1.000)",
+      "t=10:\\ 0.833\\pm1.96(0.108)=(0.622,\\ 1.044)\\to(0.622,\\ 1.000)",
+      "t=12:\\ 0.667\\pm1.96(0.136)=(0.400,\\ 0.933)",
+      "t=20:\\ 0.571\\pm1.96(0.146)=(0.285,\\ 0.858)",
+      "t=24:\\ 0.476\\pm1.96(0.150)=(0.183,\\ 0.770)",
+      "t=30:\\ 0.381\\pm1.96(0.147)=(0.093,\\ 0.669)",
+      "t=36:\\ 0.254\\pm1.96(0.143)=(-0.026,\\ 0.534)\\to(0.000,\\ 0.534)",
+      "t=42:\\ 0.127\\pm1.96(0.115)=(-0.098,\\ 0.352)\\to(0.000,\\ 0.352)"
+     ],
+     "words": "Each interval is the estimate plus or minus 1.96 standard errors. A survival function cannot go above 1 or below 0, so the upper limits at 6 and 10 hours are truncated at 1.000 and the lower limits at 36 and 42 hours are truncated at 0.000."
+    },
+    {
+     "title": "95% confidence interval for the median survival time",
+     "general": [
+      "\\text{lower limit: first }t_j\\text{ with lower CI}\\le0.5,\\quad\\text{upper limit: first }t_j\\text{ with upper CI}\\le0.5"
+     ],
+     "work": [
+      "\\text{lower CI}: 0.760,\\ 0.622,\\ 0.400\\le0.5\\Rightarrow12",
+      "\\text{upper CI}: 1.000,\\ 1.000,\\ 0.933,\\ 0.858,\\ 0.770,\\ 0.669,\\ 0.534,\\ 0.352\\le0.5\\Rightarrow42",
+      "95\\%\\ \\text{CI for the median}=[12,\\ 42]"
+     ],
+     "words": "The confidence interval for the median is read where the lower and upper confidence curves cross 0.5. The lower confidence curve first reaches 0.5 or below at 12 hours, and the upper curve first does so at 42 hours."
+    }
+   ],
+   "conclusion": "The standard error at 12 hours is 0.136, and the 95% confidence interval for S(12) is 0.400 to 0.933. Across the curve the intervals run from (0.760, 1.000) at 6 hours to (0.000, 0.352) at 42 hours after truncation, and the 95% confidence interval for the median time to recurrence of 24 hours is [12, 42] hours.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "∞",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "times": [
+     "6",
+     "10",
+     "12",
+     "12",
+     "16+",
+     "20",
+     "24",
+     "30",
+     "30+",
+     "36",
+     "42",
+     "48+"
+    ],
+    "se": [
+     0.07978559231302818,
+     0.10758287072798378,
+     0.13608276348795434,
+     0.14621894734833113,
+     0.14968562961056137,
+     0.14695557139246848,
+     0.1426470278105572,
+     0.11467139089047848
+    ],
+    "lower": [
+     0.7602869057331314,
+     0.6224709067064851,
+     0.39994445023027614,
+     0.2848394346258424,
+     0.1828066421537759,
+     0.09291946102314269,
+     0,
+     0
+    ],
+    "upper": [
+     1,
+     1,
+     0.9333888831030571,
+     0.8580177082313004,
+     0.7695743102271764,
+     0.6689853008816191,
+     0.5335564284769461,
+     0.35174005312946477
+    ],
+    "medianCI": [
+     12.0,
+     42.0
+    ],
+    "z": 1.96
+   },
+   "module": 26,
+   "tolerance": 0.001,
+   "answerName": "Standard error s at t = 12",
+   "answer": 0.136083
+  },
+  {
+   "id": "n26-cocaine-reinstatement-logrank",
+   "title": "Days to reinstatement of cocaine seeking in stressed and handled rats",
+   "topic": "s26logrank",
+   "context": "Researchers interested in relapse to drug seeking did a study in rats trained to press a lever for intravenous cocaine. After extinction (lever pressing no longer produced the drug), sixteen rats were randomly assigned to a daily stress procedure (20 minutes of restraint) or to handling only, eight in each group, and the number of days until reinstatement (lever pressing at least twice the extinction baseline) was recorded for up to 14 days. Rats removed for a blocked catheter or not reinstated by day 14 were censored (indicated by a “+”). Stress: 2, 3, 3, 4, 5, 6+, 7, 9. Handling: 4, 7, 8+, 10, 12, 14+, 14+, 14+.",
+   "unit": "days",
+   "table": {
+    "headers": [
+     "t_i (days)",
+     "d_stress,i",
+     "n_stress,i",
+     "d_hand,i",
+     "n_hand,i",
+     "d_total,i",
+     "n_total,i",
+     "f_i = d_total,i/n_total,i",
+     "e_i = n_stress,i·f_i",
+     "d_stress,i − e_i",
+     "Contribution to s²_UL"
+    ],
+    "rows": [
+     [
+      "2",
+      1,
+      8,
+      0,
+      8,
+      1,
+      16,
+      0.062,
+      0.5,
+      0.5,
+      0.25
+     ],
+     [
+      "3",
+      2,
+      7,
+      0,
+      8,
+      2,
+      15,
+      0.133,
+      0.933,
+      1.067,
+      0.462
+     ],
+     [
+      "4",
+      1,
+      5,
+      1,
+      8,
+      2,
+      13,
+      0.154,
+      0.769,
+      0.231,
+      0.434
+     ],
+     [
+      "5",
+      1,
+      4,
+      0,
+      7,
+      1,
+      11,
+      0.091,
+      0.364,
+      0.636,
+      0.231
+     ],
+     [
+      "7",
+      1,
+      2,
+      1,
+      7,
+      2,
+      9,
+      0.222,
+      0.444,
+      0.556,
+      0.302
+     ],
+     [
+      "9",
+      1,
+      1,
+      0,
+      5,
+      1,
+      6,
+      0.167,
+      0.167,
+      0.833,
+      0.139
+     ],
+     [
+      "10",
+      0,
+      0,
+      1,
+      5,
+      1,
+      5,
+      0.2,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      "12",
+      0,
+      0,
+      1,
+      4,
+      1,
+      4,
+      0.25,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) State the null hypothesis in words.",
+    "(ii) Compute U_L, s_UL and the log-rank z. Make sure to show your intermediate calculations.",
+    "(iii) Is there a difference in time to reinstatement between the stressed and the handled rats? Use a significance level of α = 0.05 for your inference."
+   ],
+   "hypotheses": {
+    "null": "H_0:S_{\\text{stress}}(t)=S_{\\text{handling}}(t)",
+    "alternative": "H_A:S_{\\text{stress}}(t)\\ne S_{\\text{handling}}(t)",
+    "nullWords": "The curves for time to reinstatement of lever pressing are the same in stressed and handled rats.",
+    "alternativeWords": "The curves for time to reinstatement of lever pressing differ between stressed and handled rats."
+   },
+   "symbols": "\\(t_i\\) (time of interval \\(i\\), every distinct death time in either group), \\(d_{1,i},\\ n_{1,i}\\) (deaths and number at risk in the first group), \\(d_{2,i},\\ n_{2,i}\\) (deaths and number at risk in the second group), \\(d_{\\text{total},i},\\ n_{\\text{total},i}\\) (pooled deaths and number at risk), \\(f_i\\) (fraction of all people at risk who die), \\(e_i\\) (expected deaths in the first group under the null hypothesis), \\(U_L\\) (log-rank statistic, sum of observed minus expected deaths), \\(s_{U_L}\\) (standard error of \\(U_L\\)), \\(z\\) (log-rank test statistic).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:S_{\\text{stress}}(t)=S_{\\text{handling}}(t)"
+     ],
+     "work": [
+      "n_{\\text{stress}}=8,\\ n_{\\text{handling}}=8,\\ \\alpha=0.05"
+     ],
+     "words": "Two curves of time to reinstatement with censored rats are compared, so the procedure is the log-rank test. The null hypothesis is that the curves for time to reinstatement of lever pressing are the same in stressed and handled rats."
+    },
+    {
+     "title": "Numbers at risk at each reinstatement time",
+     "general": [
+      "n_{\\text{total},i}=n_{\\text{stress},i}+n_{\\text{handling},i}",
+      "d_{\\text{total},i}=d_{\\text{stress},i}+d_{\\text{handling},i}"
+     ],
+     "work": [
+      "t=2:\\ n_{\\text{total}}=8+8=16,\\ d_{\\text{total}}=1+0=1",
+      "t=3:\\ n_{\\text{total}}=7+8=15,\\ d_{\\text{total}}=2+0=2",
+      "t=4:\\ n_{\\text{total}}=5+8=13,\\ d_{\\text{total}}=1+1=2",
+      "t=5:\\ n_{\\text{total}}=4+7=11,\\ d_{\\text{total}}=1+0=1",
+      "t=7:\\ n_{\\text{total}}=2+7=9,\\ d_{\\text{total}}=1+1=2",
+      "t=9:\\ n_{\\text{total}}=1+5=6,\\ d_{\\text{total}}=1+0=1",
+      "t=10:\\ n_{\\text{total}}=0+5=5,\\ d_{\\text{total}}=0+1=1",
+      "t=12:\\ n_{\\text{total}}=0+4=4,\\ d_{\\text{total}}=0+1=1"
+     ],
+     "words": "Every day with a reinstatement in either group is an interval, eight in all. A censored rat stays in the count of its group up to its censoring time and leaves before the next reinstatement time."
+    },
+    {
+     "title": "Fraction reinstating and expected stress reinstatements",
+     "general": [
+      "f_i=\\frac{d_{\\text{total},i}}{n_{\\text{total},i}}",
+      "e_i=n_{\\text{stress},i}f_i"
+     ],
+     "work": [
+      "t=2:\\ n_{\\text{stress}}=8,\\ n_{\\text{handling}}=8,\\ f=1/16=0.062,\\ e=8(0.0625)=0.500,\\ d-e=1-0.500=0.500",
+      "t=3:\\ n_{\\text{stress}}=7,\\ n_{\\text{handling}}=8,\\ f=2/15=0.133,\\ e=7(0.1333)=0.933,\\ d-e=2-0.933=1.067",
+      "t=4:\\ n_{\\text{stress}}=5,\\ n_{\\text{handling}}=8,\\ f=2/13=0.154,\\ e=5(0.1538)=0.769,\\ d-e=1-0.769=0.231",
+      "t=5:\\ n_{\\text{stress}}=4,\\ n_{\\text{handling}}=7,\\ f=1/11=0.091,\\ e=4(0.0909)=0.364,\\ d-e=1-0.364=0.636",
+      "t=7:\\ n_{\\text{stress}}=2,\\ n_{\\text{handling}}=7,\\ f=2/9=0.222,\\ e=2(0.2222)=0.444,\\ d-e=1-0.444=0.556",
+      "t=9:\\ n_{\\text{stress}}=1,\\ n_{\\text{handling}}=5,\\ f=1/6=0.167,\\ e=1(0.1667)=0.167,\\ d-e=1-0.167=0.833",
+      "t=10:\\ n_{\\text{stress}}=0,\\ n_{\\text{handling}}=5,\\ f=1/5=0.200,\\ e=0(0.2000)=0.000,\\ d-e=0-0.000=0.000",
+      "t=12:\\ n_{\\text{stress}}=0,\\ n_{\\text{handling}}=4,\\ f=1/4=0.250,\\ e=0(0.2500)=0.000,\\ d-e=0-0.000=0.000"
+     ],
+     "words": "Under the null hypothesis both groups have reinstatements at the pooled rate \\(f_i\\), so the expected stress reinstatements are the stress number at risk times \\(f_i\\)."
+    },
+    {
+     "title": "Sum the observed minus expected reinstatements",
+     "general": [
+      "U_L=\\sum\\left(d_{\\text{stress},i}-e_{\\text{stress},i}\\right)"
+     ],
+     "work": [
+      "U_L=0.500+1.067+0.231+0.636+0.556+0.833+0.000+0.000=3.823",
+      "\\sum d_{\\text{stress},i}=7,\\quad\\sum e_i=3.177"
+     ],
+     "words": "The stress group has 7 reinstatements against about 3.18 expected, so \\(U_L\\) is positive and more stress reinstatements occur than equal curves would predict."
+    },
+    {
+     "title": "Standard error of U_L",
+     "general": [
+      "s_{U_L}=\\sqrt{\\sum\\frac{n_{\\text{stress},i}\\cdot n_{\\text{handling},i}\\cdot d_{\\text{total},i}\\left(n_{\\text{total},i}-d_{\\text{total},i}\\right)}{n_{\\text{total},i}^{2}\\left(n_{\\text{total},i}-1\\right)}}"
+     ],
+     "work": [
+      "t=2:\\ \\frac{8\\cdot8\\cdot1(16-1)}{16^2(16-1)}=0.250",
+      "t=3:\\ \\frac{7\\cdot8\\cdot2(15-2)}{15^2(15-1)}=0.462",
+      "t=4:\\ \\frac{5\\cdot8\\cdot2(13-2)}{13^2(13-1)}=0.434",
+      "t=5:\\ \\frac{4\\cdot7\\cdot1(11-1)}{11^2(11-1)}=0.231",
+      "t=7:\\ \\frac{2\\cdot7\\cdot2(9-2)}{9^2(9-1)}=0.302",
+      "t=9:\\ \\frac{1\\cdot5\\cdot1(6-1)}{6^2(6-1)}=0.139",
+      "t=10:\\ \\frac{0\\cdot5\\cdot1(5-1)}{5^2(5-1)}=0.000",
+      "t=12:\\ \\frac{0\\cdot4\\cdot1(4-1)}{4^2(4-1)}=0.000",
+      "s^2_{U_L}=1.819,\\quad s_{U_L}=\\sqrt{1.819}=1.349"
+     ],
+     "words": "Each reinstatement time contributes one term to the variance of \\(U_L\\), and the square root of the total is the standard error."
+    },
+    {
+     "title": "Compute the log-rank z",
+     "general": [
+      "z=\\frac{|U_L|-\\frac12}{s_{U_L}}"
+     ],
+     "work": [
+      "z=\\frac{3.823-0.500}{1.349}=2.464"
+     ],
+     "words": "One half is subtracted from \\(|U_L|\\) as the continuity correction before dividing by the standard error."
+    },
+    {
+     "title": "Read the critical value",
+     "general": [
+      "z_{\\text{critical}}=t_\\alpha(\\nu\\to\\infty)"
+     ],
+     "work": [
+      "z_{0.05}=1.9600"
+     ],
+     "words": "In the infinity row of the class t table, the two-tailed 0.05 column prints 1.9600.",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "∞",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Decision and P range",
+     "general": [
+      "z>z_\\alpha\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "z=2.464>1.9600\\Rightarrow\\text{reject }H_0",
+      "t_{0.02}(\\infty)=2.3263<2.464<t_{0.01}(\\infty)=2.5758\\Rightarrow0.01<P<0.02"
+     ],
+     "words": "The statistic exceeds 1.9600, so the null hypothesis is rejected. In the infinity row it lies between the 0.02 and 0.01 columns, so 0.01 < P < 0.02."
+    }
+   ],
+   "conclusion": "U_L = 3.823, s_UL = 1.349 and z = 2.464, which is larger than the critical value 1.9600, so the null hypothesis is rejected (0.01 < P < 0.02). There is a difference in time to reinstatement between the two groups, with 7 reinstatements in the stress group against 3.18 expected.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "∞",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "stress": [
+     "2",
+     "3",
+     "3",
+     "4",
+     "5",
+     "6+",
+     "7",
+     "9"
+    ],
+    "handling": [
+     "4",
+     "7",
+     "8+",
+     "10",
+     "12",
+     "14+",
+     "14+",
+     "14+"
+    ],
+    "UL": 3.822688422688423,
+    "s2UL": 1.8189102549009308,
+    "sUL": 1.3486698094422263,
+    "z": 2.4636782105047623,
+    "expectedStress": 3.177311577311577,
+    "critical": 1.96,
+    "Prange": "0.01 < P < 0.02"
+   },
+   "module": 26,
+   "tolerance": 0.0123,
+   "answerName": "Log-rank z",
+   "answer": 2.46368
+  },
+  {
+   "id": "n26-babbling-preterm-logrank",
+   "title": "Weeks of corrected age to canonical babbling in preterm and term infants",
+   "topic": "s26logrank",
+   "context": "In a study looking at speech development, the age at onset of canonical babbling (repeated consonant-vowel syllables such as “bababa”) was recorded in weeks of corrected age (age counted from the due date) for eight infants born preterm and eight infants born at term. Infants were recorded at home every week up to 36 weeks, and families who left the study were censored (indicated by a “+”). Preterm: 24, 26, 27, 28+, 30, 31, 33, 36+. Term: 23, 25, 26, 28, 29, 30+, 32, 34.",
+   "unit": "weeks",
+   "table": {
+    "headers": [
+     "t_i (weeks)",
+     "d_pre,i",
+     "n_pre,i",
+     "d_term,i",
+     "n_term,i",
+     "d_total,i",
+     "n_total,i",
+     "f_i = d_total,i/n_total,i",
+     "e_i = n_pre,i·f_i",
+     "d_pre,i − e_i",
+     "Contribution to s²_UL"
+    ],
+    "rows": [
+     [
+      "23",
+      0,
+      8,
+      1,
+      8,
+      1,
+      16,
+      0.062,
+      0.5,
+      -0.5,
+      0.25
+     ],
+     [
+      "24",
+      1,
+      8,
+      0,
+      7,
+      1,
+      15,
+      0.067,
+      0.533,
+      0.467,
+      0.249
+     ],
+     [
+      "25",
+      0,
+      7,
+      1,
+      7,
+      1,
+      14,
+      0.071,
+      0.5,
+      -0.5,
+      0.25
+     ],
+     [
+      "26",
+      1,
+      7,
+      1,
+      6,
+      2,
+      13,
+      0.154,
+      1.077,
+      -0.077,
+      0.456
+     ],
+     [
+      "27",
+      1,
+      6,
+      0,
+      5,
+      1,
+      11,
+      0.091,
+      0.545,
+      0.455,
+      0.248
+     ],
+     [
+      "28",
+      0,
+      5,
+      1,
+      5,
+      1,
+      10,
+      0.1,
+      0.5,
+      -0.5,
+      0.25
+     ],
+     [
+      "29",
+      0,
+      4,
+      1,
+      4,
+      1,
+      8,
+      0.125,
+      0.5,
+      -0.5,
+      0.25
+     ],
+     [
+      "30",
+      1,
+      4,
+      0,
+      3,
+      1,
+      7,
+      0.143,
+      0.571,
+      0.429,
+      0.245
+     ],
+     [
+      "31",
+      1,
+      3,
+      0,
+      2,
+      1,
+      5,
+      0.2,
+      0.6,
+      0.4,
+      0.24
+     ],
+     [
+      "32",
+      0,
+      2,
+      1,
+      2,
+      1,
+      4,
+      0.25,
+      0.5,
+      -0.5,
+      0.25
+     ],
+     [
+      "33",
+      1,
+      2,
+      0,
+      1,
+      1,
+      3,
+      0.333,
+      0.667,
+      0.333,
+      0.222
+     ],
+     [
+      "34",
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      0.5,
+      0.5,
+      -0.5,
+      0.25
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) At every onset time find the number of infants at risk in each group and the expected number of onsets in the preterm group.",
+    "(ii) Compute U_L, s_UL and the log-rank z. DO NOT use R.",
+    "(iii) Based on the recorded data, is there evidence that the age at babbling onset is different in these two groups? Please state how you reached your conclusions."
+   ],
+   "hypotheses": {
+    "null": "H_0:S_{\\text{preterm}}(t)=S_{\\text{term}}(t)",
+    "alternative": "H_A:S_{\\text{preterm}}(t)\\ne S_{\\text{term}}(t)",
+    "nullWords": "The curves for age at onset of canonical babbling are the same in preterm and term infants.",
+    "alternativeWords": "The curves for age at onset of canonical babbling differ between preterm and term infants."
+   },
+   "symbols": "\\(t_i\\) (time of interval \\(i\\), every distinct death time in either group), \\(d_{1,i},\\ n_{1,i}\\) (deaths and number at risk in the first group), \\(d_{2,i},\\ n_{2,i}\\) (deaths and number at risk in the second group), \\(d_{\\text{total},i},\\ n_{\\text{total},i}\\) (pooled deaths and number at risk), \\(f_i\\) (fraction of all people at risk who die), \\(e_i\\) (expected deaths in the first group under the null hypothesis), \\(U_L\\) (log-rank statistic, sum of observed minus expected deaths), \\(s_{U_L}\\) (standard error of \\(U_L\\)), \\(z\\) (log-rank test statistic).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:S_{\\text{preterm}}(t)=S_{\\text{term}}(t)"
+     ],
+     "work": [
+      "n_{\\text{preterm}}=8,\\ n_{\\text{term}}=8,\\ \\alpha=0.05"
+     ],
+     "words": "Two curves of age at babbling onset with censored infants are compared, so the procedure is the log-rank test. The null hypothesis is that the curves for age at onset of canonical babbling are the same in preterm and term infants."
+    },
+    {
+     "title": "Numbers at risk at each onset time",
+     "general": [
+      "n_{\\text{total},i}=n_{\\text{preterm},i}+n_{\\text{term},i}",
+      "d_{\\text{total},i}=d_{\\text{preterm},i}+d_{\\text{term},i}"
+     ],
+     "work": [
+      "t=23:\\ n_{\\text{total}}=8+8=16,\\ d_{\\text{total}}=0+1=1",
+      "t=24:\\ n_{\\text{total}}=8+7=15,\\ d_{\\text{total}}=1+0=1",
+      "t=25:\\ n_{\\text{total}}=7+7=14,\\ d_{\\text{total}}=0+1=1",
+      "t=26:\\ n_{\\text{total}}=7+6=13,\\ d_{\\text{total}}=1+1=2",
+      "t=27:\\ n_{\\text{total}}=6+5=11,\\ d_{\\text{total}}=1+0=1",
+      "t=28:\\ n_{\\text{total}}=5+5=10,\\ d_{\\text{total}}=0+1=1",
+      "t=29:\\ n_{\\text{total}}=4+4=8,\\ d_{\\text{total}}=0+1=1",
+      "t=30:\\ n_{\\text{total}}=4+3=7,\\ d_{\\text{total}}=1+0=1",
+      "t=31:\\ n_{\\text{total}}=3+2=5,\\ d_{\\text{total}}=1+0=1",
+      "t=32:\\ n_{\\text{total}}=2+2=4,\\ d_{\\text{total}}=0+1=1",
+      "t=33:\\ n_{\\text{total}}=2+1=3,\\ d_{\\text{total}}=1+0=1",
+      "t=34:\\ n_{\\text{total}}=1+1=2,\\ d_{\\text{total}}=0+1=1"
+     ],
+     "words": "Every week with an onset in either group is an interval, twelve in all. A censored infant stays in the count of its group up to its censoring time and leaves before the next onset time. The preterm infant censored at 28 weeks is still at risk at 28 weeks and leaves the preterm count before 29 weeks. The term infant censored at 30 weeks is still at risk at 30 weeks and leaves the term count before 31 weeks."
+    },
+    {
+     "title": "Fraction starting to babble and expected preterm onsets",
+     "general": [
+      "f_i=\\frac{d_{\\text{total},i}}{n_{\\text{total},i}}",
+      "e_i=n_{\\text{preterm},i}f_i"
+     ],
+     "work": [
+      "t=23:\\ n_{\\text{preterm}}=8,\\ n_{\\text{term}}=8,\\ f=1/16=0.062,\\ e=8(0.0625)=0.500,\\ d-e=0-0.500=-0.500",
+      "t=24:\\ n_{\\text{preterm}}=8,\\ n_{\\text{term}}=7,\\ f=1/15=0.067,\\ e=8(0.0667)=0.533,\\ d-e=1-0.533=0.467",
+      "t=25:\\ n_{\\text{preterm}}=7,\\ n_{\\text{term}}=7,\\ f=1/14=0.071,\\ e=7(0.0714)=0.500,\\ d-e=0-0.500=-0.500",
+      "t=26:\\ n_{\\text{preterm}}=7,\\ n_{\\text{term}}=6,\\ f=2/13=0.154,\\ e=7(0.1538)=1.077,\\ d-e=1-1.077=-0.077",
+      "t=27:\\ n_{\\text{preterm}}=6,\\ n_{\\text{term}}=5,\\ f=1/11=0.091,\\ e=6(0.0909)=0.545,\\ d-e=1-0.545=0.455",
+      "t=28:\\ n_{\\text{preterm}}=5,\\ n_{\\text{term}}=5,\\ f=1/10=0.100,\\ e=5(0.1000)=0.500,\\ d-e=0-0.500=-0.500",
+      "t=29:\\ n_{\\text{preterm}}=4,\\ n_{\\text{term}}=4,\\ f=1/8=0.125,\\ e=4(0.1250)=0.500,\\ d-e=0-0.500=-0.500",
+      "t=30:\\ n_{\\text{preterm}}=4,\\ n_{\\text{term}}=3,\\ f=1/7=0.143,\\ e=4(0.1429)=0.571,\\ d-e=1-0.571=0.429",
+      "t=31:\\ n_{\\text{preterm}}=3,\\ n_{\\text{term}}=2,\\ f=1/5=0.200,\\ e=3(0.2000)=0.600,\\ d-e=1-0.600=0.400",
+      "t=32:\\ n_{\\text{preterm}}=2,\\ n_{\\text{term}}=2,\\ f=1/4=0.250,\\ e=2(0.2500)=0.500,\\ d-e=0-0.500=-0.500",
+      "t=33:\\ n_{\\text{preterm}}=2,\\ n_{\\text{term}}=1,\\ f=1/3=0.333,\\ e=2(0.3333)=0.667,\\ d-e=1-0.667=0.333",
+      "t=34:\\ n_{\\text{preterm}}=1,\\ n_{\\text{term}}=1,\\ f=1/2=0.500,\\ e=1(0.5000)=0.500,\\ d-e=0-0.500=-0.500"
+     ],
+     "words": "Under the null hypothesis both groups have onsets at the pooled rate \\(f_i\\), so the expected preterm onsets are the preterm number at risk times \\(f_i\\)."
+    },
+    {
+     "title": "Sum the observed minus expected onsets",
+     "general": [
+      "U_L=\\sum\\left(d_{\\text{preterm},i}-e_{\\text{preterm},i}\\right)"
+     ],
+     "work": [
+      "U_L=-0.500+0.467-0.500-0.077+0.455-0.500-0.500+0.429+0.400-0.500+0.333-0.500=-0.994",
+      "\\sum d_{\\text{preterm},i}=6,\\quad\\sum e_i=6.994"
+     ],
+     "words": "The preterm group has 6 onsets against about 6.99 expected, so \\(U_L\\) is negative and fewer preterm onsets occur than equal curves would predict."
+    },
+    {
+     "title": "Standard error of U_L",
+     "general": [
+      "s_{U_L}=\\sqrt{\\sum\\frac{n_{\\text{preterm},i}\\cdot n_{\\text{term},i}\\cdot d_{\\text{total},i}\\left(n_{\\text{total},i}-d_{\\text{total},i}\\right)}{n_{\\text{total},i}^{2}\\left(n_{\\text{total},i}-1\\right)}}"
+     ],
+     "work": [
+      "t=23:\\ \\frac{8\\cdot8\\cdot1(16-1)}{16^2(16-1)}=0.250",
+      "t=24:\\ \\frac{8\\cdot7\\cdot1(15-1)}{15^2(15-1)}=0.249",
+      "t=25:\\ \\frac{7\\cdot7\\cdot1(14-1)}{14^2(14-1)}=0.250",
+      "t=26:\\ \\frac{7\\cdot6\\cdot2(13-2)}{13^2(13-1)}=0.456",
+      "t=27:\\ \\frac{6\\cdot5\\cdot1(11-1)}{11^2(11-1)}=0.248",
+      "t=28:\\ \\frac{5\\cdot5\\cdot1(10-1)}{10^2(10-1)}=0.250",
+      "t=29:\\ \\frac{4\\cdot4\\cdot1(8-1)}{8^2(8-1)}=0.250",
+      "t=30:\\ \\frac{4\\cdot3\\cdot1(7-1)}{7^2(7-1)}=0.245",
+      "t=31:\\ \\frac{3\\cdot2\\cdot1(5-1)}{5^2(5-1)}=0.240",
+      "t=32:\\ \\frac{2\\cdot2\\cdot1(4-1)}{4^2(4-1)}=0.250",
+      "t=33:\\ \\frac{2\\cdot1\\cdot1(3-1)}{3^2(3-1)}=0.222",
+      "t=34:\\ \\frac{1\\cdot1\\cdot1(2-1)}{2^2(2-1)}=0.250",
+      "s^2_{U_L}=3.160,\\quad s_{U_L}=\\sqrt{3.160}=1.778"
+     ],
+     "words": "Each onset time contributes one term to the variance of \\(U_L\\), and the square root of the total is the standard error."
+    },
+    {
+     "title": "Compute the log-rank z",
+     "general": [
+      "z=\\frac{|U_L|-\\frac12}{s_{U_L}}"
+     ],
+     "work": [
+      "z=\\frac{0.994-0.500}{1.778}=0.278"
+     ],
+     "words": "The absolute value of \\(U_L\\) is used, because the test is two-sided. One half is subtracted from \\(|U_L|\\) as the continuity correction before dividing by the standard error."
+    },
+    {
+     "title": "Read the critical value",
+     "general": [
+      "z_{\\text{critical}}=t_\\alpha(\\nu\\to\\infty)"
+     ],
+     "work": [
+      "z_{0.05}=1.9600"
+     ],
+     "words": "In the infinity row of the class t table, the two-tailed 0.05 column prints 1.9600.",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "∞",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Decision and P range",
+     "general": [
+      "z>z_\\alpha\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "z=0.278<1.9600\\Rightarrow\\text{do not reject }H_0",
+      "z=0.278<t_{0.50}(\\infty)=0.6745\\Rightarrow P>0.50"
+     ],
+     "words": "The statistic is below 1.9600, so the null hypothesis is not rejected. It is even below the 0.50 column of the infinity row, 0.6745, so P > 0.50."
+    }
+   ],
+   "conclusion": "U_L = -0.994, s_UL = 1.778 and z = 0.278, which is less than 1.9600, so the null hypothesis is not rejected (P > 0.50). There is no evidence of a difference in age at onset of canonical babbling between preterm and term infants.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "∞",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "preterm": [
+     "24",
+     "26",
+     "27",
+     "28+",
+     "30",
+     "31",
+     "33",
+     "36+"
+    ],
+    "term": [
+     "23",
+     "25",
+     "26",
+     "28",
+     "29",
+     "30+",
+     "32",
+     "34"
+    ],
+    "UL": -0.9938061938061938,
+    "s2UL": 3.159564256367453,
+    "sUL": 1.7775163167654617,
+    "z": 0.27780684157362373,
+    "expectedPreterm": 6.993806193806194,
+    "critical": 1.96,
+    "Prange": "P > 0.50"
+   },
+   "module": 26,
+   "tolerance": 0.0014,
+   "answerName": "Log-rank z",
+   "answer": 0.27781
+  },
+  {
+   "id": "n26-stroke-walking-routput",
+   "title": "Reading survfit and survdiff output for days to independent walking after stroke",
+   "topic": "s26routput",
+   "context": "In a clinical trial on recovery after stroke, twenty patients who could not walk without help were randomly assigned to robot-assisted gait training (a powered frame that moves the legs on a treadmill) or to conventional physiotherapy, ten in each group. The number of days until independent walking (a Functional Ambulation Category, a 0 to 5 walking scale, of 4 or more) was recorded for up to 60 days. The data are entered with one row per patient: Time (days to independent walking or to the last follow-up), Event (1 = independent walking reached, 0 = censored) and Group (1 = robot-assisted, 2 = conventional). The fit is Fit <- survfit(Surv(Time, Event) ~ Group, data = Data, conf.type = \"plain\", type = \"kaplan-meier\"). The table holds summary(Fit) for Group = 1. For Group = 2 the last row of summary(Fit) is time 47, n.risk 3, n.event 1, survival 0.267, std.err 0.1501. The log-rank test survdiff(Surv(Time, Event) ~ Group, data = Data, rho = 0) prints N = 10 and 10, Observed 7 and 7, Expected 5.95 and 8.05, (O−E)^2/E 0.186 and 0.137, (O−E)^2/V 0.337 and 0.337, and Chisq = 0.3 on 1 degrees of freedom, p = 0.6.",
+   "unit": "days",
+   "table": {
+    "headers": [
+     "time",
+     "n.risk",
+     "n.event",
+     "survival",
+     "std.err",
+     "lower 95% CI",
+     "upper 95% CI"
+    ],
+    "rows": [
+     [
+      "7",
+      10,
+      1,
+      0.9,
+      0.0949,
+      0.7141,
+      1.0
+     ],
+     [
+      "12",
+      9,
+      2,
+      0.7,
+      0.1449,
+      0.416,
+      0.984
+     ],
+     [
+      "15",
+      7,
+      1,
+      0.6,
+      0.1549,
+      0.2964,
+      0.904
+     ],
+     [
+      "21",
+      5,
+      1,
+      0.48,
+      0.164,
+      0.1587,
+      0.801
+     ],
+     [
+      "26",
+      4,
+      1,
+      0.36,
+      0.161,
+      0.0445,
+      0.676
+     ],
+     [
+      "35",
+      3,
+      1,
+      0.24,
+      0.1453,
+      0.0,
+      0.525
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Explain what n.risk, n.event, survival and std.err in the summary table are in the notation of the survival table.",
+    "(ii) Find the median time to independent walking of the robot-assisted group from the summary table.",
+    "(iii) Using the survdiff output, is there a difference in time to independent walking between the two groups? Use a significance level of α = 0.05 for your inference."
+   ],
+   "hypotheses": {
+    "null": "H_0:S_{\\text{robot}}(t)=S_{\\text{conventional}}(t)",
+    "alternative": "H_A:S_{\\text{robot}}(t)\\ne S_{\\text{conventional}}(t)",
+    "nullWords": "The curves for time to independent walking are the same with robot-assisted gait training and conventional physiotherapy.",
+    "alternativeWords": "The curves for time to independent walking differ between the two kinds of therapy."
+   },
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)), \\(s_{\\hat S(t_j)}\\) (standard error of \\(\\hat S(t_j)\\)), \\(z_\\alpha\\) (two-tailed critical value from the infinity row of the t table), \\(S(t_j)\\) (true survival function), \\(O\\) (observed deaths in a group), \\(E\\) (expected deaths in a group under the null hypothesis), \\(\\chi^2\\) (log-rank chi-square printed by survdiff).",
+   "steps": [
+    {
+     "title": "Match the output columns to the survival table",
+     "general": [
+      "\\text{n.risk}=n_i,\\ \\text{n.event}=d_i,\\ \\text{survival}=\\hat S(t_i),\\ \\text{std.err}=s_{\\hat S(t_i)}"
+     ],
+     "work": [
+      "t=7:\\ n_1=10,\\ d_1=1,\\ \\hat S=\\frac{10-1}{10}=0.90",
+      "s_{\\hat S(7)}=0.90\\sqrt{\\frac{1}{10(9)}}=0.0949"
+     ],
+     "words": "Each row of summary(Fit) is one interval of the survival table, so the printed survival is the Kaplan-Meier product-limit estimate and std.err is its standard error from the same formula as the hand calculation. Days with only censored patients, such as 20, do not appear as rows."
+    },
+    {
+     "title": "Plain confidence limits",
+     "general": [
+      "\\hat S(t_j)\\pm z_\\alpha\\cdot s_{\\hat S(t_j)}"
+     ],
+     "work": [
+      "t=7:\\ 0.90\\pm1.96(0.0949)=(0.714,\\ 1.086)\\to(0.714,\\ 1.000)",
+      "t=35:\\ 0.24\\pm1.96(0.1453)=(-0.045,\\ 0.525)\\to(0.000,\\ 0.525)"
+     ],
+     "words": "The option conf.type = \"plain\" gives the interval estimate plus or minus 1.96 standard errors, truncated at 1 and 0."
+    },
+    {
+     "title": "Median survival time of the robot-assisted group",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed }t_j\\text{ with }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [
+      "\\hat S(15)=0.60>0.5",
+      "\\hat S(21)=0.48\\le0.5\\Rightarrow t_{\\text{median}}=21\\ \\text{days}"
+     ],
+     "words": "The survival column first falls to 0.5 or below in the row for 21 days, so the median time to independent walking of the robot-assisted group is 21 days. The conventional curve also falls to 0.5 or below, at 24 days."
+    },
+    {
+     "title": "State the log-rank hypotheses",
+     "general": [
+      "H_0:S_{\\text{robot}}(t)=S_{\\text{conventional}}(t)"
+     ],
+     "work": [
+      "\\text{rho}=0\\Rightarrow\\text{log-rank test}"
+     ],
+     "words": "The argument rho = 0 makes survdiff run the log-rank test. The null hypothesis is that the curves for time to independent walking are the same with robot-assisted gait training and conventional physiotherapy."
+    },
+    {
+     "title": "Read observed and expected events",
+     "general": [
+      "\\sum O=\\sum E=\\text{total deaths}"
+     ],
+     "work": [
+      "O_1=7,\\ E_1=5.95",
+      "O_2=7,\\ E_2=8.05",
+      "7+7=5.95+8.05=14"
+     ],
+     "words": "The robot-assisted group has 7 events against 5.95 expected under the null hypothesis, and the conventional group has 7 against 8.05. Observed minus expected for group 1 is \\(U_L\\), about 1.05."
+    },
+    {
+     "title": "Relate the chi-square to U_L and s_UL",
+     "general": [
+      "\\chi^2=\\frac{(O-E)^2}{V}=\\left(\\frac{U_L}{s_{U_L}}\\right)^2"
+     ],
+     "work": [
+      "\\left(\\frac{1.052}{1.812}\\right)^2=0.337",
+      "\\chi^2=0.3,\\ \\nu=1"
+     ],
+     "words": "The (O−E)^2/V column equals the squared ratio of \\(U_L\\) to its standard error, 0.337. survdiff applies no one-half continuity correction, so its chi-square is larger than \\(z^2=0.304^2=0.093\\), the square of the hand z with the correction."
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "P<\\alpha\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "p=0.6>0.05\\Rightarrow\\text{do not reject }H_0"
+     ],
+     "words": "The printed P value 0.6 is above 0.05, so the null hypothesis is not rejected, the same decision as the hand log-rank test with z = 0.304."
+    }
+   ],
+   "conclusion": "summary(Fit) reproduces the robot-assisted survival table with its standard errors and plain 95% limits, and the robot-assisted median time to independent walking is 21 days. survdiff gives Chisq = 0.3 on 1 degree of freedom with p = 0.6, so there is no evidence of a difference in time to independent walking between the two kinds of therapy (7 robot-assisted events against 5.95 expected).",
+   "source": "Original neuroscience practice example",
+   "lookup": null,
+   "values": {
+    "robot": [
+     "7",
+     "12",
+     "12",
+     "15",
+     "20+",
+     "21",
+     "26",
+     "35",
+     "42+",
+     "60+"
+    ],
+    "conventional": [
+     "10",
+     "14",
+     "19",
+     "24",
+     "24",
+     "33",
+     "40+",
+     "47",
+     "60+",
+     "60+"
+    ],
+    "median": 21.0,
+    "conventionalLast": 0.26666666666666666,
+    "survdiff": {
+     "N": [
+      10,
+      10
+     ],
+     "Observed": [
+      7,
+      7
+     ],
+     "Expected": [
+      5.95,
+      8.05
+     ],
+     "OE2E": [
+      0.186,
+      0.137
+     ],
+     "OE2V": [
+      0.337,
+      0.337
+     ],
+     "Chisq": 0.3,
+     "df": 1,
+     "p": 0.6
+    },
+    "summaryPrinted": [
+     [
+      7.0,
+      10.0,
+      1.0,
+      0.9,
+      0.0949,
+      0.7141,
+      1.0
+     ],
+     [
+      12.0,
+      9.0,
+      2.0,
+      0.7,
+      0.1449,
+      0.416,
+      0.984
+     ],
+     [
+      15.0,
+      7.0,
+      1.0,
+      0.6,
+      0.1549,
+      0.2964,
+      0.904
+     ],
+     [
+      21.0,
+      5.0,
+      1.0,
+      0.48,
+      0.164,
+      0.1587,
+      0.801
+     ],
+     [
+      26.0,
+      4.0,
+      1.0,
+      0.36,
+      0.161,
+      0.0445,
+      0.676
+     ],
+     [
+      35.0,
+      3.0,
+      1.0,
+      0.24,
+      0.1453,
+      0.0,
+      0.525
+     ]
+    ]
+   },
+   "module": 26,
+   "tolerance": 0.5,
+   "answerName": "Robot-assisted median time to independent walking (days)",
+   "answer": 21.0
+  }
+ ],
+ "questions": [
+  {
+   "id": "m2-n26-qa01",
+   "module": 26,
+   "topic": "s26design",
+   "stem": "Patient C entered the depression relapse study at calendar week 4 and relapsed at calendar week 30. What survival time enters the survival table for Patient C?",
+   "options": [
+    "\\(30\\ \\text{weeks}\\)",
+    "\\(26\\ \\text{weeks}\\)",
+    "\\(4\\ \\text{weeks}\\)",
+    "\\(34\\ \\text{weeks}\\)"
+   ],
+   "correct": 1,
+   "why": "Survival time is measured from each patient's own entry, so it is 30 − 4 = 26 weeks. Using the calendar week of relapse gives 30, and adding the two gives 34.",
+   "case": "n26-depression-relapse-design",
+   "equations": [
+    "t=30-4=26"
+   ]
+  },
+  {
+   "id": "m2-n26-qa02",
+   "module": 26,
+   "topic": "s26km",
+   "stem": "What is the Kaplan-Meier estimate \\(\\hat S(13)\\) of the fraction of infants not yet walking at 13 months?",
+   "options": [
+    "\\(0.385\\)",
+    "\\(0.684\\)",
+    "\\(0.462\\)",
+    "\\(0.427\\)"
+   ],
+   "correct": 3,
+   "why": "The product of the fractions up to 13 months is 0.427. Dividing the 5 infants known to be still not walking by all 13 infants gives 0.385, and keeping the infant censored at 11 months in the count after 11 months gives 0.462.",
+   "case": "n26-infant-walking-km",
+   "equations": [
+    "\\hat S(13)=0.427"
+   ]
+  },
+  {
+   "id": "m2-n26-qa03",
+   "module": 26,
+   "topic": "s26median",
+   "stem": "What is the median time to recovery of hearing in the sudden hearing loss study?",
+   "options": [
+    "\\(10\\ \\text{days}\\)",
+    "\\(8\\ \\text{days}\\)",
+    "\\(14\\ \\text{days}\\)",
+    "\\(9\\ \\text{days}\\)"
+   ],
+   "correct": 0,
+   "why": "The cumulative fraction without recovery is 0.70714 at 8 days and first falls to 0.5 or below, 0.47143, at 10 days. The value 8 days is the last time still above 0.5, and 9 days averages the two times instead of reading the step function.",
+   "case": "n26-sudden-hearing-median",
+   "equations": [
+    "\\hat S(10)=0.47143\\le0.5"
+   ]
+  },
+  {
+   "id": "m2-n26-qa04",
+   "module": 26,
+   "topic": "s26ci",
+   "stem": "What is the standard error of \\(\\hat S(5)\\) in the smoking relapse study?",
+   "options": [
+    "\\(0.185\\)",
+    "\\(0.073\\)",
+    "\\(0.128\\)",
+    "\\(0.105\\)"
+   ],
+   "correct": 2,
+   "why": "The running sum up to 5 days is 0.0342, so s = 0.692 × √0.0342 = 0.128. Leaving out the factor Ŝ gives 0.185, using only the last term gives 0.073, and stopping the sum one interval early gives 0.105.",
+   "case": "n26-smoking-relapse-ci",
+   "equations": [
+    "0.692\\sqrt{0.0342}=0.128"
+   ]
+  },
+  {
+   "id": "m2-n26-qa05",
+   "module": 26,
+   "topic": "s26logrank",
+   "stem": "What is the log-rank z for the cocaine reinstatement data?",
+   "options": [
+    "\\(2.834\\)",
+    "\\(2.464\\)",
+    "\\(1.827\\)",
+    "\\(2.102\\)"
+   ],
+   "correct": 1,
+   "why": "z = (3.823 − 0.5)/1.349 = 2.464. Leaving out the one-half continuity correction gives 2.834, and dividing by the variance 1.819 instead of its square root gives 1.827.",
+   "case": "n26-cocaine-reinstatement-logrank",
+   "equations": [
+    "z=\\frac{3.823-0.5}{1.349}=2.464"
+   ]
+  },
+  {
+   "id": "m2-n26-qa06",
+   "module": 26,
+   "topic": "s26routput",
+   "stem": "For the stroke walking data, \\(U_L=1.052\\) and \\(s_{U_L}=1.812\\). What value does survdiff print in the (O−E)^2/V column?",
+   "options": [
+    "\\(0.093\\)",
+    "\\(0.186\\)",
+    "\\(0.580\\)",
+    "\\(0.337\\)"
+   ],
+   "correct": 3,
+   "why": "(O−E)^2/V = (1.052/1.812)^2 = 0.337, with no continuity correction. Squaring the corrected z gives 0.093, and 0.186 is the (O−E)^2/E term for Group 1.",
+   "case": "n26-stroke-walking-routput",
+   "equations": [
+    "\\left(\\frac{1.052}{1.812}\\right)^2=0.337"
+   ]
+  },
+  {
+   "id": "m2-n26-qa07",
+   "module": 26,
+   "topic": "s26design",
+   "stem": "In a study of time to relapse after stopping a medication, several patients are lost to follow-up before relapsing. Why is an unpaired t test on the observed times not appropriate?",
+   "options": [
+    "A censored time is only a lower limit for the true relapse time, so treating it as a relapse time or dropping it biases the result. Survival methods use every patient while observed.",
+    "The t test needs at least 30 patients per group.",
+    "Relapse times are always Normally distributed, so a rank test is needed instead.",
+    "Censored patients relapse earlier than the others, so their times must be doubled."
+   ],
+   "correct": 0,
+   "why": "A censored patient is known to be free of relapse only up to the censoring time. The Kaplan-Meier estimate and the log-rank test keep that patient at risk until then.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-n26-qa08",
+   "module": 26,
+   "topic": "s26km",
+   "stem": "One rat reaches criterion after 6 sessions and another rat is censored after 6 sessions. How is the censored rat counted in the survival table?",
+   "options": [
+    "It is removed before the sixth session, so it is not at risk at 6 sessions.",
+    "It is counted as reaching criterion at 6 sessions.",
+    "It is at risk at 6 sessions and leaves the count before the next event time.",
+    "It is removed from the whole table, so the original number of rats goes down by one."
+   ],
+   "correct": 2,
+   "why": "The censored rat was still known to be below criterion when the event at 6 sessions occurred, so it is in \\(n_i\\) at 6 sessions. It leaves before the next interval.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-n26-qa09",
+   "module": 26,
+   "topic": "s26median",
+   "stem": "The Kaplan-Meier curve of a group of aged rats stays above 0.5 until the last session of the study. What is the median number of sessions to criterion?",
+   "options": [
+    "The last session of the study.",
+    "The ordinary median of the observed session counts.",
+    "The session where the curve is lowest.",
+    "It is not reached, so it cannot be given from these data."
+   ],
+   "correct": 3,
+   "why": "The median is the smallest observed time with \\(\\hat S(t_j)\\le0.5\\). No observed time meets that rule, so the median is not reached within the follow-up.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-n26-qa10",
+   "module": 26,
+   "topic": "s26logrank",
+   "stem": "Researchers want to know whether time to relapse after quitting smoking differs between a coaching group and a control group, and some participants are lost to follow-up. Which test should be used?",
+   "options": [
+    "Unpaired t test",
+    "Chi-square test on the number who relapsed",
+    "Log-rank test",
+    "Wilcoxon signed-rank test"
+   ],
+   "correct": 2,
+   "why": "Two independent groups with censored time-to-event data are compared with the log-rank test. A chi-square test on counts ignores when the relapses happened.",
+   "case": null,
+   "equations": []
+  }
+ ],
+ "notes": [
+  "All data are invented for practice. No real study is cited and no drug, device or treatment effect is stated as fact.",
+  "Critical values are the printed ones. The 95% limits and the log-rank cutoff use the infinity row of the class t table (sources/tables/t_table.pdf page 2, two-tailed 0.05 column, 1.9600), recorded in lookup and in the step tableLookup exactly as in the lecture cases. P ranges use the other printed columns of the same row (0.6745, 1.2816, 1.6449, 1.9600, 2.3263, 2.5758, 2.8070, 3.0902, 3.2905). The solution words name the infinity row of the class t table and not the file.",
+  "Layouts follow the lecture case of the same method. s26design follows s26-plutonian-timeline (values key plutonians kept for the entry and exit rows), s26km follows s26-plutonian-km (3 decimals), s26median has one case in the s26-hw4-lung layout (survival table only, 5 decimals as in Homework 4) and one in the s26-orig-gait-km layout (with standard errors, limits and the confidence interval for the median), s26ci follows s26-plutonian-ci, s26logrank follows s26-orig-mice-logrank (group-named values keys and expected<Group1>), and s26routput follows s26-marrow-routput (<group2>Last, survdiff, summaryPrinted). Step titles copied from the lecture cases keep the word death (for example 'Standard error at every death time') even when the event is not a death.",
+  "Every number is computed exactly. Cumulative survival values are the exact products rounded once, never products of rounded fractions, so slips like the Homework 4 solution's 0.09098 and 0.36363 (exact 0.09091 and 0.36364) cannot occur. Work lines that multiply printed rounded numbers agree with the printed result within rounding of the last digit, and the check script evaluates them with that tolerance.",
+  "Numbers at risk count every subject whose time is at or beyond the event time, so a subject censored at an event time is still at risk there and leaves before the next event time. Tied event times form one interval with d_i larger than 1. A Kaplan-Meier time with d_i = n_i never occurs, so every d_i/(n_i(n_i − d_i)) term is defined.",
+  "R output was produced with R 4.6.1 and survival 3.8.11 from the invented data (survfit with conf.type = \"plain\", survdiff with rho = 0) and is quoted as printed. The check script recomputes it in Python: Greenwood standard errors, plain limits S ± 1.959964 s truncated at 0 and 1, expected counts from the exact risk sets, (O − E)^2/E, (O − E)^2/V = U_L^2/s_UL^2 with no continuity correction, Chisq rounded to one decimal and p.",
+  "Outcome mix. The log-rank tests reject for n26-cocaine-reinstatement-logrank (z = 2.464, 0.01 < P < 0.02) and do not reject for n26-babbling-preterm-logrank (U_L negative, z = 0.278, P > 0.50) and n26-stroke-walking-routput (Chisq = 0.3, p = 0.6).",
+  "Medians. n26-rat-reversal-km never falls to 0.5 (lowest 0.614), so its median is not reached. In n26-infant-walking-km and n26-sudden-hearing-median three events share one time. Censoring at an event time occurs in n26-infant-walking-km (11 and 11+), n26-depression-relapse-design (16 and 16+), n26-rat-reversal-km (6 and 6+), n26-aphasia-naming-median and n26-migraine-recurrence-ci (30 and 30+).",
+  "The event in several cases is a good outcome (first steps, recovery of hearing, reaching a criterion). The survival function is then the fraction still without the event, and the words and tasks say so.",
+  "Quiz. Six numeric questions are tied to cases and recomputed by the check script, with distractors from named mistakes (dividing by the original number of subjects, dropping the continuity correction, leaving out the multiplication by Ŝ, using calendar time). Four are conceptual."
+ ]
+}
