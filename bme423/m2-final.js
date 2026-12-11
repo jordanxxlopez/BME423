@@ -50,7 +50,17 @@
  setInterval(()=>{const el=document.getElementById('mfClock');if(el&&S.paper){const left=Math.max(0,S.paperEnd-Date.now());el.textContent=fmt(left);if(!left&&!S.paperDone){S.paperDone=true;save();render()}}},1000);
 
  function finalScreen(){const body={start,select,supp,deck,paper}[S.tab]||start;return `<h1>Final exam · Sessions 17 to 26</h1>${tabBar()}${body()}`}
- const prevScreen=m2Screen;m2Screen=function(){return view==='m2final'?finalScreen():prevScreen()};
+ const TABLE_MAP=[['CI for means, t tests, regression slopes and correlation','t table','Row = degrees of freedom, column = combined two-tail probability (0.05 for 95%).'],
+  ['CI for proportions, z tests, Mann-Whitney and Wilcoxon beyond their tables, log-rank test, survival CIs','t table, infinity row (page 2)','The infinity row is the Normal cutoff: 1.960 at 0.05, 2.576 at 0.01, 2.807 at 0.005.'],
+  ['One-way and repeated measures ANOVA, multiple regression F','F table','Numerator df across the top, denominator df down the side; lightface 0.05, boldface 0.01.'],
+  ["Chi-square contingency, McNemar's test","Chi-square table",'df = (r − 1)(c − 1), and df = 1 for McNemar.'],
+  ['Kruskal-Wallis H','Chi-square table','df = k − 1 (number of groups minus 1).'],
+  ['Friedman χ²_r, when k and n are in the table','Friedman table','Match k and n, read the statistic with its P. For k = 4 the right-hand P column is cut off in the class PDF, so use the copy in Session 25 (page 11).'],
+  ['Friedman beyond the table, or with ties','Chi-square table','df = k − 1, with the tie-corrected statistic.'],
+  ['Mann-Whitney T, n_B ≤ 8','Mann-Whitney T table','Match n_S and n_B, read the pair of critical values and their P.'],
+  ['Wilcoxon W, n ≤ 8','Wilcoxon W table','Match n, read the critical value of |W| and its P.']];
+ const tableCard=()=>`<div class="card"><span class="tag">FINAL EXAM</span><h2>Which printed table each test uses</h2>${m2Table({headers:['Test','Table','How to read it'],rows:TABLE_MAP})}</div>`;
+ const prevScreen=m2Screen;m2Screen=function(){if(view==='m2final')return finalScreen();const h=prevScreen();if(view==='m2tables'){const at=h.indexOf('</p>');return at<0?h+tableCard():h.slice(0,at+4)+tableCard()+h.slice(at+4)}return h};
  const prevHome=m2Home;m2Home=function(){return prevHome().replace('<h2>Lecture collections</h2>',`<div class="card"><span class="tag">FINAL EXAM · ${esc(F.exam.when)}</span><h2>Final exam · start here</h2><p>Exam facts, a ${F.items.length}-scenario select-the-test drill, the five supplemental questions worked out, the Session 27 review deck by section, and two 90-minute practice papers.</p><button class="primary" data-view="m2final">Open the final exam page</button></div><h2>Lecture collections</h2>`)};
  const prevCase=m2CaseHTML;m2CaseHTML=function(c,worked=false,subset=null){const html=prevCase(c,worked,subset);if(!ids.has(c.id)||!c.answerName)return html;
   return html.replace('Lower endpoint · numerical checkpoint',esc(c.answerName)+' · numerical checkpoint').replace('Check the lower bound. Use the displayed estimate minus margin.','Not yet. Check '+esc(c.answerName.charAt(0).toLowerCase()+c.answerName.slice(1))+' again, or show the next step.')};
