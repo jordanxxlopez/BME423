@@ -1,0 +1,411 @@
+
+===== PAGE 1
+BME 423 Fall 2026: Homework 4
+Due by 5 PM on Friday, December4th, 2026. You will submit your work as a PDF uploaded to Brightspace.
+Please read the Homework Guidelines PDF before starting your assignment. Statistical tables necessary for
+completing this assignment are posted on Brightspace.
+1. Nonparametric Tests (30 points)
+Twelve subjects diagnosed with cardiac failure were enrolled in a study to evaluate the effects of a combination
+of several drugs on mitigating stress on the heart; brain natriuretic peptide (BNP) was used as a biomarker for
+stress experienced by the cardiac muscle. The levels of BNP were measured in each subject 1) before treatment
+began (base line), and 2) after the subjects had been on the drugs for one month (post treatment) (see table
+below; all units are pg/mL).
+Before Treatment After Treatment
+712 507
+745 615
+930 702
+488 573
+1090 914
+897 767
+659 659
+846 716
+923 718
+1157 954
+539 561
+623 600
+Is there any evidence of a difference in BNP levels between the two observation events? First use an
+appropriate nonparametric test and then the corresponding parametric test. Discuss any differences in the two
+conclusions. Note: you still need to “test” the null hypothesis, even though the question was phrased using an
+alternative hypothesis.
+===== PAGE 2
+SOLUTION
+H0: There is no difference in BNP concentrations before and after treatment.
+712 507 712− 507 = +205 9.5 9.5
+745 615 745− 615 = +130 5 5
+𝑛𝑛 = 12
+𝑑𝑑𝑖𝑖 = difference in BNP concentrations for ith subject
+Before
+(pg/mL) After (pg/mL) i
+d
+d (pg/mL) rank i
+5 5
+930 702 930− 702 = 228 11 11
+488 573 −85 3 −3
+1090 914 176 7 7
+897 767 130 5 5
+659 659 0 -- --
+846 716 130 923 718 205 9.5 9.5
+1157 954 203 8 8
+539 561 −22 1 −1
+623 600 23 2 2
+Nonparametric test:
+Statistical test: Wilcoxon Signed-Rank Test
+(have same individuals measured under two different conditions; interval data if it is NOT Normally
+distributed)
+Note: Since one subject had a difference of 0, remove that subject and proceed with 𝑛𝑛 = 11.
+Calculate the sum of the signed ranks, which is the W statistic:
+W=
+58
+Since 8
+n , then
+>
+W N σ
+2 ~ (0, ) W
+Calculate 2
+W σ . In this case, must correct 2
+W σ for ties:
+n n n
++ + − +
+τ τ τ
+In general: ( ) ( ) ( ) ( ) 1 2 1 1 1
+σ
+W
+= − ∑i i i
+6 12
+For: 1 2 11 with 3 and 2
+n τ τ
+= = = (𝑛𝑛 = 11 because one subject had a 0 difference)
+(there are 2 sets of ties, with 3 ties in the 1st set ( )1 3
+τ = and 2 ties in 2nd set ( )2 2
+τ =
+===== PAGE 3
++ ⋅ + − + − +  
+( ) ( ) ( ) ( ) ( ) ( ) 11 11 1 2 11 1 3 1 3 3 1 2 1 2 2 1
+W σ
+22.4388
+= − + =    
+6 12 12
+Calculate the value W z corresponding to W
+W
+z
+= = =
+W
+−
+σ
+W
+−
+1/ 2 58 1/ 2 2.563
+22.4388
+Since ~ (0, 1)
+W z N , can find the critical value using the 2-tailed t-table w/ ν → ∞
+z t = ∞ =
+( )0.05 0.05 1.96
+𝑧𝑧𝑤𝑤 = 2.563 > 𝑧𝑧0.05 = 1.96  reject H0 with 𝑃𝑃 < 0.05
+Conclusion:
+There is a difference in the BNP concentrations before and after treatment (𝑃𝑃 < 0.05).
+Parametric test:
+Statistical test: Paired t Test
+(same individuals measured under two different conditions; interval data if it IS Normally distributed)
+𝑛𝑛 = 12
+𝑑𝑑̅ = 110.25
+𝑠𝑠𝑑𝑑 = 105.009
+𝑠𝑠𝑑𝑑
+110.25
+=
+𝑠𝑠𝑑𝑑
+� =
+= 30.3125
+√𝑛𝑛
+�
+𝑑𝑑
+√12
+110.25
+𝑡𝑡 =
+=
+= 3.637
+�
+𝑠𝑠𝑑𝑑
+30.3135
+𝜈𝜈 = 𝑛𝑛 − 1 = 12− 1 = 11
+𝑡𝑡0.05(11) = 2.201, 𝑡𝑡0.005(11) = 3.497, 𝑡𝑡0.002(11) = 4.025
+• 𝑡𝑡 = 3.637 > 𝑡𝑡0.005 = 3.497  reject H0 with 𝑃𝑃 < 0.005 (cannot reject H0 at 𝛼𝛼 = 0.002)
+• Conclusion: There is a difference in the BNP concentrations before and after treatment (𝑃𝑃 < 0.005).
+Discussion
+Both the nonparametric and parametric tests yield the same conclusion: reject the null hypothesis of no
+difference (albeit with different P values). Since BNP is measured on an interval scale, if the data are
+distributed Normally, the paired t Test would be the better (i.e., more powerful) test.
+===== PAGE 4
+2. Nonparametric Tests (25 points)
+A small study was done to evaluate the effect of soil type on the spiciness of Jalapeño peppers. Eight batches
+of peppers were grown in each of three types of soil, and the spiciness of each batch of peppers was recorded.
+The collected data are summarized in the table below.
+Do these data support the hypothesis that there is a difference in the amount of pepper spiciness across these
+three soil-type groups? You cannot assume that the spiciness values are Normally distributed. Note: you still
+need to “test” the null hypothesis, even though the question was phrased using an alternative hypothesis.
+1 Point for ranking
+Spiciness (Scoville heat units)
+Soil Option 1 Soil Option 2 Soil Option 3
+2569 1 2700 3 2699 2 3444 7 3914 9
+2716 4 3957 10 4586 12
+3194 6 4229 11 5533 17
+3820 3110 5
+8 4789 13 6177 19
+4801 14 5738 18 7325 21
+4995 15 7125 20 7336 22
+5512 16 8052 23 8104 24
+rank all, regardless of group (ranks are in bold)
+SOLUTION
+2 Points
+Statistical test: Kruskal-Wallis Test
+(have 3+ groups made up of different subjects and interval data that violates the Normality assumption of the
+appropriate parametric test (i.e., ANOVA))
+2 Points
+H0:
+OR
+There is no difference in the amount of pepper spiciness across these three soil-type groups.
+There is no difference in spiciness among the three groups.
+𝑛𝑛𝑡𝑡
+𝑅𝑅𝑡𝑡 = � 𝑅𝑅𝑡𝑡𝑠𝑠
+𝑠𝑠=1
+1
+1
+𝑛𝑛𝑡𝑡
+�
+𝑅𝑅
+𝑡𝑡 =
+∙ 𝑅𝑅𝑡𝑡 =
+𝑛𝑛𝑡𝑡
+𝑛𝑛𝑡𝑡
+∙ � 𝑅𝑅𝑡𝑡𝑠𝑠
+𝑠𝑠=1
+𝑘𝑘= number of groups = 3
+4 Points
+===== PAGE 5
+�
+𝑛𝑛1 = 8; 𝑅𝑅1 = 66; 𝑅𝑅
+1 = 8.25
+�
+𝑛𝑛2 = 8; 𝑅𝑅2 = 105; 𝑅𝑅
+2 = 13.125
+�
+𝑛𝑛3 = 8; 𝑅𝑅3 = 129; 𝑅𝑅
+3 = 16.125
+𝑁𝑁 + 1
+24 + 1
+=
+= 12.5
+2
+𝑁𝑁 = total number of subjects = � 𝑛𝑛𝑡𝑡
+𝑘𝑘
+𝑡𝑡=1
+2 Points
+�
+𝑅𝑅
+=
+2
+4 Points
+𝑘𝑘
+𝐷𝐷 = � 𝑛𝑛𝑡𝑡∙ (𝑅𝑅
+�
+�
+𝑡𝑡 − 𝑅𝑅
+)2
+𝑡𝑡=1
+4 Points
+12 ∙ 𝐷𝐷
+= 8 + 8 + 8 = 24
+= 8∙ (8.25− 12.5)2 + 8∙ (13.125− 12.5)2 + 8∙ (16.125− 12.5)2 = 252.75
+𝐻𝐻 =
+=
+𝑁𝑁(𝑁𝑁 + 1)
+12∙ 252.75
+24(24 + 1) = 5.055
+correction factor (for handling ties):
+∑(𝜏𝜏𝑖𝑖− 1) ∙ 𝜏𝜏𝑖𝑖∙ (𝜏𝜏𝑖𝑖 + 1)
+𝐶𝐶𝐶𝐶 = 1−
+𝑁𝑁 ∙ (𝑁𝑁2 − 1)
+𝐻𝐻
+𝐻𝐻𝑐𝑐𝑐𝑐𝑐𝑐𝑐𝑐𝑐𝑐𝑐𝑐𝑡𝑡𝑐𝑐𝑑𝑑 =
+𝐶𝐶𝐶𝐶
+There are no ties in this particular data set  do not need to calculate correction factor
+2 Points
+𝜈𝜈 = 𝑘𝑘 − 1 = 3− 1 = 2
+𝜒𝜒2
+0.05(2) = 5.991
+2 Points
+𝐻𝐻 = 5.055 ≯ 𝜒𝜒2
+𝑐𝑐𝑐𝑐𝑖𝑖𝑡𝑡,0.05 = 5.991  do not reject H0 (because 𝑃𝑃 > 0.05)
+2 Points
+Conclusion: There is no difference in the amount of pepper spiciness across these three soil-type groups
+(because 𝑃𝑃 > 0.05).
+===== PAGE 6
+3. Survival Analysis (25 points)
+A study was done to evaluate the efficacy of a treatment for restoring lung function in subjects who have been
+diagnosed with a particular form of small-airway dysfunction. The table below shows the time between the
+start of treatment and the restoration of normal lung function (as determined by a forced expiratory volume
+test); censored (loss to follow-up) observations are included (indicated by a “+” next to their entry).
+a. Construct a survival table (do the calculations manually – do not use R) and show the following columns:
+time to event; interval number; number without an event at beginning of each interval; number who
+experienced an event (i.e., restoration of normal lung function) at end of interval; fraction who did not
+experience an event in interval; cumulative fraction without an event.
+b. Using the data from Part (a), draw a Kaplan-Meier plot. What is the median time to event (i.e., what is the
+median time before normal lung function is attained)?
+Patient Number Time to Event (days)
+1 22
+2 39+
+3 44
+4 58
+5 44
+6 39
+7 65
+8 83+
+9 32
+10 39
+11 50
+12 28+
+13 22
+14 39
+===== PAGE 7
+SOLUTION
+a) Survival Table:
+ti ni di (ni-di)/ni
+ˆ
+S t
+( ) i
+Subject
+Survival
+time = time
+to event
+(or loss to
+follow-up)
+interval
+number,
+i
+Number w/o
+event at
+beginning of
+interval
+Number
+w/ event
+at end of
+interval
+Fraction
+surviving
+interval
+(w/o event)
+Cumulative
+fraction
+w/o event
+1, 13 22 1 14 2 0.85714 0.85714
+12 28+ -- -- -- -- --
+9 32 2 11 1 0.90909 0.77922
+6, 10, 14 39 3 10 3 0.70000 0.54545
+2 39+ -- -- -- -- --
+3, 5 44 4 6 2 0.66667 0.36363
+11 50 5 4 1 0.75000 0.27273
+4 58 6 3 1 0.66667 0.18182
+7 65 7 2 1 0.50000 0.09098
+8 83+ -- -- -- -- --
+ˆ
+n d
+−
+ˆ ˆ
+m m
+F
+( ) 1, S t=
+i i
+ˆ
+  −
+n d
+=
+= ⋅
+0
+i
+( ) ( ) i i i S t F S t
+, 1
+,
+S t F t t
+−
+( ) , with m such that
+= = ≤
+j
+∏ ∏
+i i
+n
+i
+= =
+1 1
+i i i
+   
+i i j
+n
+b) Kaplan-Meier Plot:
+Median time to event: smallest observed time for which 𝑆𝑆
+̂�𝑡𝑡 𝑗𝑗� ≤ 0.5
+Median time to return of lung function: 𝑡𝑡𝑚𝑚𝑐𝑐𝑑𝑑𝑖𝑖𝑚𝑚𝑛𝑛 = 44 days
+(note: ‘+’ symbols indicate censored data points)
+===== PAGE 8
+
+===== PAGE 9
+4. Identifying the Correct Test (20 points)
+Choosing the appropriate statistical test is a critical first step in any biostatistics problem. Please give the name
+of the statistical test or procedure that should be used for each of the experiment descriptions listed below.
+Choose the appropriate test or approach from the following list:
+1) Repeated Measures Analysis of Variance 12) Odds Ratio
+2) Log-Rank Test 13) Simple Linear Regression
+3) Mann-Whitney Rank-Sum Test 14) Survival Analysis
+4) Relative Risk 15) Friedman Test
+5) (One-Way) Analysis of Variance 16) k-Means
+6) Unpaired 𝑡𝑡 Test 17) Multiple Linear Regression
+7) χ2 Analysis of Contingency/ χ2 Test 18) Kruskal-Wallis Test
+8) Paired 𝑡𝑡 Test 19) Power/Sample Size
+9) K-Nearest Neighbors 20) Logistic Regression
+10) Wilcoxon Signed-Rank Test 21) McNemar’s Test
+11) Decision Tree 22) Number Needed to Treat/Harm
+While there can be more than one correct answer, you only need to enter one test number per question. You
+may assume that interval data are Normally distributed with equal variances unless otherwise noted.
+In providing your answers, you should ask yourself the following questions:
+i. Are there:
+ 2 groups?
+ 3 or more groups?
+ 2 random variables that may or may not be associated?
+ii. If you have groups, do they consist of
+ Different subjects?
+ The same subjects?
+iii. Are the data
+ Interval? (e.g., age, height, blood pressure)
+- If so, are they Normally distributed?
+ Nominal? (e.g., died/survived)
+ Ordinal (e.g., pain rating measured from 1 to 5, satisfaction rating measured from 1 to 10)
+a. Eighteen patients with obstructive sleep apnea are fitted with an oral appliance to prevent apnea. Each
+patient’s apnea and hypopnea index (AHI) is measured with and without the appliance. The results are
+not Normally distributed. You want to know whether there is a difference in AHI with and without the
+oral appliance.
+- Non-Normal interval data
+- 2 observations in same subjects
+Wilcoxon Signed-Rank Test
+(don’t have table for Friedman statistic with only two observations per subject)
+b. You are studying a group of cancer patients, and you want to know whether a new medication prolongs
+their survival time as compared to subjects who receive the standard treatment.
+a. Compare time-to-event data
+Log-Rank Test
+c. Two groups of 13 teenagers each are asked to rank how happy they are after they watch TV (first group)
+===== PAGE 10
+or after they play a video game (second group). You want to know whether there is a difference in the
+perceived happiness of teenagers after watching TV and after playing a video game.
+a. Ordinal data
+b. 2 groups made up of different individuals
+Mann-Whitney Test (Kruskal-Wallis Test is acceptable)
+d. Migraine patients are divided into three groups and treated preventively for a week with acupuncture
+(group 1), aspirin (group 2), and indomethacin (group 3). You want to know whether the choice of
+treatment affects the proportion of patients who develop at least one migraine during the week of the
+treatment.
+a. Nominal data (two nominal-data outcomes: yes/any or no/none)
+b. 3 groups of different subjects
+𝝌𝝌𝟐𝟐 Test
+e. The blood pressure of 8 subjects is measured when they are asleep, when they are meditating, and when
+they are watching The Simpsons. All the data are found to be Normally distributed. You want to know
+if there is a difference in blood pressure in the three situations.
+a. Normally-distributed interval data
+b. 3 measurements in the same subjects
+Repeated Measures ANOVA

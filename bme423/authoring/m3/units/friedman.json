@@ -1,0 +1,164 @@
+{
+ "id": "friedman",
+ "title": "Friedman test",
+ "core": [
+  "The Friedman test compares three or more treatments given to the same subjects when the data are ordinal or not Normally distributed. It is the rank version of repeated measures analysis of variance.",
+  "Each subject's values are ranked only against each other, from 1 to \\(k\\). The ranks of each treatment are then added over the \\(n\\) subjects to give the rank sum \\(R_t\\).",
+  "With no treatment effect, each rank sum sits near \\(n(k+1)/2\\). The statistic is \\(\\chi^2_r=\\frac{12}{nk(k+1)}\\sum R_t^2-3n(k+1)\\).",
+  "For \\(k=3\\) with \\(n\\le15\\), or \\(k=4\\) with \\(n\\le8\\), the critical value comes from the Friedman table. Otherwise it comes from the chi-square table at \\(\\nu=k-1\\).",
+  "Ties within a subject share the average rank, and \\(\\chi^2_r\\) is then divided by the correction factor \\(CF\\)."
+ ],
+ "recognize": [
+  "The design words are the same subjects under three or more treatments or conditions. An example is each patient rating pain under control, aspirin, Prozac and acupuncture.",
+  "The data are ordinal, like a pain score from 0 to 15 or a mood rating, or interval data described as not Normal. Normal interval data in the same design go to repeated measures analysis of variance.",
+  "It is confused with the Kruskal-Wallis test, which ranks everyone together because its groups hold different subjects. With only two measurements per subject the Friedman table does not apply, so the Wilcoxon signed-rank test is used."
+ ],
+ "ideas": [
+  {
+   "heading": "Ranking within each subject",
+   "points": [
+    "Here \\(k\\) is the number of treatments (observations per subject) and \\(n\\) is the number of subjects. Each subject's own values are ranked from 1 to \\(k\\).",
+    "Ranking within subjects removes the differences between individuals. A subject with high values overall still contributes only the ranks 1 to \\(k\\).",
+    "If the treatments have no effect, the ranks within each subject fall in random order. For \\(k=4\\) each treatment's average rank is then \\((1+2+3+4)/4=2.5\\).",
+    "With five subjects each expected rank sum is \\(5\\times2.5=12.5\\). Observed rank sums of 11, 14, 13 and 12 fit no effect. Sums of 20, 5, 15 and 10 come from every subject ranking the treatments in the same order."
+   ]
+  },
+  {
+   "heading": "The Friedman statistic",
+   "points": [
+    "Under the null hypothesis each rank sum is expected to be \\(n(k+1)/2\\), because each subject's ranks average \\((k+1)/2\\).",
+    "\\(S\\) is the sum of the squared differences between each rank sum and that expected value. Dividing \\(S\\) by \\(nk(k+1)/12\\) gives the Friedman statistic \\(\\chi^2_r\\).",
+    "The computing form \\(\\chi^2_r=\\frac{12}{nk(k+1)}\\sum R_t^2-3n(k+1)\\) is the same statistic and needs only the rank sums."
+   ]
+  },
+  {
+   "heading": "The Friedman table or the chi-square table",
+   "points": [
+    "In small studies \\(\\chi^2_r\\) takes only a few separate values, so its exact critical values come from the Friedman table (Table 10-14). Each entry pairs a critical value with its exact P.",
+    "The table covers \\(k=3\\) with \\(n\\) from 3 to 15 and \\(k=4\\) with \\(n\\) from 2 to 8. For \\(k=3\\) and \\(n=8\\) it prints 6.25 with \\(P=.047\\) and 9.00 with \\(P=.010\\).",
+    "For \\(k=4\\) the row \\(n=5\\) prints 7.80 with \\(P=.049\\) and 9.96 with \\(P=.009\\). The row \\(n=6\\) prints 7.60 with \\(P=.043\\) and 10.20 with \\(P=.010\\).",
+    "When \\(k\\ge5\\), or \\(k=4\\) with \\(n>8\\), or \\(k=3\\) with \\(n>15\\), the statistic follows the chi-square distribution with \\(\\nu=k-1\\). For \\(k=5\\) the cutoff at 0.05 is 9.488."
+   ]
+  },
+  {
+   "heading": "Ties within a subject",
+   "points": [
+    "Tied values within a subject get the average of the ranks they would have taken. A subject scoring 12, 8, 8 and 8 gives the three 8s rank 2 and the 12 rank 4.",
+    "With ties, \\(\\chi^2_r\\) is divided by \\(CF=1-\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)/(nk(k^2-1))\\). Here \\(\\tau_{ij}\\) is the number of tied ranks in the \\(i\\)th set of ties of subject \\(j\\).",
+    "Only ties inside the same subject count. This is because ranking is done only within each subject.",
+    "A tie of 2 adds 6, a tie of 3 adds 24 and a tie of 4 adds 60. One subject with ties of 2 and 4 and another with a tie of 3 give a double sum of 90."
+   ]
+  },
+  {
+   "heading": "Worked examples",
+   "points": [
+    "Four people had FEV1 (the volume breathed out in the first second) measured at baseline, after endotoxin, and after endotoxin plus salbutamol. Every person ranked the conditions the same way, so the rank sums were 8, 4 and 12.",
+    "That gives \\(\\chi^2_r=\\frac{12}{48}(224)-48=8.0\\). With \\(k=3\\) and \\(n=4\\) the table prints 6.50 with \\(P=.042\\) and 8.00 with \\(P=.005\\), so FEV1 differs with \\(P=0.005\\).",
+    "In the mood study eight people each did all three exercise programs. The rank sums were 10, 16 and 22, and \\(\\chi^2_r=105-96=9\\), which reaches 9.00 at \\(n=8\\) with \\(P=0.01\\).",
+    "The same mood question with three separate groups of people goes to the Kruskal-Wallis test instead. The design, not the question, decides between the two.",
+    "A significant \\(\\chi^2_r\\) shows only that some treatments differ. It does not show which ones."
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "do": "The procedure is named as the Friedman test, with its reason. Six subjects each give a pain score under four conditions, and the scores are ordinal.",
+   "why": "This is because three or more observations on the same subjects with ordinal data call for the rank version of repeated measures analysis of variance."
+  },
+  {
+   "do": "The null hypothesis states in words that pain scores do not differ across control, aspirin, Prozac and acupuncture.",
+   "why": "This is because the test decides whether the treatments' ranks differ by more than chance would give."
+  },
+  {
+   "do": "Each subject's four scores are ranked from 1 to 4 against each other, with ties sharing the average rank. Subjects 3 and 4 each have one tie of 2 values, and subject 5 has one tie of 3 values.",
+   "why": "This is because ranking within subjects removes the differences between people."
+  },
+  {
+   "do": "The rank sums are \\(R_1=23.5\\), \\(R_2=17\\), \\(R_3=10.5\\) and \\(R_4=9\\), and their squares add to 1032.5.",
+   "why": "This is because each rank sum would sit near \\(n(k+1)/2=6(5)/2=15\\) if the treatments had no effect."
+  },
+  {
+   "do": "The general equation is written first, then the numbers. \\(\\chi^2_r=\\frac{12}{nk(k+1)}\\sum R_t^2-3n(k+1)=\\frac{12}{6\\cdot4\\cdot5}(1032.5)-3\\cdot6\\cdot5=13.25\\).",
+   "why": "This is because the statistic grows as the rank sums spread away from their expected value."
+  },
+  {
+   "do": "The ties give \\(\\sum\\sum(\\tau-1)\\tau(\\tau+1)=6+6+24=36\\), so \\(CF=1-36/(6\\cdot4\\cdot15)=0.900\\). The corrected statistic is \\(13.25/0.900=14.722\\).",
+   "why": "This is because ties within subjects shrink the spread of the ranks, so the uncorrected statistic is slightly too small."
+  },
+  {
+   "do": "Since \\(k=4\\) and \\(n=6\\le8\\), the Friedman table is used. Its row \\(n=6\\) prints 7.60 with \\(P=.043\\) and 10.20 with \\(P=.010\\).",
+   "why": "This is because the statistic takes only a few separate values in a study this small, so the chi-square approximation does not apply."
+  },
+  {
+   "do": "Since \\(14.722>10.20\\), the null hypothesis is rejected with \\(P<0.010\\).",
+   "why": "This is because a statistic this large is rare when the treatments have no effect."
+  },
+  {
+   "do": "The conclusion states in words that pain scores differ across the four treatment conditions (\\(P<0.010\\)).",
+   "why": "This is because the question asks about pain under the treatments, not about \\(\\chi^2_r\\)."
+  }
+ ],
+ "formulas": [
+  {
+   "tex": "R_t=\\sum_{s=1}^{n}R_{ts}",
+   "meaning": "\\(R_t\\) is the rank sum of treatment \\(t\\), where \\(R_{ts}\\) is the rank that subject \\(s\\) gives treatment \\(t\\) and \\(n\\) is the number of subjects."
+  },
+  {
+   "tex": "n\\left(\\frac{1+2+\\cdots+k}{k}\\right)=\\frac{n(k+1)}{2}",
+   "meaning": "This is the rank sum each treatment is expected to have under the null hypothesis, where \\(k\\) is the number of treatments."
+  },
+  {
+   "tex": "\\chi_r^2=\\frac{12}{nk(k+1)}\\sum_{t=1}^{k}R_t^2-3n(k+1)",
+   "meaning": "\\(\\chi^2_r\\) is the Friedman statistic computed from the rank sums \\(R_t\\), the number of subjects \\(n\\) and the number of treatments \\(k\\)."
+  },
+  {
+   "tex": "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)},\\qquad \\chi^2_{r,\\text{corrected}}=\\frac{\\chi_r^2}{CF}",
+   "meaning": "\\(CF\\) is the tie correction factor, where \\(\\tau_{ij}\\) is the number of tied ranks in the \\(i\\)th set of ties within subject \\(j\\)."
+  },
+  {
+   "tex": "\\chi_r^2\\sim\\chi^2(k-1)\\quad\\text{when }k\\ge5,\\ \\text{or }k=4,\\ n>8,\\ \\text{or }k=3,\\ n>15",
+   "meaning": "Outside the Friedman table, \\(\\chi^2_r\\) follows the chi-square distribution with \\(k-1\\) degrees of freedom."
+  }
+ ],
+ "table": {
+  "which": "The Friedman table (Table 10-14) is used for \\(k=3\\) with \\(n\\le15\\) and \\(k=4\\) with \\(n\\le8\\), because the statistic has exact discrete critical values there. Otherwise the chi-square table with \\(\\nu=k-1\\) is used.",
+  "how": "In the Friedman table the block is chosen by \\(k\\) and the row by \\(n\\), and each row prints critical values with their exact P. For \\(k=4\\) and \\(n=6\\) the printed values are 7.60 with \\(P=.043\\) and 10.20 with \\(P=.010\\). A statistic at or above a printed value rejects the null hypothesis with that P."
+ },
+ "traps": [
+  "Ranking all observations together is the Kruskal-Wallis method and is wrong here. Each subject's values are ranked only against each other, from 1 to \\(k\\).",
+  "Counting ties between different subjects inflates the correction. Only ties within the same subject enter \\(CF\\).",
+  "Using the chi-square table for small studies gives the wrong cutoff. For \\(k=3\\) with \\(n\\le15\\) and \\(k=4\\) with \\(n\\le8\\), the Friedman table is required.",
+  "Leaving off the \\(-3n(k+1)\\) term gives a statistic far too large. The computing form subtracts it after the sum of squared rank sums is scaled.",
+  "Multiplying by \\(CF\\) moves the statistic the wrong way. \\(\\chi^2_r\\) is divided by \\(CF\\), so the corrected value is slightly larger."
+ ],
+ "recall": [
+  {
+   "q": "When is the Friedman test used?",
+   "a": "It is used when the same subjects receive three or more treatments and the data are ordinal or not Normal. This is because ranking within subjects handles the repeated design without assuming Normality. Its parametric analog (the matching test for Normal data) is repeated measures analysis of variance."
+  },
+  {
+   "q": "Why are the values ranked within each subject?",
+   "a": "Ranking within each subject removes the differences between individuals. This is because each subject contributes only the ranks 1 to \\(k\\), whatever the overall level of its values."
+  },
+  {
+   "q": "What rank sum is expected for each treatment with \\(k=4\\) and five subjects when there is no effect?",
+   "a": "Each rank sum is expected to be 12.5. This is because the average rank within a subject is \\((1+2+3+4)/4=2.5\\), and five subjects give \\(5\\times2.5\\)."
+  },
+  {
+   "q": "When is the Friedman table used instead of the chi-square table?",
+   "a": "The Friedman table is used for \\(k=3\\) with \\(n\\le15\\) and for \\(k=4\\) with \\(n\\le8\\). This is because the statistic takes only a few separate values in such small studies. Larger studies use the chi-square table with \\(k-1\\) degrees of freedom."
+  },
+  {
+   "q": "How are ties handled in the Friedman test?",
+   "a": "Tied values in a subject share the average rank, and \\(\\chi^2_r\\) is divided by \\(CF\\). This is because ties shrink the spread of the ranks. Only ties within the same subject count."
+  },
+  {
+   "q": "How can the same mood question lead to two different rank tests?",
+   "a": "Three separate groups of eight people lead to the Kruskal-Wallis test, and eight people who each complete all three programs lead to the Friedman test. This is because the design decides whether ranking is done across everyone or within each subject."
+  },
+  {
+   "q": "Which test fits two measurements per subject with non-Normal data?",
+   "a": "The Wilcoxon signed-rank test fits. This is because the Friedman table has no entries for only two observations per subject."
+  }
+ ]
+}

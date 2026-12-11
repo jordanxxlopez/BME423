@@ -1,0 +1,517 @@
+
+===== PAGE 1
+Question 1:
+Radiologists follow specific reading protocols while assessing digital mammograms. A new
+reading protocol called ‘CARP’ (Computer Assisted Reading Protocol) was developed to shorten
+the time taken to read a case by highlighting computationally-detected abnormal regions. A study
+was conducted to investigate improvements in reading time using CARP. A radiologist read 250
+(n=250) mammograms using the conventional reading protocol and 250 mammograms using
+CARP. The mean reading time using the conventional reading protocol was 65.32 seconds, with
+a standard deviation of 1.98 seconds. The mean reading time using the CARP system was 61.22
+seconds, with a standard deviation of 2.10 seconds. Find the 95% confidence interval of the
+difference in mean reading time between the conventional reading protocol and CARP. Is this
+difference statistically significant at a level of significance of 0.05?
+This data has been adapted from Moin P, Deshpande R, Sayre J, et al., ‘An Observer Study for a
+Computer-Aided Reading Protocol (CARP) in the Screening Environment for Digital
+Mammography’, Acad Radiol., 18(11): 1420-9; 2011
+SOLUTION
+Statistical test: 95% confidence interval of the true difference of population means
+(check if it includes 0)
+Null hypothesis (H0): There is no difference in the mean reading time between the conventional
+reading protocol and CARP.
+Conventional : x1
+CARP : x2
+= 65.32sec s1
+= 1.98sec n1
+= 61.22sec s2
+= 2.10sec n2
+= 250
+Confidence interval:
+( )− t
+x1− x2
+α (ν)⋅ s
+( ) < µ 1− µ 2 < x1− x2
+x1−x2
+( )+ t
+α (ν)⋅ s
+( )
+x1−x2
+= 250
+Calculation:
+𝛼 = 0.05
+(𝑛'− 1)𝑠'
+& + (𝑛&− 1)𝑠&
+&
+𝑠'
+& + 𝑠&
+&
+(1.98)& + (2.10)&
+& =
+𝑠!""#$%
+=
+=
+= 4.165 sec&
+2
+s
+pooled
++
+𝑛' + 𝑛&− 2
+2
+s
+pooled
+=
+4.165
+s
+( )=
+x1−x2
++
+n1
+n2
+250
+2
+4.165
+250= 0.1825sec
+2
+===== PAGE 2
+ν = n1 + n2− 2= 498
+t
+α (ν)= t0.05 (498)= 1.965 (from R)
+will use t0.05 (200)= 1.972 (from table)
+→ ∴ our CI will be slightly larger than the true 95% CI
+( )= 65.32− 61.22= 4.10sec
+x1− x2
+reminder of CI structure:
+( )− t
+x1− x2
+α (ν)⋅ s
+( ) < µ 1− µ 2 < x1− x2
+x1−x2
+( )+ t
+α (ν)⋅ s
+( )
+x1−x2
+𝑡(.(*∙ 𝑠+̅!-+̅"
+= (1.972) ∙ (0.1825) = 0.35989
+4.10 − 0.35989 < 𝜇'− 𝜇& < 4.10 + 0.35989
+3.74 < 𝜇'− 𝜇& < 4.46
+The 95% confidence interval for the difference in population means:
+3.74 sec < 𝜇'− 𝜇& < 4.46 sec
+The 95% confidence interval for the difference in population mean reading times does not include
+0.
+Therefore, we reject H0 with 𝑃 < 0.05: There is a difference in mean reading time between the
+conventional reading protocol and CARP.
+===== PAGE 3
+Question 2:
+A study done at a military medical center sought to compare the efficacy of duct tape versus
+cryotherapy (i.e., freezing) for removing warts. Subjects who had more than one wart were enrolled
+in the study and had duct tape placed over one wart while liquid nitrogen was applied to a separate
+wart. Two months after treatment, subjects were assessed for complete resolution of the treated
+warts. Based on the data below, is there evidence that there is a difference in treatment efficacy?
+Duct Tape
+Wart gone Wart remained
+Cryotherapy
+Wart gone 47 11
+Wart remained 28 52
+SOLUTION
+Statistical test: McNemar’s Test
+(each subject received same treatment – albeit on different warts, so it is important that the sizes
+of the warts be similar; nominal data)
+Null hypothesis (H0): There is no difference in treatment efficacy (i.e., wart-removal ability)
+between the two treatments.
+Expected number different under the null hypothesis:
+1!"/1"!
+''/&2
+𝐸 =
+./0
+&
+=
+𝐸 =
+= 19.5
+Calculate 𝜒&
+( )2
+O12− E−1/ 2
+χ2
+=
+&
+&
+( )2
+O21− E−1/ 2
++
+E
+𝜒& =
+(|11 − 19.5| − 1/2)&
+19.5 𝜒& = 3.2821 + 3.2821 = 6.564
+Degrees of freedom
+𝑣 = 1
+Critical Value
+𝜒(.(*
+& (1) = 3.841
+χ0.025
+2 (1)= 5.024
+E
++ (|28 − 19.5| − 1/2)
+19.5
+===== PAGE 4
+Comparison to critical value:
+𝜒& = 6.56 > 𝜒(.(&*
+& (1) = 5.024
+Conclusion: There is a significant difference in wart-removal rates between the two treatments
+(𝑃 < 0.025).
+===== PAGE 5
+Question 3:
+Researchers interested in the cleansing or “housekeeping” effects of sleep on the brain did a
+study to evaluate the volumetric flow rate of cerebrospinal fluid (CSF) through the ventricles of
+the brain while subjects were awake and while they were asleep using functional magnetic
+resonance imaging (fMRI). Each subject was evaluated for 15 minutes while awake
+(measurement 1) and again for 15 minutes while they were asleep (measurement 2).
+Based on the recorded data, is there evidence that the volumetric flow rate of CSF is different in
+these two states? Assume that any quantities of interest are Normally distributed.
+Volumetric Flow Rate of CSF (mL/min)
+Subject Awake Asleep Difference (𝒅𝒊)
+𝐀𝐬𝐥𝐞𝐞𝐩 − 𝐀𝐰𝐚𝐤𝐞
+1 0.20 0.44 𝟎. 𝟒𝟒 − 𝟎. 𝟐𝟎 = 𝟎. 𝟐𝟒
+2 0.41 0.47 𝟎. 𝟒𝟕 − 𝟎. 𝟒𝟏 = 𝟎. 𝟎𝟔
+3 0.32 0.54 𝟎. 𝟐𝟐
+4 0.18 0.27 𝟎. 𝟎𝟗
+5 0.25 0.59 𝟎. 𝟑𝟒
+6 0.36 0.53 𝟎. 𝟏𝟕
+7 0.20 0.56 𝟎. 𝟑𝟔
+8 0.46 0.59 𝟎. 𝟏𝟑
+9 0.25 0.49 𝟎. 𝟐𝟒
+10 0.57 0.74 𝟎. 𝟏𝟕
+SOLUTION
+Statistical test: paired 𝑡 Test
+(same individuals measured twice; Normally distributed interval data)
+H0: There is no difference in the volumetric flow rate of CSF between sleeping and waking states.
+𝑛 = 10
+𝑑̅ =
+10 (0.24 + ⋯ + 0.17) = 0.2020
+𝑑4 = difference in CSF volumetric flow rate in sleeping and waking states for ith patient
+(values are in table above)
+5
+1
+𝑛 V 𝑑4
+46'
+1
+=
+5
+1
+& =
+𝑠%
+𝑛 − 1 VX𝑑4− 𝑑̅Y&
+46'
+𝑠% = 0.09840957
+= 0.009684444
+===== PAGE 6
+𝑠%
+0.09840957
+𝑠%
+7 =
+=
+= 0.03111984
+√𝑛
+√10
+𝑑̅
+0.2020
+𝑡 =
+=
+= 6.4910359
+7
+𝑠%
+0.03111984
+𝜈 = 𝑛 − 1 = 10 − 1 = 9
+𝑡8,0:4; = 𝑡8(9)
+start with 𝛼 = 0.05: 𝑡(.(*(9) = 2.262
+go to 𝛼 = 0.001: 𝑡(.(('(9) = 4.781
+- |𝑡| ≈ 6.491 > 𝑡(.(('(9) = 4.781
+- à reject H0 with 𝑃 < 0.001
+- Conclusion: There is a difference in the volumetric flow rate of CSF between sleeping and
+waking states (𝑃 < 0.001).
+===== PAGE 7
+Question 4:
+Six subjects who have chronic pain participated in a study to evaluate three treatment approaches
+for pain management. Each subject received each of the following three treatments: aspirin every
+4 hours for one week; the antidepressant Prozac daily for one week; acupuncture treatments daily
+for one week. The subjects were asked to assess the degree of their pain before treatment (control)
+and after each of the three treatments using a scale of 0 to 15 (0: no pain, 15: most severe pain).
+The data are shown in the table below. Are there differences in pain score between control, aspirin,
+Prozac and acupuncture? You can assume there were no carry-over effects between treatment
+conditions.
+Pain Score
+Subject Control Aspirin Prozac Acupuncture
+1 12 4 10 3 7 1 8 2
+2 13 4 11 3 7 2 6 1
+3 15 4 10 2.5 10 2.5 7 1
+4 13 3.5 13 3.5 9 2 8 1
+5 12 4 8 2 8 2 8 2
+6 12 4 11 3 5 1 7 2
+rank only within each subject (ranks are in bold)
+SOLUTION
+Statistical test: Friedman Test
+(have 3+ observations in the same subjects and ordinal data)
+H0: There is no difference in pain scores across the four treatment conditions.
+Subject 3: 1 tie between 2 values (10 would have been 2nd & 3rd à rank = 2.5); 𝜏'< = 2
+Subject 4: 1 tie between 2 values (13 would have been 3rd & 4th à rank = 3.5); 𝜏'= = 2
+Subject 5: 1 tie among 3 values (8 would have been 1st, 2nd, & 3rd à rank = 2); 𝜏'* = 3
+𝜏4> is the number of tied ranks in the 𝑖th set of ties within the ranks for subject 𝑗
+5#
+𝑅; = V 𝑅;?
+?6'
+5
+= V 𝑅;?
+?6'
+𝑛 = number of subjects = 6
+𝑘 = number of observations = 4
+𝑅' = 23.5; 𝑅& = 17; 𝑅< = 10.5; 𝑅= = 9
+𝑅'
+&
+= 552.25; 𝑅&
+&
+= 289; 𝑅<
+&
+= 110.25; 𝑅=
+&
+= 81
+===== PAGE 8
+12
+& =
+𝜒:
+𝑛 ∙ 𝑘 ∙ (𝑘 + 1)
+12
+=
+@
+∙ V 𝑅;
+&
+;6'
+− 3 ∙ 𝑛 ∙ (𝑘 + 1)
+∙ (1032.5) − 3 ∙ 6 ∙ (4 + 1) = 13.25
+6 ∙ 4 ∙ (4 + 1)
+have ties à need to calculate correction factor
+correction factor:
+∑ ∑X𝜏4>− 1Y ∙ 𝜏4>∙ X𝜏4> + 1Y
+CF = 1 −
+𝑛 ∙ 𝑘 ∙ (𝑘& − 1)
+V VX𝜏4>− 1Y ∙ 𝜏4>∙ X𝜏4> + 1Y
+= (2 − 1) ∙ 2 ∙ (2 + 1) + (2 − 1) ∙ 2 ∙ (2 + 1) + (3 − 1) ∙ 3 ∙ (3 + 1)
+= 𝟐 ∙ (2 − 1) ∙ 2 ∙ (2 + 1) + (3 − 1) ∙ 3 ∙ (3 + 1) = 36
+36
+CF = 1 −
+= 0.900
+6 ∙ 4 ∙ (4& − 1)
+&
+𝜒:
+13.25
+&
+𝜒:
+ABCCDAEDF
+=
+=
+s s s s
+= 14.722
+𝐶𝐹
+0.900
+𝑛 = 6, 𝑘 = 4 à need special table of discrete critical 𝜒:
+& values
+&
+𝜒:
+(.(=<
+&
+𝜒:
+(.('(
+= 7.60
+= 10.20
+&
+𝜒:
+ABCCDAEDF
+s s s s
+= 14.722
+> 𝜒:
+&
+ACGE,(.('(
+= 10.20 à reject H0 with 𝑃 < 0.010
+Conclusion: There is a difference in pain scores across the four treatment conditions (𝑃 <
+0.010).
+===== PAGE 9
+Question 5:
+A neuroscientist was interested in the effect of mindfulness training on the amount of time a subject
+could maintain uninterrupted focus on a relatively simple task. Two groups were compared: one
+group of 13 subjects was given mindfulness training for one hour per day for seven days, while
+the other group of 15 subjects listened to classical musical for one hour per day for seven days.
+Subjects were asked to perform several simple tasks and were evaluated based on how long they
+were able to do each one before losing focus; the total amount of “focused time” across the multiple
+tasks is given in the table below (in minutes):
+Mindfulness Training Classical Music
+27 12 12 1
+27 12 13 2
+27 12 14 3
+27 12 15 4
+62 19 19 5
+63 20 22 6
+67 21 23 7
+74 22 24 8
+77 23 26 9
+82 24 27 12
+84 25 32 15
+92 26 33 16
+98 27 34 17
+35 18
+115 28
+rank all, regardless of group (ranks are in bold)
+Do these data support the hypothesis that there is a difference in the amount of time subjects are
+able to focus between people given mindfulness training and people who listened to classical
+music? Use an appropriate nonparametric test and the corresponding parametric test. Discuss any
+differences in the two conclusions. Note: you still need to “test” the null hypotheses, even though
+the question was phrased using an alternative hypothesis.
+SOLUTION
+Statistical tests:
+a) The appropriate nonparametric test: Mann-Whitney Test (2 groups of different subjects)
+b) The appropriate parametric test: Unpaired t Test (2 groups of different subjects)
+H0: There is no difference in the amount of “focused time” accomplished between people who did
+mindfulness training and those who listened to classical music.
+===== PAGE 10
+a) nonparametric test: Mann-Whitney Test
+Rank all observations in ascending order regardless of group (consider ties)
+Have one set of ties among 5 values: 𝜏' = 5
+Compute T (sum of ranks in smaller group):
+In this case, the Mindfulness group is smaller, so we will sum the ranks of that group
+𝑇 = 255
+𝑛H = 13
+𝑛I = 15
+Because ,
+nB
+= nbig
+> 8 T∼ N (µ T , σT
+2 )
+Calculate𝜇J and𝜎J
+& :
+𝑛H∙ (𝑛H + 𝑛I + 1)
+𝜇J =
+=
+13 ∙ (13 + 15 + 1)
+= 188.5
+2
+2
+σT σT
+General equation for (allows for correction of for ties):
+𝜎J = w5$5%(L/')
+5$5%
+'&−
+'&L(L/') ∑(𝜏4− 1)𝜏4 (𝜏4 + 1), where 𝑁 = 𝑛H + 𝑛I
+For 𝑛H = 13, 𝑛I = 15, 𝑁 = 28 and 𝜏' = 5
+V(𝜏4− 1)𝜏4(𝜏4 + 1) = (5 − 1)5(5 + 1) = 120
+𝜎J = y13 ∙ 15 ∙ (28 + 1)
+12
+13 ∙ 15
+−
+12 ∙ 28 ∙ (28 + 1)
+∙ (120) = 21.653
+Calculate the value 𝑧J corresponding to T
+1
+|𝑇 − 𝜇J | −
+1
+2
+|255 − 188.5| −
+2
+𝑧J =
+=
+= 3.048
+𝜎J
+21.653
+===== PAGE 11
+Since zT∼ N (0, 1)
+𝑧(.(* = 𝑡(.(*(∞) = 1.96
+𝑧(.((* = 𝑡(.((*(∞) = 2.8070
+, can find the critical value using the 2-tailed t-table with 𝜈 → ∞
+𝑧J = 3.048 > 𝑧(.((* = 2.8070
+à Reject H0 with 𝑃 < 0.005
+Conclusion:
+There is a difference in the amount of “focused time” accomplished between people who did
+mindfulness training and those who listened to classical music (𝑃 < 0.005), as determined by
+the Mann-Whitney test (a nonparametric test, which is the appropriate test to perform when
+these interval data are not Normally distributed or if they otherwise violate the assumptions for
+the appropriate parametric test).
+b) parametric test: Unpaired t Test
+Mean of each group (1: mindfulness training; 2: classical music)
+𝑥̄', 𝑥̄& Ä𝑥̄ =
+5
+1
+𝑛 V 𝑥4
+46' Å
+𝑛' = 13; 𝑥̅' = 62.077 min
+𝑛& = 15; 𝑥̅& = 29.600 min
+Variance of each group
+&
+𝑠'
+, 𝑠&
+& Ç𝑠4
+& =
+5
+1
+𝑛 − 1 V(𝑥4− 𝑥̄ )
+46'
+&É
+𝑠'
+& = 697.910 (min)&
+𝑠&
+& = 618.971 (min)&
+Pooled Variance
+& =
+𝑠!""#$%
+(𝑛'− 1) ∙ 𝑠'
+& + (𝑛&− 1) ∙ 𝑠&
+&
+(13 − 1) ∙ 697.910 + (15 − 1) ∙ 618.971
+=
+𝑛' + 𝑛&− 2
+13 + 15 − 2
+= 655.405 (min)&
+𝑠!""#$% = 25.601 min
+===== PAGE 12
+Compute Value of t
+𝑥̅'− 𝑥̅&
+𝑥̅'− 𝑥̅&
+𝑥̅'− 𝑥̅&
+62.077 − 29.600
+𝑡 =
+=
+=
+=
+= 3.348
+w𝑠&
+𝑛'
++ 𝑠&
+𝑛&
+w𝑠& ∙ Ñ 1
+𝑛'
++
+1
+𝑛&Ö
+𝑠 ∙ wÑ 1
+𝑛'
++
+1
+𝑛&Ö
+25.601 ∙ wÑ 1
+13 + 1
+15Ö
+Determine tcrit from t table
+𝑡0:4; ≡ 𝑡8 (𝜈), 𝜈 = 𝑛' + 𝑛&− 2 = 28 − 2 = 26
+𝑡(.(*(𝜈 = 26) = 2.056
+𝑡(.((*(𝜈 = 26) = 3.067
+Compare t to tcrit and State Conclusion
+|𝑡| = 3.348 > 3.067 = 𝑡ACGE,(.((*
+à reject H0 with 𝑃 < 0.005
+Conclusion:
+There is a difference in the amount of “focused time” accomplished between people who did
+mindfulness training and those who listened to classical music (𝑃 < 0.005), as determined by
+the unpaired t Test (a parametric test, which is the appropriate test to perform when these
+interval data meet the associated criteria, including their being Normally distributed and their
+variances’ being roughly equal).
+Discussion
+1. 2. Both tests resulted in a conclusion to reject the null hypothesis, and both did so at similar
+P values.
+Further inspection of the data suggests that the data are not Normally distributed: in Group
+1, there appear to be two peaks (a formal test of Normality indicates the data are non-
+Normal); in Group 2, there appears to be one extreme outlier (a formal test of Normality
+indicates that these data are non-Normal, as well). For these data, the nonparametric Mann-
+Whitney test would appear to be the appropriate test to apply.

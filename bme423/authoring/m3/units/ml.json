@@ -1,0 +1,165 @@
+{
+ "id": "ml",
+ "title": "Machine learning: clustering and classification",
+ "core": [
+  "The final has no machine learning calculations. It can ask for k-means or K-nearest neighbors in the select the test question, and it can ask for kmeans() or knn() output to be read.",
+  "Clustering groups data that have no labels, so it is unsupervised learning, and its method here is k-means. Classification puts a new object into one of several known classes (labeled groups), so it is supervised learning, and its method here is K-NN.",
+  "Both methods measure similarity with a distance, usually the Euclidean distance. A small distance means two objects are similar.",
+  "k-means needs the number of clusters \\(k\\) chosen in advance, and \\(k\\) is picked where the within-cluster sum of squares stops dropping much. K-NN gives a new object the label held by most of its \\(K\\) nearest neighbors.",
+  "A classifier is judged with a confusion matrix (a table of actual against predicted labels). It gives accuracy, error rate, sensitivity and specificity."
+ ],
+ "recognize": [
+  "A select the test description that asks to find groups in data with no labels points to k-means. One that asks to assign a new case to known groups from labeled examples points to K-nearest neighbors.",
+  "The words to look for are no labels, find groups, or segment for k-means. They are labeled training data, predict the group, or diagnose a new sample for K-NN.",
+  "K-NN is easy to confuse with logistic regression, which also classifies, and k-means is easy to confuse with K-NN because both use distances. Neural networks are not on the final."
+ ],
+ "ideas": [
+  {
+   "heading": "Clustering and classification",
+   "points": [
+    "Machine learning is a set of methods that automatically detect patterns in data. The patterns are then used to predict outcomes and make decisions.",
+    "In clustering, each element has a feature vector (its list of measured attributes) and no label. The goal is groups whose members are similar to each other and different from other groups.",
+    "In classification, each element has a feature vector and a known label. The goal is a rule that assigns a new object to one of the classes.",
+    "Learning from data with known answers is supervised, and learning from data without answers is unsupervised. So k-means is unsupervised clustering and K-NN is supervised classification."
+   ]
+  },
+  {
+   "heading": "Distance",
+   "points": [
+    "The Euclidean distance subtracts matching coordinates, squares each difference, adds the squares and takes the square root.",
+    "For the points (1, 1) and (5, 4) the differences are 4 and 3, so the Euclidean distance is 5. The Manhattan distance adds the absolute differences instead and gives 7.",
+    "The distance has the same units as the features. So a feature with a much larger range can dominate the distance unless the features are scaled."
+   ]
+  },
+  {
+   "heading": "k-means clustering",
+   "points": [
+    "The number of clusters \\(k\\) is chosen in advance, and \\(k\\) starting centroids (cluster centers) are picked.",
+    "Each entry joins the cluster whose centroid is nearest by Euclidean distance. Each centroid is then moved to the mean of the entries in its cluster.",
+    "These two steps repeat until no entry changes cluster. For the ten ages 20 to 44 with \\(k=2\\), the final centroids are 22.75 and 40.83333.",
+    "k-means can depend on the starting centroids and is pulled by extreme points. It also fails when the groups are not roughly round or oval clouds."
+   ]
+  },
+  {
+   "heading": "Choosing k and reading kmeans() output",
+   "points": [
+    "The output of kmeans() gives the cluster label of every entry, the centers, size (members per cluster), withinss, tot.withinss and betweenss.",
+    "withinss is the within-cluster sum of squares \\(SS_j\\) for each cluster, and tot.withinss is their total. tot.withinss plus betweenss equals the total sum of squares about the overall mean.",
+    "tot.withinss always falls as \\(k\\) grows and reaches 0 when every entry is its own cluster. So \\(k\\) is chosen where adding a cluster gives only a modest further drop.",
+    "For the ages, tot.withinss is 874.4 at \\(k=1\\), 89.58333 at \\(k=2\\), 36.5 at \\(k=3\\) and 12 at \\(k=4\\). The big drop is at \\(k=2\\), so \\(k=2\\) is chosen."
+   ]
+  },
+  {
+   "heading": "K-nearest neighbors and the confusion matrix",
+   "points": [
+    "K-NN computes the distance from the new object to every training entry and keeps the \\(K\\) smallest. The new object gets the plurality label, the one held by the most neighbors.",
+    "The share of the \\(K\\) votes for the winning label is reported as a probability. A tomato with neighbors orange, grape and nuts is a fruit with probability 2/3.",
+    "\\(K\\) is chosen in advance. \\(K=1\\) follows single noisy points, and \\(K=n\\) always returns the most common training label, so a guideline is \\(K=\\sqrt n\\).",
+    "Features are scaled first by min-max scaling (0 to 1) or z-score scaling. This is because unscaled area, which runs from 143.5 to 2501, would swamp smoothness, which stays below 0.17.",
+    "In the confusion matrix, rows are actual labels and columns are predicted labels. Accuracy alone misleads when one group is rare, so sensitivity and specificity are also reported."
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "do": "The approach is named from the data. Known labels in the training data mean K-nearest neighbors, and no labels mean k-means.",
+   "why": "This is because classification needs labeled examples to learn from, and clustering finds groups without them."
+  },
+  {
+   "do": "In kmeans() output for the ten ages with \\(k=2\\), the cluster vector gives label 1 to the first four ages and label 2 to the last six. The centers are 22.75 and 40.83333.",
+   "why": "This is because each entry is assigned to its nearest centroid, and each center is the mean of its members."
+  },
+  {
+   "do": "size is 4 and 6, withinss is 38.75 and 50.83333, tot.withinss is 89.58333, and betweenss is 784.8167.",
+   "why": "This is because tot.withinss adds the within-cluster spread, and with betweenss it makes up the total of 874.4."
+  },
+  {
+   "do": "Comparing tot.withinss for \\(k\\) of 1, 2, 3 and 4 gives 874.4, 89.58333, 36.5 and 12, so \\(k=2\\) is chosen.",
+   "why": "This is because the large drop stops after \\(k=2\\), and later clusters give only modest improvement."
+  },
+  {
+   "do": "In knn() output each test case gets a predicted label. With \\(\\texttt{prob=TRUE}\\) the attribute prob gives the share of votes, such as 0.7619048, which is 16 of 21 neighbors.",
+   "why": "This is because K-NN uses a plurality vote of the \\(K\\) nearest training cases, here \\(K=21\\), close to \\(\\sqrt{469}\\)."
+  },
+  {
+   "do": "The CrossTable output for the z-score model puts actual labels in rows and predicted labels in columns. All 61 benign samples are predicted benign, and 34 of the 39 malignant samples are predicted malignant.",
+   "why": "This is because correct predictions sit on the diagonal and errors sit off it."
+  },
+  {
+   "do": "Accuracy is 95/100, or 0.95, and the error rate is 5/100, or 0.05.",
+   "why": "This is because accuracy is the diagonal total over all cases, and the error rate is the off-diagonal total over all cases."
+  },
+  {
+   "do": "Sensitivity is 34/(34+5), or 0.872, and specificity is 61/(61+0), or 1.00. The 5 malignant samples called benign are false negatives, the costly errors.",
+   "why": "This is because sensitivity uses only the actually positive row and specificity uses only the actually negative row."
+  }
+ ],
+ "formulas": [
+  {
+   "tex": "d(q,r)=\\sqrt{\\sum_{i=1}^{m}(q_i-r_i)^2}",
+   "meaning": "\\(d(q,r)\\) is the Euclidean distance between points \\(q\\) and \\(r\\), \\(q_i\\) and \\(r_i\\) are their coordinates, and \\(m\\) is the number of features."
+  },
+  {
+   "tex": "c_j=\\frac{1}{n_j}\\sum_{i:y_i=j}x_i",
+   "meaning": "\\(c_j\\) is the centroid of cluster \\(j\\), the mean of the \\(n_j\\) entries \\(x_i\\) whose label \\(y_i\\) is \\(j\\)."
+  },
+  {
+   "tex": "SS_{\\text{within total}}=\\sum_{j=1}^{k}SS_j=\\sum_{j=1}^{k}\\sum_{i:y_i=j}(x_i-c_j)^2",
+   "meaning": "\\(SS_j\\) is the within-cluster sum of squares of cluster \\(j\\), \\(k\\) is the number of clusters, and the total is tot.withinss in R."
+  },
+  {
+   "tex": "P(\\text{label})=\\frac{\\#\\text{ of the }K\\text{ neighbors with that label}}{K}",
+   "meaning": "\\(P\\) is the vote share that knn() reports as prob, and \\(K\\) is the number of nearest neighbors."
+  },
+  {
+   "tex": "w_{\\text{scaled}}=\\frac{w-\\min(w)}{\\max(w)-\\min(w)},\\qquad z=\\frac{w-\\bar w}{s_w}",
+   "meaning": "\\(w\\) is one feature's values. Min-max scaling maps it to 0 to 1, and the z-score uses its mean \\(\\bar w\\) and standard deviation \\(s_w\\)."
+  },
+  {
+   "tex": "\\text{accuracy}=\\frac{TP+TN}{TP+TN+FP+FN},\\qquad \\text{error rate}=\\frac{FP+FN}{TP+TN+FP+FN}",
+   "meaning": "\\(TP\\), \\(TN\\), \\(FP\\) and \\(FN\\) count true positives, true negatives, false positives and false negatives in the confusion matrix."
+  },
+  {
+   "tex": "\\text{sensitivity}=\\frac{TP}{TP+FN},\\qquad \\text{specificity}=\\frac{TN}{TN+FP}",
+   "meaning": "Sensitivity is the true positive rate among actual positives, and specificity is the true negative rate among actual negatives."
+  }
+ ],
+ "table": null,
+ "traps": [
+  "Picking K-NN for data with no labels is wrong. Without labels there is nothing to vote with, so the task is clustering with k-means.",
+  "Mixing up the two letters causes errors. Lowercase \\(k\\) in k-means is the number of clusters, and capital \\(K\\) in K-NN is the number of neighbors.",
+  "Choosing the \\(k\\) with the smallest tot.withinss always gives one cluster per entry. The right \\(k\\) is where the drop in tot.withinss levels off.",
+  "Judging a classifier by accuracy alone misleads when one group is rare. A test that always says no defect is 99.99% accurate when 10 of 100,000 babies have the defect, yet it misses all 10.",
+  "Running K-NN on unscaled features allows the widest feature to decide every distance. The features are scaled first with min-max or z-score scaling."
+ ],
+ "recall": [
+  {
+   "q": "When is k-means the right choice and when is K-NN?",
+   "a": "k-means fits data without labels, and K-NN fits a new case to be assigned to known classes. This is because clustering is unsupervised and classification is supervised."
+  },
+  {
+   "q": "What are the steps of k-means?",
+   "a": "Starting centroids are chosen, each entry joins its nearest centroid, and each centroid moves to the mean of its members. This is because the two steps repeat until no entry changes cluster."
+  },
+  {
+   "q": "How is the number of clusters chosen?",
+   "a": "It is chosen where tot.withinss stops dropping by much as \\(k\\) grows. This is because extra clusters always lower the within-cluster sum of squares but soon give only modest gains."
+  },
+  {
+   "q": "How does K-NN label a new object?",
+   "a": "It gives the label held by the plurality of the \\(K\\) nearest training entries. This is because objects with the same label tend to have similar features and sit close together."
+  },
+  {
+   "q": "What does prob mean in knn() output?",
+   "a": "It is the share of the \\(K\\) neighbors that voted for the winning label. This is because K-NN reports its vote, so with \\(K=21\\) a value of 0.7619048 means 16 votes."
+  },
+  {
+   "q": "Why are features scaled before K-NN?",
+   "a": "Scaling stops one wide-ranging feature from dominating the distance. This is because the Euclidean distance keeps the units of each feature."
+  },
+  {
+   "q": "What do sensitivity and specificity measure?",
+   "a": "Sensitivity is the share of actual positives called positive, and specificity is the share of actual negatives called negative. This is because each one is computed within one actual row of the confusion matrix."
+  }
+ ]
+}

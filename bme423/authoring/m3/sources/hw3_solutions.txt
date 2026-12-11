@@ -1,0 +1,779 @@
+
+===== PAGE 1
+BME 423 Fall 2022: Homework 3
+Due by 5 PM on Friday, November 13, 2026. Please submit your work as a PDF file
+uploaded to Brightspace.
+Please read the Homework Guidelines PDF before starting your assignment. Statistical
+tables necessary for completing this assignment are posted on Brightspace.
+1. Confidence Intervals (15 points)
+The table below shows data on 6-month survival after heart-transplant surgery when the
+heart was transported using either the traditional transport method (the heart is stopped and
+put on ice in a cooler) or a more physiologically-based method of transport (the heart is
+kept warm and beating, with oxygenated blood continuing to perfuse it).
+Group Alive 6 months post-surgery Not alive 6 months post-surgery
+Warm and beating 82 11
+Stopped and on ice 72 26
+SOLUTION
+Calculate sample proportions for patients still alive 6 months after surgery for the “warm
+and beating” and the “stopped and on ice” groups:
+“warm and beating”: 𝑝𝑝̂1 =
+𝑚𝑚1
+82
+= 0.8817204; 𝑛𝑛1 = 93
+=
+𝑛𝑛1
+𝑚𝑚2
+82+11
+72
+“stopped and on ice”: 𝑝𝑝̂2 =
+=
+= 0.7346939; 𝑛𝑛2 = 98
+𝑛𝑛2
+72+26
+pooled proportion across both groups: 𝑝𝑝̂=
+𝑚𝑚1+𝑚𝑚2
+=
+82+72
+= 0.8062827
+𝑛𝑛1+𝑛𝑛2
+93+98
+100%∙ (1 − 𝛼𝛼) confidence interval (CI):
+(𝑝𝑝̂1 − 𝑝𝑝̂2) − 𝑧𝑧𝛼𝛼 ∙ 𝑠𝑠(𝑝𝑝
+�
+�
+1−𝑝𝑝
+2) < 𝑝𝑝1 − 𝑝𝑝2 < (𝑝𝑝̂1 − 𝑝𝑝̂2) + 𝑧𝑧𝛼𝛼 ∙ 𝑠𝑠(𝑝𝑝
+�
+�
+1−𝑝𝑝
+2)
+𝑝𝑝̂1 − 𝑝𝑝̂2 = 0.8817204− 0.7346939 = 0.1470266
+𝑠𝑠(𝑝𝑝
+�
+�
+1−𝑝𝑝
+2) = �𝑝𝑝̂ ∙ (1 − 𝑝𝑝̂)∙ � 1
+𝑛𝑛1
+1
+𝑛𝑛2�= �0.8062827∙ (1− 0.8062827)∙ � 1
+93 +
+= 0.0572124
++
+1
+98�
+===== PAGE 2
+Part (i)
+What is the 95% confidence interval for the difference in the proportion of patients still
+alive 6 months after surgery between the two transport-method groups?
+𝛼𝛼 = 0.05
+(𝑝𝑝̂1− 𝑝𝑝̂2)− 𝑧𝑧𝛼𝛼∙ 𝑠𝑠(𝑝𝑝
+�
+�
+1−𝑝𝑝
+2) < 𝑝𝑝1− 𝑝𝑝2 < (𝑝𝑝̂1− 𝑝𝑝̂2) + 𝑧𝑧𝛼𝛼∙ 𝑠𝑠(𝑝𝑝
+�
+�
+1−𝑝𝑝
+2)
+𝑧𝑧0.05 = 𝑡𝑡0.05(∞) = 1.96
+𝑧𝑧𝛼𝛼∙ 𝑠𝑠(𝑝𝑝
+�
+�
+1−𝑝𝑝
+2) = 1.96∙ 0.0572124 = 0.1121363
+(0.1470266)− 0.1121363 < 𝑝𝑝1− 𝑝𝑝2 < (0.1470266) + 0.1121363
+0.0348903 < 𝑝𝑝1− 𝑝𝑝2 < 0.2591629
+Part (ii)
+What is the 99% confidence interval for the difference in the proportion of patients still
+alive 6 months after surgery between the two transport-method groups?
+𝛼𝛼 = 0.01
+(𝑝𝑝̂1− 𝑝𝑝̂2)− 𝑧𝑧𝛼𝛼∙ 𝑠𝑠(𝑝𝑝
+�
+�
+1−𝑝𝑝
+2) < 𝑝𝑝1− 𝑝𝑝2 < (𝑝𝑝̂1− 𝑝𝑝̂2) + 𝑧𝑧𝛼𝛼∙ 𝑠𝑠(𝑝𝑝
+�
+�
+1−𝑝𝑝
+2)
+𝑧𝑧0.01 = 𝑡𝑡0.01(∞) = 2.5758
+𝑧𝑧𝛼𝛼∙ 𝑠𝑠(𝑝𝑝
+�
+�
+1−𝑝𝑝
+2) = 2.5758∙ 0.0572124 = 0.1473677
+(0.1470266)− 0.1473677 < 𝑝𝑝1− 𝑝𝑝2 < (0.1470266) + 0.1473677
+−0.0003411 < 𝑝𝑝1− 𝑝𝑝2 < 0.2943943
+Part (iii)
+Using only your calculations for Parts (i) and (ii), is the difference in the proportion of
+patients still alive 6 months after surgery between these two groups statistically significant
+with 𝑃𝑃 < 0.05? With 𝑃𝑃 < 0.01? Please state how you reached your conclusions.
+Statistical test: 95% and 99% confidence intervals for the true difference of proportions
+(check if each one includes 0)
+H0: There is no difference in 6-month survival between the two heart-transportation groups.
+Since the 95% CI does not include 0, we reject the null hypothesis with 𝑃𝑃 < 0.05: there is
+a difference in 6-month survival between the two heart-transportation groups (𝑃𝑃 < 0.05).
+===== PAGE 3
+Since the 99% CI does include 0, we cannot reject the null hypothesis and we conclude
+there is no difference in 6-month survival between the two heart-transportation groups
+when considered at a significance level of 0.01.
+===== PAGE 4
+2. Simple Linear Regression (35 points)
+In a study looking at reaction times under the influence of a particular sedative, data were
+collected regarding the subject’s reaction time (time elapsed between the illumination of a
+lightbulb and the subject’s pressing a button) and the dose of sedative. Reaction-time
+values were reported in milliseconds (ms) and sedative-dose values were reported in
+milligrams (mg); there were 48 participants.
+The data are listed in the table below. Note: some useful summations have already been
+calculated for you below, which you can use.
+Dose Reaction
+Time Time Dose Reaction
+Dose Reaction
+Time
+24 738.416 30 862.762 29 817.865
+26 716.035 6 474.798 14 663.965
+14 548.964 29 790.736 15 423.425
+21 643.983 5 527.348 30 628.052
+19 600.498 22 434.237 29 604.492
+18 521.843 25 658.595 22 630.867
+12 571.143 18 612.041 30 685.759
+11 608.313 28 767.180 24 764.532
+16 515.872 28 605.412 13 404.395
+10 637.221 21 541.130 22 494.812
+25 657.900 8 521.055 11 512.024
+30 715.500 10 473.674 12 603.634
+5 348.192 9 514.647 22 569.974
+18 520.413 6 355.748 18 482.549
+7 368.962 7 314.496 15 534.053
+25 700.312 21 682.496 20 478.084
+𝑛𝑛
+� 𝑌𝑌 𝑖𝑖
+𝑖𝑖=1
+𝑛𝑛
+� 𝑋𝑋𝑖𝑖
+𝑖𝑖=1
+𝑛𝑛
+= 880; � 𝑋𝑋𝑖𝑖
+𝑖𝑖=1
+2
+𝑛𝑛
+= 27,848.404; � 𝑌𝑌 𝑖𝑖
+𝑖𝑖=1
+2
+𝑛𝑛
+� 𝑋𝑋𝑖𝑖 𝑌𝑌 𝑖𝑖
+𝑖𝑖=1
+𝑛𝑛
+�
+= 19,072; �(𝑋𝑋𝑖𝑖− 𝑋𝑋
+)
+𝑖𝑖=1
+𝑛𝑛
+�
+= 0; �(𝑋𝑋𝑖𝑖− 𝑋𝑋
+)2
+𝑖𝑖=1
+= 16,916,834.636; �(𝑌𝑌 𝑖𝑖− 𝑌𝑌
+𝑛𝑛
+𝑖𝑖=1
+�
+)
+𝑛𝑛
+�
+= 0; �(𝑌𝑌 𝑖𝑖− 𝑌𝑌
+)2
+𝑖𝑖=1
+𝑛𝑛
+�
+= 545,323.728; �(𝑋𝑋𝑖𝑖− 𝑋𝑋
+�
+)(𝑌𝑌 𝑖𝑖− 𝑌𝑌
+)
+𝑖𝑖=1
+= 34,769.655
+= 2,938.667
+= 759,884.525
+===== PAGE 5
+SOLUTION
+Part (i)
+Find the linear regression relationship between the dose the subject received (independent
+variable) and the subject’s reaction time (dependent variable).
+Note: leave the variables in the units given (mg and ms, respectively)
+𝑛𝑛 = 48
+� 𝑥𝑥𝑖𝑖 ∙ 𝑦𝑦𝑖𝑖 = 545,323.728 (mg)(ms)
+� 𝑥𝑥𝑖𝑖 = 880 mg
+� 𝑦𝑦𝑖𝑖 = 27,848.404 ms
+�(𝑥𝑥𝑖𝑖)2 = 19,072 (mg)2
+𝑛𝑛 ∙ ∑ 𝑥𝑥𝑖𝑖 ∙ 𝑦𝑦𝑖𝑖− ∑ 𝑥𝑥𝑖𝑖∙ ∑ 𝑦𝑦𝑖𝑖
+48(545,323.728)− (880)(27,848.404)
+𝑏𝑏=
+=
+𝑛𝑛 ∙ ∑(𝑥𝑥𝑖𝑖)2 − (∑ 𝑥𝑥𝑖𝑖)2
+1668943.424
+48(19,072)− (880)2
+ms
+=
+= 11.8318
+141056
+mg
+∑ 𝑦𝑦𝑖𝑖∙ ∑(𝑥𝑥𝑖𝑖)2
+− ∑ 𝑥𝑥𝑖𝑖∙ ∑ 𝑥𝑥𝑖𝑖 ∙ 𝑦𝑦𝑖𝑖
+(27,848.404)(19,072)− (880)(545,323.728)
+𝑎𝑎 =
+𝑛𝑛 ∙ ∑(𝑥𝑥𝑖𝑖 )2 − (∑ 𝑥𝑥𝑖𝑖 )2
+=
+51239880.45
+141056
+=
+141056
+= 363.259 ms
+OR
+𝑦𝑦�= 𝑎𝑎 + 𝑏𝑏 ∙ 𝑥𝑥̅  𝑎𝑎 = 𝑦𝑦� − 𝑏𝑏 ∙ 𝑥𝑥̅
+27,848.404
+𝑦𝑦�=
+𝑥𝑥̅ =
+= 580.17508 ms
+880
+48
+= 18. 33� � � �
+mg
+48
+𝑎𝑎 = 𝑦𝑦� − 𝑏𝑏 ∙ 𝑥𝑥̅= 580.17508− (11.8318)(18. 33� � � �
+)
+= 363.259 ms
+𝑎𝑎 = 363.3 ms
+===== PAGE 6
+𝐦𝐦𝐦𝐦
+∙ 𝒙𝒙
+𝐦𝐦𝐦𝐦
+ms
+𝑏𝑏= 11.83
+mg
+�
+𝒚𝒚
+= 𝟑𝟑𝟑𝟑𝟑𝟑. 𝟑𝟑 𝐦𝐦𝐦𝐦 + 𝟏𝟏𝟏𝟏. 𝟖𝟖𝟑𝟑
+Part (ii)
+Calculate the standard errors of the regression coefficients a and b (in 𝑦𝑦�= 𝑎𝑎 + 𝑏𝑏𝑥𝑥) as well
+as the estimate of the variance of the line of means.
+𝑠𝑠𝑦𝑦|𝑥𝑥
+2: estimate of the variance about the line of means
+2 =
+𝑠𝑠𝑦𝑦|𝑥𝑥
+𝑛𝑛 − 1
+𝑛𝑛 − 2 �𝑠𝑠𝑦𝑦
+2 − 𝑏𝑏2 ∙ 𝑠𝑠𝑥𝑥
+2�
+∑(𝑦𝑦𝑖𝑖 − 𝑦𝑦�)2
+2 =
+𝑠𝑠𝑦𝑦
+=
+759,884.525
+= 16167.756 (ms)2
+2 =
+𝑠𝑠𝑥𝑥
+=
+𝑛𝑛 − 1
+∑(𝑥𝑥𝑖𝑖 − 𝑥𝑥̅)2
+48− 1
+2,938.667
+= 62.524830 (mg)2
+ 𝑠𝑠𝑥𝑥 = 7.9072644 mg
+2 =
+𝑠𝑠𝑦𝑦|𝑥𝑥
+𝑠𝑠𝑦𝑦|𝑥𝑥
+𝑠𝑠𝑎𝑎
+= 𝑠𝑠𝑦𝑦|𝑥𝑥�1
+𝑛𝑛
+1
+𝑠𝑠𝑏𝑏 =
+𝑛𝑛 − 1
+48− 1
+48− 1
+48− 2 (16167.756− (11.8318)2 ∙ 62.524830)
+= 7576.0034 (ms)2
+= 87.040240 ms = “standard error of the estimate” or “residual standard error”
+= (87.040240)� 1
+48 + (18. 33� � � �
+)2
+(48− 1)∙ 62.524830
+= 32.0053 ms
+∙
+87.040240
+7.9072644 = 1.6056278
+mg
+𝑥𝑥̅2
++
+(𝑛𝑛 − 1) ∙ 𝑠𝑠𝑥𝑥
+2
+𝑠𝑠𝑦𝑦|𝑥𝑥
+1
+ms
+∙
+=
+√𝑛𝑛 − 1
+𝑠𝑠𝑥𝑥
+√48− 1
+Requested quantities for Part (ii):
+𝒔𝒔𝒚𝒚|𝒙𝒙
+𝟐𝟐 = 𝟕𝟕𝟕𝟕𝟕𝟕𝟑𝟑 (𝐦𝐦𝐦𝐦)𝟐𝟐
+𝒔𝒔𝒂𝒂
+= 𝟑𝟑𝟐𝟐. 𝟎𝟎𝟏𝟏 𝐦𝐦𝐦𝐦
+𝐦𝐦𝐦𝐦
+𝒔𝒔𝒃𝒃 = 𝟏𝟏. 𝟑𝟑𝟎𝟎𝟑𝟑
+𝐦𝐦𝐦𝐦
+===== PAGE 7
+Part (iii)
+Based on your calculations for b, is the trend between reaction time and dose statistically
+significant?
+Statistical test: Test of significance of trend (b) using t-statistic
+H0: There is no relationship between dose and reaction time.
+ms
+𝑏𝑏= 11.8318
+mg
+ms
+𝑠𝑠𝑏𝑏 = 1.6056278
+𝑏𝑏
+𝑡𝑡 =
+=
+mg
+𝑠𝑠𝑏𝑏
+11.8318
+1.6056278 = 7.36896
+𝜈𝜈 = 𝑛𝑛 − 2 = 48− 2 = 46
+𝑡𝑡𝛼𝛼,𝑐𝑐𝑐𝑐𝑖𝑖𝑐𝑐 = 𝑡𝑡𝛼𝛼(46)
+𝑡𝑡0.05(46) = 2.013
+𝑡𝑡0.001(46) = 3.515
+|𝑡𝑡| ≈ 7.369 > 3.515 = 𝑡𝑡0.001,𝑐𝑐𝑐𝑐𝑖𝑖𝑐𝑐  reject H0 with 𝑃𝑃 < 0.001
+Conclusion: There is a significant relationship between dose and reaction time (𝑃𝑃 <
+0.001).
+===== PAGE 8
+Part (iv)
+What is the 95% Confidence Interval for the mean reaction time at a dose of 18.5 mg?
+95% CI  𝛼𝛼 = 0.05
+𝜈𝜈 = 𝑛𝑛 − 2 = 48− 2 = 46
+𝑡𝑡0.05(46) = 2.013
+ms
+𝑦𝑦�= 363.259 ms + 11.8318
+∙ 𝑥𝑥
+𝑠𝑠𝑦𝑦
+� = 𝑠𝑠𝑦𝑦|𝑥𝑥�1
+𝑛𝑛
++ (𝑥𝑥 − 𝑥𝑥̅)2
+(𝑛𝑛 − 1) ∙ 𝑠𝑠𝑥𝑥
+2
+mg
+= 363.259 + 11.8318(18.5) = 582.147 ms
+= (87.040240)� 1
+48 + (18.5− 18. 33� � � �
+)2
+(48− 1)∙ 62.524830
+= 12.566026 ms
+100%∙ (1 − 𝛼𝛼) CI for mean:
+𝑦𝑦� − 𝑡𝑡𝛼𝛼(𝜈𝜈) ∙ 𝑠𝑠𝑦𝑦
+�
+� < 𝜇𝜇𝑦𝑦|𝑥𝑥 < 𝑦𝑦� + 𝑡𝑡𝛼𝛼(𝜈𝜈) ∙ 𝑠𝑠𝑦𝑦
+𝑡𝑡𝛼𝛼(𝜈𝜈) ∙ 𝑠𝑠𝑦𝑦
+� = (2.013)(12.566026 ms) = 25.295410 ms
+(582.147− 25.2954) ms < 𝜇𝜇𝑦𝑦|𝑥𝑥 < (582.147 + 25.2954) ms
+𝟕𝟕𝟕𝟕𝟑𝟑. 𝟖𝟖𝟕𝟕𝟐𝟐 𝐦𝐦𝐦𝐦 < 𝝁𝝁𝒚𝒚|𝒙𝒙 < 𝟑𝟑𝟎𝟎𝟕𝟕. 𝟒𝟒𝟒𝟒𝟐𝟐 𝐦𝐦𝐦𝐦
+===== PAGE 9
+Part (v)
+What is the 95% Confidence Interval for an observation of reaction time at a dose of 18.5
+mg?
+95% CI  𝛼𝛼 = 0.05
+𝜈𝜈 = 𝑛𝑛 − 2 = 48− 2 = 46
+𝑡𝑡0.05(46) = 2.013
+ms
+𝑦𝑦�= 363.259 ms + 11.8318
+∙ 𝑥𝑥
+𝑠𝑠𝑦𝑦NEW
+= 𝑠𝑠𝑦𝑦|𝑥𝑥�1 +
+1
+𝑛𝑛
+mg
+= 363.259 + 11.8318(18.5) = 582.1473 ms
+= (87.040240)�1 +
+= 87.942643 ms
++ (𝑥𝑥 − 𝑥𝑥̅)2
+(𝑛𝑛 − 1) ∙ 𝑠𝑠𝑥𝑥
+2
+1
+48 + (18.5− 18. 33� � � �
+)2
+(48− 1)∙ 62.524830
+100%∙ (1 − 𝛼𝛼) CI for 𝑦𝑦NEW:
+𝑦𝑦� − 𝑡𝑡𝛼𝛼(𝜈𝜈) ∙ 𝑠𝑠𝑦𝑦NEW < 𝑦𝑦 < 𝑦𝑦� + 𝑡𝑡𝛼𝛼(𝜈𝜈) ∙ 𝑠𝑠𝑦𝑦NEW
+𝑡𝑡𝛼𝛼(𝜈𝜈) ∙ 𝑠𝑠𝑦𝑦NEW
+= (2.013)(87.942643 ms) = 177.029 ms
+(582.147− 177.029) ms < 𝑦𝑦 < (582.147 + 177.029) ms
+𝟒𝟒𝟎𝟎𝟕𝟕. 𝟏𝟏𝟏𝟏𝟖𝟖 𝐦𝐦𝐦𝐦 < 𝒚𝒚 < 𝟕𝟕𝟕𝟕𝟕𝟕. 𝟏𝟏𝟕𝟕𝟑𝟑 𝐦𝐦𝐦𝐦
+Part (vi)
+Calculate the correlation (Pearson coefficient) between reaction time and dose.
+Pearson coefficient = correlation coefficient:
+∑(𝑥𝑥𝑖𝑖 − 𝑥𝑥̅)(𝑦𝑦𝑖𝑖 − 𝑦𝑦�)
+34,769.655
+𝑟𝑟 =
+=
+= 0.73578579
+�∑(𝑥𝑥𝑖𝑖 − 𝑥𝑥̅)2 ∙ ∑(𝑦𝑦𝑖𝑖 − 𝑦𝑦�)2
+�(2,938.667)(759,884.525)
+𝒓𝒓 = 𝟎𝟎. 𝟕𝟕𝟑𝟑𝟕𝟕𝟕𝟕𝟖𝟖𝟑𝟑
+===== PAGE 10
+3 Multiple Linear Regression (30 points)
+Use R to perform a multiple linear regression on the data provided in
+Hospital_Infection_data.csv, which you can download from the course website in the
+Homework 3 subfolder (Assignments  Homework 3). Infection risk (“Infection.Risk”;
+infected patients per 100 patients hospitalized) is the dependent variable; average length of
+patient stay (“Stay”; days), average patient age (“Age”; years), and number of X-Rays
+performed at the hospital (“XRay”; X-Rays per day) are the independent variables. We are
+interested in investigating if these hospital metrics can “explain” infection risk. (Note: the
+data file also contains other variables that will not be used in this exercise.)
+SOLUTION
+Part (a)
+Using R, estimate a constant (intercept term), as well as the coefficients for all three
+explanatory variables noted above, and provide the final regression line equation. Provide
+your R code and the output generated by R for this part, including the complete results
+from the R summary() function.
+R code used:
+# Hwk 3: Multiple Linear Regression
+# Clean up
+rm(list = ls()); # clear workspace variables
+graphics.off() # close all plots
+cat("\014") # clear command window
+# Load libraries
+library(readr)
+library(lsr)
+library(rcompanion)
+library(DescTools)
+mydata <- read_csv("/Users/brittanypkay/Dropbox (University of Southern
+California)/BME423 2020Fa/Homeworks/Hwk 3/Prep &
+calcs/Hospital_Infection_data.csv")
+fit <- lm(Infection.Risk ~ Stay + Age + XRay, data = mydata)
+summary(fit)
+coefficients(fit) # model coefficients
+confint(fit, level=0.95) # CIs for model parameters
+# Refit after eliminating Age
+fit2 <- lm(Infection.Risk ~ Stay + XRay, data = mydata)
+summary(fit2)
+===== PAGE 11
+Selected Console Output:
+> # Load libraries
+> library(readr)
+> library(lsr)
+> library(rcompanion)
+> library(DescTools)
+>
+> mydata <- read_csv("/Users/brittanypkay/Dropbox (University of
+Southern California)/BME423 2020Fa/Homeworks/Hwk 3/Prep &
+calcs/Hospital_Infection_data.csv")
+Parsed with column specification:
+cols(
+Stay = col_double(),
+Age = col_double(),
+Infection.Risk = col_double(),
+XRay = col_double(),
+Beds = col_double(),
+Nurses = col_double()
+)
+>
+> fit <- lm(Infection.Risk ~ Stay + Age + XRay, data = mydata)
+> summary(fit)
+Call:
+lm(formula = Infection.Risk ~ Stay + Age + XRay, data = mydata)
+Residuals:
+Min 1Q Median 3Q Max
+-2.77320 -0.73779 -0.03345 0.73308 2.56331
+Coefficients:
+Estimate Std. Error t value Pr(>|t|)
+(Intercept) 1.001162 1.314724 0.761 0.448003
+Stay 0.308181 0.059396 5.189 9.88e-07 ***
+Age -0.023005 0.023516 -0.978 0.330098
+XRay 0.019661 0.005759 3.414 0.000899 ***
+---
+Signif. codes: 0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Residual standard error: 1.085 on 109 degrees of freedom
+Multiple R-squared: 0.363, Adjusted R-squared: 0.3455
+F-statistic: 20.7 on 3 and 109 DF, p-value: 1.087e-10
+Multiple linear regression equation from the above R results:
+�
+𝑦𝑦
+= 𝑏𝑏0 + 𝑏𝑏1∙ 𝑥𝑥1 + 𝑏𝑏2∙ 𝑥𝑥2 + 𝑏𝑏3∙ 𝑥𝑥3 + 𝑏𝑏4∙ 𝑥𝑥4
+= 1.001162 + 0.308181∙ 𝑥𝑥1− 0.023005∙ 𝑥𝑥2 + 0.019661∙ 𝑥𝑥3
+where the variables represent the following measurements
+𝑥𝑥1: Stay, 𝑥𝑥2: Age, 𝑥𝑥3: XRay
+Note: we can also read from the results that 𝑠𝑠𝑦𝑦|𝑥𝑥
+= 1.085
+===== PAGE 12
+Part (b)
+Based on your R results, show how you would reject the null hypothesis of no relation
+between infection risk and all of the variables above (i.e., the null hypothesis that all of the
+coefficients are zero). Provide the alternate hypothesis as part of your answer.
+H0: There is no relationship between a hospital’s infection risk and any of the independent
+variables.
+(H0: 𝛽𝛽1 = 𝛽𝛽2 = 𝛽𝛽3 = 0 versus H1: 𝛽𝛽𝑘𝑘 ≠ 0 for at least one k)
+From the R results:
+F-statistic: 20.7 on 3 and 109 DF, p-value: 1.087e-10
+Recall:
+mod res df k df n k
+; 1= = − −
+From the R results we have:
+𝐹𝐹 = 20.7, with 𝑑𝑑𝑑𝑑 𝑚𝑚𝑚𝑚𝑚𝑚 = 3 and 𝑑𝑑𝑑𝑑𝑐𝑐𝑟𝑟𝑟𝑟
+= 109
+𝐹𝐹 = 20.7 > 𝐹𝐹 𝑐𝑐𝑐𝑐𝑖𝑖𝑐𝑐 = 𝐹𝐹 𝛼𝛼(3,109) for basically any 𝛼𝛼 value we would be able to look up in a
+table
+From R: 𝑃𝑃 ≈ 1.087 × 10−10 ≈ 0
+Conclusion: Reject the null hypothesis and conclude there is a significant relationship
+between a hospital’s infection risk and at least one of the independent variables (𝑃𝑃 ≈ 0).
+Part (c)
+Based on your R results, which explanatory variables are statistically significant? Provide
+the null and alternate hypotheses you are testing and summarize the test using the R results
+for each variable.
+From the R summary table above, we can test each of the following hypotheses:
+For each test, 𝜈𝜈 = 𝑛𝑛 − 𝑘𝑘 − 1 = 𝑑𝑑𝑑𝑑𝑐𝑐𝑟𝑟𝑟𝑟
+= 109
+For “Stay”:
+patient stay.
+(H0: 𝛽𝛽1 = 0 versus H1: 𝛽𝛽1 ≠ 0)
+H0: There is no relationship between a hospital’s infection risk and the average length of
+𝑏𝑏1
+0.308181
+𝑡𝑡 =
+= 5.189
+=
+𝑟𝑟𝑏𝑏1
+0.059396
+|𝑡𝑡| = 5.189 > 𝑡𝑡𝑐𝑐𝑐𝑐𝑖𝑖𝑐𝑐 = 𝑡𝑡𝛼𝛼(109); 𝑃𝑃 ≈ 9.88 × 10−7 ≈ 0
+===== PAGE 13
+Reject null hypothesis; conclude that “Stay” is a significant predictor of a hospital’s
+infection risk (𝑃𝑃 ≈ 0).
+For “Age”:
+H0: There is no relationship between a hospital’s infection risk and the average patient age.
+(H0: 𝛽𝛽2 = 0 versus H1: 𝛽𝛽2 ≠ 0)
+𝑏𝑏2
+−0.023005
+𝑡𝑡 =
+=−0.978
+=
+𝑟𝑟𝑏𝑏2
+0.023516
+|𝑡𝑡| = 0.978 ≯ 𝑡𝑡𝑐𝑐𝑐𝑐𝑖𝑖𝑐𝑐 = 𝑡𝑡𝛼𝛼(109); 𝑃𝑃 ≈ 0.330098
+Do not reject null hypothesis; conclude that “Age” is not a significant predictor of a
+hospital’s infection risk (because 𝑃𝑃 > 0.05).
+For “XRay”:
+H0: There is no relationship between a hospital’s infection risk and the number of X-Rays
+performed at the hospital.
+(H0: 𝛽𝛽3 = 0 versus H1: 𝛽𝛽3 ≠ 0)
+𝑏𝑏3
+0.019661
+𝑡𝑡 =
+= 3.414
+=
+𝑟𝑟𝑏𝑏3
+0.005759
+|𝑡𝑡| = 3.414 > 𝑡𝑡𝑐𝑐𝑐𝑐𝑖𝑖𝑐𝑐 = 𝑡𝑡𝛼𝛼(109); 𝑃𝑃 ≈ 0.000899
+Reject null hypothesis; conclude that “XRay” is a significant predictor of a hospital’s
+infection risk (𝑃𝑃 ≈ 0.000899).
+Part (d)
+Using R, provide a 95% confidence interval for each of the three coefficients. Based on
+these confidence intervals, make an inference about the significance of each explanatory
+variable. Do these results agree with your conclusions in Part (c)? Provide your R code and
+the output generated by R for this part.
+R code used:
+confint(fit, level=0.95) # CIs for model parameters
+Console output:
+> confint(fit, level=0.95) # CIs for model parameters
+2.5 % 97.5 %
+(Intercept) -1.604578161 3.60690155
+Stay 0.190460657 0.42590115
+Age -0.069612730 0.02360229
+XRay 0.008247657 0.03107420
+95% CI for “Stay” coefficient : 0.190460657 < 𝛽𝛽1 < 0.42590115
+===== PAGE 14
+95% CI for “Age” coefficient: −0.069612730 < 𝛽𝛽2 < 0.02360229
+95% CI for “XRay” coefficient: 0.008247657 < 𝛽𝛽3 < 0.03107420
+Units
+infected patients per 100 patients hospitalized
+“Stay” coefficient:
+day
+infected patients per 100 patients hospitalized
+“Age” coefficient:
+year
+“XRay” coefficient: infected patients per 100 patients hospitalized
+X−Rays per day
+Since the 95% CIs for “Stay” and “XRay” do not include 0, we conclude that they are
+significant predictors of infection status, but that “Age” is not a significant predictor
+because its 95% CI does include 0.
+This is the same conclusion as given in Part (c) using the t Test, since the confidence
+intervals are obtained from interpreting the same numerical results as are used in the t Test.
+Part (e)
+If not all of the explanatory variables had statistically significant coefficients, re-do your
+analysis with only those that were statistically significant. Using the resulting regression
+equation (or your original equation, if all coefficients were statistically significant),
+estimate the infection risk of a hospital that has an average patient stay of 8 days, an average
+patient age of 55 years, and an X-Ray rate of 95 X-Rays per day. You can do this later
+calculation by-hand.
+R code used:
+fit2 <- lm(Infection.Risk ~ Stay + XRay, data = mydata)
+summary(fit2)
+Console output:
+> fit2 <- lm(Infection.Risk ~ Stay + XRay, data = mydata)
+> summary(fit2)
+Call:
+lm(formula = Infection.Risk ~ Stay + XRay, data = mydata)
+Residuals:
+Min 1Q Median 3Q Max
+-2.79635 -0.71592 -0.01511 0.73899 2.39483
+Coefficients:
+Estimate Std. Error t value Pr(>|t|)
+(Intercept) -0.150603 0.585036 -0.257 0.797331
+Stay 0.295845 0.058030 5.098 1.44e-06 ***
+XRay 0.020227 0.005728 3.531 0.000606 ***
+---
+===== PAGE 15
+Signif. codes: 0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Residual standard error: 1.085 on 110 degrees of freedom
+Multiple R-squared: 0.3574, Adjusted R-squared: 0.3457
+F-statistic: 30.59 on 2 and 110 DF, p-value: 2.734e-11
+Reduced multiple linear regression equation from the above R results:
+�
+𝑦𝑦
+= 𝑏𝑏0 + 𝑏𝑏1∙ 𝑥𝑥1 + 𝑏𝑏2∙ 𝑥𝑥2 + 𝑏𝑏3∙ 𝑥𝑥3
+=−0.150603 + 0.295845∙ 𝑥𝑥1 + 0.020227∙ 𝑥𝑥2
+where the variables represent the following measurements
+𝑥𝑥1: Stay, 𝑥𝑥2: XRay
+Evaluating this equation for “Stay”
+= 8 days and “XRay”
+the equation is independent of the “Age” variable) yields:
+= 95 X− Rays per day (note,
+�
+𝑦𝑦
+=−0.150603 + 0.295845∙ (8) + 0.020227∙ (95)
+= 4.137722 ≈ 4.14 infected patients per 100 patients hospitalized
+Alternatively, using R:
+R code used:
+Rays per day
+predict(fit2, x_vals)
+x_vals <- data.frame(Stay = 8, XRay = 95) # Stay = 8 days; XRay = 95 X-
+Console output:
+X-Rays per day
+> predict(fit2, x_vals)
+1
+> x_vals <- data.frame(Stay = 8, XRay = 95) # Stay = 8 days; XRay = 95
+4.137685
+Note: there are slight differences in the result obtained by hand and the result obtained by
+R, due to some rounding in the coefficients used for the by-hand calculation.
+===== PAGE 16
+4. Multiple Treatments (30 points)
+Researchers interested in the cleansing or “housekeeping” effects of sleep on the brain
+did a study to evaluate the volumetric flow rate of cerebrospinal fluid (CSF) through the
+ventricles of the brain while subjects were awake and while they were asleep using
+functional magnetic resonance imaging (fMRI). Each subject was evaluated for 15
+minutes while awake (measurement 1) and again for 15 minutes while they were asleep
+(measurement 2).
+i) Based on the recorded data, is there evidence that the volumetric flow rate of CSF
+is different in these two states? Assume that any quantities of interest are Normally
+distributed. DO NOT use R.
+Volumetric Flow Rate of CSF (mL/min)
+Subject Awake Asleep Difference (𝒅𝒅𝒊𝒊)
+𝐀𝐀𝐦𝐦𝐀𝐀𝐀𝐀𝐀𝐀𝐀𝐀 − 𝐀𝐀𝐀𝐀𝐀𝐀𝐀𝐀𝐀𝐀
+1 0.20 0.44 𝟎𝟎. 𝟒𝟒𝟒𝟒 − 𝟎𝟎. 𝟐𝟐𝟎𝟎= 𝟎𝟎. 𝟐𝟐𝟒𝟒
+2 0.41 0.47 𝟎𝟎. 𝟒𝟒𝟕𝟕 − 𝟎𝟎. 𝟒𝟒𝟏𝟏= 𝟎𝟎. 𝟎𝟎𝟑𝟑
+3 0.32 0.54 𝟎𝟎. 𝟐𝟐𝟐𝟐
+4 0.18 0.27 𝟎𝟎. 𝟎𝟎𝟕𝟕
+5 0.25 0.59 𝟎𝟎. 𝟑𝟑𝟒𝟒
+6 0.36 0.53 𝟎𝟎. 𝟏𝟏𝟕𝟕
+7 0.20 0.56 𝟎𝟎. 𝟑𝟑𝟑𝟑
+8 0.46 0.59 𝟎𝟎. 𝟏𝟏𝟑𝟑
+9 0.25 0.49 𝟎𝟎. 𝟐𝟐𝟒𝟒
+10 0.57 0.74 𝟎𝟎. 𝟏𝟏𝟕𝟕
+SOLUTION
+Statistical test: paired t Test
+(same individuals measured twice; Normally distributed interval data)
+H0: There is no difference in the volumetric flow rate of CSF between sleeping and waking
+states.
+𝑛𝑛 = 10
+𝑑𝑑𝑖𝑖 = difference in CSF volumetric flow rate in sleeping and waking states for ith patient
+(values are in table above)
+𝑑𝑑̅ =
+1
+1
+𝑛𝑛
+𝑛𝑛 ∑ 𝑑𝑑𝑖𝑖
+𝑖𝑖=1 =
+10 (0.24 +⋯ + 0.17) = 0.2020
+𝑛𝑛
+1
+2 =
+𝑠𝑠𝑚𝑚
+𝑛𝑛 − 1 ��𝑑𝑑𝑖𝑖 − 𝑑𝑑̅�2
+𝑖𝑖=1
+𝑠𝑠𝑚𝑚 = 0.09840957
+= 0.009684444
+===== PAGE 17
+𝑟𝑟𝑑𝑑
+𝑠𝑠𝑚𝑚
+� =
+=
+0.09840957
+= 0.03111984
+√𝑛𝑛
+√10
+�
+𝑚𝑚
+0.2020
+𝑡𝑡 =
+=
+= 6.4910359
+�
+𝑟𝑟𝑑𝑑
+0.03111984
+𝜈𝜈 = 𝑛𝑛 − 1 = 10− 1 = 9
+𝑡𝑡𝛼𝛼,𝑐𝑐𝑐𝑐𝑖𝑖𝑐𝑐 = 𝑡𝑡𝛼𝛼(9)
+start with 𝛼𝛼 = 0.05: 𝑡𝑡0.05(9) = 2.262
+go to 𝛼𝛼 = 0.001: 𝑡𝑡0.001(9) = 4.781
+- |𝑡𝑡| ≈ 6.491 > 𝑡𝑡0.001(9) = 4.781
+-  reject H0 with 𝑃𝑃 < 0.001
+-
+- Conclusion: There is a difference in the volumetric flow rate of CSF between sleeping
+and waking states (𝑃𝑃 < 0.001).
+ii) Answer the question in part i) using the R function for the test you did in i). Show
+your R code and the output. Mark each of the lines of the output that correspond to
+sections of your “by hand” calculations and answers in part i).
+R code used:
+# Hwk 3 Q4: Paired t Test
+# Clean up
+rm(list = ls()); # clear workspace variables
+graphics.off() # close all plots
+cat("\014") # clear command window
+# Load libraries
+library(readr)
+library(lsr)
+Paired <- read.csv("E:/BME423/2-Homeworks/Hwk
+3/2026/Paired_t_Data_Q4.csv")
+Paired_df <- data.frame(Paired)
+pairedSamplesTTest(formula = ~ Awake + Asleep, data = Paired_df)
+===== PAGE 18
+Console output:
+>
+> # Load libraries
+> library(readr)
+> library(lsr)
+>
+>
+> Paired <- read.csv("E:/BME423/2-Homeworks/Hwk
+3/2026/Paired_t_Data_Q4.csv")
+> Paired_df <- data.frame(Paired)
+> pairedSamplesTTest(formula = ~ Awake + Asleep, data = Paired_df)
+Paired samples t-test
+Variables: Awake , Asleep
+Descriptive statistics:
+Awake Asleep difference
+mean 0.320 0.522 -0.202
+std dev. 0.129 0.121 0.098
+Hypotheses:
+null: population means equal for both measurements
+alternative: different population means for each measurement
+Test results:
+t-statistic: -6.491 Corresponding line 1
+degrees of freedom: 9 Corresponding line 2
+p-value: <.001 Corresponding line 3

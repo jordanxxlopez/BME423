@@ -1,0 +1,541 @@
+
+===== PAGE 1
+BME 423, Fall 2026 Name___________________________________________
+Midterm Exam: 1 hour and 30 minutes
+This is a closed-book exam. You are allowed to use TWO doubled-sided 8.5” by 11”
+pages of notes, a calculator, and unmarked statistical tables.
+For each problem, as appropriate:
+1. State the statistical procedure you are using for any question in which an
+inference is made
+2. State the null hypothesis for any question in which an inference is made (𝜇𝜇1 =
+𝜇𝜇2 is not an acceptable null hypothesis; it must be a real statement related to
+the specifics of the problem)
+3. Show clearly the generic equations (before numbers are plugged in) and the
+main intermediate calculations used to arrive at your solutions
+4. When making an inference, report the critical value against which the test
+statistic is compared, along with the number of degrees of freedom and the
+level of significance, then state your complete conclusion (not just “reject H0”
+or “do not reject H0”)
+5. If you reject your null hypothesis, you must include the P value associated
+with doing so
+6. Unless otherwise directed, do not isolate differences if you find a difference
+among multiple groups
+7. For interval data, you may assume that the data are Normally distributed and
+that all variances are equal unless otherwise noted
+Page 1 of 13
+===== PAGE 2
+Question 1 (15 points)
+The distribution function (d.f.) of the discrete random variable 𝑌𝑌 (𝐹𝐹(𝑦𝑦)) is plotted below:
+i) Write the equation for the probability function (p.f.) of 𝑌𝑌 (𝑓𝑓(𝑦𝑦)) that is associated with the
+d.f. shown above. The equation must completely define 𝑓𝑓(𝑦𝑦) for all values of 𝑦𝑦.
+
+1 2
+y
+3
+   =
+= −
+
+1 1
+y
+f y
+( ) 6
+=  
+   
+1 3
+y
+=
+2
+0 elsewhere
+ii) What is the probability that 𝑌𝑌 >−1?
+From the d.f.
+P Y P Y F > − = − ≤ − = − − = − =
+( ) ( ) ( ) 1 2
+1 1 1 1 1 1
+3 3
+From the p.f.
+P Y f y f y > − = = + = = + =
+( ) 1 1 2
+1 ( 1) ( 3) 6 2 3
+iii) What is the probability that −0.5 < 𝑌𝑌 < 2.25?
+From the d.f.
+P Y P Y P Y F F − < < = < − < = − = − =
+( ) ( ) ( ) ( ) ( ) 1 1 1
+0.5 2.25 2.25 0.05 2.25 0.05
+2 3 6
+Page 2 of 13
+===== PAGE 3
+Question 2 (15 points)
+The probability density function (p.d.f.) of the continuous random variable 𝑋𝑋 is:
+0, 0
+x
+≤
+1 ( ) , 0 4 8
+   = < ≤  
+f x x x
+ 
+0, 4
+x
+>
+i) What is the expected value of the random variable 𝑋𝑋 (i.e., what is [ ] E X )?
+∞ ∞
+1 1
+0 4 4 2
+  = = ⋅ + + ⋅ =    
+E X xf x dx x dx x x dx x dx x dx
+[ ] ( ) 0 0
+∫ ∫ ∫ ∫ ∫
+−∞ −∞
+0 4 0
+8 8
+4
+1 8 3
+E X E X
+[ ] [ ]
+= =
+x
+24 3
+0
+ii) Write the equation for the distribution function (d.f.) (𝐹𝐹(𝑥𝑥)) of 𝑋𝑋 that is associated with the
+p.d.f. above. The equation must completely define 𝐹𝐹(𝑥𝑥) for all values of 𝑥𝑥.
+x
+=
+( ) ( )
+F x f u du
+∫
+−∞
+0
+x du
+≤ =
+0 0 0
+∫
+−∞
+0
+x x
+x
+1 1 1 1
+  < ≤ + = + = + =    
+0 4 0 (0) 0
+x du u du F udu u x
+∫ ∫ ∫
+2 2
+8 8 16 16
+−∞
+0 0
+0
+x
+≤ + = + =
+x F du
+4 (4) 0 1 0 1
+∫
+4
+0 0
+x
+≤
+   = < ≤  
+2
+F x x x
+1 ( ) 0 4 16
+ 
+1 4
+<
+x
+Page 3 of 13
+===== PAGE 4
+iii) What is the 75th percentile of the random variable 𝑋𝑋?
+From inspection of the d.f., is in the range 0-4
+c
+Therefore:
+1 3
+F c c
+( )2
+= =
+16 4
+⋅
+2
+c
+= =
+16 3 12
+4
+c
+=
+2 3
+Page 4 of 13
+===== PAGE 5
+Question 3 (10 points)
+The concentration of urea nitrogen in the blood (BUN) is a commonly used marker of kidney
+function. In the population of healthy adults in the U.S. between 20 and 60 years of age, BUN is
+Normally distributed with mean of 18 mg/100mL and standard deviation of 6 mg/100mL.
+What is the probability that the mean value of BUN in a sample of 16 healthy adults in this age
+range is between 15 and 24 mg/100mL?
+SOLUTION
+BUN is a random variable, call it X . We are given:
+
+X N µ σ µ σ
+( )2 18 mg/100ml
+= =
+, , with and , mg/100ml6
+The mean value of BUN in a sample of 16 healthy adults, which we denote X , is a random
+variable. From the central limit theorem, we know that:
+σ
+X N
+
+( )2 18 mg/100 6
+, , where and
+µ σ µ µ σ
+= = = = =
+X X X X
+, 1.5
+ml mg/100ml
+n
+16
+Recall that we can convert any Normally distributed random variable with mean µand standard
+deviation σ to a Standard Normal random variable Z ( Z N ) by using the transformation
+( ) 0,1
+x
+−
+µ
+=
+z.
+σ
+Using this transformation, we can now calculate the probabilities requested.
+Find ( ) 15 24 P X < <
+15 18 24 18
+15 24
+P X P Z
+− −   < < = < <    
+( )
+1.5 1.5
+= − < < = < − < −
+P Z P Z P Z
+2 4 4 2
+( ) ( ) ( )
+= < − − < = − − =
+P Z P Z
+( ) ( ) ( )
+4 1 2 1.0000 (1 0.9773) 0.9773
+Page 5 of 13
+===== PAGE 6
+Question 4 (20 points)
+A study was reported concerning the effect of calcium supplementation on bone loss among
+postmenopausal women. Women volunteering for the study were randomized to one of three
+treatment groups: Group 1 - estrogen cream and placebo calcium (𝑛𝑛 = 12); Group 2 - placebo
+estrogen cream and 2000 mg/day of calcium (𝑛𝑛 = 12); Group 3 - placebo estrogen cream and
+placebo calcium (𝑛𝑛 = 12). The women were seen every three months for a 2-year period. The rate
+of bone loss was calculated for each woman (expressed as a percent of initial bone mass) and was
+found to be Normally distributed. The mean and standard deviation are given below for each group.
+Group Mean Rate of Bone Loss (%/year) Std.Dev. (%/year)
+1 0.43 1.6
+2 2.62 2.68
+3 3.98 1.63
+Based on these data, is there a difference in the rate of bone loss among these three groups? Use a
+significance level of 0.05
+α = for your inference. (Note: If a difference exists, do not identify
+which groups are different.)
+SOLUTION
+Statistical test: Analysis of Variance (ANOVA)
+(We have more than 2 groups made up of different subjects; data are interval (continuous) and are
+Normally distributed.)
+Null hypothesis (H0): There is no difference in mean rate of bone loss among patients in these
+three treatment groups.
+number of groups: 𝑚𝑚 = 3
+number within each group: 𝑛𝑛 = 12
+Within groups variance
+2 =
+𝑠𝑠𝑤𝑤𝑤𝑤𝑤𝑤
+1
+𝑚𝑚
+𝑚𝑚 ∑ 𝑠𝑠𝑤𝑤
+2
+𝑤𝑤=1 = ( )2 2 2
+1 1.6 2.68 1.63 4.133
++ + =
+3
+Between groups variance
+grand mean:
+�
+𝑋𝑋
+1
+𝑚𝑚
+=
+𝑚𝑚 ∑ 𝑥𝑥̅𝑤𝑤
+𝑤𝑤=1 =
+1
+3 (0.43 + 2.62 + 3.98) = 2.343
+SEM:
+𝑤𝑤=1 = ( ) ( ) ( )2 2 2 0.43 2.343 2.62 2.343 3.98 2.343
+𝑠𝑠𝑥𝑥̅ 2 =
+1
+�
+− + − + −
+𝑚𝑚
+𝑚𝑚−1 ∑ (𝑥𝑥̅𝑤𝑤 − 𝑋𝑋
+)2
+=
+3.208
+3 1
+−
+Page 6 of 13
+===== PAGE 7
+Between groups variance:
+s ns = = ⋅ =
+2 2 12 3.208 38.496
+bet X
+F value and comparison to the critical value
+F
+2
+s
+bet
+38.496 9.314
+= = = vn
+2
+s
+4.133
+wit
+= m−1= 3−1= 2, ( ) ( ) 1 3 12 1 33
+d v m n = − = − =
+𝐹𝐹 𝑐𝑐𝑐𝑐𝑤𝑤𝑤𝑤 = 𝐹𝐹 𝛼𝛼(𝜈𝜈𝑛𝑛, 𝜈𝜈𝑑𝑑) = 𝐹𝐹 𝛼𝛼(2,57)
+at 𝛼𝛼 = 0.05: 𝐹𝐹 0.05(2,57) < 𝐹𝐹 0.05(2,50) = 3.18
+𝐹𝐹 = 9.314 > 3.18 > 𝐹𝐹 𝑐𝑐𝑐𝑐𝑤𝑤𝑤𝑤,𝛼𝛼=0.05,
+Conclusion
+Reject H0. There is a significant difference in the rate of bone loss response among these 3 groups
+with P<0.05.
+Page 7 of 13
+===== PAGE 8
+Question 5 (15 points)
+A hematology group wanted to study the effects of different doses of erythropoietin (EPO, a
+hormone that increases red blood cell production) on hematocrit (the volume fraction of red
+blood cells in the blood). Subjects with low hematocrits were randomly assigned to be given
+either a placebo or one of two doses of EPO for two months, after which their hematocrits were
+recorded. The data are summarized in the table below:
+Placebo EPO Dose 1 EPO Dose 2
+Mean 31.39 39.87 40.05
+Variance 28.24 16.65 10.20
+n 37 37 37
+An analysis of variance was performed on the data, resulting in the conclusion that there is a
+difference in hematocrits among the three groups. From the ANOVA (performed in R):
+Df Sum Sq Mean Sq F value Pr(>F)
+Treatment 2 1812 906.1 49.35 5.97e-16 ***
+Residuals 108 1983 18.4
+---
+Signif. codes: 0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Perform the appropriate form of multiple pairwise comparisons, testing every group against
+every other group, using the Holm correction to determine which of the three groups differ from
+one another. Present your final/overall conclusion on which treatment groups are different from
+one another (and which groups are not different) using an overall level of significance of 0.05.
+Use the relevant information from the ANOVA results to do your calculations. The only other
+information you will need are the sample mean values and n values from the data table.
+SOLUTION
+Statistical test:
+- Multiple comparisons using multiple unpaired/2-sample t Tests
+OR
+- Multiple unpaired/2-sample t Tests
+(with Holm correction)
+H0:
+- There is no difference in hematocrits between the placebo group and the Dose 1 group, AND
+there is no difference in hematocrits between the placebo group and the Dose 2 group, AND
+there is no difference in hematocrits between the Dose 1 group and the Dose 2 group.
+OR
+- There is no difference in hematocrits between the placebo group and the D1 group, AND
+there is no difference between the placebo group and the D2 group, AND there is no
+difference between the D1 group and the D2 group.
+Page 8 of 13
+===== PAGE 9
+Placebo (P): 𝑥𝑥̅𝑃𝑃 = 31.39
+Dose 1 (D1): 𝑥𝑥̅𝐷𝐷1 = 39.87
+Dose 2 (D2): 𝑥𝑥̅𝐷𝐷2 = 40.05
+𝑛𝑛𝑃𝑃 = 𝑛𝑛𝐷𝐷1 = 𝑛𝑛𝐷𝐷2 = 37
+𝑠𝑠𝑤𝑤𝑤𝑤𝑤𝑤ℎ
+2 = 18.4 (given in ANOVA results as the “Residuals Mean Square”)
+𝑥𝑥̅𝐴𝐴−𝑥𝑥̅𝐵𝐵
+𝑡𝑡𝐴𝐴𝐴𝐴 =
+�𝑠𝑠𝑤𝑤𝑤𝑤𝑤𝑤ℎ
+2 ∙� 1
+1
++
+𝑛𝑛𝐴𝐴
+𝑛𝑛𝐵𝐵�
+31.39− 39.87
+𝑡𝑡𝑃𝑃,𝐷𝐷1 =
+=−8.48
+0.99729
+=−8.5030
+�18.4 ∙ � 1
+37
++ 1
+37�
+31.39− 40.05
+𝑡𝑡𝑃𝑃,𝐷𝐷2 =
+=−8.66
+0.99729
+=−8.6835
+�18.4 ∙ � 1
+37
++ 1
+37�
+39.87− 40.05
+𝑡𝑡𝐷𝐷1,𝐷𝐷2 =
+=−0.18
+0.99729
+=−0.18049
+�18.4 ∙ � 1
+37
++ 1
+37�
+Page 9 of 13
+===== PAGE 10
+𝛼𝛼𝑇𝑇 = 0.05 (given)
+k = number of pairwise comparisons = 3
+𝛼𝛼𝑇𝑇
+𝛼𝛼𝑗𝑗 =
+(𝑘𝑘−𝑗𝑗+1)
+𝜈𝜈 = 108 (given in ANOVA results under Df - Residuals)
+Comparison |𝒕𝒕| j 𝜶𝜶𝒋𝒋 𝒕𝒕𝜶𝜶𝒋𝒋 (𝝂𝝂 = 𝟏𝟏𝟏𝟏𝟏𝟏)
+P vs. D2 8.6835 1 0.05
+3 = 0.0167
+𝑡𝑡0.01(100) > 𝑡𝑡0.0167(108) > 𝑡𝑡0.02(120)
+𝟐𝟐. 𝟔𝟔𝟐𝟐𝟔𝟔 > 𝒕𝒕𝟏𝟏.𝟏𝟏𝟏𝟏𝟔𝟔𝟎𝟎(𝟏𝟏𝟏𝟏𝟏𝟏) > 2.358
+P vs. D1 8.5030 2 0.05
+2 = 0.025 𝑡𝑡0.02(100) > 𝑡𝑡0.025(108) > 𝑡𝑡0.05(120)
+𝟐𝟐. 𝟑𝟑𝟔𝟔𝟑𝟑 > 𝒕𝒕𝟏𝟏.𝟏𝟏𝟐𝟐𝟎𝟎(𝟏𝟏𝟏𝟏𝟏𝟏) > 1.980
+D1 vs. D2 0.18049 3 0.05
+1 = 0.05 𝑡𝑡0.05(100) > 𝑡𝑡0.05(108) > 𝑡𝑡0.05(120)
+1.984 > 𝒕𝒕𝟏𝟏.𝟏𝟏𝟎𝟎(𝟏𝟏𝟏𝟏𝟏𝟏) > 𝟏𝟏. 𝟗𝟗𝟏𝟏𝟏𝟏
+- �𝑡𝑡𝑃𝑃,𝐷𝐷2� ≈ 8.68 > 2.626 > 𝑡𝑡𝛼𝛼1  reject associated H0; there is a difference between groups
+P and D2
+- �𝑡𝑡𝑃𝑃,𝐷𝐷1� ≈ 8.50 > 2.364 > 𝑡𝑡𝛼𝛼2  reject associated H0; there is a difference between groups
+P and D1
+- �𝑡𝑡𝐷𝐷1,𝐷𝐷2� ≈ 0.18 < 1.980 < 𝑡𝑡𝛼𝛼3  do not reject associated H0; there is not a difference
+between groups D1 and D2
+-
+- Conclusion: There is a difference in hematocrit between groups P and D2, AND there is a
+difference between groups P and D1, AND there is not a difference between groups D1 and
+D2.
+o This entire statement is made with 𝑃𝑃 < 0.05
+Page 10 of 13
+===== PAGE 11
+Question 6 (20 points)
+A study done at a military medical center sought to evaluate the efficacy of duct tape versus the
+more standard treatments of cryotherapy (freezing) or salicylic acid for removing warts. Subjects
+were randomized into one of three treatment arms and were assessed for complete resolution of
+their warts after two months. The results of the study can be found in the table below:
+Duct Tape Cryotherapy Salicylic Acid Totals
+Complete Wart
+Resolution 134 107 122 363
+Warts Remain 94 105 99 298
+Totals 228 212 221 661
+Based on this sample, is there a difference in rates of wart resolution among the different
+treatment groups? Use a significance level of α = 0.05
+for your inference. (Note: If you do find a
+difference, do not isolate differences.)
+SOLUTION
+Statistical test: 𝜒𝜒2
+-test (nominal data in 2x3 table)
+H0: There is no difference in the rates of wart resolution among the three treatment groups.
+Construct expected-value table under H0:
+Complete
+Wart
+Resolution
+Duct Tape Cryotherapy Salicylic Acid
+363
+661∙ 228 = 125.210
+363
+363
+661∙ 212 = 116.424
+661∙ 221 = 121.366
+Warts
+Remain
+298
+661∙ 228 = 102.790
+298
+661∙ 212 = 95.576
+298
+661∙ 221 = 99.634
+𝐶𝐶𝑗𝑗
+𝑅𝑅𝑤𝑤
+𝐸𝐸𝑤𝑤𝑗𝑗 =
+∙ 𝑅𝑅𝑤𝑤 =
+𝑛𝑛
+𝑛𝑛
+∙ 𝐶𝐶 𝑗𝑗 =
+1
+𝑛𝑛
+∙ 𝐶𝐶 𝑗𝑗 ∙ 𝑅𝑅𝑤𝑤
+where i refers to the ith row and j refers to the jth column
+𝜒𝜒2 = ∑ ∑ �𝑂𝑂𝑤𝑤𝑗𝑗−𝐸𝐸𝑤𝑤𝑗𝑗�2
+𝑛𝑛𝑟𝑟
+𝑛𝑛𝑐𝑐
+𝑤𝑤=1
+𝑗𝑗=1
+𝐸𝐸𝑤𝑤𝑗𝑗
+(134− 125.210)2
+𝜒𝜒2 =
+125.210 + (107− 116.424)2
+116.424 + (122− 121.366)2
+121.366
++ (94− 102.790)2
+102.790 + (105− 95.576)2
+95.576 + (99− 99.634)2
+99.634
+Page 11 of 13
+===== PAGE 12
+= 0.617076 + 0.762830 + 0.003312 + 0.751669 + 0.929227 + 0.004034
+= 3.068148 ≈ 3.068
+𝜈𝜈 = (𝑛𝑛𝑐𝑐− 1)(𝑛𝑛𝑐𝑐− 1) = (3− 1)(2− 1) = 2
+Start with 𝛼𝛼 = 0.05
+𝜒𝜒0.05
+2 (2) = 5.991
+- 𝜒𝜒2 ≈ 3.068 < 𝜒𝜒0.05
+2 (2) = 5.991
+-
+-  do not reject H0
+-
+- Conclusion: There is no difference in the rates of wart resolution among the three treatment
+groups.
+Page 12 of 13
+===== PAGE 13
+Question 7 (5 points)
+To study if cigarette smoking is associated with an increase chance of prostate cancer, men with
+prostate cancer from a local hospital’s cancer surveillance database served as cases in a
+retrospective case-control study. Control subjects without prostate cancer were matched in all
+known important ways to each case subject. The results were as follows:
+Group With Cancer Without Cancer
+Smokers 120 180
+Non Smokers 130 298
+A 𝜒𝜒2
+-test has been performed and it was found that there is a difference in developing prostate
+cancer between the smoker and non-smoker groups (p<0.01).
+Quantify the degree of association between the incidence of developing prostate cancer and
+smoking. Provide your result in a single complete sentence that would convey your conclusion in
+a way that could be understood by a non-expert in statistics or medicine (e.g., a typical reader of
+a local newspaper).
+SOLUTION
+Statistical Analysis: Because this was a retrospective study, we will need to calculate an Odds
+Ratio (not Relative Risk)
+Calculation of Odds Ratio:
+OR
+Odds of cases in those exposed
+n n n n
+ED EN ED UN
+= = =
+Odds of cases in those not exposed n n n n
+UD UN UD EN
+With Cancer Without
+Cancer TOTALS
+Smokers 120 = 𝑛𝑛𝐸𝐸𝐷𝐷 180 = 𝑛𝑛𝐸𝐸𝐸𝐸 300
+Non
+Smokers 130 = 𝑛𝑛𝑈𝑈𝐷𝐷 298 = 𝑛𝑛𝑈𝑈𝐸𝐸 428
+TOTALS 250 478 728
+OR
+n n
+⋅
+ED UN
+= = =
+120 298 1.528
+n n
+UD EN
+130 180
+⋅
+Conclusion statement:
+The odds getting prostate cancer about 1.5 times greater for those whose smoke compared to
+those that do not smoke.
+Page 13 of 13

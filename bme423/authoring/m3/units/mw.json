@@ -1,0 +1,166 @@
+{
+ "id": "mw",
+ "title": "Mann-Whitney rank-sum test",
+ "core": [
+  "The Mann-Whitney rank-sum test compares two groups of different subjects when the data are ordinal or not Normal. It is the rank-based partner of the unpaired t test.",
+  "All values are ranked together regardless of group, and tied values share the average of their ranks. T is the sum of the ranks in the smaller group.",
+  "When the bigger group has \\(n_B\\le8\\), T is compared with the lower and upper values in the T table.",
+  "When \\(n_B>8\\), T is close to Normal, so \\(z_T=(|T-\\mu_T|-1/2)/\\sigma_T\\) is compared with the infinity row of the t table, 1.9600 at 0.05.",
+  "Ties shrink \\(\\sigma_T\\), so the tie correction is used whenever ties occur and \\(n_B>8\\)."
+ ],
+ "recognize": [
+  "The problem has two groups of different subjects with a rating, a score or skewed interval data, such as focused minutes after mindfulness training or after music.",
+  "The words to look for are cannot assume Normal, ranks, a rating scale, or use a nonparametric test.",
+  "It is confused with the Wilcoxon signed-rank test, which is for the same subjects measured twice, and with Kruskal-Wallis, which is for three or more groups.",
+  "The final can ask for Mann-Whitney and the unpaired t test on the same data, then ask which conclusion to trust."
+ ],
+ "ideas": [
+  {
+   "heading": "Why use ranks",
+   "points": [
+    "The t and F tests were derived for Normally distributed data. Methods that assume such a distribution are parametric, and rank methods that do not are nonparametric.",
+    "Ranking replaces each value by its position in order. So an extreme value just gets the lowest or highest rank and cannot pull the result the way it pulls a mean.",
+    "Ranks also handle ordinal data (ordered categories such as a 1 to 10 rating), where differences between values have no fixed size."
+   ]
+  },
+  {
+   "heading": "Checking Normality",
+   "points": [
+    "A first check compares the share of data within one standard deviation of the mean with the Normal share of about 68%.",
+    "A Normal Q-Q plot (quantile plot from qqnorm()) puts Normal data close to a straight line. Bent ends show heavy tails, light tails or skew.",
+    "The Shapiro-Wilk test has the null hypothesis that the data are Normal. A P value below 0.05 rejects Normality and points to a rank test."
+   ]
+  },
+  {
+   "heading": "The statistic T",
+   "points": [
+    "All observations are ranked from smallest to largest in one list, regardless of group. Tied values get the average of the ranks they would occupy.",
+    "T is the sum of the ranks in the smaller group, with size \\(n_S\\). The bigger group has size \\(n_B\\), and \\(N=n_S+n_B\\).",
+    "Under the null hypothesis, low and high ranks mix evenly in both groups. So T sits near its expected value \\(\\mu_T=n_S(N+1)/2\\).",
+    "A T far below or far above \\(\\mu_T\\) means one group holds mostly low or mostly high ranks. That is evidence that the two distributions differ."
+   ]
+  },
+  {
+   "heading": "Small and large samples",
+   "points": [
+    "When \\(n_B\\le8\\), the T table gives a lower and an upper critical value with the exact two-tailed P. The null hypothesis is rejected when T is at or beyond either value.",
+    "When \\(n_B>8\\), T is approximately Normal with mean \\(\\mu_T\\) and standard deviation \\(\\sigma_T\\). Subtracting \\(\\mu_T\\) and dividing by \\(\\sigma_T\\) gives \\(z_T\\).",
+    "One half is subtracted from \\(|T-\\mu_T|\\) as a continuity correction (an adjustment for a statistic that moves in steps). This is because T is discrete and jumps between separate values.",
+    "Each set of \\(\\tau\\) tied values adds \\((\\tau-1)\\tau(\\tau+1)\\) to the tie sum. The tie term \\(\\frac{n_Sn_B}{12N(N-1)}\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)\\) is subtracted inside \\(\\sigma_T\\)."
+   ]
+  },
+  {
+   "heading": "Mann-Whitney beside the unpaired t test",
+   "points": [
+    "Both tests compare two groups of different subjects. The unpaired t test compares means and assumes Normal data with similar variances.",
+    "When the data are clearly non-Normal, such as two peaks in one group or one extreme value in the other, the Mann-Whitney result is the one to trust.",
+    "In the mindfulness and music data both tests reject with \\(P<0.005\\). The Mann-Whitney test is still the appropriate one, because both groups look non-Normal."
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "do": "The procedure is the Mann-Whitney rank-sum test, with the unpaired t test as its parametric partner.",
+   "why": "This is because there are two groups of different subjects and the focused times do not look Normal."
+  },
+  {
+   "do": "The null hypothesis in words is that there is no difference in focused time between people given mindfulness training and people who listened to classical music.",
+   "why": "This is because the test asks whether the two groups come from the same distribution."
+  },
+  {
+   "do": "All 28 times are ranked together. The five values of 27 would occupy ranks 10 to 14, so each gets rank 12.",
+   "why": "This is because tied values share the average of the ranks they would otherwise take."
+  },
+  {
+   "do": "The mindfulness group is smaller, \\(n_S=13\\), so \\(T=4(12)+(19+20+\\dots+27)=255\\).",
+   "why": "This is because T is the sum of the ranks in the smaller group."
+  },
+  {
+   "do": "The bigger group has \\(n_B=15>8\\), so T is treated as Normal with \\(\\mu_T=13(13+15+1)/2=188.5\\).",
+   "why": "This is because the T table covers only \\(n_B\\le8\\), and larger samples make T close to Normal."
+  },
+  {
+   "do": "The tie sum is \\((5-1)(5)(5+1)=120\\), so \\(\\sigma_T=\\sqrt{13(15)(29)/12-\\frac{13(15)}{12(28)(27)}(120)}=21.649\\).",
+   "why": "This is because ties reduce the variability of T, so the tie term is subtracted under the square root."
+  },
+  {
+   "do": "The statistic is \\(z_T=(|255-188.5|-1/2)/21.649=3.049\\).",
+   "why": "This is because the continuity correction removes one half from the distance between T and its mean."
+  },
+  {
+   "do": "The cutoffs from the infinity row of the t table are 1.9600 at 0.05 and 2.8070 at 0.005. Since 3.049 is larger than 2.8070, the null hypothesis is rejected with \\(P<0.005\\).",
+   "why": "This is because \\(z_T\\) follows the standard Normal distribution, which is the t distribution with infinite degrees of freedom."
+  },
+  {
+   "do": "The unpaired t test gives \\(\\bar x_1=62.077\\), \\(\\bar x_2=29.600\\) and \\(s_{pooled}=25.601\\) min, so \\(t=3.348\\) with \\(\\nu=26\\). That beats \\(t_{0.005}(26)=3.067\\), so it also rejects with \\(P<0.005\\).",
+   "why": "This is because the question asks for the parametric test on the same data as well."
+  },
+  {
+   "do": "The conclusion is that focused time differs between the mindfulness and music groups \\((P<0.005)\\). Both tests agree, and the Mann-Whitney result is the one to trust.",
+   "why": "This is because the mindfulness times show two peaks and the music times include an extreme value of 115, so the data are not Normal."
+  }
+ ],
+ "formulas": [
+  {
+   "tex": "T=\\sum(\\text{ranks in the smaller group})",
+   "meaning": "\\(T\\) is the rank sum of the smaller group, after all values are ranked together."
+  },
+  {
+   "tex": "\\mu_T=\\frac{n_S(n_S+n_B+1)}{2}",
+   "meaning": "\\(\\mu_T\\) is the mean of T under the null hypothesis, \\(n_S\\) is the size of the smaller group and \\(n_B\\) is the size of the bigger group."
+  },
+  {
+   "tex": "\\sigma_T=\\sqrt{\\frac{n_Sn_B(n_S+n_B+1)}{12}}",
+   "meaning": "\\(\\sigma_T\\) is the standard deviation of T when there are no ties."
+  },
+  {
+   "tex": "\\sigma_T=\\sqrt{\\frac{n_Sn_B(N+1)}{12}-\\frac{n_Sn_B}{12N(N-1)}\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}",
+   "meaning": "This is \\(\\sigma_T\\) with ties, where \\(N=n_S+n_B\\) and \\(\\tau_i\\) is the number of tied values in the \\(i\\)th set of ties."
+  },
+  {
+   "tex": "z_T=\\frac{|T-\\mu_T|-\\frac12}{\\sigma_T}",
+   "meaning": "\\(z_T\\) is the standardized rank sum with the continuity correction of one half, compared with the infinity row of the t table."
+  }
+ ],
+ "table": {
+  "which": "The T table is used when \\(n_B\\le8\\), because T then has an exact distribution. When \\(n_B>8\\), the infinity row of the two-tailed t table gives the Normal cutoff for \\(z_T\\).",
+  "how": "In the T table the row is the pair \\(n_S\\), \\(n_B\\), so 3 and 4 give the critical values 6 and 18 with P of .057. In the infinity row of the t table, the cutoffs are 1.9600 at 0.05, 2.5758 at 0.01 and 2.8070 at 0.005."
+ },
+ "traps": [
+  "Ranking each group separately is wrong. All observations are ranked together in one list, regardless of group.",
+  "Summing the ranks of the bigger group is a mistake. T is the rank sum of the smaller group.",
+  "Giving tied values different ranks is wrong. Tied values share the average of the ranks they would occupy.",
+  "Leaving out the tie term when \\(n_B>8\\) and ties occur makes \\(\\sigma_T\\) too large. The tie term has \\(12N(N-1)\\) in its denominator.",
+  "Choosing the Wilcoxon signed-rank test for two groups of different subjects is wrong. The signed-rank test is for the same subjects measured twice."
+ ],
+ "recall": [
+  {
+   "q": "When is the Mann-Whitney test used?",
+   "a": "It is used for two groups of different subjects when the data are ordinal or not Normal. This is because it works on ranks and does not assume a Normal population."
+  },
+  {
+   "q": "Why does an extreme value matter less with ranks?",
+   "a": "An extreme value just gets the lowest or highest rank. This is because a rank records only position, not how far a value lies from the rest."
+  },
+  {
+   "q": "What is T?",
+   "a": "T is the sum of the ranks in the smaller group after all values are ranked together. This is because under the null hypothesis that sum should sit near \\(\\mu_T=n_S(N+1)/2\\)."
+  },
+  {
+   "q": "When is the T table used and when is the Normal approximation used?",
+   "a": "The T table is used when \\(n_B\\le8\\), and the Normal approximation is used when \\(n_B>8\\). This is because larger samples make the distribution of T close to Normal."
+  },
+  {
+   "q": "Where does the cutoff for \\(z_T\\) come from?",
+   "a": "It comes from the infinity row of the two-tailed t table, 1.9600 at 0.05. This is because the t distribution with infinite degrees of freedom is the standard Normal."
+  },
+  {
+   "q": "How are ties handled?",
+   "a": "Tied values get the average of their ranks, and when \\(n_B>8\\) the tie term is subtracted inside \\(\\sigma_T\\). This is because ties reduce the variability of T."
+  },
+  {
+   "q": "Which result is trusted for the mindfulness and music data?",
+   "a": "The Mann-Whitney result is trusted, though both tests reject with \\(P<0.005\\). This is because one group has two peaks and the other has an extreme value, so the data are not Normal."
+  }
+ ]
+}

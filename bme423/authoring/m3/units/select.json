@@ -1,0 +1,134 @@
+{
+ "id": "select",
+ "title": "Select the test",
+ "core": [
+  "The test follows from three questions about the study, asked in the same order for every description.",
+  "The first question is how many groups or variables there are. The choices are two groups, three or more groups, or two variables that may be associated.",
+  "The second question is whether the groups hold different subjects or the same subjects measured more than once.",
+  "The third question is the scale of the data. The choices are interval and Normal, interval and not Normal, ordinal (ordered categories such as a pain rating), nominal (unordered categories such as died or survived), and time to event.",
+  "Interval data are taken as Normal with equal variances unless the description says otherwise. Only one test number is written for each description, even when two tests would be accepted."
+ ],
+ "recognize": [
+  "The question gives about 10 to 15 short study descriptions and a numbered list of tests. Each description gets one number, and no calculation is needed.",
+  "The design is hidden in the story. Before and after, with and without, or each subject under every condition mean the same subjects, while divided into groups means different subjects.",
+  "The list also holds approaches that do not test a difference, such as relative risk, odds ratio, number needed to treat, power and sample size, regression, k-means and K-nearest neighbors.",
+  "The numbering changes from one list to another, so the test is decided by name first and then matched to its number on the printed list."
+ ],
+ "ideas": [
+  {
+   "heading": "Two groups",
+   "points": [
+    "Two groups of different subjects with Normal interval data use the unpaired t test. With ordinal or non-Normal data the same design uses the Mann-Whitney rank-sum test.",
+    "Two groups of different subjects with nominal data use the chi-square analysis of contingency or the z test for two proportions.",
+    "The same subjects measured twice with Normal interval data use the paired t test. With ordinal or non-Normal data they use the Wilcoxon signed-rank test.",
+    "The same subjects measured twice with nominal data use McNemar's test. An example is each subject's wart gone or remaining under duct tape and under freezing."
+   ]
+  },
+  {
+   "heading": "Three or more groups",
+   "points": [
+    "Three or more groups of different subjects use one-way analysis of variance for Normal interval data. With ordinal or non-Normal data they use the Kruskal-Wallis test.",
+    "Three or more groups of different subjects with nominal data use the chi-square analysis of contingency.",
+    "Three or more treatments in the same subjects use repeated measures analysis of variance for Normal interval data. With ordinal or non-Normal data they use the Friedman test.",
+    "With only two measurements per subject, non-Normal data go to the Wilcoxon signed-rank test, not to the Friedman test. This is because the Friedman table has no entries for two treatments."
+   ]
+  },
+  {
+   "heading": "Two variables that may be associated",
+   "points": [
+    "When the question asks how one variable changes with another, the design is an association between variables, not a comparison of groups.",
+    "One interval explanatory variable predicting an interval outcome uses simple linear regression. Correlation measures the strength of the same straight-line relationship.",
+    "Several explanatory variables predicting one interval outcome use multiple linear regression. An example is infant systolic blood pressure predicted from birth weight and age.",
+    "A yes or no outcome predicted from one or more variables uses logistic regression, like coronary heart disease against age. This is because linear regression would give fitted values above 1."
+   ]
+  },
+  {
+   "heading": "Time to event, and the z test against chi-square",
+   "points": [
+    "Time until an event, with some subjects censored (still event-free at the end or lost to follow-up), goes to survival analysis. Survival analysis describes one group with a Kaplan-Meier curve and a median time.",
+    "When the survival of two groups is compared, the answer is the log-rank test. This is because the log-rank test is the test that compares two survival curves.",
+    "The z test compares two proportions from two groups of different subjects. The chi-square analysis of contingency answers the same question for a 2 x 2 table and also handles more groups or more outcome categories.",
+    "So three groups with a yes or no outcome go to the chi-square test, not to the z test."
+   ]
+  },
+  {
+   "heading": "Size of an effect, planning, and machine learning",
+   "points": [
+    "Relative risk fits a prospective study (a cohort followed forward from exposure), because its event rates are real. The odds ratio fits a case-control study (people chosen by disease and traced back to exposure), because the researcher fixed the number of cases.",
+    "Number needed to treat answers how many people must be treated to prevent one event. It is 1 divided by the absolute reduction in risk.",
+    "Power and sample size answer a planning question. Examples are how many subjects are needed to detect a given difference, or how likely a planned study is to detect it.",
+    "k-means sorts data without labels into \\(k\\) clusters chosen in advance, so that members of a cluster are close together and clusters are far apart.",
+    "K-nearest neighbors classifies a new object using data that already carry labels. The object gets the category held by most of its \\(K\\) nearest labeled neighbors."
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "do": "The number of groups or variables is found first, as two groups, three or more groups, or two variables that may be associated.",
+   "why": "This is because that number picks the column of the summary table of tests."
+  },
+  {
+   "do": "The groups are checked for different subjects or the same subjects measured again.",
+   "why": "This is because the same subjects give paired or repeated measurements, which call for the paired or repeated version of each test."
+  },
+  {
+   "do": "The scale of the data is named as interval, ordinal, nominal or time to event.",
+   "why": "This is because the scale picks the row of the summary table."
+  },
+  {
+   "do": "Interval data are checked for a statement that they are not Normal.",
+   "why": "This is because interval data are taken as Normal unless the description says otherwise, and non-Normal data move to the rank test for the same design."
+  },
+  {
+   "do": "The goal is checked for something other than a difference between groups. Examples are the size of a risk, the number of subjects needed, prediction of an outcome, or grouping without labels.",
+   "why": "This is because those goals have their own entries on the list, such as relative risk, power, regression or k-means."
+  },
+  {
+   "do": "One test number is written for the description.",
+   "why": "This is because only one number per description is counted, even when two tests would be accepted."
+  }
+ ],
+ "formulas": [],
+ "table": null,
+ "traps": [
+  "Survival analysis and the log-rank test are not interchangeable. Survival analysis describes the survival of one group, and the log-rank test compares two survival curves.",
+  "Relative risk in a case-control study is wrong. The odds ratio is used, because the researcher chose how many people with the disease to include.",
+  "k-means and K-nearest neighbors are easy to swap. k-means finds groups in data without labels, while K-nearest neighbors classifies new objects from data that already carry labels.",
+  "A rating or a stage sent to analysis of variance or a t test is wrong. Ordinal data go to the rank test for the same design.",
+  "Groups made of different subjects are not the same as one group measured twice. A study that divides patients into separate groups never uses the paired t test, McNemar's test or the Wilcoxon signed-rank test."
+ ],
+ "recall": [
+  {
+   "q": "Cancer stage I to IV is compared in patients from three decades. Which test fits?",
+   "a": "The Kruskal-Wallis test fits. This is because stage is ordinal data, and the three decades are three groups of different patients."
+  },
+  {
+   "q": "Post-surgical instructions are rated clear or not clear by patients in three language groups of 20. Which test fits?",
+   "a": "The chi-square analysis of contingency fits. This is because clear or not clear is nominal data, and the three language groups hold different patients."
+  },
+  {
+   "q": "Finger length is measured in the same 25 girls at ages 12 and 18, and the data are not Normal. Which test fits?",
+   "a": "The Wilcoxon signed-rank test fits. This is because there are two measurements on the same subjects, and the data are not Normal."
+  },
+  {
+   "q": "Eighteen patients have their apnea index measured with and without an oral appliance, and the results are not Normal. Which test fits?",
+   "a": "The Wilcoxon signed-rank test fits. This is because the same patients are measured twice and the data are not Normal. The Friedman test does not fit, because its table has no entries for two observations per subject."
+  },
+  {
+   "q": "A new medication is tested for whether it prolongs survival compared with standard treatment. Which test fits?",
+   "a": "The log-rank test fits. This is because two groups are compared on time to an event, so two survival curves are compared."
+  },
+  {
+   "q": "Two groups of 13 teenagers rank their happiness, one group after watching TV and one after a video game. Which test fits?",
+   "a": "The Mann-Whitney rank-sum test fits, and the Kruskal-Wallis test is also accepted. This is because a happiness rank is ordinal, and the two groups hold different teenagers."
+  },
+  {
+   "q": "Migraine patients in three groups get acupuncture, aspirin or indomethacin, and the outcome is whether any migraine occurs. Which test fits?",
+   "a": "The chi-square analysis of contingency fits. This is because the outcome is nominal, any migraine or none, and the three groups hold different patients."
+  },
+  {
+   "q": "Blood pressure of 8 subjects is measured asleep, meditating and watching TV, and the data are Normal. Which test fits?",
+   "a": "Repeated measures analysis of variance fits. This is because there are three measurements on the same subjects, and the interval data are Normal."
+  }
+ ]
+}

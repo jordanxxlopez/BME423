@@ -1,0 +1,177 @@
+{
+ "id": "rmanova",
+ "title": "Repeated measures ANOVA",
+ "core": [
+  "Repeated measures ANOVA (analysis of variance when the same subjects receive every treatment) tests whether three or more treatment means differ in the same subjects.",
+  "The total variability splits into between subjects variability and within subjects variability. The within subjects part then splits into a treatment part and a residual part (leftover noise).",
+  "The between subjects part is set aside, so the large differences between people never enter the test. This is because each subject acts as its own control.",
+  "The statistic is \\(F=MS_{treat}/MS_{res}\\) with \\(m-1\\) and \\((n-1)(m-1)\\) degrees of freedom, compared with the printed F table value.",
+  "A significant F says only that some treatment means differ. Holm-corrected paired comparisons then show which pairs differ, when the question asks for that."
+ ],
+ "recognize": [
+  "The problem gives one row per subject and three or more columns of interval data, such as the same patients measured at 4, 8 and 12 weeks.",
+  "The words to look for are the same subjects, each subject received each treatment, or measured at several times, with Normal data.",
+  "It is confused with one-way ANOVA, which has different subjects in each group, and with the paired t test, which has only two conditions.",
+  "If the same design has ordinal or non-Normal data, the matching test is the Friedman test instead."
+ ],
+ "ideas": [
+  {
+   "heading": "Why measure the same subjects under every treatment",
+   "points": [
+    "People differ a lot from one another in their overall level. In an ordinary ANOVA that person to person spread sits in the error term and can hide a real treatment effect.",
+    "When every subject gets every treatment, each subject acts as its own control. The differences between people can then be removed before the treatments are compared.",
+    "Fewer subjects are needed for the same power. This is because the error term no longer carries the differences between subjects.",
+    "The design needs no carry-over effect (no lingering effect of one treatment into the next) and a stable, chronic condition. Getting the same patient back many times can also be hard."
+   ]
+  },
+  {
+   "heading": "How the variability is split",
+   "points": [
+    "The total sum of squares measures every observation against the grand mean. It splits into a between subjects part and a within subjects part.",
+    "The between subjects sum of squares measures how far the subject means sit from the grand mean. It is set aside and does not enter F.",
+    "The within subjects sum of squares measures how far each subject's values sit from that subject's own mean. Only this part can show a treatment effect, because every subject has every treatment.",
+    "The within subjects part splits again into the treatment sum of squares and the residual sum of squares. F compares these two parts."
+   ]
+  },
+  {
+   "heading": "The quantities in the calculation",
+   "points": [
+    "The data form a grid with \\(n\\) subjects as rows and \\(m\\) treatments as columns. The entry \\(x_{ts}\\) is the response to treatment \\(t\\) in subject \\(s\\).",
+    "Each subject mean \\(\\bar S_s\\) averages one row. Each treatment mean \\(\\bar T_t\\) averages one column. The grand mean \\(\\bar X\\) averages all \\(mn\\) values.",
+    "The within subjects sum of squares adds each subject's squared deviations from its own mean. It has \\(n(m-1)\\) degrees of freedom.",
+    "The treatment sum of squares compares the treatment means with the grand mean and is multiplied by \\(n\\). This is because each treatment mean is built from \\(n\\) subjects.",
+    "The residual sum of squares is found by subtraction, \\(SS_{res}=SS_{wit\\,subjs}-SS_{treat}\\). It has \\((n-1)(m-1)\\) degrees of freedom."
+   ]
+  },
+  {
+   "heading": "The F test",
+   "points": [
+    "Each sum of squares divided by its degrees of freedom gives a mean square (a variance estimate).",
+    "F is the treatment mean square divided by the residual mean square. A value near 1 is what equal treatment means produce.",
+    "The cutoff \\(F_\\alpha(\\nu_n,\\nu_d)\\) uses \\(\\nu_n=m-1\\) for the numerator and \\(\\nu_d=(n-1)(m-1)\\) for the denominator. The null hypothesis is rejected when F is larger than the cutoff."
+   ]
+  },
+  {
+   "heading": "Finding which treatments differ",
+   "points": [
+    "The F test does not say which treatments differ. Paired comparisons with a Holm correction answer that question.",
+    "Each pair gives \\(t=(\\bar T_i-\\bar T_j)/\\sqrt{2MS_{res}/n}\\). The 2 appears because both treatment means are built from the same \\(n\\) subjects.",
+    "The t table is read with \\(DF_{res}\\) degrees of freedom. The comparisons are ordered from the largest \\(|t|\\) to the smallest.",
+    "The first comparison is tested at \\(\\alpha_T/k\\), the next at \\(\\alpha_T/(k-1)\\), and the last at \\(\\alpha_T\\). Testing stops at the first pair that is not significant."
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "do": "The procedure is repeated measures ANOVA. The same 4 people have FEV1 (forced expiratory volume in one second) measured at baseline, after endotoxin, and after endotoxin plus salbutamol.",
+   "why": "This is because the same subjects receive three treatments and the data are interval and Normal."
+  },
+  {
+   "do": "The null hypothesis in words is that there is no difference in mean FEV1 under the three exposure conditions.",
+   "why": "This is because the test asks whether the population mean response is the same under every treatment."
+  },
+  {
+   "do": "The subject means, the treatment means 3.475, 3.20 and 3.75 L, and the grand mean 3.475 L are found first.",
+   "why": "This is because every later sum of squares compares a value with one of these means."
+  },
+  {
+   "do": "Adding the four subject sums of squares gives \\(SS_{wit\\,subjs}=0.6333\\) with \\(n(m-1)=8\\) degrees of freedom.",
+   "why": "This is because each subject is compared only with its own mean, so differences between people drop out."
+  },
+  {
+   "do": "The treatment sum of squares is \\(SS_{treat}=4[(3.475-3.475)^2+(3.20-3.475)^2+(3.75-3.475)^2]=0.6050\\) with 2 degrees of freedom.",
+   "why": "This is because the treatment means are compared with the grand mean, and each mean is built from 4 subjects."
+  },
+  {
+   "do": "The residual is \\(SS_{res}=0.6333-0.6050=0.0283\\) with \\((4-1)(3-1)=6\\) degrees of freedom.",
+   "why": "This is because the residual is the within subjects variability that the treatments do not explain."
+  },
+  {
+   "do": "The mean squares are \\(MS_{treat}=0.3025\\) and \\(MS_{res}=0.004722\\), so \\(F=0.3025/0.004722=64.06\\).",
+   "why": "This is because F compares the treatment variance with the leftover noise."
+  },
+  {
+   "do": "The cutoff is \\(F_{0.05}(2,6)=5.14\\) at the 0.05 level, and \\(F_{0.01}(2,6)=10.92\\) at the 0.01 level.",
+   "why": "This is because the numerator has \\(m-1=2\\) degrees of freedom and the denominator has \\((n-1)(m-1)=6\\)."
+  },
+  {
+   "do": "F is 64.06, larger than 10.92, so the null hypothesis is rejected with \\(P<0.01\\).",
+   "why": "This is because an F this large is very unlikely if all the treatment means are equal."
+  },
+  {
+   "do": "The conclusion in words is that mean FEV1 differs among the three exposure conditions \\((P<0.01)\\).",
+   "why": "This is because the conclusion restates the null hypothesis in the terms of the problem."
+  },
+  {
+   "do": "When asked which conditions differ, each pair gets \\(t=(\\bar T_i-\\bar T_j)/0.0485\\) with 6 degrees of freedom. All three \\(|t|\\) values pass their Holm cutoffs, so every pair differs.",
+   "why": "This is because the Holm levels are 0.05/3, 0.05/2 and 0.05, and \\(|t|\\) of 11.346, 5.776 and 5.570 beat 3.707, 3.143 and 2.447."
+  }
+ ],
+ "formulas": [
+  {
+   "tex": "\\bar S_s=\\frac{1}{m}\\sum_t x_{ts},\\quad \\bar T_t=\\frac{1}{n}\\sum_s x_{ts},\\quad \\bar X=\\frac{1}{m}\\sum_t \\bar T_t",
+   "meaning": "\\(\\bar S_s\\) is the mean of subject \\(s\\), \\(\\bar T_t\\) is the mean of treatment \\(t\\), and \\(\\bar X\\) is the grand mean. \\(x_{ts}\\) is one observation, \\(m\\) is the number of treatments and \\(n\\) is the number of subjects."
+  },
+  {
+   "tex": "SS_{wit\\,subjs}=\\sum_s\\sum_t(x_{ts}-\\bar S_s)^2,\\quad DF_{wit\\,subjs}=n(m-1)",
+   "meaning": "\\(SS_{wit\\,subjs}\\) is the within subjects sum of squares, the spread of each subject's values about its own mean."
+  },
+  {
+   "tex": "SS_{treat}=n\\sum_t(\\bar T_t-\\bar X)^2,\\quad DF_{treat}=m-1",
+   "meaning": "\\(SS_{treat}\\) is the treatment sum of squares, the spread of the treatment means \\(\\bar T_t\\) about the grand mean \\(\\bar X\\), weighted by the \\(n\\) subjects."
+  },
+  {
+   "tex": "SS_{res}=SS_{wit\\,subjs}-SS_{treat},\\quad DF_{res}=(n-1)(m-1)",
+   "meaning": "\\(SS_{res}\\) is the residual sum of squares, what is left of the within subjects variability after the treatment part is removed."
+  },
+  {
+   "tex": "F=\\frac{MS_{treat}}{MS_{res}}=\\frac{SS_{treat}/DF_{treat}}{SS_{res}/DF_{res}}",
+   "meaning": "\\(F\\) is the treatment mean square \\(MS_{treat}\\) over the residual mean square \\(MS_{res}\\), each a sum of squares over its degrees of freedom."
+  },
+  {
+   "tex": "t=\\frac{\\bar T_i-\\bar T_j}{\\sqrt{2MS_{res}/n}},\\quad \\nu=DF_{res},\\quad \\alpha_j=\\frac{\\alpha_T}{k-j+1}",
+   "meaning": "\\(t\\) compares treatment means \\(\\bar T_i\\) and \\(\\bar T_j\\). \\(\\nu\\) is its degrees of freedom, \\(k\\) is the number of comparisons, \\(\\alpha_T\\) is the overall level and \\(\\alpha_j\\) is the Holm level of the \\(j\\)th comparison."
+  }
+ ],
+ "table": {
+  "which": "The F table gives the cutoff for the overall test. This is because F is a ratio of two variance estimates. The two-tailed t table gives the cutoffs for the Holm paired comparisons.",
+  "how": "The numerator degrees of freedom \\(\\nu_n=m-1\\) pick the column and the denominator degrees of freedom \\(\\nu_d=(n-1)(m-1)\\) pick the row. The lightface entry is the 0.05 cutoff and the boldface entry is the 0.01 cutoff, so column 2 and row 6 give 5.14 and 10.92."
+ },
+ "traps": [
+  "Running a one-way ANOVA on repeated measures data is wrong. The same subjects in every column call for repeated measures ANOVA, which removes the between subjects variability.",
+  "Putting the between subjects sum of squares into F is a mistake. F uses only the treatment and residual mean squares.",
+  "Swapping the two degrees of freedom reads the wrong cell of the F table. The treatment degrees of freedom go in the numerator column and the residual degrees of freedom go in the denominator row.",
+  "Forgetting the factor \\(n\\) in \\(SS_{treat}\\) makes the treatment part far too small. Each treatment mean is built from \\(n\\) subjects, so the squared deviations are multiplied by \\(n\\).",
+  "Ending at a significant F does not say which treatments differ. The Holm-corrected paired comparisons, with \\(MS_{res}\\) and \\(DF_{res}\\), answer that when the question asks."
+ ],
+ "recall": [
+  {
+   "q": "What does repeated measures ANOVA test?",
+   "a": "It tests whether the mean response is the same under three or more treatments given to the same subjects. This is because each subject is measured under every treatment, so the treatments can be compared within each person."
+  },
+  {
+   "q": "How is the total variability split?",
+   "a": "The total splits into between subjects and within subjects variability. The within subjects part splits again into treatment and residual variability. This is because only the within subjects part can carry a treatment effect."
+  },
+  {
+   "q": "Why is this test more sensitive than one-way ANOVA on the same numbers?",
+   "a": "The between subjects variability is removed from the denominator of F. This is because each subject is its own control, so person to person differences no longer inflate the error term."
+  },
+  {
+   "q": "How is the residual sum of squares found?",
+   "a": "It is found by subtraction, \\(SS_{res}=SS_{wit\\,subjs}-SS_{treat}\\). This is because the residual is what is left of the within subjects variability after the treatment part is taken out."
+  },
+  {
+   "q": "What are the degrees of freedom for F?",
+   "a": "The numerator has \\(m-1\\) and the denominator has \\((n-1)(m-1)\\). This is because they belong to the treatment and residual mean squares."
+  },
+  {
+   "q": "How are the differing treatments found after F rejects?",
+   "a": "Holm-corrected paired comparisons are used, with \\(t=(\\bar T_i-\\bar T_j)/\\sqrt{2MS_{res}/n}\\) and \\(DF_{res}\\) degrees of freedom. This is because the F test says only that some means differ, not which ones."
+  },
+  {
+   "q": "When is the Friedman test used instead?",
+   "a": "The Friedman test is used when the same subjects get several treatments but the data are ordinal or not Normal. This is because repeated measures ANOVA assumes Normal interval data."
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "id": "mcnemar",
+ "title": "McNemar's test",
+ "core": [
+  "McNemar's test compares two conditions or two tests on the same subjects when the outcome is nominal (a yes or no category).",
+  "Only the discordant cells count (the subjects whose outcome differs between the two conditions). The concordant cells, where the outcome stays the same, are ignored.",
+  "Under the null hypothesis the discordant subjects split evenly, so each discordant cell expects \\(E=(b+c)/2\\).",
+  "The statistic adds the two Yates-corrected contributions, \\((|b-E|-1/2)^2/E\\) plus \\((|c-E|-1/2)^2/E\\), and has 1 degree of freedom.",
+  "The cutoff comes from the df 1 row of the chi-square table, 3.841 at the 0.05 level."
+ ],
+ "recognize": [
+  "The problem gives a 2 x 2 table whose rows and columns describe the same subjects. Examples are before and after, or two treatments on the same person.",
+  "The outcome is a category such as wart gone or wart remained, positive or negative, or hypertensive or not.",
+  "It is confused with the ordinary chi-square contingency test, which needs different subjects in each group. It is the nominal data partner of the paired t test."
+ ],
+ "ideas": [
+  {
+   "heading": "Why the ordinary chi-square is wrong here",
+   "points": [
+    "The ordinary chi-square treats the rows and the columns as independent samples. In a paired design each subject appears in both the row and the column classification.",
+    "The expected counts from row and column totals then do not describe what the null hypothesis predicts. In the p7 antigen example the ordinary test gives 2.165 and wrongly suggests no change.",
+    "McNemar's test handles the pairing the way the paired t test does. It looks at the change within each subject."
+   ]
+  },
+  {
+   "heading": "Only the subjects who change carry information",
+   "points": [
+    "In the 2 x 2 layout, cells \\(a\\) and \\(d\\) hold the concordant subjects and cells \\(b\\) and \\(c\\) hold the discordant subjects.",
+    "A subject who stays the same under both conditions says nothing about which condition works better. So \\(a\\) and \\(d\\) do not enter the statistic.",
+    "The null hypothesis says a change in one direction is as likely as a change in the other direction. So half of the \\(b+c\\) discordant subjects are expected in each cell."
+   ]
+  },
+  {
+   "heading": "The statistic and its table",
+   "points": [
+    "Each discordant cell contributes \\((|O-E|-1/2)^2/E\\), where \\(O\\) is the observed count. The 1/2 is the Yates correction, used because the table is 2 x 2.",
+    "The statistic has \\(\\nu=1\\) degree of freedom. The cutoffs in the df 1 row are 3.841 at 0.05, 5.024 at 0.025, 6.635 at 0.01 and 7.879 at 0.005.",
+    "Both contributions are always equal, so the statistic also equals \\((|b-c|-1)^2/(b+c)\\). This is because \\(|b-E|\\) and \\(|c-E|\\) are both half of \\(|b-c|\\)."
+   ]
+  },
+  {
+   "heading": "Two kinds of paired designs",
+   "points": [
+    "The first kind is one treatment observed before and after in the same subjects, such as p7 antigen status before and after chemotherapy.",
+    "The second kind is two procedures or two treatments on the same subjects. Examples are a BP machine and a trained person judging the same 20 people, or duct tape and cryotherapy on two warts of the same person.",
+    "In the duct tape study each person had two warts, so the warts should be of similar size. This is because the comparison assumes the two warts start out alike."
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "do": "The procedure is McNemar's test.",
+   "why": "This is because each subject received both duct tape and cryotherapy on different warts, and the outcome is nominal, wart gone or wart remained."
+  },
+  {
+   "do": "The null hypothesis in words is that there is no difference in wart removal efficacy between duct tape and cryotherapy.",
+   "why": "This is because the test asks whether a disagreement between the two treatments is equally likely in either direction."
+  },
+  {
+   "do": "The discordant cells are \\(b=11\\) (gone with cryotherapy, remained with duct tape) and \\(c=28\\) (remained with cryotherapy, gone with duct tape).",
+   "why": "This is because the 47 people with both warts gone and the 52 with both remaining say nothing about which treatment is better."
+  },
+  {
+   "do": "The expected count in each discordant cell is \\(E=(b+c)/2=(11+28)/2=19.5\\).",
+   "why": "This is because under the null hypothesis the 39 discordant people split evenly between the two directions."
+  },
+  {
+   "do": "The statistic is \\(\\chi^2=(|11-19.5|-1/2)^2/19.5+(|28-19.5|-1/2)^2/19.5=3.282+3.282=6.564\\).",
+   "why": "This is because each discordant cell adds its Yates-corrected squared difference from the expected count."
+  },
+  {
+   "do": "The degrees of freedom are \\(\\nu=1\\), and the cutoff is \\(\\chi^2_{0.05}(1)=3.841\\).",
+   "why": "This is because McNemar's test always compares just the two discordant cells."
+  },
+  {
+   "do": "6.564 is larger than \\(\\chi^2_{0.025}(1)=5.024\\) but smaller than \\(\\chi^2_{0.01}(1)=6.635\\). So the null hypothesis is rejected with \\(0.01<P<0.025\\).",
+   "why": "This is because the statistic passes the 0.025 cutoff in the df 1 row but not the 0.01 cutoff."
+  },
+  {
+   "do": "The conclusion in words is that there is a difference in wart removal rates between duct tape and cryotherapy \\((P<0.025)\\).",
+   "why": "This is because the conclusion restates the null hypothesis in the terms of the problem, and more people were cured by duct tape alone than by cryotherapy alone."
+  }
+ ],
+ "formulas": [
+  {
+   "tex": "E=\\frac{b+c}{2}",
+   "meaning": "\\(E\\) is the expected count in each discordant cell, and \\(b\\) and \\(c\\) are the two observed discordant counts."
+  },
+  {
+   "tex": "\\chi^2=\\frac{(|b-E|-\\frac12)^2}{E}+\\frac{(|c-E|-\\frac12)^2}{E},\\quad \\nu=1",
+   "meaning": "\\(\\chi^2\\) is the McNemar statistic with the Yates correction of one half, and \\(\\nu\\) is its degrees of freedom."
+  },
+  {
+   "tex": "\\chi^2=\\frac{(|b-c|-1)^2}{b+c}",
+   "meaning": "This short form gives the same \\(\\chi^2\\) from the two discordant counts \\(b\\) and \\(c\\) alone."
+  }
+ ],
+ "table": {
+  "which": "The chi-square table gives the cutoff. This is because the McNemar statistic follows a chi-square distribution with 1 degree of freedom.",
+  "how": "The row is df 1 and the column is the significance level. The printed values are 3.841 at 0.05, 5.024 at 0.025, 6.635 at 0.01 and 7.879 at 0.005."
+ },
+ "traps": [
+  "Running the ordinary chi-square contingency test on paired yes or no data is wrong. The same subjects in the rows and columns call for McNemar's test.",
+  "Putting the concordant cells into the statistic is a mistake. Only the two discordant cells \\(b\\) and \\(c\\) enter it.",
+  "Leaving out the Yates correction makes the statistic too large. One half is subtracted from each \\(|O-E|\\) before squaring.",
+  "Reading the cutoff from a row other than df 1 is wrong. McNemar's test always has \\(\\nu=1\\)."
+ ],
+ "recall": [
+  {
+   "q": "When is McNemar's test used?",
+   "a": "It is used for a nominal outcome measured twice in the same subjects, under two conditions or two tests. This is because the two classifications of each subject are paired, not independent."
+  },
+  {
+   "q": "Which cells of the 2 x 2 table enter the statistic?",
+   "a": "Only the discordant cells \\(b\\) and \\(c\\) enter it. This is because subjects with the same outcome under both conditions give no information about a difference."
+  },
+  {
+   "q": "What is the expected count in each discordant cell?",
+   "a": "It is \\(E=(b+c)/2\\). This is because under the null hypothesis a change is equally likely in either direction."
+  },
+  {
+   "q": "Why is one half subtracted?",
+   "a": "The one half is the Yates correction. This is because the table is 2 x 2 and the counts are whole numbers."
+  },
+  {
+   "q": "What is the result for the duct tape and cryotherapy data?",
+   "a": "The statistic is 6.564 with 1 degree of freedom, so the null hypothesis is rejected with \\(0.01<P<0.025\\). This is because 6.564 passes 5.024 but not 6.635."
+  },
+  {
+   "q": "What is the parametric partner of McNemar's test?",
+   "a": "The paired t test is its partner for interval data. This is because both tests look at the change within each subject rather than at separate groups."
+  }
+ ]
+}

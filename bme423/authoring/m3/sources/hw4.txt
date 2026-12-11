@@ -1,0 +1,120 @@
+
+===== PAGE 1
+BME 423 Fall 2026: Homework 4
+Due by 5 PM on Friday, December4th, 2026. You will submit your work as a PDF uploaded to Brightspace.
+Please read the Homework Guidelines PDF before starting your assignment. Statistical tables necessary for
+completing this assignment are posted on Brightspace.
+1. Nonparametric Tests (30 points)
+Twelve subjects diagnosed with cardiac failure were enrolled in a study to evaluate the effects of a combination
+of several drugs on mitigating stress on the heart; brain natriuretic peptide (BNP) was used as a biomarker for
+stress experienced by the cardiac muscle. The levels of BNP were measured in each subject 1) before treatment
+began (base line), and 2) after the subjects had been on the drugs for one month (post treatment) (see table
+below; all units are pg/mL).
+Baseline Post Treatment
+712 507
+745 615
+930 702
+488 573
+1090 914
+897 767
+659 659
+846 716
+923 718
+1157 954
+539 561
+623 600
+Is there any evidence of a difference in BNP levels between the two observation events? First use an
+appropriate nonparametric test and then the corresponding parametric test. Discuss any differences in the two
+conclusions. Note: you still need to “test” the null hypothesis, even though the question was phrased using an
+alternative hypothesis.
+===== PAGE 2
+2. Nonparametric Tests (25 points)
+A small study was done to evaluate the effect of soil type on the spiciness of Jalapeño peppers. Peppers were
+grown in each of three types of soil, and the spiciness of each grown pepper was recorded. The collected data
+are summarized in the table below.
+Do these data support the hypothesis that there is a difference in the amount of pepper spiciness across these
+three soil-type groups? You cannot assume that the spiciness values are Normally distributed. Note: you still
+need to “test” the null hypothesis, even though the question was phrased using an alternative hypothesis.
+Spiciness (Scoville heat units)
+Soil Option 1 Soil Option 2 Soil Option 3
+2569 2700 3110
+2699 3444 3914
+2716 3957 4586
+3194 4229 5533
+3820 4789 6177
+4801 5738 7325
+4995 7125 7336
+5512 8052 8104
+===== PAGE 3
+3. Survival Analysis (25 points)
+A study was done to evaluate the efficacy of a treatment for restoring lung function in subjects who have been
+diagnosed with a particular form of small-airway dysfunction. The table below shows the time between the
+start of treatment and the restoration of normal lung function (as determined by a forced expiratory volume
+test); censored (loss to follow-up) observations are included (indicated by a “+” next to their entry).
+a. Construct a survival table (do the calculations manually – do not use R) and show the following columns:
+time to event; interval number; number without an event at beginning of each interval; number who
+experienced an event (i.e., restoration of normal lung function) at end of interval; fraction who did not
+experience an event in interval; cumulative fraction without an event.
+b. Using the data from Part (a), draw a Kaplan-Meier plot. What is the median time to event (i.e., what is the
+median time before normal lung function is attained)?
+Patient Number Time to Event (days)
+1 22
+2 39+
+3 44
+4 58
+5 44
+6 39
+7 65
+8 83+
+9 32
+10 39
+11 50
+12 28+
+13 22
+14 39
+===== PAGE 4
+4. Identifying the Correct Test (20 points)
+Choosing the appropriate statistical test is a critical first step in any biostatistics problem. Please give the name
+of the statistical test or procedure that should be used for each of the experiment descriptions listed below.
+Choose the appropriate test or approach from the following list:
+1) Repeated Measures Analysis of Variance 12) Odds Ratio
+2) Log-Rank Test 13) Simple Linear Regression
+3) Mann-Whitney Rank-Sum Test 14) Survival Analysis
+4) Relative Risk 15) Friedman Test
+5) (One-Way) Analysis of Variance 16) k-Means
+6) Unpaired 𝑡𝑡 Test 17) Multiple Linear Regression
+7) χ2 Analysis of Contingency/ χ2 Test 18) Kruskal-Wallis Test
+8) Paired 𝑡𝑡 Test 19) Power/Sample Size
+9) K-Nearest Neighbors 20) Logistic Regression
+10) Wilcoxon Signed-Rank Test 21) McNemar’s Test
+11) Decision Tree 22) Number Needed to Treat/Harm
+While there can be more than one correct answer, you only need to enter one test number per question. You
+may assume that interval data are Normally distributed with equal variances unless otherwise noted.
+In providing your answers, you should ask yourself the following questions:
+i. Are there:
+ 2 groups?
+ 3 or more groups?
+ 2 random variables that may or may not be associated?
+ii. If you have groups, do they consist of
+ Different subjects?
+ The same subjects?
+iii. Are the data
+ Interval? (e.g., age, height, blood pressure)
+- If so, are they Normally distributed?
+ Nominal? (e.g., died/survived)
+ Ordinal (e.g., pain rating measured from 1 to 5, satisfaction rating measured from 1 to 10)
+a. Eighteen patients with obstructive sleep apnea are fitted with an oral appliance to prevent apnea. Each
+patient’s apnea and hypopnea index (AHI) is measured with and without the appliance. The results are
+not Normally distributed. You want to know whether there is a difference in AHI with and without the
+oral appliance.
+b. You are studying a group of cancer patients, and you want to know whether a new medication prolongs
+their survival time as compared to subjects who receive the standard treatment.
+c. Two groups of 13 teenagers each are asked to rank how happy they are after they watch TV (first group)
+or after they play a video game (second group). You want to know whether there is a difference in the
+perceived happiness of teenagers after watching TV and after playing a video game.
+d. Migraine patients are divided into three groups and treated for a week with acupuncture (group 1),
+aspirin (group 2), and indomethacin (group 3). You want to know whether the choice of treatment
+affects the proportion of patients who develop at least one migraine during the week of the treatment.
+e. The blood pressure of 8 subjects is measured when they are asleep, when they are meditating, and when
+they are watching The Simpsons. All the data are found to be Normally distributed. You want to know
+if there is a difference in blood pressure in the three situations.

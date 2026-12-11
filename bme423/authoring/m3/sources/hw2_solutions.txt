@@ -1,0 +1,546 @@
+
+===== PAGE 1
+BME 423 Fall 2026: Homework 2
+Due on Friday, October 16, 2026 at 5pm. Solutions will be posted later that day to allow you to use them
+as study material for the exam, so this is a hard deadline. You will submit your work as a PDF uploaded
+to Brightspace.
+Please read the Homework Guidelines PDF before starting your assignment. Statistical tables necessary
+for completing this assignment are posted on Brightspace.
+All statistical tests in this homework are to be performed “by hand” (not using R functions).
+1. Hypothesis Testing (30 points)
+(a) A group of medical researchers would like to see if certain interventions can improve cognitive
+function in subjects who have shown a decline in their cognitive abilities. Subjects over the age of 65
+who showed some level of cognitive decline were divided into two groups: 22 subjects were assigned to
+the control group (no intervention) and 27 subjects were assigned to the treatment group (prescribed
+specific diet and physical exercise regimens, as well as “brain training” mental exercises). After six
+months, each subject took a scored cognitive assessment test. The control group had 𝑥𝑥1 = 49 and 𝑠𝑠1 =
+8.4; the treatment group had 𝑥𝑥2 = 57 and 𝑠𝑠2 = 9.5. Can the researchers conclude that there is a
+difference in cognitive scores between the two treatment populations? Use the appropriate statistical test
+that is formulated for only two groups. You can assume that these interval data are Normally distributed.
+SOLUTION
+Statistical test: two-sample t Test (also called the unpaired t Test or independent samples t Test)
+H0: There is no difference in cognitive scores between the two treatment groups.
+𝑛𝑛1 = 22
+𝑛𝑛2 = 27
+𝑥𝑥1 = 49; 𝑠𝑠1 = 8.4
+𝑥𝑥2 = 57; 𝑠𝑠2 = 9.5
+(𝑛𝑛1−1)∙𝑠𝑠1
+2+(𝑛𝑛2−1)∙𝑠𝑠2
+2
+(22−1)∙(8.4)2+(27−1)∙(9.5)2
+2 =
+𝑠𝑠𝑝𝑝𝑝𝑝𝑝𝑝𝑝𝑝𝑝𝑝𝑝𝑝
+=
+𝑛𝑛1+𝑛𝑛2−2
+22+27−2
+= 81.4523 � 𝑠𝑠𝑝𝑝𝑝𝑝𝑝𝑝𝑝𝑝𝑝𝑝𝑝𝑝 = 9.0251
+𝑥𝑥1−𝑥𝑥2
+𝑥𝑥1−𝑥𝑥2
+𝑥𝑥1−𝑥𝑥2
+𝑡𝑡 =
+=
+=
+�𝑠𝑠2
++𝑠𝑠2
+𝑛𝑛1
+𝑛𝑛2
+�𝑠𝑠2∙� 1
+𝑛𝑛1
+1
++
+𝑛𝑛2�
+𝑠𝑠∙�� 1
+𝑛𝑛1
+1
++
+𝑛𝑛2�
+===== PAGE 2
+49−57
+𝑡𝑡 =
+�(81.4523)∙� 1
+1
+22+
+27�
+−8
+=
+2.5921
+=−3.086
+𝜈𝜈 = 𝑛𝑛1 + 𝑛𝑛2− 2 = 49− 2 = 47
+Start with 𝛼𝛼 = 0.05
+𝑡𝑡0.05(46) = 2.013 > 𝑡𝑡0.05(47) = 𝑡𝑡𝑐𝑐𝑐𝑐𝑐𝑐𝑐𝑐,0.05 > 𝑡𝑡0.05(48) = 2.011
+𝑡𝑡0.01(46) = 2.687 > 𝑡𝑡0.01(47) = 𝑡𝑡𝑐𝑐𝑐𝑐𝑐𝑐𝑐𝑐,0.01 > 𝑡𝑡0.01(48) = 2.682
+- |𝑡𝑡| = 3.086 > 2.682 > 𝑡𝑡𝑐𝑐𝑐𝑐𝑐𝑐𝑐𝑐,0.01
+-
+- Conclusion: reject H0 and conclude here is a difference in cognitive scores between the two
+treatment groups (𝑃𝑃 < 0.01).
+===== PAGE 3
+(b) Based on the results of an annual health wellness screening program, the average low-density
+lipoprotein concentration (LDL) of USC faculty and staff is 115 mg/dL. (High levels of LDL are
+associated with an increased risk of developing coronary heart disease.) We want to determine whether
+the average LDL for USC undergraduate students is different than 115 mg/dL. To make this assessment,
+we randomly selected 16 USC undergraduates who have consented to participate in the study and
+measured their LDL. The students’ average LDL was found to be 103 mg/dL with a standard deviation of
+16 mg/dL. Based on the data from this sample, is there a statistically significant difference in LDL between
+USC undergraduate students and the average value obtained from USC faculty/staff?
+SOLUTION
+Statistical test: one-sample t Test or single-sample t Test
+Null hypothesis: LDL concentration in USC undergraduates is not different from its value in USC
+faculty/staff.
+One sample t statistic:
+𝑥𝑥− µ0
+𝑡𝑡 =
+𝑥𝑥 = 103 𝑚𝑚𝑚𝑚/𝑑𝑑𝑑𝑑 𝑠𝑠 = 16 (𝑚𝑚𝑚𝑚/𝑑𝑑𝑑𝑑)2 µ0 = 115 𝑚𝑚𝑚𝑚/𝑑𝑑𝑑𝑑
+�𝑠𝑠2
+𝑛𝑛
+103− 115
+𝑡𝑡 =
+= −3.0 �162
+16
+t-value comparison to the critical value:
+v n = − = − =
+1 16 1 15
+𝑡𝑡𝑐𝑐𝑐𝑐𝑐𝑐𝑐𝑐 = 𝑡𝑡𝛼𝛼(𝜈𝜈) = 𝑡𝑡𝛼𝛼(15)
+at 𝛼𝛼 = 0.05: 𝑡𝑡0.05(15) = 2.131
+|𝑡𝑡| = 3.0 > 𝑡𝑡0.05(15) = 2.131
+also
+|𝑡𝑡| = 3.0 > 𝑡𝑡0.01(15) = 2.947
+Conclusion:
+There is a significant difference in LDL concentration between USC students and USC faculty/staff
+(𝑃𝑃 < 0.05 or 𝑃𝑃 < 0.01).
+===== PAGE 4
+(c) Most anticancer therapies can cause myelosuppression leading to a reduced concentration of
+neutrophils in the blood, which increases the risk that patients will develop life threatening infections. For
+this reason, it is not uncommon to also administer filgrastim, as granulocyte colony stimulating factor, to
+increase neutrophil production in the bone marrow, together with the anticancer therapy. A study was
+designed to examine the effect of three different doses of filgrastim. Patients were randomized into three
+different dose groups (𝑛𝑛 = 15 for each group), and after one month of therapy each patient’s blood
+neutrophil concentration was measured. The results are summarized in the table below.
+Dose Group Mean neutrophil count
+(109 cells/L)
+Standard Deviation
+(109 cells/L)
+Group 1: Low Dose 3.7 1.1
+Group 2: Medium Dose 4.6 1.4
+Group 3: High Dose 5.2 2.1
+An ANOVA test demonstrated that the 𝐹𝐹 test-statistic is significant at 〈 = 0.05 (𝐹𝐹 = 3.3839, 𝑃𝑃 < 0.05),
+with a value of 𝑠𝑠𝑤𝑤𝑐𝑐𝑐𝑐ℎ
+2 = 2.5267. Using the appropriate pairwise comparison method and the Bonferroni
+correction, determine which dose groups result in differences in neutrophil count.
+You will need to calculate 𝑡𝑡0.0167(42), which you should do using the R command: qt((0.05/2)/3,
+42, lower.tail=FALSE)
+SOLUTION
+Statistical test:
+● multiple (three) t Tests with Bonferroni correction
+Null hypothesis H0:
+There is no difference between neutrophil count in the Group 1 (Low Dose) versus the Group 2
+(Medium Dose), AND no difference between neutrophil count in Group 1 (Low Dose) versus the Group
+3 (High Dose), AND no difference between neutrophil count in Group 2 (Medium Dose) versus the
+Group 3 (High Dose)
+𝑛𝑛1 = 𝑛𝑛2 = 𝑛𝑛3 = 15
+Group 1 – Low Dose: 𝑥𝑥1 = 3.7; 𝑠𝑠1 = 1.1
+Group 2 – Medium Dose: 𝑥𝑥2 = 4.6; 𝑠𝑠2 = 1.4
+Group 3 – High Dose: 𝑥𝑥3 = 5.2; 𝑠𝑠3 = 2.1
+𝑠𝑠𝑤𝑤𝑐𝑐𝑐𝑐ℎ
+2 = 2.5267 (given)
+𝜈𝜈 = 𝜈𝜈𝑝𝑝 = 𝑚𝑚(𝑛𝑛 − 1) = 𝑁𝑁 − 𝑚𝑚= 42
+𝑥𝑥𝐴𝐴 − 𝑥𝑥𝐴𝐴
+𝑡𝑡𝐴𝐴𝐴𝐴 =
+�𝑠𝑠𝑤𝑤𝑐𝑐𝑐𝑐ℎ
+2 ∙ � 1
+𝑛𝑛𝐴𝐴
+Group 1 (Low Dose) versus Group 2 (Medium Dose):
++ 1
+𝑛𝑛𝐴𝐴�
+===== PAGE 5
+3.7− 4.6
+𝑡𝑡12 =
+=−0.9
+0.58043
+=−1.5506
+�2.5267 ∙ � 1
+15 + 1
+15�
+Group 1 (Low Dose) versus Group 3 (High Dose):
+3.7− 5.2
+𝑡𝑡13 =
+=−1.5
+0.58043
+=−2.5843
+=
+0.58043
+�2.5267 ∙ � 1
+15 + 1
+15�
+Group 2 (Medium Dose) versus Group 3 (High Dose):
+4.6−5.2
+𝑡𝑡23 =
+�2.5267∙� 1
+1
+15+
+15�
+−0.6
+=−1.0337
+k = number of pairwise comparisons = 3
+𝛼𝛼𝑇𝑇 = 0.05 (overall significance level)
+Bonferroni correction:
+𝛼𝛼𝑇𝑇
+0.05
+𝛼𝛼 =
+=
+= 0.0167
+𝑘𝑘
+3
+Comparison |𝑡𝑡| 𝛼𝛼 𝑡𝑡𝛼𝛼(𝜈𝜈 = 42)
+1 vs. 2 1.5506 0.0167 𝑡𝑡0.0167(42) = 2.493667
+1 vs. 3 2.5843 0.0167 𝑡𝑡0.0167(42) = 2.493667
+2 vs. 3 1.0337 0.0167 𝑡𝑡0.0167(42) = 2.493667
+- |𝑡𝑡12| = 1.5506 < 𝑡𝑡0.0167(42) = 2.493667 � there is no difference between Low Dose and
+Medium Dose groups
+- |𝑡𝑡13| = 2.5843 > 𝑡𝑡0.0167(42) = 2.493667 � there is a difference between Low Dose and High
+Dose groups.
+- |𝑡𝑡23| = 1.0337 < 𝑡𝑡0.0167(42) = 2.493667 � there is no difference between Medium Dose and
+High Dose groups.
+-
+- Conclusion: There is no difference in mean neutrophil count between Group 1 (Low Dose) and
+Group 2 (Medium Dose), or between Group 2 (Medium Dose) and Group 3 (High Dose), but there is
+a difference in mean neutrophil count between in Group 1 (Low Dose) and the Group 3 (High Dose).
+o This entire statement is made with 𝑃𝑃 < 0.05
+===== PAGE 6
+2. Methods for Proportions and Nominal Variables (30 points)
+(a) Dioxin is known to be toxic in humans (can cause cancers, damage the immune system, cause
+developmental problems) when present in the environment at concentrations as low as 15 parts per trillion.
+In one study on the genetic effects of dioxin using health department records from several US States
+bordering the Great Lakes, investigators examined the consequences of dioxin exposure in one of the two
+parents, on the proportion of their offspring that are male or female. The results are as follows:
+● The proportion of female babies born to parents whose father was exposed to dioxin but not the
+mother was 0.565. Total number of babies born in this group was 186.
+● The proportion of female babies born to parents whose mother was exposed to dioxin but not the
+father was 0.455. Total number of babies born in this group was 220.
+● The total number of babies born was 406, of which 205 were female.
+Use a z Test to determine if there is a difference in the proportion of female babies born when either
+only the father or only the mother was exposed to dioxin.
+SOLUTION
+Statistical test: z Test
+(Nominal categorical data.)
+Null hypothesis:
+There is a no difference between the proportion of female babies born to parents when the father is
+exposed to dioxin and the mother is not versus when the father is not exposed to dioxin and the mother
+is exposed.
+z statistic:
+205
+𝑝𝑝̂1 = 0.565 𝑝𝑝̂2 = 0.455 𝑝𝑝̂=
+1
+2 � 1
+𝑛𝑛1
++ 1
+𝑛𝑛2�
+= 0.505
+406
+|𝑝𝑝̂1 − 𝑝𝑝̂2|−
+1
+|0.565− 0.455|−
+2 � 1
+186 + 1
+220�
+𝑧𝑧 =
+=
+= 2.109
+�𝑝𝑝̂(1 − 𝑝𝑝̂) � 1
+𝑛𝑛1
++ 1
+𝑛𝑛2�
+Critical value and comparison of z to the critical value:
+𝑧𝑧𝑐𝑐𝑐𝑐𝑐𝑐𝑐𝑐,0.05 = 𝑡𝑡0.05(𝜈𝜈 → ∞) = 1.96 |𝑧𝑧| = 2.109 > 𝑧𝑧𝑐𝑐𝑐𝑐𝑐𝑐𝑐𝑐,0.05 = 1.96
+Conclusion:
+�0.505(1− 0.505) � 1
+186 + 1
+220�
+There is a significant difference between the proportion of female babies born to parents when the father
+is exposed to dioxin and the mother is not versus when the father is not exposed to dioxin and the
+mother is exposed with 𝑃𝑃 < 0.05.
+===== PAGE 7
+(b) The following data were taken from a study of 1000 expectant mothers. The expectant mothers were
+given questionnaires about their prenatal care, including whether or not they took folate supplements
+throughout their pregnancy. After birth, the infants were evaluated for neural tube defects (NTDs; birth
+defects of the brain, spine, or spinal cord), the following results:
+Group No NTD Yes NTD
+Took folate 471 4
+No folate 498 27
+i. Use a 2 test to determine if there is a difference in development of NTDs between the folate and no-
+folate populations.
+ii. If there is a difference, quantify the degree of association between the mother’s not supplementing
+with folate and the development of NTD(s) in the infant. Provide your result in a single complete
+sentence that would convey your conclusion in a way that could be understood by a non-expert in
+statistics or medicine (e.g., a typical reader of a local newspaper).
+SOLUTION
+Part (i)
+Statistical test: 𝜒𝜒2 Test (nominal data in 2x2 contingency table). Since we have a 2x2 contingency table,
+use Yates continuity correction.
+H0: There is no difference incidence of neural tube defects in children borne to between mothers that
+take folate supplements versus those that do not.
+observed:
+# No NTD # Yes NTD TOTALS
+Took folate 471 4 475
+No folate 498 27 525
+TOTALS 969 31 1000
+expected:
+# No NTD # Yes NTD
+Took folate 969
+1000∙ 475 = 460.275
+No folate 969
+1000∙ 525 = 508.725
+𝐶𝐶 𝑖𝑖
+31
+1000∙ 475 = 14.725
+31
+1000∙ 525 = 16.275
+𝑅𝑅𝑐𝑐
+1
+𝐸𝐸𝑐𝑐𝑖𝑖 =
+∙ 𝑅𝑅𝑐𝑐 =
+𝑛𝑛
+𝑛𝑛
+where i refers to the ith row and j refers to the jth column
+∙ 𝐶𝐶 𝑖𝑖 =
+∙ 𝐶𝐶 𝑖𝑖 ∙ 𝑅𝑅𝑐𝑐
+𝑛𝑛
+===== PAGE 8
+𝜒𝜒2 = ∑ ∑ (𝑂𝑂−𝐸𝐸)2
+𝐸𝐸
+=
+(|471−460.275|−1/2)2
++ (|4−14.725|−1/2)2
+4.725
+460.275
++ (|498−508.725|−1/2)2
+508.725
++ (|27−16.750|−1/2)2
+16.750
+= 13.957
+𝜈𝜈 = (𝑛𝑛𝑐𝑐− 1)(𝑛𝑛𝑐𝑐− 1) = (2− 1)(2− 1) = 1
+Chosen/given level of significance: 𝛼𝛼 = 0.01
+𝜒𝜒0.01
+2 (1) = 6.635
+- 𝜒𝜒2 = 13.975 > 𝜒𝜒0.01
+2 (1) = 6.635
+-
+- Conclusion: reject H0 and conclude there is a difference incidence of neural tube defects in children
+borne to between mothers that take folate supplements versus those that do not. (𝑃𝑃 < 0.01).
+Part (ii)
+Data are from a prospective study, so we can perform a Relative Risk calculation or an Odds Ratio
+calculation
+No NTD Yes NTD TOTALS
+Took folate 471 = 𝑛𝑛𝑈𝑈𝑈𝑈 4 = 𝑛𝑛𝑈𝑈𝑈𝑈 = 𝑛𝑛𝐶𝐶𝑈𝑈 475 = 𝑛𝑛𝐶𝐶
+No folate 498 = 𝑛𝑛𝐸𝐸𝑈𝑈 27 = 𝑛𝑛𝐸𝐸𝑈𝑈 = 𝑛𝑛𝑇𝑇𝑈𝑈 525 = 𝑛𝑛𝑇𝑇
+- “exposure”/”treatment” is not supplementing with folate (in this case, it is better to think of
+“exposure” or “treatment” as the experience-of-interest rather than an actual treatment)
+- “disease” is development of NTD(s) in the infant
+𝑛𝑛𝑇𝑇𝑇𝑇
+27
+𝑝𝑝𝑐𝑐𝑝𝑝𝑝𝑝𝑝𝑝𝑝𝑝𝑐𝑐𝑝𝑝𝑐𝑐𝑐𝑐𝑝𝑝 𝑝𝑝𝑜𝑜 𝑝𝑝𝑒𝑒𝑝𝑝𝑛𝑛𝑐𝑐 𝑐𝑐𝑛𝑛 𝑐𝑐𝑐𝑐𝑝𝑝𝑝𝑝𝑐𝑐𝑡𝑡𝑝𝑝𝑛𝑛𝑐𝑐 𝑔𝑔𝑐𝑐𝑝𝑝𝑔𝑔𝑝𝑝
+𝑅𝑅𝑅𝑅 =
+𝑛𝑛𝑇𝑇
+525
+=
+=
+𝑝𝑝𝑐𝑐𝑝𝑝𝑝𝑝𝑝𝑝𝑝𝑝𝑐𝑐𝑝𝑝𝑐𝑐𝑐𝑐𝑝𝑝 𝑝𝑝𝑜𝑜 𝑝𝑝𝑒𝑒𝑝𝑝𝑛𝑛𝑐𝑐 𝑐𝑐𝑛𝑛 𝑐𝑐𝑝𝑝𝑛𝑛𝑐𝑐𝑐𝑐𝑝𝑝𝑝𝑝 𝑔𝑔𝑐𝑐𝑝𝑝𝑔𝑔𝑝𝑝
+𝑛𝑛𝐶𝐶𝑇𝑇
+4
+= 6.10714
+𝑛𝑛𝐶𝐶
+475
+The risk that an infant will develop one or more NTDs is about 6.1 times greater for those whose
+mothers did not take folate as compared to those whose mothers did take folate.
+===== PAGE 9
+3. Methods for Proportions and Nominal Variables (30 points)
+Patients with myocardial infarctions were assigned to one of four thrombolytic (clot-dissolving)
+treatments and then followed to determine 30-day mortality. The data are summarized in the table
+below:
+Survived Died
+Control Group: Standard Care 887 117
+Group 1: t-PA and IV Heparin 967 79
+Group 2: Streptokinase and IV
+Heparin 901 85
+Group 3: t-PA, streptokinase, and IV
+Heparin 912 59
+(a) By hand, perform the appropriate statistical test to determine if there is a difference in the survival
+among the four populations.
+SOLUTION
+Part (a):
+Statistical test: 𝜒𝜒2 Test (nominal data in 4x2 contingency table)
+H0: There is no difference in 30-day mortality among the four different thrombolytic treatments.
+observed:
+Survived Died TOTALS
+Control Group: Standard Care 887 117 1004
+Group 1: t-PA & IV Heparin 967 79 1046
+Group 2: Streptokinase & IV Heparin 901 85 986
+Group 3: t-PA, streptokinase & IV Heparin 912 59 971
+TOTALS 3667 340 4007
+expected:
+Survived Died
+Control Group: Standard Care 3667
+4007∙ 1004 = 918.8091
+3667
+4007∙ 1046 = 957.2453
+Group 1: t-PA and IV
+Heparin
+340
+4007∙ 1004 = 85.2
+340
+4007∙ 1046 = 88.7547
+===== PAGE 10
+Group 2: Streptokinase and
+IV Heparin
+3667
+4007∙ 986 = 902.3364
+340
+4007∙ 986 = 83.6636
+Group 3: t-PA, streptokinase,
+and IV Heparin
+3667
+4007∙ 971 = 888.6092
+340
+4007∙ 971 = 82.3908
+𝐶𝐶 𝑖𝑖
+𝑅𝑅𝑐𝑐
+1
+𝑛𝑛
+∙ 𝐶𝐶 𝑖𝑖 =
+𝑛𝑛
+(887−918.8091)2
+∙ 𝐶𝐶 𝑖𝑖 ∙ 𝑅𝑅𝑐𝑐
+=
++ (117−85.2)2
+85.2
+𝐸𝐸𝑐𝑐𝑖𝑖 =
+∙ 𝑅𝑅𝑐𝑐 =
+𝑛𝑛
+where i refers to the ith row and j refers to the jth column
+𝜒𝜒2 = ∑ ∑ (𝑂𝑂−𝐸𝐸)2
+𝐸𝐸
+918.8091
++ (967− 957.2453)2
+957.2453 + (79− 88.7547)2
+88.7547
++ (901− 902.3364)2
+902.3364 + (85− 83.6636)2
+83.6636
+= 21.430
++ (59−82.3908)2
+82.3908
++ (912−888.6092)2
+888.6092
+𝜈𝜈 = (𝑛𝑛𝑐𝑐− 1)(𝑛𝑛𝑐𝑐− 1) = (2− 1)(4− 1) = 3
+Start with 𝛼𝛼 = 0.05
+𝜒𝜒0.05
+2 (3) = 7.815
+𝜒𝜒0.001
+2 (3) = 16.266
+𝜒𝜒2 = 21.430 > 𝜒𝜒0.001
+2 (2) = 16.266
+-
+Conclusion: Reject H0 and conclude there is a difference in survival among the four different
+thrombolytic treatments (𝑃𝑃 < 0.001).
+===== PAGE 11
+(b) The following results were obtained using the chi-square function in R to perform all six pair-
+wise 𝜒𝜒2 Tests.
+------------------------------------------
+> # Control vs. Group 1
+> chisq.test(MI_Ctl_G1)
+Pearson's Chi-squared test with Yates' continuity correction
+data: MI_Ctl_G1
+X-squared = 9.4944
+------------------------------------------
+> # Control vs. Group 2
+> chisq.test(MI_Ctl_G2)
+Pearson's Chi-squared test with Yates' continuity correction
+data: MI_Ctl_G2
+X-squared = 4.6895
+------------------------------------------
+> # Control vs. Group 3
+> chisq.test(MI_Ctl_G3)
+Pearson's Chi-squared test with Yates' continuity correction
+data: MI_Ctl_G3
+X-squared = 18.234
+------------------------------------------
+> # Group 1 vs. Group 2
+> chisq.test(MI_G1_G2)
+Pearson's Chi-squared test with Yates' continuity correction
+data: MI_G1_G2
+X-squared = 0.64312
+------------------------------------------
+> # Group 1 vs. Group 3
+> chisq.test(MI_G1_G3)
+Pearson's Chi-squared test with Yates' continuity correction
+data: MI_G1_G3
+X-squared = 1.4982
+------------------------------------------
+> # Group 2 vs. Group 3
+> chisq.test(MI_G2_G3)
+Pearson's Chi-squared test with Yates' continuity correction
+data: MI_G2_G3
+X-squared = 4.2807
+===== PAGE 12
+Perform the appropriate multiple pairwise comparisons using the Holm correction to determine
+which treatments, if any, differ from the control (the Standard Care group). Present your final/overall
+conclusion on which treatment groups are different from the control (and which treatment groups are
+not different) using an overall level of significance of 0.05. Use the needed information from the R
+results that have been provided to do your calculations and assessments. (You may assume that all
+implementations in R have been done correctly.)
+SOLUTION
+Part (b):
+Statistical test:
+● multiple pairwise-𝜒𝜒2
+-Test comparisons
+OR
+● multiple pairwise comparisons using the 𝜒𝜒2 Test
+(with Holm correction)
+H0: There is no difference in 30-day mortality between the Control Group and Group 1, AND there is no
+difference between the Control Group and Group 2, AND there is no difference between the Control
+Group and Group 3.
+𝑘𝑘= 𝑛𝑛𝑛𝑛𝑚𝑚𝑛𝑛𝑛𝑛𝑛𝑛 𝑜𝑜𝑜𝑜 𝑝𝑝𝑝𝑝𝑝𝑝𝑛𝑛𝑝𝑝𝑝𝑝𝑠𝑠𝑛𝑛 𝑐𝑐𝑜𝑜𝑚𝑚𝑝𝑝𝑝𝑝𝑛𝑛𝑝𝑝𝑠𝑠𝑜𝑜𝑛𝑛𝑠𝑠 = 3
+𝛼𝛼𝑇𝑇 = 0.05
+𝛼𝛼𝑇𝑇
+𝛼𝛼𝑖𝑖 =
+(𝑘𝑘 − 𝑗𝑗 + 1)
+each new sub-table is a 2x2 contingency table, so the degrees of freedom need to be recalculated:
+𝜈𝜈 = (𝑛𝑛𝑐𝑐− 1)(𝑛𝑛𝑐𝑐− 1) = (2− 1)(2− 1) = 1
+For Holm correction, put all calculated test-statistic values in descending order of magnitude:
+Comparison 𝜒𝜒2 j 𝛼𝛼𝑖𝑖 𝜒𝜒𝛼𝛼𝑗𝑗
+2 (𝜈𝜈 = 1)
+Control Group
+vs. Group 3 18.234 ≈ 0.0167 1 0.05
+3
+𝜒𝜒0.01
+2 (1) > 𝜒𝜒0.0167
+2 (1) > 𝜒𝜒0.025
+2 (1)
+6.635 > 𝜒𝜒0.0167
+2 (1) > 5.024
+Control Group
+vs. Group 1 9.4944 2 0.05
+2 = 0.025 𝜒𝜒0.025
+2 (1) = 5.024
+Control Group
+vs. Group 2 4.6895 3 0.05
+1 = 0.05 𝜒𝜒0.05
+2 (1) = 3.841
+- 𝜒𝜒𝐶𝐶𝑝𝑝𝑛𝑛𝑐𝑐𝑐𝑐𝑝𝑝𝑝𝑝𝐶𝐶𝑠𝑠𝐶𝐶3
+2 = 18.234 > 6.635 > 𝜒𝜒0.0167
+2 (1) � reject associated H0; there is a difference between
+the Control Group and Group 3
+===== PAGE 13
+o Continue on to next comparison
+- 𝜒𝜒𝐶𝐶𝑝𝑝𝑛𝑛𝑐𝑐𝑐𝑐𝑝𝑝𝑝𝑝𝐶𝐶𝑠𝑠𝐶𝐶1
+2 = 9.4944 > 5.024 = 𝜒𝜒0.025
+2 (1) � reject associated H0; there is a difference between
+the Control Group and Group 1
+o Continue on to next comparison
+- 𝜒𝜒𝐶𝐶𝑝𝑝𝑛𝑛𝑐𝑐𝑐𝑐𝑝𝑝𝑝𝑝𝐶𝐶𝑠𝑠𝐶𝐶2
+2 = 4.6895 > 3.841 = 𝜒𝜒0.05
+2 (1) � reject associated H0; there is a difference between the
+Control Group and Group 2
+- Conclusion: There is a difference in 30-day mortality between the Control Group and Group 3, AND
+there is a difference between the Control Group and Group 1, AND there is a difference between the
+Control Group and Group 2.
+o This entire statement is made with 𝑃𝑃 < 0.05

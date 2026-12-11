@@ -1,0 +1,959 @@
+
+===== PAGE 1
+BME 423 Fall 2026: Homework 1
+Due by 5 PM on Friday, September 25th, 2026. Please submit your work as a PDF uploaded
+to Brightspace.
+Please read the Homework Guidelines PDF before starting your assignment. Statistical
+tables necessary for completing this assignment are posted on Brightspace.
+1. Classification of data (10 points)
+For each entry below indicate whether the data are interval-continuous, interval-discrete,
+categorical-nominal, categorical-ordered.
+a) Peak expiratory flow (L/min)
+b) Country of birth
+c) Age rounded to the nearest year
+d) Answer to the question “How many text messages do you send per day?”
+e) Systolic arterial blood pressure (mmHg)
+f) Number of tender joints recorded as part of an arthritis diagnostic screen
+g) Zip code
+h) Transmembrane potential of a cell (mV)
+i) Apgar score of a newborn infant
+j) Height of a newborn baby (cm)
+SOLUTION
+a) Interval-continuous
+b) Categorical-nominal
+c) Interval-discrete
+d) Interval-discrete
+e) Interval-continuous
+f) Interval-discrete
+g) Categorical-nominal
+h) Interval-continuous
+i) Categorical-ordered
+j) Interval-continuous
+===== PAGE 2
+2. Discrete Random Variables (20 points)
+(a) Which of the following functions could be examples of probability functions of a
+discrete random variable X? Explain your answers. List formulae for any properties of
+discrete RVs that you may wish to use and show complete work in testing those properties
+for each function.
+SOLUTION
+f2(x) CANNOT be a probability function:
+𝑘𝑘
+violates property of ∑ 𝑓𝑓(𝑥𝑥𝑖𝑖) = 1
+𝑖𝑖=1
+𝑘𝑘
+because ∑ 𝑓𝑓(𝑥𝑥𝑖𝑖)
+𝑖𝑖=1 = 0.2 + 0 + 0.4 + 0.2 + 0.2 + 0.1 = 1.1
+f3(x) CANNOT be a probability function:
+violates property of 𝑓𝑓(𝑥𝑥𝑖𝑖) ≥ 0 because 𝑓𝑓(3) =−0.1
+===== PAGE 3
+f4(x) = 0.4 for x = 0.5
+= 0.1 for x = 1
+= 0.4 for x = 2
+= 0 elsewhere
+f4(x) CANNOT be a probability function:
+𝑘𝑘
+violates property of ∑ 𝑓𝑓(𝑥𝑥𝑖𝑖) = 1
+𝑖𝑖=1
+𝑘𝑘
+because ∑ 𝑓𝑓(𝑥𝑥𝑖𝑖)
+𝑖𝑖=1 = 0.4 + 0.1 + 0.4 = 0.9
+f5(x) = x/6 for x = 1, 2
+= 1/2 for x = 3
+= 0 elsewhere
+f5(x) YES, can be be a probability function:
+𝑓𝑓(𝑥𝑥𝑖𝑖) ≥ 0 for all of 𝑥𝑥𝑖𝑖
+𝑘𝑘
+1
+And ∑ 𝑓𝑓(𝑥𝑥𝑖𝑖 )
+𝑖𝑖=1 =
+6
++ 2
+6
++ 1
+2
+= 1.0
+(b) For the following probability function f6(x):
+f6(x) = 0.55 for x = −1
+= 0.15 for x = 2
+= 0.1 for x = 3
+= 0.2 for x = 7
+= 0 elsewhere
+• Sketch the probability function
+• Sketch the distribution function Fi(x) corresponding to each probability function
+• Compute 𝐸𝐸[𝑋𝑋]
+• Compute 𝐸𝐸[(𝑋𝑋 − 𝐸𝐸[𝑋𝑋])2]
+• Compute 𝐸𝐸[𝑋𝑋2]
+• Compute 𝐸𝐸[𝑋𝑋2]− (E[X])2
+===== PAGE 4
+SOLUTION
+sketch of probability function
+sketch of distribution function: F(x)
+===== PAGE 5
+𝑘𝑘
+𝐸𝐸[𝑋𝑋] = 𝜇𝜇1 = � 𝑥𝑥𝑖𝑖∙ 𝑓𝑓(𝑥𝑥𝑖𝑖)
+𝑖𝑖=1
+= (−1)∙ (0.55) + (2)∙ (0.15) + (3)∙ (0.1) + (7)∙ (0.2) = 1.45
+𝑘𝑘
+𝐸𝐸[(𝑋𝑋 − 𝐸𝐸[𝑋𝑋])2] = (𝜎𝜎1)2 = �(𝑥𝑥𝑖𝑖− 𝜇𝜇1)2 ∙ 𝑓𝑓(𝑥𝑥𝑖𝑖 )
+𝑖𝑖=1
+= (−1− 1.45)2 ∙ (0.55) + (2− 1.45)2 ∙ (0.15) + (3− 1.45)2 ∙ (0.1)
++(7− 1.45)2 ∙ (0.2) = 9.7475
+𝑘𝑘
+𝐸𝐸[𝑋𝑋2] = �(𝑥𝑥𝑖𝑖)2 ∙ 𝑓𝑓(𝑥𝑥𝑖𝑖 )
+𝑖𝑖=1
+= (−1)2 ∙ (0.55) + (2)2 ∙ (0.15) + (3)2 ∙ (0.1) + (7)2 ∙ (0.2) = 11.85
+𝐸𝐸[𝑋𝑋2]− (𝐸𝐸[𝑋𝑋])2 = 𝐸𝐸[𝑋𝑋2]− (𝜇𝜇1)2 = 11.85− (1.45)2 = 9.7475
+= 𝐸𝐸[(𝑋𝑋 − 𝐸𝐸[𝑋𝑋])2] = (𝜎𝜎1)2 = 9.7475
+3. Continuous Random Variables (30 points)
+(a) The probability density function (p.d.f.) for a continuous random variable X is given
+by:
+f(x) = 0 x ≤ 0
+f(x) = 0.1 + x 0 < x ≤ c
+f(x) = 0 c < x
+i. Find c and sketch the p.d.f.
+ii. Find and sketch the distribution function (d.f.) of X
+iii. Find
+• μ = E[X]
+• E[2X+1]
+• P [X > 0.5]
+• P [0 < X < 0.6]
+• P [X = 0.5]
+[Provide by-hand, approximate sketches. Show work/calculations leading up to your final
+p.d.f. and d.f. sketches . If you choose, however, to use R to plot, please mention that and
+show your code and output.]
+===== PAGE 6
+SOLUTION
+Part (i):
+c
+∞
+c
+  = ⇒ + = + = + =    
+∫ ∫
+1 1
+f x dx x dx x x c c
+( ) 1 0.1 0.1 0.1 1
+( )2 2
+2 2
+−∞
+0 0
+2
+= + − =
+c c
+0.2 2 0
+⇒ =
+1.3177 ( . )
+c nonneg solution
+You can sketch this by hand using the equation of the p.d.f. and a few values of x:
+Part (ii):
+x
+=
+( ) ( )
+F x f u du
+∫
+−∞
+x
+x du
+≤ =
+0 0 0
+∫
+−∞
+x
+x x
+  < ≤ + + = + + = + = +    
+0 1.3177 (0) 0.1 0 0.1 0.1 0.1
+x F u du u du u u x x
+∫ ∫
+1 1
+( ) ( )2 2
+2 2
+0 0 0
+x
+x F du
+> + =
+1.3177 (1.3177) 0 1
+∫
+1.3177
+0 0
+x
+≤
+   = + < ≤  
+2
+F x x x x
+1 ( ) 0.1 0 1.3177 2
+ 
+1 1.3177
+x
+>
+===== PAGE 7
+You can sketch this by hand using the equation of the d.f. and a few values of x:
+The p.d.f. and d.f. curves above were obtained from R using the following code:
+# Solution for plotting pdf for problem 3 a) i)
+# f -1 to 0
+fx1 = function(x1) {0}
+x1 <- seq(-1.0, 0.0, 0.01)
+part1<-lapply(x1,fx1)
+# f 0 to 1.3177
+fx2 = function(x2) {0.1+x2}
+x2 <- seq(0.0, 1.3177, 0.01)
+part2<-lapply(x2,fx2)
+# f 1.3177 to 2
+x3 <- seq(1.3177, 2.0, 0.01)
+fx3 = function(x3) {0}
+part3<-lapply(x3,fx3)
+# Concatenate
+x<-c(x1,x2,x3)
+f<-c(part1,part2,part3)
+# plot
+png(file = "Q3a_i_pdf.png")
+plot(x, f, 'l', main = "p.d.f. for Q3.a.i", xlim=c(-1,2),
+ylim=c(0,1.5))
+dev.off() # Save the plot
+# Solution for plotting df for problem 3 a) ii)
+# F -1 to 0
+Fx1 = function(x1) {0}
+x1 <- seq(-1.0, 0.0, 0.01)
+part1<-lapply(x1,Fx1)
+# F 0 to 1.3177
+Fx2 = function(x2) {0.1*x2+(1.0/2.0)*(x2^2)}
+x2 <- seq(0.0, 1.3177, 0.01)
+part2<-lapply(x2,Fx2)
+# F 1.3177 to 2
+===== PAGE 8
+Fx3 = function(x3) {1}
+x3 <- seq(1.3177, 2.0, 0.01)
+part3<-lapply(x3,Fx3)
+# Concatenate
+x<-c(x1,x2,x3)
+F<-c(part1,part2,part3)
+# plot
+png(file = "Q3a_ii_df.png")
+plot(x, F, 'l', main = "d.f. for Q3.a.ii", xlim=c(-1,2), ylim=c(0,1.2))
+dev.off() # Save the plot
+Part (iii):
+µ
+∞
+1.3177 1.3177
+0.1 1
+2 2 3
+≡ = = + = + = +
+E x xf x dx x x dx x x dx x x
+[ ] ( ) ( )1.3177
+∫ ∫ ∫
+( ) 0.1 0.1
+2 3
+−∞
+0 0
+0
+0.1 1 1.3177 1.3177 0.0868 0.7627
+2 3
+µ
+= + = +
+2 3
+µ
+=
+0.8495
+∞
+1.3177 1.3177
+1.3177
+[ ] ( ) ( ) ( ) ( )
+2 1.2
+2 3 2
+  + = + = + + = + + = + +    
+2 1 2 1 ( ) 2 1 0.1 2 1.2 0.1 0.1
+E x x f x dx x x dx x x dx x x x
+∫ ∫ ∫
+3 2
+−∞
+0 0 0
+2 1.2 2 1 1.3177 1.3177 0.1 1.3177 1.5253 1.0418 0.1318 2.689
+E x
+  + = ⋅ + ⋅ + ⋅ = + + =    
+[ ]
+3 2
+3 2
+or
+∞
+∞ ∞
++ = + = +
+2 1 2 1 ( ) 2 ( ) (
+E x x f x dx xf x dx f
+[ ] ( )
+∫
+∫ ∫
+x dx
+= + =
+) 2 1 2.690
+µ
+−∞
+−∞ −∞
+or
+using thedistributive multiplicative property of the Expectation operator:
+E x E x E
+[ ] [ ] [ ]
+2 1 2 1 2 1 2.690
++ = + = + =
+µ
+===== PAGE 9
+∞
+1.3177
+> = = + > = − <
+P X f x dx x dx P X P X
+[ ] ( ) [ ] [ ]
+0.5 ( ) 0.1 also 0.5 1 0.5
+∫ ∫
+0.5 0.5
+1.3177
+1
+2
+= + = −
+0.1 1 0.5
+x x F
+( )
+2
+0.5
+   
+1 1 0.1 1.3177 1.3177 0.1 0.5 0.5 1 0.1755 0.8250
+2 2
+= ⋅ + − ⋅ + = − =
+   
+2 2
+   
+   
+1 1 0.1 1.3177 1.3177 0.1 0.5 0.5
+2 2
+= ⋅ + − ⋅ +    
+2 2
+   
+= −
+1.0 0.
+1755 0.8250=
+P X f x dx x dx P X F F
+[ ] ( ) [ ] ( ) ( )0.6 0.6
+< ≤ = = + = < ≤ = −
+0 0.6 ( ) 0.1 0 also 0 0.6 0.6 0.0
+∫ ∫
+0 0
+0.6
+1 1
+2 2
+= + = ⋅ + − =
+0.1 0.1 0.6 0.6 0 0.24
+x x
+2 2
+0
+1 0.1 0.6 0.6 0.24
+2
+= ⋅ + =
+2
+0.5 ( ) 0 also 1 1 1 0 P X f x dx P X F F= = = = = − =
+[ ] [ ] ( ) ( )1.0
+∫1.0
+===== PAGE 10
+(b) Assume the fasting blood-glucose concentrations in healthy adults in the U.S. between
+30 and 50 years of age is Normally distributed with a mean of 95 mg/dL and a standard
+deviation of 8.7 mg/dL (i.e., X ~ N(95, 8.72) mg/dL).
+i. Sketch and write the p.d.f. and d.f. of X
+(Make sure that you show key features on the sketches of the p.d.f. and d.f. Showing
+the integral with proper terms and limits is enough for writing out the d.f.; you need
+not solve the integral.)
+ii. Use the Standard Normal distribution (z table) in conjunction with the information
+given above to find/calculate the following:
+• μ = E[X]
+• σ2 = E[(X – E[X])2)
+• E[X – 26]
+• 25th, 75th, and 97.5th percentiles
+• P(X < 85)
+• P(85 ≤ X < 115)
+• P(X ≥ 115)
+• P(X < 0)
+• P(X = 95)
+• Check: Do the first three probabilities (P(X < 85), P(85≤ X < 115), and P(X ≥
+115) ) add up to 1?
+===== PAGE 11
+SOLUTION
+Part (i):
+Normal distribution: 𝜇𝜇 = 95 mg/dL, 𝜎𝜎 = 8.7 mg/dL, 𝜎𝜎2 = 75.69 (mg/dL)2
+Probability density function (p.d.f.):
+1
+𝑓𝑓(𝑥𝑥) =
+𝜎𝜎√2𝜋𝜋
+exp �−(𝑥𝑥 − 𝜇𝜇)2
+2𝜎𝜎2 � =
+1
+8.7√2𝜋𝜋
+exp �−(𝑥𝑥 − 95)2
+2(8.7)2 �
+You can sketch this by hand knowing the general shape and a few points of the p.d.f.:
+1
+=
+Graph is centered at the mean (i.e., at 𝜇𝜇 = 95 mg/dL)
+Maximum magnitude: 1
+𝜎𝜎√2∙𝜋𝜋
+= 0.0459
+8.7√2∙𝜋𝜋
+Magnitude reduces to nearly 0 three standard deviations (i.e., 3 ∙ 𝜎𝜎 = 3∙ 8.7 = 26.1
+mg/dL) away from the mean in either direction
+===== PAGE 12
+Distribution function (d.f.):
+𝑥𝑥
+𝐹𝐹(𝑥𝑥) = � 𝑓𝑓(𝑥𝑥)𝑑𝑑𝑥𝑥
+−∞
+𝑥𝑥
+= � 1
+8.7√2𝜋𝜋
+−∞
+exp �−(𝑥𝑥 − 95)2
+2(8.7)2 � 𝑑𝑑𝑥𝑥
+You can sketch this by hand knowing the general shape and a few points of the d.f.:
+𝜇𝜇 = 95 mg/dL, 𝜎𝜎 = 8.7 mg/dL
+𝐹𝐹(𝜇𝜇) = 0.50
+𝐹𝐹(𝜇𝜇 − 𝜎𝜎)≈ 0.16
+𝐹𝐹(𝜇𝜇 + 𝜎𝜎)≈ 0.84
+𝐹𝐹(𝜇𝜇 − 3 ∙ 𝜎𝜎)≈ 0.00
+𝐹𝐹(𝜇𝜇 + 3 ∙ 𝜎𝜎)≈ 1.00
+The p.d.f. and d.f. curves above were obtained from R using the code provided:
+#Solution for plotting p.d.f. and d.f. for problem 3.b.i
+mn <- 95
+sdv <- 8.7
+variance <- sdv^2
+x <- seq(mn-4*sdv, mn+4*sdv, length=200)
+# p.d.f. plot for Q3.b.i
+y1 <- dnorm(x, mean=mn, sd=sdv)
+png(file = "Q3i_pdf.png")
+plot(x, y1, 'l', main = "p.d.f. for Q3.b.i", ylab=
+"probability density function")
+x_pnts1 <- c(mn-3*sdv, mn, mn+3*sdv)
+y_pnts1 <- dnorm(x_pnts1, mean=mn, sd=sdv)
+points(x_pnts1, y_pnts1, pch=19, cex=3)
+# Save the plot
+dev.off()
+===== PAGE 13
+# d.f. plot for Q3.b.i
+y2 <- pnorm(x, mean=mn, sd=sdv)
+png(file = "Q3i_df.png")
+plot(x, y2, 'l', main = "d.f. for Q3.b.i", ylab=
+"distribution function")
+x_pnts2 <- c(mn-3*sdv, mn-sdv, mn, mn+sdv, mn+3*sdv)
+y_pnts2 <- pnorm(x_pnts2, mean=mn, sd=sdv)
+points(x_pnts2, y_pnts2, pch=19, cex=3)
+# Save the plot
+dev.off()
+Part (ii):
+𝐸𝐸[𝑋𝑋] = 𝜇𝜇 = 95 mg/dL (as given)
+𝐸𝐸[(𝑋𝑋 − 𝐸𝐸[𝑋𝑋])2] = 𝜎𝜎2 = (8.7 mg/dL)2 = 75.69 (mg/dL)2 (as given)
+𝐸𝐸[𝑋𝑋 − 26] = 𝐸𝐸[𝑋𝑋]− 𝐸𝐸[26] = 𝜇𝜇 − 26 = 95− 26 = 69 mg/dL
+∞
+𝐸𝐸[𝑋𝑋 − 26] = � (𝑥𝑥 − 26)
+−∞
+OR
+∞
+∙ 𝑓𝑓(𝑥𝑥)∙ 𝑑𝑑𝑥𝑥 = � 𝑥𝑥
+−∞
+∞
+∙ 𝑓𝑓(𝑥𝑥)∙ 𝑑𝑑𝑥𝑥 − �26
+−∞
+= 95− 26 = 69 mg/dL
+∙ 𝑓𝑓(𝑥𝑥)∙ 𝑑𝑑𝑥𝑥 = 𝜇𝜇 − 26
+Percentiles:
+𝑥𝑥 = 𝜇𝜇 + 𝜎𝜎 ∙ 𝑧𝑧, where 𝜇𝜇 = 95 mg/dL and 𝜎𝜎 = 8.7 mg/dL are known
+Find the percentiles for the Standard Normal distribution, then find the associated value
+of x using the formula
+25th percentile: 25% of all sample values are less than the 25th percentile
+ 𝐹𝐹�𝑧𝑧25𝑡𝑡ℎ �= 0.25
+because table has no values of 𝐹𝐹(𝑧𝑧) < 0.5, use symmetry of z-distribution
+𝐹𝐹�𝑧𝑧25𝑡𝑡ℎ �= 0.25  𝐹𝐹�−𝑧𝑧25𝑡𝑡ℎ �= 1− 0.25 = 0.75
+ −𝑧𝑧25𝑡𝑡ℎ = 0.675 (approximated from table)
+ 𝑧𝑧25𝑡𝑡ℎ =−0.675
+𝑥𝑥25𝑡𝑡ℎ = 95 + 8.7(−0.675) = 89.1275 ≈ 89.13 mg/dL
+75th percentile:
+𝐹𝐹�𝑧𝑧75𝑡𝑡ℎ �= 0.75  𝑧𝑧75𝑡𝑡ℎ = 0.675
+𝑥𝑥75𝑡𝑡ℎ = 95 + 8.7(0.675) = 100.8725 ≈ 100.9 mg/dL
+===== PAGE 14
+97.5th percentile:
+𝐹𝐹�𝑧𝑧97.5𝑡𝑡ℎ � = 0.975  𝑧𝑧97.5𝑡𝑡ℎ = 1.96
+𝑥𝑥97.5𝑡𝑡ℎ = 95 + 8.7(1.96) = 112.052 ≈ 112.1 mg/dL
+Probabilities:
+𝑥𝑥 = 𝜇𝜇 + 𝜎𝜎 ∙ 𝑧𝑧  𝑧𝑧 =
+𝑥𝑥−𝜇𝜇
+𝜎𝜎 , where 𝜇𝜇 = 95 mg/dL and 𝜎𝜎 = 8.7 mg/dL are known
+Find the probabilities for the Standard Normal distribution using the z-table; use the
+nearest value of z in the table
+𝑃𝑃(𝑋𝑋 < 85) = 𝑃𝑃 �𝑍𝑍 <
+85− 95
+8.7 �= 𝑃𝑃(𝑍𝑍 <−1.149) = 𝐹𝐹(−1.149) = 1 − 𝑃𝑃(𝑍𝑍 < 1.149)
+= 1 − 𝐹𝐹(1.149) ≈ 1− 0.8749 = 0.1251
+𝑃𝑃(85 ≤ 𝑋𝑋 < 115) = 𝑃𝑃 �85− 95
+115− 95
+8.7 ≤ 𝑍𝑍 <
+8.7 �= 𝑃𝑃(−1.149 ≤ 𝑍𝑍 < 2.299)
+= 𝐹𝐹(2.299) − 𝐹𝐹(−1.149) = 𝐹𝐹(2.299) − �1 − 𝐹𝐹(1.149)�
+≈ 0.9893− (1− 0.8749) = 0.9893− 0.1251 = 0.8642
+𝑃𝑃(115 ≤ 𝑋𝑋) = 1 − 𝑃𝑃(𝑋𝑋 < 115) = 1 − 𝑃𝑃 �𝑍𝑍 <
+= 1 − 𝐹𝐹(2.299)≈ 1− 0.9893 = 0.0107
+115− 95
+8.7 �= 1 − 𝑃𝑃(𝑍𝑍 < 2.299)
+𝑃𝑃(𝑋𝑋 < 0) = 𝑃𝑃 �𝑍𝑍 <
+0− 95
+8.7 �= 𝑃𝑃(𝑍𝑍 <−10.92) = 𝐹𝐹(−10.92)
+= 1 − 𝑃𝑃(𝑍𝑍 < 10.92) = 1 − 𝐹𝐹(10.92) = 1− 1 = 0
+(also, the probability that fasting blood-glucose levels can negative is also zero from a
+physiological standpoint)
+𝑃𝑃(𝑋𝑋 = 95) = 0 (the probability that a continuous RV equals a given constant is always
+zero)
+Check:
+𝑃𝑃(𝑋𝑋 < 85) + 𝑃𝑃(85 ≤ 𝑋𝑋 < 115) + 𝑃𝑃(115 ≤ 𝑋𝑋)
+= 0.1251 + 0.8642 + 0.0107 ≈ 1.00 
+===== PAGE 15
+(c) Use R to confirm your answers for the following probabilities from Part (b)(ii):
+• P(X < 85)
+• P(85 ≤ X < 115)
+• P(X ≥ 115)
+Do your answers for Part (c) match the corresponding probabilities you calculated “by
+hand”? As part of your solution, provide your R code and the output generated by R.
+SOLUTION
+R code used:
+mn <- 95
+sdv <- 8.7
+L <- 85
+H <- 115
+P1 <- pnorm(L, mean=mn, sd=sdv)
+P2 <- pnorm(H, mean=mn, sd=sdv) - pnorm(L, mean=mn, sd=sdv)
+P3 <- 1 - pnorm(H, mean=mn, sd=sdv)
+Results:
+> P1
+[1] 0.1251903
+> P2
+[1] 0.864053
+> P3
+[1] 0.01075671
+The answers provided by R are the same as those we obtained using the z-table (“by
+hand”), to within a small amount of rounding error
+4. Descriptive Statistics (20 points)
+Seventy BME freshman students and 65 BME senior students constitute two different
+populations. Random samples of the heights of the students (in inches) have been drawn
+from each population (n = 10 in each sample group), and are given below:
+Random sample from the freshman population
+65 69 59 64 62 67 68 62 64 65
+Random sample from the senior population
+69 66 70 71 72 67 70 71 72 69
+(i) Calculate the sample mean, median, variance, standard deviation, range, 75th
+percentile and standard error of the mean of each sample (i.e., calculate each
+statistic for the freshman sample as well as for the senior sample).
+===== PAGE 16
+(ii) Estimate the population mean and population standard deviation for each of the two
+populations (freshmen and seniors).
+(iii) How would you characterize the error in your estimate of the true population mean
+for each population?
+(iv) How would this error change with changes in sample size?
+(v) Does the senior population seem to be Normally distributed? Show how you came
+to this conclusion.
+[Remember that for Normal distributions, fixed percentile indices correspond to
+percentile values of 𝜇𝜇 − 𝜎𝜎, 𝜇𝜇 + 𝜎𝜎, 𝜇𝜇 − 2𝜎𝜎, etc. E.g., the 16th percentile value ≈
+𝜇𝜇 − 𝜎𝜎 . Use these properties to prove or disprove the Normal nature of this
+population based on the sample.]
+(vi) Use R to construct q-q plots for each sample (i.e., one for freshman and one for
+seniors). Comment on any notable features of each plot. As part of your solution,
+provide your R code and the output generated by R.
+(vii) Based on the sample mean and sample standard deviation of each sample, do you
+think that there is an actual difference in the heights of the freshman and senior
+and freshman populations? Provide a qualitative answer without performing any
+statistical tests.
+===== PAGE 17
+SOLUTION
+Part (i):
+Sorted freshman sample: 59 62 64 64 64 65 65 67 68 69
+Sorted senior sample: 66 67 69 69 70 70 71 71 72 72
+Rank: 1 2 3 4 5 6 7 8 9 10
+Sample mean
+1n
+x x
+= ∑
+i
+n =
+i
+1
+𝑥𝑥̅freshman =
+10
+1
+10 �(59 +⋯ + 69)
+𝑖𝑖=1
+= 64.5 in
+10
+1
+10 �(66 +⋯ + 72)
+𝑖𝑖=1
+= 69.7 in
+𝑥𝑥̅senior =
+Sample median
+𝑥𝑥𝑖𝑖 + 𝑥𝑥 𝑗𝑗
+where 𝑖𝑖 =
+=
+for even 𝑛𝑛, median =
+𝑛𝑛
+2
+10
+2 = 5 and 𝑗𝑗=
+𝑥𝑥5 + 𝑥𝑥6
+=
+𝑥𝑥5 + 𝑥𝑥6
+𝑛𝑛
+2 + 1 =
+10
+2 + 1 = 6
+2
+→ median =
+𝑥𝑥𝑖𝑖 + 𝑥𝑥 𝑗𝑗
+2
+medianfreshman =
+2
+𝑥𝑥5 + 𝑥𝑥6
+2
+=
+2
+70 + 70
+64 + 65
+= 64.5 in
+mediansenior =
+=
+= 70 in
+2
+2
+Sample variance & standard deviation
+2
+1
+n
+= −
+s x x
+∑( )2
+i
+−
+1
+n =
+i
+1
+===== PAGE 18
+2 =
+𝑠𝑠freshman
+10
+1
+10− 1 �((59− 64.5)2 +⋯ + (69− 64.5)2)
+𝑖𝑖=1
+= 9.167 in2
+𝑠𝑠freshman = 3.028 in
+2 =
+𝑠𝑠senior
+10
+1
+10− 1 �((66− 69.7)2 +⋯ + (72− 69.7)2)
+𝑖𝑖=1
+= 4.011 in2
+𝑠𝑠senior = 2.003 in
+Range
+range = [𝑥𝑥𝑚𝑚𝑖𝑖𝑚𝑚, 𝑥𝑥𝑚𝑚𝑚𝑚𝑥𝑥] OR range = [𝑥𝑥1, 𝑥𝑥𝑚𝑚] from the sorted data
+rangefreshman = [59, 69] in
+rangesenior = [66, 72] in
+75th percentile
+𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩 𝐩𝐩𝐩𝐩𝐢𝐢𝐩𝐩𝐢𝐢 =
+𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩𝐩(𝒏𝒏 − 𝟏𝟏)
+𝟏𝟏𝟏𝟏𝟏𝟏 + 𝟏𝟏=
+𝐼𝐼𝑅𝑅 = floor(percentile index) = floor(7.75) = 7
+𝐹𝐹 𝑅𝑅 = percentile index − 𝐼𝐼𝑅𝑅 = 7.75− 7 = 0.75
+75th percentile = 𝑥𝑥𝐼𝐼𝑅𝑅 + 𝐹𝐹 𝑅𝑅 ∙ �𝑥𝑥𝐼𝐼𝑅𝑅+1 − 𝑥𝑥𝐼𝐼𝑅𝑅 �= 𝑥𝑥7 + 0.75∙ (𝑥𝑥8 − 𝑥𝑥7)
+𝟕𝟕𝟕𝟕(𝟏𝟏𝟏𝟏 − 𝟏𝟏)
+𝟏𝟏𝟏𝟏𝟏𝟏 + 𝟏𝟏= 𝟕𝟕. 𝟕𝟕𝟕𝟕
+75th percentilefreshman = 𝑥𝑥7 + 0.75∙ (𝑥𝑥8 − 𝑥𝑥7) = 65 + 0.75∙ (67− 65) = 66.5 in
+75th percentilesenior = 𝑥𝑥7 + 0.75∙ (𝑥𝑥8 − 𝑥𝑥7) = 71 + 0.75∙ (77− 71) = 71. in
+Standard error of mean (SEM)
+𝑠𝑠
+𝑠𝑠𝑥𝑥̅ =
+√𝑛𝑛
+𝑠𝑠freshman
+3.028
+𝑠𝑠𝑥𝑥̅freshman
+=
+=
+= 0.9574 in
+√𝑛𝑛
+√10
+𝑠𝑠senior
+2.002
+𝑠𝑠𝑥𝑥̅senior
+=
+=
+= 0.6333 in
+√𝑛𝑛
+√10
+===== PAGE 19
+Part (ii):
+The sample mean, The sample standard deviation, Therefore:
+, is an estimate of the population mean µ.
+, is an estimate of the population standard deviation .
+estimate of 𝜇𝜇freshman is 64.5 inches; estimate of 𝜇𝜇senior is 69.7 inches
+estimate of 𝜎𝜎freshman is 3.028 inches; estimate of 𝜎𝜎senior is 2.003 inches
+Part (iii):
+The standard error of the mean (SEM) characterizes the error in using the sample mean (of
+sample size 𝑛𝑛 = 10, in this case) as an estimate for the true population mean.
+𝑠𝑠𝑥𝑥̅freshman = 0.9574 in
+𝑠𝑠𝑥𝑥̅senior = 0.6333 in
+�
+note: 𝒔𝒔𝒙𝒙
+𝐟𝐟𝐩𝐩𝐩𝐩𝐟𝐟𝐟𝐟𝐟𝐟𝐟𝐟𝐩𝐩
+is an estimate of 𝝈𝝈𝒙𝒙
+�
+𝐟𝐟𝐩𝐩𝐩𝐩𝐟𝐟𝐟𝐟𝐟𝐟𝐟𝐟𝐩𝐩 (the true population SEM for freshman) and
+�
+𝒔𝒔𝒙𝒙
+𝐟𝐟𝐩𝐩𝐩𝐩𝐩𝐩𝐬𝐬𝐩𝐩
+is an estimate of 𝝈𝝈𝒙𝒙
+�
+𝐟𝐟𝐩𝐩𝐩𝐩𝐩𝐩𝐬𝐬𝐩𝐩 (the true population SEM for seniors)
+Part (iv):
+The standard error of the mean is inversely related to the square root of the sample size:
+SEM
+∝
+1
+Therefore, SEM decreases as the sample size increases
+n
+===== PAGE 20
+Part (v):
+For a Normally distributed random variable, the 16th percentile = 𝜇𝜇 − 𝜎𝜎 and the 84th
+percentile = 𝜇𝜇 + 𝜎𝜎.
+For the freshman sample:
+16th percentile from the data
+percentile(𝑚𝑚−1)
+16(10−1)
+16𝑡𝑡ℎ percentile index =
++ 1 =
++ 1 = 2.44
+100
+𝐼𝐼𝑅𝑅 = floor(percentile index) = floor(2.24) = 2
+𝐹𝐹 𝑅𝑅 = percentile index− 𝐼𝐼𝑅𝑅 = 2.44− 2 = 0.44
+16th percentile = 𝑥𝑥𝐼𝐼𝑅𝑅 + 𝐹𝐹 𝑅𝑅∙ �𝑥𝑥𝐼𝐼𝑅𝑅+1− 𝑥𝑥𝐼𝐼𝑅𝑅 �= 𝑥𝑥2 + 0.76∙ (𝑥𝑥3− 𝑥𝑥2)
+= 62 + 0.44∙ (64− 62) = 62.88 in
+100
+16th percentile for a Normal distribution
+𝜇𝜇 − 𝜎𝜎 ≈ 𝑥𝑥̅ − 𝑠𝑠 = 64.5− 3.028 = 61.47 in
+84(10−1)
++ 1 = 8.56
+84th percentile from the data
+percentile(𝑚𝑚−1)
+84𝑡𝑡ℎ percentile index =
++ 1 =
+100
+100
+𝐼𝐼𝑅𝑅 = floor(percentile index) = floor(8.56) = 8
+𝐹𝐹 𝑅𝑅 = percentile index− 𝐼𝐼𝑅𝑅 = 8.56− 8 = 0.56
+84th percentile = 𝑥𝑥𝐼𝐼𝑅𝑅 + 𝐹𝐹 𝑅𝑅∙ �𝑥𝑥𝐼𝐼𝑅𝑅+1− 𝑥𝑥𝐼𝐼𝑅𝑅 �= 𝑥𝑥8 + 0.56∙ (𝑥𝑥9− 𝑥𝑥8)
+= 71 + 0.56∙ (72− 71) = 71.56 in
+84th percentile for a Normal distribution
+𝜇𝜇 + 𝜎𝜎 ≈ 𝑥𝑥̅ + 𝑠𝑠 = 69.7 + 2.003 = 71.7 in
+Additionally, the mean should equal the median:
+𝑥𝑥̅ = 69.7 in
+50th percentile = median = 70. in
+The mean and median are similar and, therefore, consistent with a Normal distribution.
+Also, the 16th percentile of the data is consistent with the value for a Normal distribution,
+as is the 84th percentile (within an inch). It appears the data may come from a Normally
+distributed variable. However, this is a subjective conclusion based on a few percentile
+comparisons and a formal test of Normality would be needed that examines all the data
+points (see Part (vi) below for a slightly more quantitative assessment).
+===== PAGE 21
+Part (vi):
+R code used:
+freshman <- c(65, 69, 59, 64, 62, 67, 68, 62, 64, 65)
+qqnorm(freshman, main = "Freshman Normal Q-Q Plot")
+qqline(freshman, col = 2)
+R code used:
+senior <- c(69, 66, 70, 71, 72, 67, 70, 71, 72, 69)
+qqnorm(senior, main = "Senior Normal Q-Q Plot")
+qqline(senior, col = 2)
+There are some deviations from the straight line for seniors (two lowest values of height),
+suggesting that the distributions for seniors may not be Normally distributed. However,
+given the small number of values in this sample (10), it is difficult to make conclusions
+regarding the distribution of the heights in the populations. We will introduce a more
+formal statistical procedure for testing Normality later in the course.
+===== PAGE 22
+Part (vii):
+To assess whether there is a difference in the population means based on our values of the
+two sample means, 𝑥𝑥̅freshman = 64.5 in and 𝑥𝑥̅senior = 69.7 in, we need to determine how
+reliably these samples means estimate the unknown population means. We can get some
+sense of this from the standard error of the means, 𝑠𝑠𝑥𝑥̅freshman
+= 0.9574 in and 𝑠𝑠𝑥𝑥̅senior
+=
+0.6333 in.
+From these values we see that the sample means are approximately 5 standard errors
+apart (using the larger of the two standard error values: 0.9574 in), which is associated
+with a probability much less than 0.05 for a Normally distributed variable (i.e., it would
+be quite unlikely to get two sample means this far apart if all of the individuals truly did
+come from the same underlying population). Thus, we would conclude that there is a
+difference.
+We will introduce statistical tests (ANOVA and t Test) to formalize such tests of
+hypotheses.
+===== PAGE 23
+5. Hypothesis Testing (20 points)
+(a) Statistical inference using by-hand calculations
+Xenograft tumor size data were collected for three groups comprised of 12 mice each,
+wherein every group was given a different dosing regimen of an isotype control antibody
+(an antibody of the same class/isotype as the antibody being studied, but that has no
+specificity for the epitope targeted by the actual antibody under investigation). Final tumor
+size measurements were taken 29 days after implantation of tumor cells, with group means
+and standard deviations presented in the table below.
+Treatment Group Mean (mm3) Standard Deviation (mm3)
+Group 1: 5 doses of 30μg 1188 189
+Group 2: 5 doses of 100μg 1412 217
+Group 3: Single dose of 200μg 1363 191
+Determine if there is a difference among the three groups receiving different doses of the
+isotype control. Use a significance level of 0.05. (If you do find a difference, do not test
+which groups are different.)
+SOLUTION
+Statistical test: Analysis of Variance (ANOVA)
+(We have more than 2 groups made up of different subjects; data are (continuous) interval
+data and are assumed to be Normally distributed.)
+Null hypothesis (H0): There is no difference in the final tumor sizes among the three
+treatment groups (i.e., the isotype control has no effect on tumor growth).
+number of groups: 𝑚𝑚 = 3
+number within each group: 𝑛𝑛 = 12
+Within groups variance
+𝑚𝑚
+1
+𝑚𝑚 � 𝑠𝑠𝑖𝑖
+2
+𝑖𝑖=1
+1
+3 ((189)2 + (217)2 + (191)2) = 39763. 66� � � �
+2 =
+𝑠𝑠𝑤𝑤𝑖𝑖𝑤𝑤ℎ
+=
+mm6
+Between groups variance
+grand mean:
+�
+𝑋𝑋
+=
+𝑚𝑚
+1
+𝑚𝑚 � 𝑥𝑥̅𝑖𝑖
+𝑖𝑖=1
+=
+1
+3 (1188 + 1412 + 1363) = 1321 mm3
+===== PAGE 24
+SEM:
+𝑠𝑠𝑥𝑥̅ 2 =
+𝑚𝑚
+1
+�
+𝑚𝑚 − 1 �(𝑥𝑥̅𝑖𝑖 − 𝑋𝑋
+)2
+𝑖𝑖=1
+(1188− 1321)2 + (1412− 1321)2 + (1363− 1321)2
+=
+3− 1
+= 13867 mm6
+𝑠𝑠𝑏𝑏𝑏𝑏𝑤𝑤
+2 = 𝑛𝑛 ∙ 𝑠𝑠𝑥𝑥̅ 2 = (12)(13867) = 166404 mm6
+F-value calculation
+2
+𝑠𝑠𝑏𝑏𝑏𝑏𝑤𝑤
+𝐹𝐹 =
+=
+2
+𝑠𝑠𝑤𝑤𝑖𝑖𝑤𝑤ℎ
+166404
+39763. 66� � � � = 4.1848
+Degrees of Freedom
+𝜈𝜈𝑚𝑚 = 𝑚𝑚 − 1 = 3− 1 = 2
+𝜈𝜈𝑑𝑑 = 𝑚𝑚(𝑛𝑛 − 1) = 3(12− 1) = 33 or 𝜈𝜈𝑑𝑑 = 𝑁𝑁 − 𝑚𝑚= 36− 3 = 33
+Comparison of F to the critical value
+𝐹𝐹 𝑐𝑐𝑐𝑐𝑖𝑖𝑤𝑤 = 𝐹𝐹 𝛼𝛼(𝜈𝜈𝑚𝑚, 𝜈𝜈𝑑𝑑) = 𝐹𝐹 𝛼𝛼(2,33); For 𝛼𝛼 = 0.05 we need 𝐹𝐹 0.05(2,33)
+𝐹𝐹 0.05(2,34) = 3.28 < 𝐹𝐹 0.05(2,33) < 𝐹𝐹 0.05(2,32) = 3.30
+Since 𝐹𝐹 = 4.1848 > 𝐹𝐹 0.05(2,32) = 3.30 > 𝐹𝐹 0.05(2,33)
+Conclusion:
+We reject the null hypothesis and conclude there is a difference in the final tumor size
+among the three groups with P<0.05.
+===== PAGE 25
+(b) Statistical inference using R
+B-type natriuretic peptide (BNP) levels give an indication of how healthy a subject’s heart
+is (normal subjects have levels of BNP below roughly 100 pg/mL, while subjects suffering
+from various cardiac stressors and/or actual heart failure will have higher levels). A total
+of 165 subjects with similarly elevated BNP levels were randomly assigned to each of three
+different treatment groups, such that each group consisted of 55 subjects; one group acted
+as the control and received only a placebo injection, one group received an experimental
+drug, and one group received the standard treatment protocol. After receiving treatment,
+each subject’s BNP levels were measured and stored for analysis.
+These data are contained in the file BNP_data_
+HW1.csv available on the BME 423 course
+website, in the Homework 1 subfolder (Assignments  Homework 1). The first column
+contains the group identifier and the second column contains the actual measurements.
+Perform the appropriate statistical test using R to determine if there is a difference in BNP
+levels among the three different treatment groups based on the sample data in the file.
+Please provide your null hypothesis, the name of the statistical test being used, your R code
+(i.e., what you enter into R), the output generated by R, and your conclusion.
+SOLUTION
+Statistical test: Analysis of Variance (ANOVA)
+(We have more than 2 groups made up of different subjects; data are (continuous) interval
+data and are assumed to be Normally distributed.)
+Null hypothesis (H0): There is no difference in the BNP levels among the three treatment
+groups.
+Solved using the aov() function in R
+R code used:
+# Homework 1, Q5b (ANOVA)
+rm(list = ls()); # clear workspace variables
+graphics.off() # close all plots
+cat("\014") # clear command window
+# Load libraries
+library(readr)
+library(lsr)
+# Read data
+BNP_data <- read_csv("BNP_data_HW1.csv")
+# Perform ANOVA using aov() and view results
+my.aov <- aov(formula = BNP ~ Group, data = BNP_data)
+print(my.aov)
+summary(my.aov)
+===== PAGE 26
+# Look at boxplot of each group's data
+boxplot(formula = BNP ~ Group, data = BNP_data, names = c("Control",
+"Experimental Drug", "Standard Treatment"))
+Console output:
+> # Load libraries
+> library(readr)
+> library(lsr)
+>
+> # Read data
+> BNP_data <- read_csv("BNP_data_HW1.csv")
+Rows: 165 Columns: 2
+── Column specification
+───────────────────────────────────────────────────
+Delimiter: ","
+chr (1): Group
+dbl (1): BNP
+Use `spec()` to retrieve the full column specification for this data.
+Specify the column types or set `show_col_types = FALSE` to quiet this
+message.
+>
+> # Perform ANOVA using aov() and view results
+> my.aov <- aov(formula = BNP ~ Group, data = BNP_data)
+> print(my.aov)
+Call:
+aov(formula = BNP ~ Group, data = BNP_data)
+Terms:
+Group Residuals
+Sum of Squares 47686.0 336187.8
+Deg. of Freedom 2 162
+Residual standard error: 45.55473
+Estimated effects may be unbalanced
+> summary(my.aov)
+Df Sum Sq Mean Sq F value Pr(>F)
+Group 2 47686 23843 11.49 2.16e-05 ***
+Residuals 162 336188 2075
+---
+Signif. codes: 0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+>
+> # Look at boxplot of each group's data
+> boxplot(formula = BNP ~ Group, data = BNP_data, names = c("Control",
+"Experimental Drug", "Standard Treatment"))
+===== PAGE 27
+Conclusion: We reject H0; there is a difference in BNP levels among the three treatment
+groups with P <0.001. Prob(F>11.49) is 2.16x10-5
+.
+Note: These findings are qualitatively supported by visual inspection of the boxplot of the
+three treatment groups’ BNP levels.

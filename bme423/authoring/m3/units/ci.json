@@ -1,0 +1,166 @@
+{
+ "id": "ci",
+ "title": "Confidence intervals",
+ "core": [
+  "A confidence interval for a difference of two means is the observed difference plus or minus a margin of error, \\(t_\\alpha(\\nu)\\,s_{\\bar x_1-\\bar x_2}\\).",
+  "It comes from the t test turned around, so that the true difference \\(\\mu_1-\\mu_2\\) sits between two limits.",
+  "The same form works for one mean, two proportions and one proportion, each with its own standard error, and proportions use the Normal cutoff \\(z_\\alpha\\).",
+  "A 95% interval comes from a method that captures the true population value in 95% of repeated samples.",
+  "If the 95% interval for a difference excludes 0, the difference is significant with \\(P<0.05\\). If it includes 0, the null hypothesis of no difference is not rejected."
+ ],
+ "recognize": [
+  "The question asks for a 95% or 99% confidence interval, or asks how big a difference is, and then asks whether the difference is significant.",
+  "Two group means with SDs and sample sizes call for the interval for two means. Counts of yes and no in two groups call for the interval for two proportions.",
+  "It looks like a t test or a z test, but the decision comes from whether 0, or the stated reference value, lies inside the interval."
+ ],
+ "ideas": [
+  {
+   "heading": "From the t test to an interval",
+   "points": [
+    "The unpaired t test answers whether two means differ, and the confidence interval answers how big the difference is.",
+    "Putting the true difference back into the numerator gives \\(t=\\frac{(\\bar x_1-\\bar x_2)-(\\mu_1-\\mu_2)}{s_{\\bar x_1-\\bar x_2}}\\).",
+    "The middle 95% of the t distribution lies between \\(-t_{0.05}(\\nu)\\) and \\(+t_{0.05}(\\nu)\\), with 2.5% left in each tail.",
+    "Rearranging that statement traps \\(\\mu_1-\\mu_2\\) between the observed difference minus the margin and the observed difference plus the margin.",
+    "The standard error uses the pooled variance \\(s^2\\) (the two sample variances averaged by their degrees of freedom), and \\(\\nu=n_1+n_2-2\\)."
+   ]
+  },
+  {
+   "heading": "The urine production example",
+   "points": [
+    "Ten people get a diuretic and ten get a placebo. The diuretic mean is 1,400 mL/day and the placebo mean is 1,180 mL/day.",
+    "The observed difference, diuretic minus placebo, is 220 mL/day, with 18 degrees of freedom.",
+    "The 95% interval runs from about 31 to 409 mL/day. Both limits are positive, so the diuretic raises urine production.",
+    "The result reads as 95% confidence that the true difference in population means lies in this range."
+   ]
+  },
+  {
+   "heading": "What 95% confidence means",
+   "points": [
+    "The true difference is a fixed number. The interval is what changes from one random sample to the next.",
+    "If the study were repeated many times, 95% of the intervals built this way would contain the true value, and 5% would miss it.",
+    "So the 95% describes the method that produced the interval. It does not mean 95% of individual people fall inside it.",
+    "A 99% interval uses a larger cutoff, so it is wider than the 95% interval from the same data."
+   ]
+  },
+  {
+   "heading": "One mean, two proportions and one proportion",
+   "points": [
+    "For one mean the interval is \\(\\bar x\\pm t_\\alpha(\\nu)\\,s/\\sqrt n\\) with \\(\\nu=n-1\\). Ten students with mean heart rate 67 beats/min and SD 9 beats/min give a 95% interval of about 60.6 to 73.4 beats/min.",
+    "For two proportions the difference \\(\\hat p_1-\\hat p_2\\) is Normally distributed, so the cutoff is \\(z_\\alpha\\), which is 1.960 for 95%. The standard error uses the pooled proportion \\(\\hat p\\).",
+    "Thrombosis occurs in 18 of 25 placebo patients and 6 of 19 aspirin patients. With proportions 0.72 and 0.32 and standard error 0.15, the 95% interval is about 0.11 to 0.69.",
+    "For one proportion the interval is \\(\\hat p\\pm z_\\alpha\\sqrt{\\hat p(1-\\hat p)/n}\\). In a survey, 177 of 500 students report a non-prescribed stimulant, which gives 0.312 to 0.396."
+   ]
+  },
+  {
+   "heading": "Deciding significance from the interval",
+   "points": [
+    "For a difference, the null value is 0. If 0 lies outside the 95% interval, the null hypothesis is rejected with \\(P<0.05\\).",
+    "If 0 lies inside, the null hypothesis of no difference is not rejected at that level.",
+    "For one mean or one proportion, the check is the stated reference. The stimulant interval 0.312 to 0.396 excludes 0.5, so the proportion differs from one half.",
+    "For heart transport, the 95% interval for the survival difference is 0.0349 to 0.2592 and the 99% interval is \\(-0.0003\\) to 0.2944. So the difference is significant with \\(P<0.05\\) but not at 0.01.",
+    "The margin of error that surveys report is the cutoff times the standard error, the half-width of the interval."
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "do": "The procedure is named as a 95% confidence interval for the true difference of population means, with a check of whether it includes 0.",
+   "why": "This is because the question asks how big the difference in mean reading time is and whether it is significant."
+  },
+  {
+   "do": "The null hypothesis is written in words, that there is no difference in mean reading time between the conventional protocol and CARP.",
+   "why": "This is because the interval decision tests this null hypothesis, and a symbol-only null is graded as too generic."
+  },
+  {
+   "do": "The general interval is written first, \\((\\bar x_1-\\bar x_2)-t_\\alpha(\\nu)s_{\\bar x_1-\\bar x_2}<\\mu_1-\\mu_2<(\\bar x_1-\\bar x_2)+t_\\alpha(\\nu)s_{\\bar x_1-\\bar x_2}\\).",
+   "why": "This is because the general equation shows the method before any numbers go in."
+  },
+  {
+   "do": "The pooled variance is \\(s^2=\\frac{1.98^2+2.10^2}{2}=4.165\\ \\text{s}^2\\), since both protocols have 250 readings.",
+   "why": "This is because with equal group sizes the pooled variance is the plain average of the two variances."
+  },
+  {
+   "do": "The standard error of the difference is \\(s_{\\bar x_1-\\bar x_2}=\\sqrt{\\frac{4.165}{250}+\\frac{4.165}{250}}=0.1825\\) s.",
+   "why": "This is because the margin of error is the cutoff times this standard error."
+  },
+  {
+   "do": "The degrees of freedom are \\(\\nu=250+250-2=498\\). The printed table has no row 498, so row 200 in the 0.05 column gives \\(t_{0.05}(200)=1.972\\).",
+   "why": "This is because the nearest smaller printed row gives a slightly larger cutoff, so the interval comes out slightly wider than the exact one."
+  },
+  {
+   "do": "The observed difference is \\(65.32-61.22=4.10\\) s and the margin is \\(1.972(0.1825)=0.3599\\) s.",
+   "why": "This is because the interval is the observed difference plus or minus the margin."
+  },
+  {
+   "do": "The interval is \\(3.74\\ \\text{s}<\\mu_1-\\mu_2<4.46\\ \\text{s}\\).",
+   "why": "This is because subtracting and adding the margin gives the lower and upper limits."
+  },
+  {
+   "do": "The decision states that the interval does not include 0, so the null hypothesis is rejected with \\(P<0.05\\).",
+   "why": "This is because 0 is the difference the null hypothesis claims, and it lies outside the values compatible with the data."
+  },
+  {
+   "do": "The conclusion in words is that mean reading time differs between the conventional protocol and CARP \\((P<0.05)\\), with CARP faster.",
+   "why": "This is because the conclusion answers the question in its own words, and both limits are positive for conventional minus CARP."
+  }
+ ],
+ "formulas": [
+  {
+   "tex": "(\\bar x_1-\\bar x_2)-t_\\alpha(\\nu)\\,s_{\\bar x_1-\\bar x_2}<\\mu_1-\\mu_2<(\\bar x_1-\\bar x_2)+t_\\alpha(\\nu)\\,s_{\\bar x_1-\\bar x_2}",
+   "meaning": "The true difference of population means \\(\\mu_1-\\mu_2\\) lies between the sample difference \\(\\bar x_1-\\bar x_2\\) minus and plus the two-tailed cutoff \\(t_\\alpha(\\nu)\\) times the standard error of the difference."
+  },
+  {
+   "tex": "s^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2},\\quad s_{\\bar x_1-\\bar x_2}=\\sqrt{\\frac{s^2}{n_1}+\\frac{s^2}{n_2}},\\quad \\nu=n_1+n_2-2",
+   "meaning": "The pooled variance \\(s^2\\) weights each sample variance \\(s_1^2\\) and \\(s_2^2\\) by its degrees of freedom, and the group sizes \\(n_1\\) and \\(n_2\\) turn it into the standard error of the difference."
+  },
+  {
+   "tex": "\\bar x-t_\\alpha(\\nu)\\frac{s}{\\sqrt n}<\\mu<\\bar x+t_\\alpha(\\nu)\\frac{s}{\\sqrt n},\\quad \\nu=n-1",
+   "meaning": "The population mean \\(\\mu\\) lies within the cutoff times the standard error \\(s/\\sqrt n\\) of the sample mean \\(\\bar x\\), where s is the sample SD and n the sample size."
+  },
+  {
+   "tex": "(\\hat p_1-\\hat p_2)\\pm z_\\alpha\\sqrt{\\hat p(1-\\hat p)\\left(\\frac{1}{n_1}+\\frac{1}{n_2}\\right)},\\quad \\hat p=\\frac{m_1+m_2}{n_1+n_2}",
+   "meaning": "The difference of sample proportions \\(\\hat p_1-\\hat p_2\\) plus or minus the Normal cutoff \\(z_\\alpha\\) times a standard error built from the pooled proportion \\(\\hat p\\), where \\(m_1\\) and \\(m_2\\) are the event counts."
+  },
+  {
+   "tex": "\\hat p-z_\\alpha\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}}<p<\\hat p+z_\\alpha\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}}",
+   "meaning": "The population proportion p lies within the Normal cutoff \\(z_\\alpha\\) times the standard error of the sample proportion \\(\\hat p\\) from n observations."
+  }
+ ],
+ "table": {
+  "which": "The two-tailed t table is used, because the cutoff \\(t_\\alpha(\\nu)\\) splits \\(\\alpha\\) between both tails. Its infinity row gives the Normal cutoff \\(z_\\alpha\\) for proportions.",
+  "how": "The row is the degrees of freedom and the column is the total two-tail \\(\\alpha\\), so 95% uses the 0.05 column without halving it again. Row 9 at 0.05 prints 2.262, and the infinity row prints 1.960 at 0.05."
+ },
+ "traps": [
+  "A common mistake is halving the 0.05 column again for a 95% interval. The column heading already counts both tails, so 95% uses the 0.05 column directly.",
+  "Reading 95% confidence as 95% of people falling inside the interval is wrong. The interval is about a population mean or difference, not about single individuals.",
+  "Using the SD in place of the standard error makes the interval far too wide. The margin multiplies the cutoff by the standard error, such as \\(s/\\sqrt n\\) for one mean.",
+  "For proportions, the cutoff is \\(z_\\alpha\\) from the infinity row, which is 1.960 at 0.05, and not a t value with finite degrees of freedom.",
+  "For one proportion tested against one half, the decision checks whether 0.5 lies in the interval, not whether 0 does."
+ ],
+ "recall": [
+  {
+   "q": "What does a 95% confidence interval for \\(\\mu_1-\\mu_2\\) mean?",
+   "a": "It is a range built by a method that contains the true difference in 95% of repeated samples. This is because the true difference is fixed while each new sample gives a new interval."
+  },
+  {
+   "q": "How does an interval decide significance?",
+   "a": "A difference is significant at 0.05 when the 95% interval excludes 0. This is because 0 is the value the null hypothesis claims, and the interval holds the values compatible with the data."
+  },
+  {
+   "q": "Why is a 99% interval wider than a 95% interval?",
+   "a": "It uses a larger cutoff. This is because leaving only 1% in the two tails needs a value farther from the center, so the margin grows."
+  },
+  {
+   "q": "Which cutoff goes with an interval for proportions?",
+   "a": "The Normal cutoff \\(z_\\alpha\\), which is 1.960 for 95%. This is because a difference of proportions is Normally distributed, and the infinity row of the t table gives the Normal cutoffs."
+  },
+  {
+   "q": "What are the degrees of freedom for one mean and for two means?",
+   "a": "One mean uses \\(n-1\\) and two independent means use \\(n_1+n_2-2\\). This is because one degree of freedom is used up for each sample mean."
+  },
+  {
+   "q": "What is the margin of error?",
+   "a": "It is the cutoff times the standard error. This is because the interval is the estimate plus or minus that amount, so it is the half-width a survey reports."
+  }
+ ]
+}

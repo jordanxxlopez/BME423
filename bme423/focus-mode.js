@@ -19,7 +19,7 @@
 
  // The list of items a page is made of: the longest run of sibling slide/question blocks or cards.
  function items(root){
-  if(['m2final','m2quiz','m2test','quiz','viewer'].includes(view))return null;
+  if(['m2final','m2quiz','m2test','quiz','viewer'].includes(view)||String(view).startsWith('m3'))return null;
   const lessons=[...root.querySelectorAll(':scope > details.lesson')];if(lessons.length>=3)return lessons;
   const groups=[[...root.querySelectorAll(':scope > details')],[...root.querySelectorAll(':scope > .card')],[...root.querySelectorAll(':scope > section')]];
   root.querySelectorAll('ul.m2n-list,.mf-deck,ol').forEach(l=>{const k=[...l.children];if(k.length>=6)groups.push(k)});

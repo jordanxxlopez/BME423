@@ -46,7 +46,7 @@ f2 = lambda x: f'{x:.2f}'
 CASES = []
 def case(**k):
     k.setdefault('module', 17); k['source'] = 'Original exam-style version of a supplemental final question (invented data)'
-    k['m3'] = True; CASES.append(k); return k
+    k['m3'] = True; k['title'] = k['title'][0].upper() + k['title'][1:]; CASES.append(k); return k
 
 # ---------------- type 1 · CI for a difference of two means (supplemental Question 1)
 V1 = [('ci-v1', 'Bone mineral density with and without a vitamin D supplement', 'Bone mineral density (g/cm²) was measured in postmenopausal women given a daily vitamin D supplement for one year and in a separate group given placebo.', 'g/cm²', ('Vitamin D', 'Placebo'), (12, 12), (0.912, 0.071), (0.851, 0.064), 'bone mineral density'),
@@ -57,7 +57,7 @@ for cid, title, ctx, u, (g1, g2), (n1, n2), (m1, s1), (m2, s2), what in V1:
     df = n1 + n2 - 2; sp2 = ((n1 - 1) * s1 ** 2 + (n2 - 1) * s2 ** 2) / df; se = np.sqrt(sp2 / n1 + sp2 / n2); tc = TROW[df][0]
     d = m1 - m2; lo, hi = d - tc * se, d + tc * se; sig = lo > 0 or hi < 0
     look = lk(TT, 1, str(df), '0.05', f3(tc))
-    case(id='m3-' + cid, title=f'Exam-style · 95% CI · {title}', topic='twoMeans', context=ctx + f' The mean {what} was {m1:g} {u} (SD {s1:g} {u}, n = {n1}) in the {g1.lower()} group and {m2:g} {u} (SD {s2:g} {u}, n = {n2}) in the {g2.lower()} group.',
+    case(id='m3-' + cid, title=f'95% CI · {title}', topic='twoMeans', context=ctx + f' The mean {what} was {m1:g} {u} (SD {s1:g} {u}, n = {n1}) in the {g1.lower()} group and {m2:g} {u} (SD {s2:g} {u}, n = {n2}) in the {g2.lower()} group.',
      unit=u, table={'headers': ['Group', 'n', f'Mean ({u})', f'SD ({u})'], 'rows': [[g1, n1, m1, s1], [g2, n2, m2, s2]]},
      tasks=[f'Find the 95% confidence interval of the difference in mean {what} between the {g1.lower()} and {g2.lower()} groups.', 'Is this difference statistically significant at a level of significance of 0.05?'],
      hypotheses={'null': 'H_0:\\mu_1=\\mu_2', 'alternative': 'H_A:\\mu_1\\ne\\mu_2', 'nullWords': f'There is no difference in mean {what} between the two groups.', 'alternativeWords': f'The mean {what} differs between the two groups.'},
@@ -81,7 +81,7 @@ for cid, title, ctx, (col, row), (l1, l2), (a, b, c, d), what in V2:
     E = (b + c) / 2; chi = ((abs(b - E) - .5) ** 2 + (abs(c - E) - .5) ** 2) / E
     over = [(p, v) for p, v in CHI1 if chi > v]; sig = bool(over)
     look = lk(CHI2, 1, '1', over[-1][0] if sig else '0.05', f3(over[-1][1] if sig else 3.841))
-    case(id='m3-' + cid, title=f"Exam-style · McNemar's test · {title}", topic='s21mcnemar', module=21, context=ctx, unit='subjects',
+    case(id='m3-' + cid, title=f"McNemar's test · {title}", topic='s21mcnemar', module=21, context=ctx, unit='subjects',
      table={'headers': [f'{row} \\ {col}', l1, l2], 'rows': [[l1, a, b], [l2, c, d]]},
      tasks=[f'Based on the data, is there evidence of a difference in {what} between the two conditions?'],
      hypotheses={'null': 'H_0:\\text{no difference}', 'alternative': 'H_A:\\text{a difference}', 'nullWords': f'There is no difference in {what} between the two conditions.', 'alternativeWords': f'The {what} differs between the two conditions.'},
@@ -103,7 +103,7 @@ for cid, title, ctx, u, (g1, g2), x1, x2, what in V3:
     x1, x2 = np.array(x1, float), np.array(x2, float); d = x2 - x1; n = len(d); db, sd = d.mean(), d.std(ddof=1); se = sd / np.sqrt(n); t = db / se
     close(t, st.ttest_rel(x2, x1).statistic); row = TROW[n - 1]; sig, prange, col = tdecide(t, row)
     look = lk(TT, 1, str(n - 1), col or '0.05', f3(row[TCOLS.index(col or '0.05')]))
-    case(id='m3-' + cid, title=f'Exam-style · paired t test · {title}', topic='s20paired', module=20, context=ctx + ' Assume that any quantities of interest are Normally distributed.', unit=u,
+    case(id='m3-' + cid, title=f'paired t test · {title}', topic='s20paired', module=20, context=ctx + ' Assume that any quantities of interest are Normally distributed.', unit=u,
      table={'headers': ['Subject', f'{g1} ({u})', f'{g2} ({u})', f'Difference d ({g2.lower()} − {g1.lower()})'], 'rows': [[i + 1, float(x1[i]), float(x2[i]), round(float(d[i]), 2)] for i in range(n)]},
      tasks=[f'Based on the recorded data, is there evidence that {what} differs between the two conditions?'],
      hypotheses={'null': 'H_0:\\mu_d=0', 'alternative': 'H_A:\\mu_d\\ne0', 'nullWords': f'There is no difference in {what} between the two conditions.', 'alternativeWords': f'The {what} differs between the two conditions.'},
@@ -135,7 +135,7 @@ for cid, title, ctx, tr, X, what in V4:
     ents = FRIED[(k, n)]; over = [(v, p) for v, p in ents if cc > v]; sig = bool(over)
     look = lk(FRT, 1, f'n = {n} under k = {k} treatments', 'Friedman χ²_r with P', ', '.join(f'{v:.2f} (P = {p})' for v, p in ents), extra={'pSource': 'sources/session25.pdf page 11'} if k == 4 else None)
     tiesw = ' + '.join(f'({t}-1)({t})({t}+1)' for t in ties) or '0'
-    case(id='m3-' + cid, title=f'Exam-style · Friedman test · {title}', topic='s25friedchi', module=25, context=ctx, unit='score',
+    case(id='m3-' + cid, title=f'Friedman test · {title}', topic='s25friedchi', module=25, context=ctx, unit='score',
      table={'headers': ['Subject'] + tr, 'rows': [[i + 1] + [f'{X[i, j]:g} ({R[i, j]:g})' for j in range(k)] for i in range(n)]},
      tasks=[f'Are there differences in {what} among the {k} conditions? (Ranks within each subject are shown in parentheses.)'],
      hypotheses={'null': 'H_0:\\text{same under all conditions}', 'alternative': 'H_A:\\text{differs among the conditions}', 'nullWords': f'There is no difference in {what} across the {k} conditions.', 'alternativeWords': f'The {what} differs across the {k} conditions.'},
@@ -169,7 +169,7 @@ for cid, title, ctx, u, (g1, g2), a, b, what in V5:
     tbl = {'headers': [f'{g1} ({u})', f'{g2} ({u})'], 'rows': [[a[i] if i < nS else '', b[i]] for i in range(nB)]}
     H = {'null': 'H_0:\\text{same distribution}', 'alternative': 'H_A:\\text{distributions differ}', 'nullWords': f'There is no difference in {what} between the two groups.', 'alternativeWords': f'The {what} differs between the two groups.'}
     tasks = [f'Do these data support the hypothesis that there is a difference in {what} between the two groups? Use an appropriate nonparametric test and the corresponding parametric test. Discuss any differences in the two conclusions.']
-    case(id='m3-' + cid + 'a', title=f'Exam-style · Mann-Whitney test · {title}', topic='s24mwnormal', module=24, context=ctx, unit=u, table=tbl, tasks=tasks, hypotheses=H,
+    case(id='m3-' + cid + 'a', title=f'Mann-Whitney test · {title}', topic='s24mwnormal', module=24, context=ctx, unit=u, table=tbl, tasks=tasks, hypotheses=H,
      symbols='\\(T\\) (rank sum of the smaller group), \\(\\mu_T,\\sigma_T\\) (mean and SD of T under the null hypothesis), \\(\\tau\\) (size of a tie set), \\(z_T\\) (standardized rank sum).',
      steps=[step('State the procedure and the null hypothesis', ['T=\\sum(\\text{ranks in the smaller group})'], [f'n_S={nS},\\ n_B={nB},\\ N={N}'], 'Two groups of different subjects are compared without assuming Normality, so the nonparametric procedure is the Mann-Whitney rank-sum test.'),
             step('Rank all values together', ['\\text{tied values share the average rank}'], [f'\\text{{tie sets: }}{", ".join(f"\\tau={t}" for t in ties) or "none"}'], 'All values are ranked from smallest to largest regardless of group.'),
@@ -184,7 +184,7 @@ for cid, title, ctx, u, (g1, g2), a, b, what in V5:
     t = (xa - xb) / np.sqrt(sp2 * (1 / nS + 1 / nB)); close(t, st.ttest_ind(a, b).statistic); row = TROW[df]; sigt, prt, colt = tdecide(t, row)
     lt = lk(TT, 1, str(df), colt or '0.05', f3(row[TCOLS.index(colt or '0.05')]))
     agree = sigt == sigz
-    case(id='m3-' + cid + 'b', title=f'Exam-style · unpaired t test and the comparison · {title}', topic='s20unpaired', module=20, context=ctx, unit=u, table=tbl, tasks=tasks, hypotheses={**H, 'null': 'H_0:\\mu_1=\\mu_2', 'alternative': 'H_A:\\mu_1\\ne\\mu_2'},
+    case(id='m3-' + cid + 'b', title=f'unpaired t test and the comparison · {title}', topic='s20unpaired', module=20, context=ctx, unit=u, table=tbl, tasks=tasks, hypotheses={**H, 'null': 'H_0:\\mu_1=\\mu_2', 'alternative': 'H_A:\\mu_1\\ne\\mu_2'},
      symbols='\\(\\bar x_1,\\bar x_2\\) (group means), \\(s_1^2,s_2^2\\) (group variances), \\(s^2_{\\text{pooled}}\\) (pooled variance), \\(t\\) (unpaired t statistic).',
      steps=[step('State the procedure', ['t=\\frac{\\bar x_1-\\bar x_2}{s_{\\text{pooled}}\\sqrt{\\frac1{n_1}+\\frac1{n_2}}}'], [f'n_1={nS},\\ n_2={nB}'], 'The corresponding parametric procedure for two groups of different subjects is the unpaired t test.'),
             step('Group means and variances', ['\\bar x=\\frac1n\\sum x_i', 's^2=\\frac{\\sum(x_i-\\bar x)^2}{n-1}'], [f'\\bar x_1={xa:.3f},\\ s_1^2={va:.3f}', f'\\bar x_2={xb:.3f},\\ s_2^2={vb:.3f}'], f'Group 1 is {g1.lower()} and group 2 is {g2.lower()}.'),
@@ -235,35 +235,41 @@ U = [  # id, title, sessions, weight (3 heavy, 2 medium, 1 light), methods, exam
 ]
 EXAM_TYPE = {'ci': 'twoMeans', 'paired': 's20paired', 'mcnemar': 's21mcnemar', 'friedman': 's25friedchi', 'mw': ('s24mwnormal', 's20unpaired')}
 SUPP_FOR = {'ci': ['fs-q1-carp-ci'], 'mcnemar': ['fs-q2-warts-mcnemar'], 'paired': ['fs-q3-csf-paired'], 'friedman': ['fs-q4-pain-friedman'], 'mw': ['fs-q5-mindfulness-mw', 'fs-q5-mindfulness-t']}
-QUOTA = {3: (6, 6, 15), 2: (4, 4, 10), 1: (2, 2, 6)}
+QUOTA = {3: (8, 6, 15), 2: (5, 4, 10), 1: (3, 2, 6)}
+E = json.loads((ROOT / 'authoring' / 'm3' / 'emphasis.json').read_text())
+TXT = {p.stem: json.loads(p.read_text()) for p in (ROOT / 'authoring' / 'm3' / 'units').glob('*.json')}
 def spread(pool, k):
     return [c['id'] for c in pool[:: max(1, len(pool) // k)][:k]] if pool else []
 units = []
-for uid, title, sess, w, meths, _, pages, asks in U:
-    nP, nN, nQ = QUOTA[w]
+for uid, title, sess, _, meths, _, pages, asks in U:
+    w = E[uid]['weight']; nP, nN, nQ = QUOTA[w]
     pp = [c for c in prac if c['topic'] in meths]; nn = [c for c in neur if c['topic'] in meths]
     qq = [q for q in qs if q['topic'] in meths]; random.shuffle(qq)
     et = EXAM_TYPE.get(uid); ex = [c['id'] for c in CASES if et and c['id'].startswith('m3-' + {'ci': 'ci', 'paired': 'pt', 'mcnemar': 'mc', 'friedman': 'fr', 'mw': 'mw'}[uid])]
     lc = [c['id'] for c in lect if c['topic'] in meths][: 2 + w]
-    units.append({'id': uid, 'title': title, 'sessions': sess, 'weight': w, 'methods': meths, 'asks': asks, 'pages': list(pages),
-                  'supplemental': SUPP_FOR.get(uid, []), 'examStyle': ex, 'lecture': lc, 'practice': spread(pp, nP), 'neuro': spread(nn, nN), 'quiz': [q['id'] for q in qq[:nQ]]})
-units.append({'id': 'select', 'title': 'Select the test (every final has this question)', 'sessions': list(range(17, 27)), 'weight': 3, 'methods': [], 'pages': [83, 85, 86],
-              'asks': ['About 10 to 15 short descriptions, each matched to one test number from the list. No calculations.', 'Three questions decide the test: how many groups or variables, same or different subjects, and the scale of the data.', 'The list on the exam has 17 entries; K-NN, k-means, decision tree, logistic regression, power and NNT are also fair game.'],
+    units.append({'id': uid, 'title': title, 'sessions': sess, 'weight': w, 'p': E[uid]['p'], 'level': E[uid]['level'], 'evidence': E[uid]['evidence'], 'methods': meths, 'asks': asks, 'pages': list(pages),
+                  'text': TXT.get(uid), 'supplemental': SUPP_FOR.get(uid, []), 'examStyle': ex, 'lecture': lc, 'practice': spread(pp, nP), 'neuro': spread(nn, nN), 'quiz': [q['id'] for q in qq[:nQ]]})
+units.append({'id': 'select', 'title': 'Select the test', 'sessions': list(range(17, 27)), 'weight': 3, 'p': 1.0, 'level': 'certain', 'evidence': E['select']['evidence'], 'methods': [], 'pages': [83, 85, 86], 'text': TXT.get('select'),
+              'asks': ['About 10 to 15 short descriptions, each matched to one test number from the list. No calculations.', 'Three questions decide the test: how many groups or variables, same or different subjects, and the scale of the data.', 'The list on the exam has 17 entries, and K-NN, k-means, decision tree, logistic regression, power and NNT are also fair game.'],
               'supplemental': [], 'examStyle': [], 'lecture': [], 'practice': [], 'neuro': [], 'quiz': [], 'select': True})
 
-# ---------------- practice finals: select-the-test plus 6 problems in lecture order, weighted
+# ---------------- practice finals: select-the-test plus written problems drawn by the emphasis model, shown in lecture order
+order = [u['id'] for u in units if not u.get('select')]
 pool = {u['id']: u['supplemental'] + u['examStyle'] + u['practice'] for u in units if not u.get('select')}
+score = np.array([E[u]['score'] for u in order]); score = score / score.sum()
 items = [it['id'] for it in FINAL['items']]
-PLAN = [['ci', 'slr', 'paired', 'mcnemar', 'mw', 'friedman', 'survival'], ['ci', 'mlr', 'rmanova', 'mcnemar', 'wilcoxon', 'kw', 'survival'],
-        ['ci', 'slr', 'paired', 'friedman', 'mw', 'survival'], ['ci', 'mlr', 'paired', 'mcnemar', 'kw', 'friedman', 'survival'], ['ci', 'rmanova', 'mcnemar', 'mw', 'wilcoxon', 'survival']]
-papers = []
-for i, plan in enumerate(PLAN):
-    sel = random.sample(items, 13)
-    probs = [pool[u][(i + j) % len(pool[u])] for j, u in enumerate(plan) if pool[u]]
-    papers.append({'id': f'F{i + 1}', 'title': f'Practice final {i + 1}', 'select': sel, 'cases': probs})
+rng = np.random.default_rng(2026); papers = []; used = {u: 0 for u in order}
+for i in range(5):
+    k = [6, 7, 6, 7, 6][i]
+    pick = sorted(rng.choice(len(order), size=k, replace=False, p=score))
+    probs = []
+    for j in pick:
+        u = order[j]
+        if pool[u]: probs.append(pool[u][used[u] % len(pool[u])]); used[u] += 1
+    papers.append({'id': f'F{i + 1}', 'title': f'Practice final {i + 1}', 'select': random.sample(items, 13), 'cases': probs, 'units': [order[j] for j in pick]})
 
-data = {'revision': 'm3-1', 'units': units, 'cases': CASES, 'papers': papers,
-        'weights': {'3': 'Heavy emphasis', '2': 'Medium emphasis', '1': 'Light emphasis'}}
+data = {'revision': 'm3-2', 'model': {u: E[u] for u in E}, 'units': units, 'cases': CASES, 'papers': papers,
+        'weights': {'3': 'Most likely on the final', '2': 'Could be on the final', '1': 'Less likely on the final'}}
 out = ROOT / 'm3-data.js'
 out.write_text('// Built by authoring/build_m3.py. Do not edit by hand.\nconst BME_M3=' + json.dumps(data, ensure_ascii=False) + ';\n')
 print('wrote m3-data.js', len(units), 'units', len(CASES), 'exam-style cases', [(u['id'], u['weight'], len(u['examStyle']), len(u['practice']), len(u['neuro']), len(u['quiz'])) for u in units])

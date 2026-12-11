@@ -1,0 +1,177 @@
+{
+ "id": "wilcoxon",
+ "title": "Wilcoxon signed-rank test",
+ "core": [
+  "The Wilcoxon signed-rank test compares two measurements on the same subjects when the data are ordinal or not Normally distributed. It is the rank version of the paired t test.",
+  "Each subject gives one difference. The sizes of the differences (their absolute values) are ranked, and then each rank gets back the sign of its difference.",
+  "The statistic \\(W\\) is the sum of the signed ranks. It sits near 0 when the treatment has no effect, because increases and decreases are then equally likely.",
+  "Zero differences are dropped and \\(n\\) goes down by one for each. Tied sizes share the average of the ranks they would have taken.",
+  "For \\(n\\le8\\) the size of \\(W\\) is compared with the W table. For \\(n>8\\) the statistic \\(z_W=(|W|-1/2)/\\sigma_W\\) is compared with the infinity row of the two-tailed t table, 1.960 at 0.05."
+ ],
+ "recognize": [
+  "The design words are the same subjects measured twice, such as before and after a drug, with and without an appliance, or at ages 12 and 18.",
+  "The cue for the rank test is ordinal data or a statement that the data are not Normally distributed. Without that cue the same design goes to the paired t test.",
+  "It is confused with the Mann-Whitney rank-sum test, which compares two groups of different subjects and ranks all observations together. It is also confused with the Friedman test, which needs three or more treatments in the same subjects.",
+  "A problem that asks for a nonparametric test and then the corresponding parametric test, like the BNP study, wants the Wilcoxon signed-rank test first and the paired t test second."
+ ],
+ "ideas": [
+  {
+   "heading": "Why ranks replace the values",
+   "points": [
+    "The t and F tests are parametric (their sampling distributions were derived assuming Normal data). When the data are clearly not Normal, those cutoffs no longer hold.",
+    "Tests based on ranks are called nonparametric because they do not assume a particular distribution. Inference is based on the ranks of the observations instead of the values.",
+    "Ranking removes the pull of an extreme value. A value of 100 among values above 1000 simply gets rank 1, however far below the others it lies.",
+    "The Shapiro-Wilk test is the formal Normality check, and its null hypothesis is that the data are Normal. A small P value rejects Normality, which points to a rank test."
+   ]
+  },
+  {
+   "heading": "Signed ranks and the statistic W",
+   "points": [
+    "In the diuretic example six people have urine production measured before and after the drug. Each difference is after minus before.",
+    "The sizes of the six differences are ranked from 1 for the smallest to 6 for the largest. The sign of each difference is then attached to its rank.",
+    "The signed ranks are \\(-5,-6,+4,-3,-2,-1\\), so \\(W=-13\\).",
+    "If the drug has no effect, each difference is as likely to be positive as negative. So the positive and negative ranks roughly cancel and \\(W\\) is near 0."
+   ]
+  },
+  {
+   "heading": "Small samples and the W table",
+   "points": [
+    "With six people each signed rank can be positive or negative, so there are \\(2^6=64\\) equally likely sign patterns under the null hypothesis. These give \\(W\\) values from \\(-21\\) to \\(+21\\) in steps of 2.",
+    "The W table (Table 10-7) prints two-tailed critical values of \\(|W|\\) for \\(n\\le8\\), each with its exact P. For \\(n=6\\) the values are 21 with \\(P=.032\\) and 19 with \\(P=.062\\).",
+    "For \\(n=7\\) the printed values are 28 with \\(P=.016\\) and 24 with \\(P=.046\\). For \\(n=8\\) they are 32 with \\(P=.024\\) and 28 with \\(P=.054\\).",
+    "In the diuretic example \\(|W|=13\\) is below 19. Fourteen of the 64 patterns give \\(|W|\\ge13\\), so \\(P=0.219\\) and the drug shows no effect."
+   ]
+  },
+  {
+   "heading": "Larger samples and the Normal approximation",
+   "points": [
+    "For \\(n>8\\), \\(W\\) is close to Normal with mean \\(\\mu_W=0\\) and standard deviation \\(\\sigma_W=\\sqrt{n(n+1)(2n+1)/6}\\).",
+    "The statistic subtracts one half from \\(|W|\\) before dividing by \\(\\sigma_W\\). This one half is the continuity correction, used because \\(W\\) moves in steps while the Normal curve is smooth.",
+    "\\(z_W\\) follows the standard Normal distribution, which is the t distribution with infinite degrees of freedom. So the cutoff is read from the infinity row of the two-tailed t table, 1.960 at 0.05."
+   ]
+  },
+  {
+   "heading": "Zero differences and ties",
+   "points": [
+    "A zero difference carries no sign, so it is dropped and \\(n\\) goes down by one. Ten subjects with one zero difference give \\(n=9\\).",
+    "Tied sizes get the average of the ranks they would otherwise take. Two differences of 5 that would take ranks 2 and 3 each get 2.5.",
+    "Ranking uses the absolute values, so a difference of \\(-1\\) gets rank 1 even though it is negative. The sign is restored only after the ranking is done.",
+    "With ties and \\(n>8\\), each set of \\(\\tau\\) tied sizes subtracts \\((\\tau-1)\\tau(\\tau+1)/12\\) inside the square root of \\(\\sigma_W\\). A tied pair removes 0.5 from the variance and a tied triple removes 2.",
+    "In the platelet example 11 people have two tied pairs and one negative change of \\(-1\\). So \\(W=64\\), \\(\\sigma_W=\\sqrt{505}=22.47\\) and \\(z_W=2.826\\), which rejects the null hypothesis with \\(0.002<P<0.005\\)."
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "do": "The procedure is named as the Wilcoxon signed-rank test, with its reason. The same 12 subjects have BNP measured before and after treatment, and the data are not assumed Normal.",
+   "why": "This is because two measurements on the same subjects with data that may not be Normal call for the rank version of the paired t test."
+  },
+  {
+   "do": "The null hypothesis states in words that BNP levels do not differ before and after treatment.",
+   "why": "This is because the test decides whether the changes lean one way by more than chance would give."
+  },
+  {
+   "do": "Each difference \\(d_i\\) is written as before minus after, and any zero difference is dropped. One subject has 659 both times, so \\(n\\) becomes 11.",
+   "why": "This is because a zero difference has no sign, so it cannot count toward either direction."
+  },
+  {
+   "do": "The sizes of the differences are ranked from smallest to largest, with ties given the average rank. The three differences of 130 share rank 5, and the two differences of 205 share rank 9.5.",
+   "why": "This is because the size of each change is ranked first, and its direction is used only afterward."
+  },
+  {
+   "do": "The general equation \\(W=\\sum\\operatorname{sign}(d_i)\\,\\text{rank}|d_i|\\) is written, and then the signed ranks are added. Two differences are negative, with ranks 3 and 1, so \\(W=58\\).",
+   "why": "This is because \\(W\\) is near 0 when increases and decreases are equally likely, and far from 0 when the changes lean one way."
+  },
+  {
+   "do": "Since \\(n=11>8\\), the Normal approximation is used. With one tie of 3 and one tie of 2, \\(\\sigma_W^2=11(12)(23)/6-(24+6)/12=503.5\\), so \\(\\sigma_W=22.4388\\).",
+   "why": "This is because the W table stops at \\(n=8\\), and ties make \\(W\\) vary a little less."
+  },
+  {
+   "do": "The statistic is \\(z_W=(|W|-1/2)/\\sigma_W=(58-0.5)/22.4388=2.563\\).",
+   "why": "This is because \\(W\\) moves in steps while the Normal curve is smooth, so one half is subtracted as the continuity correction."
+  },
+  {
+   "do": "The cutoff is \\(z_{0.05}=t_{0.05}(\\infty)=1.960\\) from the infinity row of the two-tailed t table.",
+   "why": "This is because \\(z_W\\) follows the standard Normal distribution, which is the t distribution with infinite degrees of freedom."
+  },
+  {
+   "do": "Since \\(2.563>1.960\\), the null hypothesis is rejected with \\(P<0.05\\).",
+   "why": "This is because a value of \\(z_W\\) this far from 0 is rare when the drugs have no effect."
+  },
+  {
+   "do": "The conclusion states in words that BNP levels differ before and after one month on the drugs (\\(P<0.05\\)).",
+   "why": "This is because the question asks about BNP, not about \\(W\\)."
+  },
+  {
+   "do": "The paired t test on all 12 differences gives \\(\\bar d=110.25\\), \\(s_{\\bar d}=30.3125\\) and \\(t=3.637\\) with \\(\\nu=11\\). This is above \\(t_{0.005}(11)=3.497\\), so \\(P<0.005\\).",
+   "why": "This is because the question also asks for the corresponding parametric test. Both tests reject the null hypothesis, and the paired t test is more powerful when the differences are Normal."
+  }
+ ],
+ "formulas": [
+  {
+   "tex": "W=\\sum_i \\operatorname{sign}(d_i)\\,\\text{rank}|d_i|",
+   "meaning": "\\(W\\) is the sum of the signed ranks, where \\(d_i\\) is the difference for subject \\(i\\) and \\(\\text{rank}|d_i|\\) is the rank of its absolute value."
+  },
+  {
+   "tex": "W=\\frac{n(n+1)}{2}-2\\times(\\text{sum of negative ranks})",
+   "meaning": "The unsigned ranks add to \\(n(n+1)/2\\), so \\(W\\) also equals that total minus twice the sum of the ranks that carry a minus sign."
+  },
+  {
+   "tex": "\\mu_W=0,\\qquad \\sigma_W=\\sqrt{\\frac{n(n+1)(2n+1)}{6}}",
+   "meaning": "For \\(n>8\\), \\(W\\) is close to Normal with mean \\(\\mu_W\\) of 0 and standard deviation \\(\\sigma_W\\), where \\(n\\) is the number of nonzero differences."
+  },
+  {
+   "tex": "\\sigma_W=\\sqrt{\\frac{n(n+1)(2n+1)}{6}-\\sum_i\\frac{(\\tau_i-1)\\tau_i(\\tau_i+1)}{12}}",
+   "meaning": "With ties, \\(\\tau_i\\) is the number of tied sizes in the \\(i\\)th set of ties, and each set lowers the variance of \\(W\\)."
+  },
+  {
+   "tex": "z_W=\\frac{|W|-\\frac12}{\\sigma_W},\\qquad z_{\\text{crit}}=t_\\alpha(\\infty)",
+   "meaning": "\\(z_W\\) is the standardized \\(W\\) with the one half continuity correction, compared with the two-tailed cutoff \\(t_\\alpha(\\infty)\\) from the infinity row of the t table."
+  }
+ ],
+ "table": {
+  "which": "Two tables are used. The W table (Table 10-7) gives exact two-tailed critical values of \\(|W|\\) for \\(n\\le8\\), and the infinity row of the two-tailed t table gives the Normal cutoff for \\(n>8\\).",
+  "how": "In the W table the row is \\(n\\), the number of nonzero differences, and each row prints critical values with their exact P. For \\(n=6\\) the printed values are 21 with \\(P=.032\\) and 19 with \\(P=.062\\). For \\(n>8\\) the row is \\(\\nu=\\infty\\) and the column is the two-tailed level, so 1.960 is the cutoff at 0.05 and 2.3263 at 0.02."
+ },
+ "traps": [
+  "Ranking the signed differences gives the wrong ranks. The absolute sizes are ranked first, and the signs are restored afterward.",
+  "Keeping a zero difference in the count gives the wrong \\(n\\). Each zero difference is dropped, as in the BNP study where \\(n\\) falls from 12 to 11.",
+  "Leaving out the one half in \\(z_W\\) makes the evidence look stronger than it is. The continuity correction subtracts one half from \\(|W|\\) before dividing by \\(\\sigma_W\\).",
+  "Reading the cutoff for \\(z_W\\) from the t table at \\(n-1\\) degrees of freedom is wrong. The cutoff comes from the infinity row, 1.960 at 0.05.",
+  "Choosing the Mann-Whitney test for before and after data is wrong. The same subjects measured twice give paired differences, so the Wilcoxon signed-rank test applies."
+ ],
+ "recall": [
+  {
+   "q": "When is the Wilcoxon signed-rank test used?",
+   "a": "It is used when the same subjects are measured under two conditions and the data are ordinal or not Normal. This is because each subject then gives one difference, and ranking the differences avoids assuming Normality. Its parametric analog (the matching test for Normal data) is the paired t test."
+  },
+  {
+   "q": "What is \\(W\\), and what value is expected under the null hypothesis?",
+   "a": "\\(W\\) is the sum of the signed ranks, and it is expected to be near 0. This is because, with no treatment effect, each difference is as likely to be positive as negative. So the signed ranks cancel on average."
+  },
+  {
+   "q": "How are zero differences handled?",
+   "a": "They are dropped, and \\(n\\) goes down by one for each. This is because a zero difference has no sign, so it supports neither direction."
+  },
+  {
+   "q": "When is the W table used, and when is the Normal approximation used?",
+   "a": "The W table is used for \\(n\\le8\\), and the Normal approximation for \\(n>8\\). This is because \\(W\\) takes only a few separate values for small \\(n\\). For larger \\(n\\) its distribution is close to Normal with mean 0."
+  },
+  {
+   "q": "How do ties change \\(\\sigma_W\\)?",
+   "a": "Ties make \\(\\sigma_W\\) smaller. This is because each set of \\(\\tau\\) tied sizes subtracts \\((\\tau-1)\\tau(\\tau+1)/12\\) inside the square root. A tied pair removes 0.5 and a tied triple removes 2."
+  },
+  {
+   "q": "Why is \\(z_W\\) compared with 1.960?",
+   "a": "1.960 is the two-tailed 0.05 cutoff of the standard Normal distribution. This is because \\(z_W\\) is close to standard Normal for \\(n>8\\), and the Normal distribution is the infinity row of the t table."
+  },
+  {
+   "q": "Why did the BNP study give a smaller P with the paired t test?",
+   "a": "The paired t test gave \\(P<0.005\\) while the Wilcoxon test gave \\(P<0.05\\). This is because the paired t test uses the actual sizes of the differences, not only their ranks. So it is more powerful when the differences are Normal."
+  },
+  {
+   "q": "Which test fits finger length measured in the same girls at ages 12 and 18 when the data are not Normal?",
+   "a": "The Wilcoxon signed-rank test fits. This is because there are two measurements on the same subjects, and the data are not Normal."
+  }
+ ]
+}
