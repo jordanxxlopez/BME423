@@ -50,6 +50,12 @@
   return prevScreen()};
  m2Views.add('m2m3core');
  // Unit collections carry the unit's emphasis under the title.
+ // Each unit has two views: the final-exam focus (default) and every original lecture slide for the unit.
+ const VKEY='bme423-m3-cards';let cardsView=localStorage.getItem(VKEY)||'focus';
+ const prevCollection0=m2Collection;m2Collection=function(){const m=active===3&&M2.modules.find(x=>x.id===Number(selectedModule));if(!m||!m.slides.some(s=>s.lecture))return prevCollection0();
+  const all=m.slides,focus=all.filter(s=>!s.lecture),lect=all.filter(s=>s.lecture);m.slides=cardsView==='all'?lect:focus;
+  try{return prevCollection0().replace(/(<div class="row">)/,`<div class="m3-cardsview" role="group" aria-label="Which cards to show"><button data-m3-cards="focus" class="${cardsView==='focus'?'primary':''}" aria-pressed="${cardsView==='focus'}">Final exam focus · ${focus.length} cards</button><button data-m3-cards="all" class="${cardsView==='all'?'primary':''}" aria-pressed="${cardsView==='all'}">Every lecture slide for this unit · ${lect.length} cards</button></div>$1`)}finally{m.slides=all}};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-m3-cards]');if(!b)return;cardsView=b.dataset.m3Cards;localStorage.setItem(VKEY,cardsView);render()});
  const prevCollection=m2Collection;m2Collection=function(){const html=prevCollection();if(active!==3)return html;const i=unitOf(selectedModule);if(i<0)return html;const u=U[i];
   return html.replace(/<h1>[^<]*<\/h1>/,`<h1>Unit ${i+1} · ${esc(u.title)}</h1><p class="m3-chance">${chance(u)} · ${u.key==='select'?'every final':'Session '+u.sessions.join(' and ')}</p><nav class="row m3-unitnav" aria-label="Units">${i>0?`<button data-module="${U[i-1].id}">‹ Unit ${i}. ${esc(U[i-1].title)}</button>`:''}${i<U.length-1?`<button class="primary" data-module="${U[i+1].id}">Unit ${i+2}. ${esc(U[i+1].title)} ›</button>`:''}</nav>`)};
  // Checkpoint label and R output for every Module III case.
@@ -63,6 +69,6 @@
   root.querySelectorAll('img[alt]').forEach(img=>{img.alt=img.alt.replace(/Session (3\d\d)/g,'Final review page for unit').replace(/PDF page \d+/,'')})}
  const prevRender=render;render=function(){if(active===3&&!inModuleII()&&view!=='viewer')swap(2);prevRender.apply(this,arguments);if(active===3&&inModuleII()){document.body.classList.add('module-iii');relabel(document.getElementById('content'));relabel(document.getElementById('courseHeading'));const h=document.getElementById('courseHeading');if(h)h.textContent='BME423 / MODULE III'}else document.body.classList.remove('module-iii')};
 
- const css=document.createElement('style');css.textContent='.m3-dots{color:#b45309;letter-spacing:1px}.m3-chance{font-size:1.05rem;font-weight:600}.m3-unitnav{justify-content:space-between;margin:.4rem 0 1rem}#moduleNav [data-module] small{opacity:.85}';document.head.appendChild(css);
+ const css=document.createElement('style');css.textContent='.m3-dots{color:#b45309;letter-spacing:1px}.m3-chance{font-size:1.05rem;font-weight:600}.m3-cardsview{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.m3-unitnav{justify-content:space-between;margin:.4rem 0 1rem}#moduleNav [data-module] small{opacity:.85}';document.head.appendChild(css);
  if(localStorage.getItem(KEY)==='3'&&inModuleII()){swap(3);render()}
 })();

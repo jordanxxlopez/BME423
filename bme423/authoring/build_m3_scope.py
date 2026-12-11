@@ -102,14 +102,16 @@ for n, u in enumerate(M3['units']):
     if main:
         mc = next(x for x in cases if x['id'] == main)
         cards.append({'title': 'A full answer, step by step · ' + mc['title'].split(' · ', 1)[-1], 'paragraphs': ['Every step of the full answer is worked below, with the general equation first and then the numbers.'], 'case': main, 'core': True, 'img': ('27', pages[min(1, len(pages) - 1)])})
+    fa = [c_ for c_ in cards if c_['title'].startswith('A full answer')]
+    if fa: cards.remove(fa[0]); cards.insert(2, fa[0])
     if key == 'select':
-        cards.append({'title': 'The questions to ask, in order', 'paragraphs': ['Each description is answered by asking the same questions in the same order.'],
+        cards.insert(2, {'title': 'The questions to ask, in order', 'paragraphs': ['Each description is answered by asking the same questions in the same order.'],
                       'stepCards': [{'title': blk(s_['do'])['text'], 'general': blk(s_['do'])['math'], 'work': [], 'words': s_['why']} for s_ in t['steps']], 'core': True, 'img': ('27', 85)})
     if t['formulas'] or t['table']:
         cards.append({'title': 'Equations and the table to use', 'blocks': [{'text': f['meaning'], 'math': [f['tex']]} for f in t['formulas']] + ([blk(t['table']['which']), blk(t['table']['how'])] if t['table'] else []),
                       'core': True, 'img': ('27', pages[-1])})
     # original lecture cards (Module II session slides) for this unit's methods, in lecture order
-    light = w == 1; nlight = 0
+    light = w == 1; nlight = 0; focus_cards = cards; cards = []
     for sess in u['sessions']:
         src_mod = next((m for m in B1['modules'] + B2['modules'] if m['id'] == sess), None)
         if not src_mod: continue
@@ -124,12 +126,14 @@ for n, u in enumerate(M3['units']):
                 cid = add_case(src_case, uid, mmap[src_case['topic']] if src_case['topic'] in mmap else mmap[sl['topic']], 'u3-' + cid) if src_case else None
             cards.append({'title': sl['title'], 'paragraphs': sl['paragraphs'], 'equations': sl.get('equations') or [], 'symbols': sl.get('symbols') or '',
                           'case': cid, 'subset': sl.get('subset'), 'core': bool(sl.get('core')), 'hypotheses': sl.get('hypotheses'), 'img': (str(sess), sl['page']),
-                          'from': f'Session {sess} page {sl["page"]}', 'topic': mmap[sl['topic']]})
+                          'from': f'Session {sess} page {sl["page"]}', 'topic': mmap[sl['topic']], 'lecture': True})
+    lecture_cards = cards; cards = focus_cards
     for cid in main_ids[1:] + ex_ids:
         c = next(x for x in cases if x['id'] == cid)
         cards.append({'title': 'Worked example · ' + c['title'].split(' · ', 1)[-1], 'paragraphs': [c['tasks'][0] if c.get('tasks') else c['title']], 'case': cid, 'core': False, 'img': ('27', pages[0])})
     cards.append({'title': 'Mistakes to avoid', 'blocks': [blk(x) for x in t['traps']], 'core': w > 1, 'img': ('27', pages[-1])})
     cards.append({'title': 'Quick recall', 'blocks': [{'text': r['q'] + ' ' + blk(r['a'])['text'], 'math': blk(r['a'])['math']} for r in t['recall']], 'core': False, 'img': ('27', pages[-1])})
+    cards = cards + lecture_cards
     folder = ROOT / 'assets' / f'session{uid}'; folder.mkdir(exist_ok=True)
     slides = []
     for i, cd in enumerate(cards, 1):
@@ -141,6 +145,7 @@ for n, u in enumerate(M3['units']):
         if cd.get('hypotheses'): sl['hypotheses'] = cd['hypotheses']
         if cd.get('stepCards'): sl['stepCards'] = cd['stepCards']
         if cd.get('blocks'): sl['blocks'] = cd['blocks']
+        if cd.get('lecture'): sl['lecture'] = True
         slides.append(sl)
     for old in folder.glob('*.webp'):
         if int(old.stem) > len(cards): old.unlink()
