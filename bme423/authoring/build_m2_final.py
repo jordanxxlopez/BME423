@@ -19,7 +19,7 @@ EXAM = {
  'bring': ['Two 8.5 by 11 inch double-sided note sheets, with anything on them.',
            'All the statistical tables, without notes, printed from Brightspace. No tables are handed out during the exam.',
            'A calculator. A phone does not count as a calculator.'],
- 'select': 'The exam includes a comprehensive question that gives about 10 to 15 short problem descriptions. Each one gets the number of the right test or approach from a list, like the last question of Homework 4.',
+ 'select': 'The exam includes a comprehensive question that gives about 10 to 15 short problem descriptions. Each one gets the number of the right test or approach from the 17-test list printed on Session 27 page 85, like the last question of Homework 4. Only one test number per description is counted, and a test may be used more than once.',
  'r': ['How lm() is written for one or more explanatory variables.',
        'Reading lm() and glm() output, as summary() formats it.',
        'Reading kmeans() and knn() output, as fitted() or similar formats it.',
@@ -38,13 +38,18 @@ EXAM = {
 }
 
 # ---------------------------------------------------------------- select the test
-OPTIONS = ['Repeated Measures Analysis of Variance', 'Log-Rank Test', 'Mann-Whitney Rank-Sum Test', 'Relative Risk',
+HW4 = ['Repeated Measures Analysis of Variance', 'Log-Rank Test', 'Mann-Whitney Rank-Sum Test', 'Relative Risk',
  '(One-Way) Analysis of Variance', 'Unpaired t Test', 'χ² Analysis of Contingency / χ² Test', 'Paired t Test',
  'K-Nearest Neighbors', 'Wilcoxon Signed-Rank Test', 'Decision Tree', 'Odds Ratio', 'Simple Linear Regression',
  'Survival Analysis', 'Friedman Test', 'k-Means', 'Multiple Linear Regression', 'Kruskal-Wallis Test',
  'Power/Sample Size', 'Logistic Regression', "McNemar's Test", 'Number Needed to Treat/Harm', 'z Test']
-O = {name: i + 1 for i, name in enumerate(OPTIONS)}
 RMA, LR, MW, RR, ANOVA, UT, CHI, PT, KNN, W, DT, OR, SLR, SA, FR, KM, MLR, KW, POW, LOG, MCN, NNT, Z = range(1, 24)
+# The final exam uses the 17-test list printed in Session 27 page 85, numbered as there.
+OPTIONS = ['Repeated Measures Analysis of Variance', 'Log-Rank Test', 'Mann-Whitney Rank-Sum Test', 'Relative Risk',
+ 'Analysis of Variance', 'Unpaired t Test', 'χ² Analysis of Contingency / χ² Test', 'Paired t Test', "McNemar's Test",
+ 'Wilcoxon Signed-Rank Test', 'Odds Ratio', 'Simple Linear Regression', 'Survival Analysis', 'Friedman Test', 'z Test',
+ 'Multiple Linear Regression', 'Kruskal-Wallis Test']
+TO17 = {RMA: 1, LR: 2, MW: 3, RR: 4, ANOVA: 5, UT: 6, CHI: 7, PT: 8, MCN: 9, W: 10, OR: 11, SLR: 12, SA: 13, FR: 14, Z: 15, MLR: 16, KW: 17}
 
 QUESTIONS_ASKED = ['Are there 2 groups, 3 or more groups, or 2 random variables that may or may not be associated?',
  'If there are groups, are they made of different subjects or the same subjects?',
@@ -135,7 +140,10 @@ ITEMS = [
  item(40, 'Cortisol levels, which are not Normally distributed, are measured in three different groups of patients: before surgery, one day after surgery, and one week after surgery (different patients at each time). You want to know whether cortisol differs among the three times.',
       KW, 'The three time points hold different patients and the interval data are not Normal, so the Kruskal-Wallis test applies.', 'Interval, not Normal', 'Three groups of different subjects'),
 ]
-for it in ITEMS: assert 1 <= it['answer'] <= len(OPTIONS)
+ITEMS = [it for it in ITEMS if it['answer'] in TO17]
+for it in ITEMS:
+    it['answer'] = TO17[it['answer']]; it['also'] = [TO17[a] for a in it['also'] if a in TO17]
+    assert 1 <= it['answer'] <= len(OPTIONS)
 
 # ---------------------------------------------------------------- supplemental final questions as worked cases
 TT = 'sources/tables/t_table.pdf'
