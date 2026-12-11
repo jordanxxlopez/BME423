@@ -9351,6 +9351,168 @@ const PLAIN_STUDY={
 }
 }
 ]
+},
+{
+"id": 27,
+"tier": "m2c",
+"title": "Final exam review: choosing the test",
+"lead": "The final asks for the right test in 10 to 15 short descriptions and then for full answers to 6 to 8 problems. The test follows from three facts about the study, so the same three questions are asked every time.",
+"topics": [
+{
+"title": "Three questions that pick the test",
+"blocks": [
+{
+"pages": [
+85
+],
+"main": "**The test follows from three facts about the study.** The first fact is how many groups or variables there are. The second is whether the groups hold different subjects or the same subjects. The third is the scale of the data.",
+"sub": [
+"Two groups, three or more groups, or two variables that may be associated each point to a different column of the summary table.",
+"Different subjects in each group lead to the unpaired tests, and the same subjects measured more than once lead to the paired and repeated tests.",
+"Interval data that are Normal use the t and F tests, nominal data use the chi-square family, and ordinal or non-Normal data use the rank tests."
+]
+},
+{
+"pages": [
+85
+],
+"main": "**Interval data are taken as Normal with equal variances unless the description says otherwise.** So a sentence saying the data are not Normal is the cue to switch to the rank test for the same design.",
+"sub": [
+"A pain rating, a satisfaction level or a cancer stage is ordinal, so it also goes to a rank test.",
+"Only one test number is counted for each description, even when two tests would be acceptable."
+]
+}
+]
+},
+{
+"title": "Matching each design to its test",
+"blocks": [
+{
+"pages": [
+83
+],
+"main": "**Two groups of different subjects use the unpaired t test for Normal interval data.** The same design uses the Mann-Whitney rank-sum test for ordinal or non-Normal data and the chi-square or z test for nominal data.",
+"sub": [
+"Three or more groups of different subjects use analysis of variance, the Kruskal-Wallis test or the chi-square test for the same three scales."
+]
+},
+{
+"pages": [
+83
+],
+"main": "**One group measured twice uses the paired t test for Normal interval data.** The same design uses the Wilcoxon signed-rank test for ordinal or non-Normal data and McNemar's test for nominal data.",
+"sub": [
+"Three or more treatments in the same subjects use repeated measures analysis of variance for Normal interval data and the Friedman test for ordinal or non-Normal data."
+]
+},
+{
+"pages": [
+83
+],
+"main": "**Two variables that may be associated use regression and correlation.** One explanatory variable gives simple linear regression, several give multiple linear regression, and a yes or no outcome gives logistic regression.",
+"sub": [
+"Time until an event, with some subjects lost or still event free, uses survival analysis, and two survival curves are compared with the log-rank test.",
+"A cohort followed forward is summarized with the relative risk, and a case-control study is summarized with the odds ratio."
+]
+}
+]
+},
+{
+"title": "Writing a full answer",
+"blocks": [
+{
+"pages": [
+84
+],
+"main": "**A full answer names the procedure, states the null hypothesis in words, and shows the general equation before the numbers.** It then gives the critical value with its degrees of freedom and level, and ends with the decision and conclusion.",
+"sub": [
+"When the null hypothesis is rejected, the P value is given as a range read from the printed table.",
+"The tables are brought to the exam without notes, so each cutoff is read from the printed row and column."
+]
+}
+]
+}
+],
+"questions": [
+{
+"q": "Which three facts about a study decide the test?",
+"a": "The number of groups or variables, whether the groups hold different subjects or the same subjects, and the scale of the data. Together these point to one cell of the summary table."
+},
+{
+"q": "Which test is used for three or more treatments in the same subjects when the data are not Normal?",
+"a": "The Friedman test is used. This is because the design is repeated in the same subjects and the data call for a rank test."
+},
+{
+"q": "Which test compares two groups of different subjects with ordinal data?",
+"a": "The Mann-Whitney rank-sum test is used. This is because ordinal data are ranked and the two groups hold different subjects."
+},
+{
+"q": "Which test is used for a yes or no outcome measured twice in the same subjects?",
+"a": "McNemar's test is used. This is because the data are nominal and the two measurements come from the same subjects."
+},
+{
+"q": "How are two survival curves compared?",
+"a": "They are compared with the log-rank test. This is because the outcome is time to an event and some subjects are censored."
+},
+{
+"q": "What does a full exam answer include?",
+"a": "It names the procedure, states the null hypothesis in words, and shows the general equation and the numbers. It then gives the critical value with its degrees of freedom and level, the decision, the P range and the conclusion."
+}
+],
+"memorize": [
+{
+"title": "Select the test",
+"when": "A short description of a study asks which test or approach from the list applies.",
+"steps": [
+{
+"do": "The number of groups or variables is found first.",
+"why": "This is because two groups, three or more groups and two associated variables lead to different columns of the summary table."
+},
+{
+"do": "The groups are checked for different subjects or the same subjects.",
+"why": "This is because measuring the same subjects again calls for a paired or repeated test."
+},
+{
+"do": "The scale of the data is named as interval, nominal, ordinal or time to event.",
+"why": "This is because the scale picks the row of the summary table."
+},
+{
+"do": "Interval data are checked for a statement that they are not Normal.",
+"why": "This is because interval data are taken as Normal unless the description says otherwise, and non-Normal data move to the rank test."
+},
+{
+"do": "One test number is written for the description.",
+"why": "This is because only one number per description is counted."
+}
+]
+},
+{
+"title": "Full answer to a test problem",
+"when": "A problem gives data and asks whether there is a difference or an association.",
+"steps": [
+{
+"do": "The procedure is named with its reason.",
+"why": "This is because every inference question is graded first on the choice of test."
+},
+{
+"do": "The null hypothesis is stated in words about the problem.",
+"why": "This is because the conclusion is a decision about that statement."
+},
+{
+"do": "The general equation is written, then the numbers and the main intermediate results.",
+"why": "This is because the work is graded step by step."
+},
+{
+"do": "The critical value is read from the printed table with its degrees of freedom and level.",
+"why": "This is because the statistic is judged against the printed cutoff."
+},
+{
+"do": "The decision is stated with the P range, followed by the conclusion in words about the problem.",
+"why": "This is because a rejected null hypothesis needs its P value range from the table."
+}
+]
+}
+]
 }
 ]
 };

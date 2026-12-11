@@ -1,0 +1,3487 @@
+{
+ "session": 27,
+ "cases": [
+  {
+   "id": "p27-fev1-two-inhalers",
+   "title": "FEV1 with two inhaler devices",
+   "topic": "s27ci",
+   "context": "Researchers interested in inhaler design did a study to compare two devices that deliver the same asthma medicine, a dry-powder inhaler and a metered-dose inhaler with a spacer (a tube that holds the spray before it is breathed in). Adults with mild asthma were randomly assigned to one of the two devices. After 4 weeks, the forced expiratory volume in one second (FEV1, the volume of air blown out in the first second of a forced breath) was measured in liters (L) with a spirometer. The results are summarized in the table below. Assume that any quantities of interest are Normally distributed.",
+   "unit": "L",
+   "table": {
+    "headers": [
+     "Group",
+     "Number of patients",
+     "Mean FEV1 (L)",
+     "SD (L)"
+    ],
+    "rows": [
+     [
+      "Dry powder",
+      22,
+      2.84,
+      0.41
+     ],
+     [
+      "Spacer",
+      21,
+      2.71,
+      0.38
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) What is the 95% confidence interval for the difference in the mean FEV1 between the two device groups? DO NOT use R.",
+    "(ii) Based on the recorded data, is there evidence that the mean FEV1 is different in these two groups? Answer this question without doing a t test."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\mu_1-\\mu_2=0",
+    "alternative": "H_A:\\mu_1-\\mu_2\\ne0",
+    "nullWords": "The mean FEV1 after 4 weeks is the same with the dry-powder inhaler and with the spacer.",
+    "alternativeWords": "The mean FEV1 after 4 weeks is different with the dry-powder inhaler and with the spacer."
+   },
+   "symbols": "\\(\\bar x_i\\) (group sample mean), \\(s_i\\) (group sample SD), \\(n_i\\) (group sample size), \\(s^2\\) (pooled variance), \\(s_d\\) (SE of the difference), \\(d\\) (sample difference), \\(\\Delta\\) (population difference).",
+   "steps": [
+    {
+     "title": "Define the contrast and hypotheses",
+     "general": [
+      "\\Delta=\\mu_1-\\mu_2"
+     ],
+     "work": [
+      "\\Delta=\\mu_{\\mathrm{dry}}-\\mu_{\\mathrm{spacer}}"
+     ],
+     "words": "The procedure is a pooled t confidence interval for the difference between two independent means. Keep the direction dry powder minus spacer throughout. The null states that the two population means are equal. The two-sided alternative states that they are different."
+    },
+    {
+     "title": "Calculate the observed difference",
+     "general": [
+      "d=\\bar x_1-\\bar x_2"
+     ],
+     "work": [
+      "d=2.84-2.71=0.13"
+     ],
+     "words": "This is the sample estimate of the population difference in L."
+    },
+    {
+     "title": "Square both group SDs",
+     "general": [
+      "v_1=s_1^2",
+      "v_2=s_2^2"
+     ],
+     "work": [
+      "v_1=0.41^2=0.1681",
+      "v_2=0.38^2=0.1444"
+     ],
+     "words": "Each SD is squared before pooling, which gives variances in squared units."
+    },
+    {
+     "title": "Pool both variance contributions",
+     "general": [
+      "s^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}"
+     ],
+     "work": [
+      "(n_1-1)s_1^2=(22-1)(0.1681)=3.5301",
+      "(n_2-1)s_2^2=(21-1)(0.1444)=2.888",
+      "s^2=\\frac{3.5301+2.888}{22+21-2}=\\frac{6.4181}{41}=0.156539"
+     ],
+     "words": "Weight each group variance by its own degrees of freedom, add the two parts, and divide by the combined degrees of freedom."
+    },
+    {
+     "title": "Calculate the SE of the difference",
+     "general": [
+      "s_d=\\sqrt{\\frac{s^2}{n_1}+\\frac{s^2}{n_2}}"
+     ],
+     "work": [
+      "s_d=\\sqrt{\\frac{0.156539}{22}+\\frac{0.156539}{21}}=\\sqrt{0.01456965}=0.1207048"
+     ],
+     "words": "Add the two parts inside the root, then take the root. This returns to the original units."
+    },
+    {
+     "title": "Find degrees of freedom and the t cutoff",
+     "general": [
+      "\\nu=n_1+n_2-2",
+      "t_c=t_\\alpha(\\nu)"
+     ],
+     "work": [
+      "\\nu=22+21-2=41",
+      "\\alpha=1-0.95=0.05",
+      "t_{0.05}(41)\\approx t_{0.05}(40)=2.021"
+     ],
+     "words": "The printed t table has no row for 41 degrees of freedom. It prints rows 40 and 42. Use the smaller row 40, combined two-tail 0.05 column, on PDF page 1, which gives 2.021. The smaller row gives the larger cutoff, so the interval is conservative.",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 1,
+      "row": "40",
+      "column": "0.05",
+      "value": 2.021,
+      "actualDf": 41,
+      "approximation": true
+     }
+    },
+    {
+     "title": "Calculate the margin",
+     "general": [
+      "M=t_c s_d"
+     ],
+     "work": [
+      "M=2.021(0.1207048)=0.2439444"
+     ],
+     "words": "Multiply the positive cutoff by the standard error of the difference."
+    },
+    {
+     "title": "Calculate both bounds",
+     "general": [
+      "L=d-M",
+      "U=d+M"
+     ],
+     "work": [
+      "L=0.13-0.2439444=-0.1139444",
+      "U=0.13+0.2439444=0.3739444"
+     ],
+     "words": "The bounds keep the dry powder minus spacer order."
+    },
+    {
+     "title": "Make the decision using the interval",
+     "general": [
+      "0\\in[L,U]\\Rightarrow\\text{do not reject }H_0"
+     ],
+     "work": [
+      "[-0.1139444,0.3739444]"
+     ],
+     "words": "Zero is inside the interval, so the interval contains 0. The null of equal means is not rejected at the matching two-sided 0.05 level, so P > 0.05. No separate t statistic is needed."
+    }
+   ],
+   "conclusion": "The 95% confidence interval for dry powder minus spacer is −0.1139444 to 0.3739444 L. The interval contains 0, so there is no evidence of a difference in mean FEV1 between the two devices (P > 0.05).",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 1,
+    "row": "40",
+    "column": "0.05",
+    "value": 2.021,
+    "actualDf": 41,
+    "approximation": true
+   },
+   "values": {
+    "n1": 22,
+    "n2": 21,
+    "x1": 2.84,
+    "x2": 2.71,
+    "s1": 0.41,
+    "s2": 0.38,
+    "confidence": 0.95,
+    "df": 41,
+    "variance": 0.1565390243902439,
+    "se": 0.1207048029542935,
+    "critical": 2.021,
+    "difference": 0.1299999999999999,
+    "margin": 0.24394440677062718,
+    "lower": -0.11394440677062728,
+    "upper": 0.37394440677062707,
+    "reject": false
+   },
+   "module": 27,
+   "tolerance": 0.001,
+   "answerName": "Lower endpoint",
+   "answer": -0.11394440677062728,
+   "alternativeTableAnswer": {
+    "row": "42",
+    "critical": 2.018,
+    "lower": -0.11358229236176437
+   }
+  },
+  {
+   "id": "p27-coffee-resting-heart-rate",
+   "title": "Coffee intake and resting heart rate",
+   "topic": "s27reg",
+   "context": "In a study looking at caffeine intake and the heart, data were collected regarding each subject's resting heart rate (from a 5-minute electrocardiogram, ECG, recorded lying down in the morning) and the subject's usual number of cups of coffee per day from a food diary. Heart-rate values were reported in beats per minute (beats/min) and coffee intake was reported in cups per day (cups/day); there were 12 participants. The data are listed in the table below. Note: some useful summations have already been calculated for you below, which you can use. The summations are \\(\\sum x_i=31\\), \\(\\sum x_i^2=121\\), \\(\\sum(x_i-\\bar x)=0\\), \\(\\sum(x_i-\\bar x)^2=40.91667\\), \\(\\sum y_i=805\\), \\(\\sum y_i^2=54453\\), \\(\\sum(y_i-\\bar y)=0\\), \\(\\sum(y_i-\\bar y)^2=450.9167\\), \\(\\sum x_iy_i=2128\\) and \\(\\sum(x_i-\\bar x)(y_i-\\bar y)=48.41667\\). In answering the questions below, DO NOT use R.",
+   "unit": "",
+   "table": {
+    "headers": [
+     "Subject",
+     "Coffee (cups/day)",
+     "Resting Heart Rate (beats/min)"
+    ],
+    "rows": [
+     [
+      1,
+      0,
+      61
+     ],
+     [
+      2,
+      0,
+      57
+     ],
+     [
+      3,
+      1,
+      65
+     ],
+     [
+      4,
+      1,
+      69
+     ],
+     [
+      5,
+      2,
+      74
+     ],
+     [
+      6,
+      2,
+      68
+     ],
+     [
+      7,
+      3,
+      64
+     ],
+     [
+      8,
+      3,
+      63
+     ],
+     [
+      9,
+      4,
+      73
+     ],
+     [
+      10,
+      4,
+      79
+     ],
+     [
+      11,
+      5,
+      71
+     ],
+     [
+      12,
+      6,
+      61
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Find the linear regression relationship between the coffee intake (independent variable) and the resting heart rate (dependent variable). Note: leave the variables in the units given (cups/day and beats/min, respectively)",
+    "(ii) Calculate the standard errors of the regression coefficients a and b (in \\(\\hat y=a+bx\\)) as well as the estimate of the variance of the line of means.",
+    "(iii) Based on your calculations for b, is the trend between resting heart rate and coffee intake statistically significant?",
+    "(iv) What are the 95% confidence intervals for the slope and for the intercept of the line of means?"
+   ],
+   "hypotheses": {
+    "null": "H_0:\\beta=0",
+    "alternative": "H_A:\\beta\\ne0",
+    "nullWords": "Mean resting heart rate does not change linearly with coffee intake (the slope of the line of means is zero).",
+    "alternativeWords": "Mean resting heart rate changes linearly with coffee intake (the slope of the line of means is not zero)."
+   },
+   "symbols": "\\(x\\) (independent variable), \\(y\\) (dependent variable), \\(b,a\\) (slope and intercept), \\(s_x,s_y\\) (sample SDs), \\(s_{y|x}\\) (scatter about the line), \\(s_a,s_b\\) (SEs of the coefficients), \\(\\beta\\) (population slope), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "Calculate both sample means",
+     "general": [
+      "\\bar x=\\frac{\\sum x_i}{n}",
+      "\\bar y=\\frac{\\sum y_i}{n}"
+     ],
+     "work": [
+      "\\bar x=\\frac{31}{12}=2.583333",
+      "\\bar y=\\frac{805}{12}=67.08333"
+     ],
+     "words": "The procedure is a least-squares simple linear regression. The line passes through the point of means."
+    },
+    {
+     "title": "Calculate the regression line",
+     "general": [
+      "b=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sum(x_i-\\bar x)^2}",
+      "a=\\bar y-b\\bar x",
+      "\\hat y=a+bx"
+     ],
+     "work": [
+      "b=\\frac{48.41667}{40.91667}=1.183299",
+      "a=67.08333-1.183299(2.583333)=64.02648",
+      "\\hat y=64.02648+1.183299x"
+     ],
+     "words": "The deviation form of the slope gives the same b as the n times the sum of xy form. The slope is in beats/min per cups/day."
+    },
+    {
+     "title": "Calculate both sample variances",
+     "general": [
+      "s_x^2=\\frac{\\sum(x_i-\\bar x)^2}{n-1}",
+      "s_y^2=\\frac{\\sum(y_i-\\bar y)^2}{n-1}"
+     ],
+     "work": [
+      "s_x^2=\\frac{40.91667}{11}=3.719697,\\quad s_x=1.928652",
+      "s_y^2=\\frac{450.9167}{11}=40.99242"
+     ],
+     "words": "These feed the shortcut formula for the scatter about the line."
+    },
+    {
+     "title": "Square the pieces inside the shortcut",
+     "general": [
+      "b^2s_x^2"
+     ],
+     "work": [
+      "b^2s_x^2=1.183299^2(3.719697)=5.20831"
+     ],
+     "words": "The first term is the total variance of y, and this term is the part of it explained by the line."
+    },
+    {
+     "title": "Estimate the variance of the line of means",
+     "general": [
+      "s_{y|x}^2=\\frac{n-1}{n-2}\\left(s_y^2-b^2s_x^2\\right)"
+     ],
+     "work": [
+      "s_{y|x}^2=\\frac{11}{10}\\left(40.99242-5.20831\\right)=39.36253",
+      "s_{y|x}=\\sqrt{39.36253}=6.273956"
+     ],
+     "words": "The factor (n − 1)/(n − 2) changes the n − 1 denominators into the n − 2 needed for regression, because two coefficients were estimated. The points scatter about the line with an SD of about 6.27 beats/min."
+    },
+    {
+     "title": "Calculate the standard error of the slope",
+     "general": [
+      "s_b=\\frac{1}{\\sqrt{n-1}}\\frac{s_{y|x}}{s_x}"
+     ],
+     "work": [
+      "s_b=\\frac{1}{\\sqrt{11}}\\cdot\\frac{6.273956}{1.928652}=0.9808246"
+     ],
+     "words": "A larger spread of x values makes the slope more precise."
+    },
+    {
+     "title": "Calculate the standard error of the intercept",
+     "general": [
+      "s_a=s_{y|x}\\sqrt{\\frac1n+\\frac{\\bar x^2}{(n-1)s_x^2}}"
+     ],
+     "work": [
+      "\\frac{1}{12}+\\frac{2.583333^2}{40.91667}=0.2464358",
+      "s_a=6.273956\\sqrt{0.2464358}=3.114536"
+     ],
+     "words": "The quantity (n − 1)s_x² equals the sum of squared deviations of x. The intercept is less precise when the mean of x lies far from x = 0."
+    },
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\beta=0",
+      "H_A:\\beta\\ne0"
+     ],
+     "work": [
+      "H_0:\\beta=0"
+     ],
+     "words": "Use the t test for the slope of a regression line. The null states that mean resting heart rate does not change with coffee intake."
+    },
+    {
+     "title": "Calculate the t statistic",
+     "general": [
+      "t=\\frac{b-\\beta}{s_b}=\\frac{b}{s_b}"
+     ],
+     "work": [
+      "t=\\frac{1.183299}{0.9808246}=1.206433"
+     ],
+     "words": "Under the null the population slope is 0, so the statistic is the slope divided by its standard error."
+    },
+    {
+     "title": "Find the degrees of freedom",
+     "general": [
+      "\\nu=n-2"
+     ],
+     "work": [
+      "\\nu=12-2=10"
+     ],
+     "words": "Two coefficients were estimated from the data."
+    },
+    {
+     "title": "Find the 0.05 critical value",
+     "general": [
+      "t_c=t_{0.05}(\\nu)"
+     ],
+     "work": [
+      "t_{0.05}(10)=2.228"
+     ],
+     "words": "Start with α = 0.05. Open t_table.pdf, PDF page 1, row 10, two-tailed column 0.05. The printed cutoff is 2.228.",
+     "classTable": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 1,
+      "row": "10",
+      "column": "0.05",
+      "value": 2.228,
+      "actualDf": 10,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Make the decision",
+     "general": [
+      "|t|<t_{0.05}(\\nu)\\Rightarrow\\text{do not reject }H_0"
+     ],
+     "work": [
+      "1.206433<2.228"
+     ],
+     "words": "The size of the statistic is below the cutoff, so the null hypothesis of no trend is not rejected."
+    },
+    {
+     "title": "Find the P range",
+     "general": [
+      "t_{P_1}(\\nu)<|t|<t_{P_2}(\\nu)"
+     ],
+     "work": [
+      "t_{0.50}(10)=0.7,\\quad t_{0.20}(10)=1.372"
+     ],
+     "words": "The statistic lies between the 0.50 and 0.20 columns of row 10, so 0.20 < P < 0.50.",
+     "classTable": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 1,
+      "row": "10",
+      "column": "0.20",
+      "value": 1.372,
+      "actualDf": 10,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Construct the 95% interval for the slope",
+     "general": [
+      "b-t_{0.05}(\\nu)s_b<\\beta<b+t_{0.05}(\\nu)s_b"
+     ],
+     "work": [
+      "M=2.228(0.9808246)=2.185277",
+      "-1.001978<\\beta<3.368577"
+     ],
+     "words": "The slope interval contains 0, which agrees with the test."
+    },
+    {
+     "title": "Construct the 95% interval for the intercept",
+     "general": [
+      "a-t_{0.05}(\\nu)s_a<\\alpha_{LOM}<a+t_{0.05}(\\nu)s_a"
+     ],
+     "work": [
+      "M=2.228(3.114536)=6.939187",
+      "57.08729<\\alpha_{LOM}<70.96566"
+     ],
+     "words": "The intercept is the mean of y at x = 0, which lies outside the range of the data, so it is an extrapolation."
+    }
+   ],
+   "conclusion": "The line is \\(\\hat y=64.02648+1.183299x\\). The trend is not statistically significant, because t = 1.206433 with ν = 10 is below \\(t_{0.05}(10)=2.228\\) (0.20 < P < 0.50). The 95% confidence interval for the slope is −1.001978 to 3.368577 beats/min per cup/day, which contains 0, and for the intercept it is 57.08729 to 70.96566 beats/min. These data give no evidence that resting heart rate changes with coffee intake.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 1,
+    "row": "10",
+    "column": "0.05",
+    "value": 2.228,
+    "actualDf": 10,
+    "approximation": false
+   },
+   "values": {
+    "n": 12,
+    "b": 1.1832993890020367,
+    "sb": 0.980824609946414,
+    "a": 64.0264765784114,
+    "sa": 3.1145364391920447,
+    "df": 10,
+    "t": 1.2064332165020661,
+    "critical": 2.228,
+    "critical001": 4.587,
+    "slopeLower": -1.0019778419585736,
+    "slopeUpper": 3.368576619962647,
+    "interceptLower": 57.08728939189153,
+    "interceptUpper": 70.96566376493128,
+    "reject": false,
+    "tRaw": 1.2064332165020661,
+    "syx": 6.2739561249859115,
+    "varianceAboutLine": 39.362525458248236,
+    "criticalP50": 0.7,
+    "criticalP20": 1.372
+   },
+   "module": 27,
+   "tolerance": 0.006032,
+   "answerName": "t statistic",
+   "answer": 1.2064332165020661
+  },
+  {
+   "id": "p27-fatty-liver-alt-summary",
+   "title": "Reading the R summary for serum ALT in fatty liver disease",
+   "topic": "s27reg",
+   "context": "In a study looking at liver health, 40 adults with fatty liver disease (extra fat stored in the liver) had serum alanine aminotransferase (a liver enzyme that leaks into the blood when liver cells are damaged) measured after an overnight fast. Serum alanine aminotransferase (\"ALT\"; units per liter, U/L) is the dependent variable; waist circumference (\"Waist\"; centimeters, cm), physical activity (\"Activity\"; hours per week) and nightly sleep (\"Sleep\"; hours per night) are the independent variables. We are interested in investigating if these measures can \"explain\" serum ALT. A multiple linear regression was run in R, and the code and output are shown below.",
+   "unit": "F statistic",
+   "table": {
+    "headers": [
+     "Term",
+     "Estimate",
+     "Std. Error",
+     "t value",
+     "Pr(>|t|)"
+    ],
+    "rows": [
+     [
+      "(Intercept)",
+      74.07893,
+      12.31395,
+      6.016,
+      "6.62e-07"
+     ],
+     [
+      "Waist",
+      0.42808,
+      0.08975,
+      4.77,
+      "3.03e-05"
+     ],
+     [
+      "Activity",
+      -1.73852,
+      0.52692,
+      -3.299,
+      0.00219
+     ],
+     [
+      "Sleep",
+      -2.50532,
+      1.05143,
+      -2.383,
+      0.02258
+     ],
+     [
+      "Residual SE 7.587 on 36 df",
+      "Multiple R² 0.5396",
+      "Adjusted R² 0.5013",
+      "F 14.07 on 3 and 36 DF",
+      "p 3.166e-06"
+     ]
+    ]
+   },
+   "tasks": [
+    "a) Using the R output, provide the final regression line equation.",
+    "b) Based on your R results, show how you would reject the null hypothesis of no relation between serum ALT and all of the variables above (i.e., the null hypothesis that all of the coefficients are zero). Provide the alternate hypothesis as part of your answer.",
+    "c) Based on your R results, which explanatory variables are statistically significant? Provide the null and alternate hypotheses you are testing and summarize the test using the R results for each variable.",
+    "d) Using the confint() output, provide a 95% confidence interval for each of the three coefficients. Based on these confidence intervals, make an inference about the significance of each explanatory variable. Do these results agree with your conclusions in Part (c)?",
+    "If not all of the explanatory variables had statistically significant coefficients, re-do your analysis with only those that were statistically significant. Using the resulting regression equation (or your original equation, if all coefficients were statistically significant), estimate the serum ALT of an adult who has a waist circumference of 98 cm, does 3 hours of physical activity per week, and sleeps 6.5 hours per night. You can do this later calculation by-hand."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\beta_1=\\beta_2=\\beta_3=0",
+    "alternative": "H_1:\\text{at least one }\\beta_j\\ne0",
+    "nullWords": "None of waist circumference, physical activity and sleep is related to mean serum ALT.",
+    "alternativeWords": "At least one of the three variables is related to mean serum ALT."
+   },
+   "symbols": "\\(R^2\\) (multiple R-squared), \\(k\\) (number of independent variables), \\(n\\) (number of adults), \\(MS_{mod}, MS_{res}\\) (model and residual mean squares), \\(b_j\\) (coefficient), \\(s_{b_j}\\) (its standard error).",
+   "steps": [
+    {
+     "title": "Find the F degrees of freedom",
+     "general": [
+      "df_{mod}=k",
+      "df_{res}=n-k-1"
+     ],
+     "work": [
+      "df_{mod}=3",
+      "df_{res}=40-3-1=36"
+     ],
+     "words": "Three independent variables are tested together, so 36 degrees of freedom remain for the residuals."
+    },
+    {
+     "title": "Recompute F from R squared",
+     "general": [
+      "F=\\frac{MS_{mod}}{MS_{res}}=\\frac{R^2/k}{(1-R^2)/(n-k-1)}"
+     ],
+     "work": [
+      "F=\\frac{0.5396/3}{(1-0.5396)/36}=\\frac{0.17987}{0.012789}=14.06"
+     ],
+     "words": "Dividing SS_mod and SS_res by SS_tot turns them into R² and 1 − R², so F can be checked from the printed R². R prints 14.07, and the small gap comes from the rounded R²."
+    },
+    {
+     "title": "Compare with the F cutoff",
+     "general": [
+      "F>F_{0.05}(df_{mod},df_{res})"
+     ],
+     "work": [
+      "14.07>F_{0.05}(3,36)=2.86",
+      "14.07>F_{0.01}(3,36)=4.38"
+     ],
+     "words": "Open F_table.pdf, page 2, numerator column 3, denominator row 36. The lightface value is 2.86 and the boldface value is 4.38. F is larger than both, so reject the null hypothesis that all three coefficients are zero with P < 0.01. R prints P = 3.166e-06.",
+     "classTable": {
+      "path": "sources/tables/F_table.pdf",
+      "page": 2,
+      "row": "ν_d=36",
+      "column": "ν_n=3 (lightface, P<.05)",
+      "value": 2.86,
+      "actualDf": 36,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Test the waist coefficient",
+     "general": [
+      "t=\\frac{b_1}{s_{b_1}},\\ \\nu=n-k-1"
+     ],
+     "work": [
+      "t=\\frac{0.42808}{0.08975}=4.770",
+      "4.770>t_{0.05}(36)=2.028",
+      "4.770>t_{0.001}(36)=3.582"
+     ],
+     "words": "Open t_table.pdf, PDF page 1, row 36. The 0.05 column gives 2.028. The statistic is also larger than 3.582, the 0.001 cutoff, so P < 0.001. R prints 3.03e-05.",
+     "classTable": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 1,
+      "row": "36",
+      "column": "0.05",
+      "value": 2.028,
+      "actualDf": 36,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Test the activity coefficient",
+     "general": [
+      "t=\\frac{b_2}{s_{b_2}}"
+     ],
+     "work": [
+      "t=\\frac{-1.73852}{0.52692}=-3.299",
+      "|t|=3.299>t_{0.005}(36)=2.990",
+      "|t|=3.299<t_{0.002}(36)=3.333"
+     ],
+     "words": "The magnitude lies between 2.990 (0.005) and 3.333 (0.002), so 0.002 < P < 0.005. R prints 0.00219. More activity goes with lower ALT when the other two variables are held fixed."
+    },
+    {
+     "title": "Test the sleep coefficient",
+     "general": [
+      "t=\\frac{b_3}{s_{b_3}}"
+     ],
+     "work": [
+      "t=\\frac{-2.50532}{1.05143}=-2.383",
+      "|t|=2.383>2.028",
+      "|t|=2.383<t_{0.02}(36)=2.434"
+     ],
+     "words": "The magnitude lies between 2.028 (0.05) and 2.434 (0.02), so 0.02 < P < 0.05. R prints 0.02258. Sleep is significant at the 0.05 level but not at the 0.02 level."
+    },
+    {
+     "title": "Build 95% intervals for the three slopes",
+     "general": [
+      "b_j\\pm t_{0.05}(\\nu)s_{b_j}"
+     ],
+     "work": [
+      "0.42808\\pm2.028(0.08975)=[0.2461,\\ 0.6101]",
+      "-1.73852\\pm2.028(0.52692)=[-2.8071,\\ -0.6699]",
+      "-2.50532\\pm2.028(1.05143)=[-4.6376,\\ -0.3730]"
+     ],
+     "words": "These match the confint() output to rounding, because R uses the exact cutoff 2.0281 for 36 df. No interval contains 0, which agrees with the three t tests. The Sleep interval ends close to 0, which matches its P value near 0.02."
+    },
+    {
+     "title": "Predict by hand",
+     "general": [
+      "\\hat y=b_0+b_1x_1+b_2x_2+b_3x_3"
+     ],
+     "work": [
+      "\\hat y=74.07893+0.42808(98)-1.73852(3)-2.50532(6.5)",
+      "\\hat y=74.07893+41.95184-5.21556-16.28458=94.5306"
+     ],
+     "words": "All three variables are significant, so the original equation is used. Substitute a waist of 98 cm, 3 hours of activity and 6.5 hours of sleep. The result is a mean serum ALT in U/L."
+    }
+   ],
+   "conclusion": "Reject the null hypothesis of no relation (F = 14.07 on 3 and 36 df, P < 0.01 from the printed table and P = 3.166e-06 from R). Waist (P < 0.001), Activity (0.002 < P < 0.005) and Sleep (0.02 < P < 0.05) are each significant, and no 95% interval contains 0. The fitted equation is ŷ = 74.07893 + 0.42808·Waist − 1.73852·Activity − 2.50532·Sleep, and the estimated mean serum ALT for the adult described is 94.5 U/L.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/F_table.pdf",
+    "page": 2,
+    "row": "ν_d=36",
+    "column": "ν_n=3 (lightface, P<.05)",
+    "value": 2.86,
+    "actualDf": 36,
+    "approximation": false
+   },
+   "values": {
+    "n": 40,
+    "k": 3,
+    "R2": 0.5396,
+    "F": 14.064291920069502,
+    "dfMod": 3,
+    "dfRes": 36,
+    "Fcritical": 2.86,
+    "tWaist": 4.769693593314764,
+    "tActivity": -3.2994002884688376,
+    "tSleep": -2.382773936448456,
+    "tcritical": 2.028,
+    "ciWaist": [
+     0.246067,
+     0.610093
+    ],
+    "ciActivity": [
+     -2.80711376,
+     -0.6699262399999999
+    ],
+    "ciSleep": [
+     -4.63762004,
+     -0.37301996000000015
+    ],
+    "prediction": 94.53063,
+    "reject": true
+   },
+   "module": 27,
+   "tolerance": 0.070321,
+   "answerName": "F statistic",
+   "answer": 14.064291920069502,
+   "rOutput": [
+    "Call:",
+    "lm(formula = ALT ~ Waist + Activity + Sleep)",
+    "",
+    "Residuals:",
+    "     Min       1Q   Median       3Q      Max ",
+    "-17.1780  -4.9280   0.2691   5.1330  18.2747 ",
+    "",
+    "Coefficients:",
+    "            Estimate Std. Error t value Pr(>|t|)    ",
+    "(Intercept) 74.07893   12.31395   6.016 6.62e-07 ***",
+    "Waist        0.42808    0.08975   4.770 3.03e-05 ***",
+    "Activity    -1.73852    0.52692  -3.299  0.00219 ** ",
+    "Sleep       -2.50532    1.05143  -2.383  0.02258 *  ",
+    "---",
+    "Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1",
+    "",
+    "Residual standard error: 7.587 on 36 degrees of freedom",
+    "Multiple R-squared:  0.5396,\tAdjusted R-squared:  0.5013 ",
+    "F-statistic: 14.07 on 3 and 36 DF,  p-value: 3.166e-06",
+    "",
+    "                 2.5 %     97.5 %",
+    "(Intercept) 49.1050812 99.0527724",
+    "Waist        0.2460683  0.6100988",
+    "Activity    -2.8071612 -0.6698689",
+    "Sleep       -4.6377209 -0.3729282"
+   ],
+   "rCode": "model <- lm(ALT ~ Waist + Activity + Sleep)\nsummary(model)\nconfint(model)"
+  },
+  {
+   "id": "p27-bilirubin-skin-meter",
+   "title": "Newborn bilirubin by a skin meter and by the laboratory analyzer",
+   "topic": "s27paired",
+   "context": "Researchers interested in point-of-care testing (tests done at the bedside instead of in the central laboratory) did a study to evaluate a transcutaneous bilirubin meter (a handheld device that estimates bilirubin from light shone on the skin). Bilirubin is a yellow breakdown product of red blood cells, and a high level causes jaundice (yellow skin) in newborns. In each of 10 newborns with jaundice, bilirubin was measured in milligrams per deciliter (mg/dL) on a heel-prick blood sample with the laboratory analyzer (measurement 1) and with the skin meter on the forehead at the same visit (measurement 2).",
+   "unit": "mg/dL",
+   "table": {
+    "headers": [
+     "Newborn",
+     "Laboratory analyzer (mg/dL)",
+     "Skin meter (mg/dL)"
+    ],
+    "rows": [
+     [
+      1,
+      14.3,
+      15.2
+     ],
+     [
+      2,
+      16.6,
+      16
+     ],
+     [
+      3,
+      14.8,
+      14.8
+     ],
+     [
+      4,
+      11.8,
+      11.6
+     ],
+     [
+      5,
+      12.5,
+      12.4
+     ],
+     [
+      6,
+      14.7,
+      15.2
+     ],
+     [
+      7,
+      13.3,
+      13.2
+     ],
+     [
+      8,
+      15.2,
+      14.9
+     ],
+     [
+      9,
+      10.5,
+      10.9
+     ],
+     [
+      10,
+      16.6,
+      17.3
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Based on the recorded data, is there evidence that the bilirubin reading is different with the two methods? Assume that any quantities of interest are Normally distributed. DO NOT use R."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\delta=0",
+    "alternative": "H_A:\\delta\\ne0",
+    "nullWords": "The skin meter and the laboratory analyzer give the same mean bilirubin (the true mean meter minus laboratory difference is zero).",
+    "alternativeWords": "The skin meter and the laboratory analyzer give different mean bilirubin values (the true mean meter minus laboratory difference is not zero)."
+   },
+   "symbols": "\\(d_i\\) (difference in subject \\(i\\)), \\(\\bar d\\) (mean difference), \\(s_d\\) (SD of the differences), \\(s_{\\bar d}\\) (standard error of the mean difference), \\(\\delta\\) (true mean difference), \\(n\\) (number of subjects), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\delta=0",
+      "H_A:\\delta\\ne0"
+     ],
+     "work": [
+      "\\delta=\\mu_{\\mathrm{meter}}-\\mu_{\\mathrm{lab}}"
+     ],
+     "words": "Each newborn is measured with both methods, so the procedure is the paired t test on the within-newborn differences. The skin meter and the laboratory analyzer give the same mean bilirubin (the true mean meter minus laboratory difference is zero). The skin meter and the laboratory analyzer give different mean bilirubin values (the true mean meter minus laboratory difference is not zero)."
+    },
+    {
+     "title": "Form one difference per subject",
+     "general": [
+      "d_i=x1_i-x2_i,\\quad i=1,\\dots,n"
+     ],
+     "work": [
+      "d_i=(15.2-14.3,16.0-16.6,14.8-14.8,11.6-11.8,12.4-12.5,15.2-14.7,13.2-13.3,14.9-15.2,10.9-10.5,17.3-16.6)",
+      "d_i=(0.9,-0.6,0.0,-0.2,-0.1,0.5,-0.1,-0.3,0.4,0.7),\\quad n=10"
+     ],
+     "words": "Subtract in the same direction for every subject (meter minus laboratory). The analysis now uses only these 10 numbers."
+    },
+    {
+     "title": "Calculate the mean difference",
+     "general": [
+      "\\bar d=\\frac{1}{n}\\sum_{i=1}^{n}d_i"
+     ],
+     "work": [
+      "\\bar d=\\frac{1.2}{10}=0.12000"
+     ],
+     "words": "The mean difference estimates the true mean change \\(\\delta\\) in mg/dL."
+    },
+    {
+     "title": "Calculate the SD of the differences",
+     "general": [
+      "s_d^2=\\frac{1}{n-1}\\sum_{i=1}^{n}(d_i-\\bar d)^2",
+      "s_d=\\sqrt{s_d^2}"
+     ],
+     "work": [
+      "\\sum(d_i-\\bar d)^2=2.076",
+      "s_d^2=\\frac{2.076}{9}=0.230667",
+      "s_d=0.480278"
+     ],
+     "words": "Square each deviation of a difference from the mean difference, add them, divide by \\(n-1\\), and take the square root."
+    },
+    {
+     "title": "Calculate the standard error of the mean difference",
+     "general": [
+      "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+     ],
+     "work": [
+      "s_{\\bar d}=\\frac{0.480278}{\\sqrt{10}}=0.151877"
+     ],
+     "words": "The standard error describes how much the mean difference varies from sample to sample."
+    },
+    {
+     "title": "Calculate the t statistic",
+     "general": [
+      "t=\\frac{\\bar d-\\delta}{s_{\\bar d}}=\\frac{\\bar d}{s_{\\bar d}}\\quad(\\delta=0\\text{ under }H_0)"
+     ],
+     "work": [
+      "t=\\frac{0.12}{0.151877}=0.790112"
+     ],
+     "words": "Under the null hypothesis the true mean difference is zero, so the numerator is the mean difference itself."
+    },
+    {
+     "title": "Find the degrees of freedom and the critical value",
+     "general": [
+      "\\nu=n-1",
+      "t_c=t_{0.05}(\\nu)"
+     ],
+     "work": [
+      "\\nu=10-1=9",
+      "t_{0.05}(9)=2.262"
+     ],
+     "words": "Open t_table.pdf, PDF page 1. Use row 9 and the two-tailed 0.05 column. The printed cutoff is 2.262.",
+     "classTable": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 1,
+      "row": "9",
+      "column": "0.05",
+      "value": 2.262,
+      "actualDf": 9,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Make the decision and bracket P",
+     "general": [
+      "|t|<t_\\alpha(\\nu)\\Rightarrow\\text{do not reject }H_0"
+     ],
+     "work": [
+      "|t|=0.790112<t_{0.05}(9)=2.262",
+      "t_{0.50}(9)=0.703<0.7901<t_{0.20}(9)=1.383",
+      "0.20<P<0.50"
+     ],
+     "words": "The magnitude of t is smaller than the 0.05 cutoff, so do not reject the null hypothesis. In row 9 it lies between the 0.50 column (0.703) and the 0.20 column (1.383), so 0.20 < P < 0.50."
+    }
+   ],
+   "conclusion": "The mean meter minus laboratory difference is 0.12 mg/dL, t = 0.7901 with 9 degrees of freedom. Do not reject the null hypothesis (0.20 < P < 0.50). There is no evidence that the skin meter reads bilirubin differently from the laboratory analyzer.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 1,
+    "row": "9",
+    "column": "0.05",
+    "value": 2.262,
+    "actualDf": 9,
+    "approximation": false
+   },
+   "values": {
+    "n": 10,
+    "differences": [
+     0.9,
+     -0.6,
+     0,
+     -0.2,
+     -0.1,
+     0.5,
+     -0.1,
+     -0.3,
+     0.4,
+     0.7
+    ],
+    "dbar": 0.12,
+    "sumSqDev": 2.076,
+    "varianceD": 0.2306666666666667,
+    "sd": 0.4802776974487434,
+    "se": 0.1518771433319269,
+    "t": 0.7901123063510648,
+    "df": 9,
+    "critical": 2.262,
+    "exactP": 0.44977811990282013,
+    "reject": false
+   },
+   "module": 27,
+   "tolerance": 0.003951,
+   "answerName": "t statistic",
+   "answer": 0.7901123063510648
+  },
+  {
+   "id": "p27-carpal-grip-rmanova",
+   "title": "Grip strength at 1, 3 and 6 months after carpal tunnel surgery",
+   "topic": "s27rmanova",
+   "context": "A study was reported concerning recovery of hand function after carpal tunnel release (surgery that relieves pressure on the median nerve at the wrist). Grip strength (the largest squeezing force of the hand) was measured in kilograms (kg) with a hand dynamometer (a handheld force gauge) in 6 patients. Each patient was measured 1 month, 3 months and 6 months after surgery. The data are listed in the table below.",
+   "unit": "kg",
+   "table": {
+    "headers": [
+     "Patient",
+     "1 month (kg)",
+     "3 months (kg)",
+     "6 months (kg)"
+    ],
+    "rows": [
+     [
+      "1",
+      21,
+      23,
+      27
+     ],
+     [
+      "2",
+      30,
+      31,
+      36
+     ],
+     [
+      "3",
+      18,
+      20,
+      23
+     ],
+     [
+      "4",
+      26,
+      25,
+      31
+     ],
+     [
+      "5",
+      23,
+      26,
+      28
+     ],
+     [
+      "6",
+      29,
+      28,
+      35
+     ]
+    ]
+   },
+   "tasks": [
+    "Is there a difference in grip strength over time? Assume that any quantities of interest are Normally distributed. (Note: If a difference exists, do not identify which times are different.)",
+    "Make sure to show your intermediate calculations. DO NOT use R."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\mu_{1mo}=\\mu_{3mo}=\\mu_{6mo}",
+    "alternative": "H_A:\\text{not all three population means are equal}",
+    "nullWords": "There is no difference in mean grip strength at 1 month, 3 months and 6 months after surgery.",
+    "alternativeWords": "Mean grip strength differs at one or more of the three times."
+   },
+   "symbols": "\\(x_{ts}\\) (observation for treatment \\(t\\), subject \\(s\\)), \\(m\\) (number of treatments), \\(n\\) (number of subjects), \\(\\bar S_s\\) (subject mean), \\(\\bar T_t\\) (treatment mean), \\(\\bar X\\) (grand mean), \\(SS\\) (sum of squares), \\(DF\\) (degrees of freedom), \\(MS\\) (mean square), \\(F\\) (F statistic).",
+   "steps": [
+    {
+     "title": "State the procedure and design",
+     "general": [
+      "x_{ts},\\quad t=1,\\dots,m,\\quad s=1,\\dots,n"
+     ],
+     "work": [
+      "m=3\\ \\text{treatments},\\quad n=6\\ \\text{subjects}"
+     ],
+     "words": "The same 6 patients are measured at all 3 times, so the observations are repeated measures on the same subjects. Repeated measures ANOVA is the procedure. It removes the differences in hand size and strength between patients from the error term before comparing the times."
+    },
+    {
+     "title": "State the hypotheses",
+     "general": [
+      "H_0:\\mu_1=\\mu_2=\\dots=\\mu_m"
+     ],
+     "work": [
+      "H_0:\\mu_{1mo}=\\mu_{3mo}=\\mu_{6mo}"
+     ],
+     "words": "There is no difference in mean grip strength at 1 month, 3 months and 6 months after surgery. Mean grip strength differs at one or more of the three times."
+    },
+    {
+     "title": "Calculate each subject mean",
+     "general": [
+      "\\bar S_s=\\frac{1}{m}\\sum_{t=1}^{m}x_{ts}"
+     ],
+     "work": [
+      "\\bar S_1=\\frac{21+23+27}{3}=23.6667",
+      "\\bar S_2=\\frac{30+31+36}{3}=32.3333",
+      "\\bar S_3=\\frac{18+20+23}{3}=20.3333",
+      "\\bar S_4=\\frac{26+25+31}{3}=27.3333",
+      "\\bar S_5=\\frac{23+26+28}{3}=25.6667",
+      "\\bar S_6=\\frac{29+28+35}{3}=30.6667"
+     ],
+     "words": "Average each patient across all 3 times. Each row of the table gives one subject mean."
+    },
+    {
+     "title": "Calculate the treatment means and the grand mean",
+     "general": [
+      "\\bar T_t=\\frac{1}{n}\\sum_{s=1}^{n}x_{ts}",
+      "\\bar X=\\frac{1}{m}\\sum_{t=1}^{m}\\bar T_t"
+     ],
+     "work": [
+      "\\bar T_1=\\frac{21+30+18+26+23+29}{6}=24.5",
+      "\\bar T_2=\\frac{23+31+20+25+26+28}{6}=25.5",
+      "\\bar T_3=\\frac{27+36+23+31+28+35}{6}=30",
+      "\\bar X=\\frac{24.5+25.5+30}{3}=26.6667"
+     ],
+     "words": "Average each column over the 6 patients. The grand mean is the mean of all 18 observations, which equals the mean of the treatment means."
+    },
+    {
+     "title": "Calculate the within-subjects sum of squares",
+     "general": [
+      "SS_{wit\\,subjs}=\\sum_{s=1}^{n}\\sum_{t=1}^{m}(x_{ts}-\\bar S_s)^2=\\sum_{s=1}^{n}SS_s"
+     ],
+     "work": [
+      "SS_1=(21-23.6667)^2+(23-23.6667)^2+(27-23.6667)^2=18.6667",
+      "SS_2=(30-32.3333)^2+(31-32.3333)^2+(36-32.3333)^2=20.6667",
+      "SS_3=(18-20.3333)^2+(20-20.3333)^2+(23-20.3333)^2=12.6667",
+      "SS_4=(26-27.3333)^2+(25-27.3333)^2+(31-27.3333)^2=20.6667",
+      "SS_5=(23-25.6667)^2+(26-25.6667)^2+(28-25.6667)^2=12.6667",
+      "SS_6=(29-30.6667)^2+(28-30.6667)^2+(35-30.6667)^2=28.6667",
+      "SS_{wit\\,subjs}=18.6667+20.6667+12.6667+20.6667+12.6667+28.6667=114"
+     ],
+     "words": "Each patient is compared only with its own mean, so differences between patients never enter this sum. It holds the treatment effect plus residual scatter."
+    },
+    {
+     "title": "Calculate the treatment sum of squares",
+     "general": [
+      "SS_{treat}=n\\sum_{t=1}^{m}(\\bar T_t-\\bar X)^2"
+     ],
+     "work": [
+      "SS_{treat}=6\\left[(24.5-26.6667)^2+(25.5-26.6667)^2+(30-26.6667)^2\\right]=103"
+     ],
+     "words": "Multiply by n because each treatment mean involves n subjects."
+    },
+    {
+     "title": "Calculate the residual sum of squares",
+     "general": [
+      "SS_{res}=SS_{wit\\,subjs}-SS_{treat}"
+     ],
+     "work": [
+      "SS_{res}=114-103=11"
+     ],
+     "words": "The residual is the within-subject variation that the treatment means do not explain."
+    },
+    {
+     "title": "Find the degrees of freedom and mean squares",
+     "general": [
+      "DF_{treat}=m-1,\\quad DF_{res}=(n-1)(m-1)",
+      "MS_{treat}=\\frac{SS_{treat}}{DF_{treat}},\\quad MS_{res}=\\frac{SS_{res}}{DF_{res}}"
+     ],
+     "work": [
+      "DF_{treat}=3-1=2,\\quad DF_{res}=(6-1)(3-1)=10",
+      "MS_{treat}=\\frac{103}{2}=51.5,\\quad MS_{res}=\\frac{11}{10}=1.1"
+     ],
+     "words": "Each sum of squares is divided by its own degrees of freedom to give a variance estimate."
+    },
+    {
+     "title": "Calculate the F statistic",
+     "general": [
+      "F=\\frac{MS_{treat}}{MS_{res}}"
+     ],
+     "work": [
+      "F=\\frac{51.5}{1.1}=46.8182"
+     ],
+     "words": "Treatment variance is compared with residual variance. Values near 1 or below are what equal treatment means produce."
+    },
+    {
+     "title": "Find the critical value",
+     "general": [
+      "F_{crit}=F_{\\alpha}(DF_{treat},DF_{res})=F_{\\alpha}(\\nu_n,\\nu_d)"
+     ],
+     "work": [
+      "F_{0.05}(2,10)=4.10",
+      "F_{0.01}(2,10)=7.56"
+     ],
+     "words": "Start with α = 0.05. Open F_table.pdf, PDF page 1. Use numerator column ν_n=2 and denominator row ν_d=10. The lightface entry 4.10 is the 0.05 cutoff and the boldface entry 7.56 is the 0.01 cutoff. Swapping the two df selects a different, wrong cell.",
+     "classTable": {
+      "path": "sources/tables/F_table.pdf",
+      "page": 1,
+      "row": "10",
+      "column": "2 (0.05 lightface)",
+      "value": 4.1,
+      "actualDf": [
+       2,
+       10
+      ],
+      "approximation": false
+     }
+    },
+    {
+     "title": "Make the decision",
+     "general": [
+      "F>F_{crit}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "F=46.8182>4.10,\\quad F>7.56\\Rightarrow P<0.01"
+     ],
+     "words": "F is above both the 0.05 and the 0.01 cutoffs, so reject the null hypothesis with P < 0.01."
+    }
+   ],
+   "conclusion": "F = 46.818 with 2 and 10 degrees of freedom exceeds F_0.01(2,10) = 7.56. Reject H0, P < 0.01. There is a difference in mean grip strength among 1 month, 3 months and 6 months after surgery. Holm-corrected pairwise t tests are then needed to locate the difference.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/F_table.pdf",
+    "page": 1,
+    "row": "10",
+    "column": "2 (0.05 lightface)",
+    "value": 4.1,
+    "actualDf": [
+     2,
+     10
+    ],
+    "approximation": false
+   },
+   "values": {
+    "n": 6,
+    "m": 3,
+    "subjectMeans": [
+     23.666666666666668,
+     32.333333333333336,
+     20.333333333333332,
+     27.333333333333332,
+     25.666666666666668,
+     30.666666666666668
+    ],
+    "treatmentMeans": [
+     24.5,
+     25.5,
+     30.0
+    ],
+    "grandMean": 26.666666666666668,
+    "subjectSS": [
+     18.666666666666668,
+     20.666666666666664,
+     12.666666666666668,
+     20.666666666666668,
+     12.666666666666668,
+     28.666666666666668
+    ],
+    "ssWithin": 114.00000000000001,
+    "ssTreat": 103.0,
+    "ssRes": 11.000000000000014,
+    "ssBetween": 296.0000000000001,
+    "ssTotal": 410.0,
+    "dfTreat": 2,
+    "dfRes": 10,
+    "msTreat": 51.5,
+    "msRes": 1.1000000000000014,
+    "F": 46.818181818181756,
+    "exactP": 8.364484276381317e-06,
+    "critical": 4.1,
+    "critical01": 7.56,
+    "reject": true,
+    "pRange": "P<0.01"
+   },
+   "module": 27,
+   "tolerance": 0.2340909090909088,
+   "answerName": "F statistic",
+   "answer": 46.818181818181756
+  },
+  {
+   "id": "p27-low-salt-hypertension-mcnemar",
+   "title": "Hypertension before and after a low-sodium diet",
+   "topic": "s27mcnemar",
+   "context": "In a study looking at dietary salt and blood pressure, 26 adults were classified as hypertensive (systolic blood pressure of 140 millimeters of mercury, mmHg, or higher) or not hypertensive. Each adult was evaluated before and again after 8 weeks of a low-sodium diet. Of the 16 adults who were hypertensive before the diet, 9 were still hypertensive after and 7 were not. Of the 10 adults who were not hypertensive before, 3 were hypertensive after and 7 were not.",
+   "unit": "adults",
+   "table": {
+    "headers": [
+     "Before (rows) by After (columns)",
+     "After: hypertensive",
+     "After: not hypertensive"
+    ],
+    "rows": [
+     [
+      "Before: hypertensive",
+      9,
+      7
+     ],
+     [
+      "Before: not hypertensive",
+      3,
+      7
+     ]
+    ]
+   },
+   "tasks": [
+    "Based on the recorded data, is there evidence that the proportion of adults with hypertension is different before and after the low-sodium diet?",
+    "Provide your result in a single complete sentence that would convey your conclusion in a way that could be understood by a non-expert in statistics or medicine (e.g., a typical reader of a local newspaper)."
+   ],
+   "hypotheses": {
+    "null": "H_0:P(\\text{hyper}\\to\\text{not})=P(\\text{not}\\to\\text{hyper})",
+    "alternative": "H_A:P(\\text{hyper}\\to\\text{not})\\ne P(\\text{not}\\to\\text{hyper})",
+    "nullWords": "The diet has no effect on hypertension status, so an adult whose status changes is equally likely to change from hypertensive to not hypertensive as the other way.",
+    "alternativeWords": "The two directions of change are not equally likely, so the proportion of adults with hypertension differs before and after the diet."
+   },
+   "symbols": "\\(a,d\\) (subjects with the same result both times), \\(b,c\\) (subjects whose result changes), \\(E\\) (expected number in each change cell), \\(\\chi^2\\) (McNemar chi-square), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure",
+     "general": [
+      "\\begin{array}{c|cc}&\\text{O1}&\\text{O2}\\\\\\hline \\text{O1}&a&b\\\\ \\text{O2}&c&d\\end{array}"
+     ],
+     "work": [
+      "a=9,\\ b=7,\\ c=3,\\ d=7"
+     ],
+     "words": "Each adult is classified twice, before and after the diet, so the two classifications are paired nominal data. This design is analogous to the paired t test, and McNemar's test is the procedure."
+    },
+    {
+     "title": "State the hypotheses",
+     "general": [
+      "H_0:P(\\text{O1}\\to\\text{O2})=P(\\text{O2}\\to\\text{O1})"
+     ],
+     "work": [
+      "H_0:P(\\text{hyper}\\to\\text{not})=P(\\text{not}\\to\\text{hyper})"
+     ],
+     "words": "The diet has no effect on hypertension status, so an adult whose status changes is equally likely to change from hypertensive to not hypertensive as the other way. The two directions of change are not equally likely, so the proportion of adults with hypertension differs before and after the diet."
+    },
+    {
+     "title": "Show why the independent chi-square is wrong here",
+     "general": [
+      "E_{ij}=\\frac{R_iC_j}{N},\\quad \\chi^2=\\sum_i\\sum_j\\frac{(|O_{ij}-E_{ij}|-\\frac12)^2}{E_{ij}}"
+     ],
+     "work": [
+      "E_{11}=\\frac{16(12)}{26}=7.3846,\\ E_{12}=8.6154,\\ E_{21}=4.6154,\\ E_{22}=5.3846",
+      "\\chi^2=0.813<\\chi^2_{0.05}(1)=3.841"
+     ],
+     "words": "Treating the before and after results as independent samples gives chi-square = 0.813. This value answers a different question (whether the after result is related to the before result) and it is not used. The rows and columns describe the same adults, so they are not independent, and this test is not valid for the design."
+    },
+    {
+     "title": "Identify the subjects who change",
+     "general": [
+      "b=\\text{O1}\\to\\text{O2},\\quad c=\\text{O2}\\to\\text{O1}"
+     ],
+     "work": [
+      "b=7,\\quad c=3,\\quad b+c=10"
+     ],
+     "words": "Only discordant subjects carry information about a change. Here b counts adults hypertensive before and not after and c counts adults not hypertensive before and hypertensive after. The concordant cells a = 9 and d = 7 do not enter the statistic."
+    },
+    {
+     "title": "Calculate the expected number in each change cell",
+     "general": [
+      "E=\\frac{b+c}{2}"
+     ],
+     "work": [
+      "E=\\frac{7+3}{2}=5"
+     ],
+     "words": "If the null hypothesis is true, the changes split evenly in the two directions."
+    },
+    {
+     "title": "Calculate the McNemar chi-square with Yates correction",
+     "general": [
+      "\\chi^2=\\frac{(|b-E|-\\frac12)^2}{E}+\\frac{(|c-E|-\\frac12)^2}{E}"
+     ],
+     "work": [
+      "\\chi^2=\\frac{(|7-5|-\\frac12)^2}{5}+\\frac{(|3-5|-\\frac12)^2}{5}=0.9"
+     ],
+     "words": "Subtract one half from each absolute difference before squaring because the table is 2 x 2 (Yates correction)."
+    },
+    {
+     "title": "Find the critical value",
+     "general": [
+      "\\nu=1,\\quad \\chi^2_{crit}=\\chi^2_{\\alpha}(1)"
+     ],
+     "work": [
+      "\\chi^2_{0.05}(1)=3.841"
+     ],
+     "words": "Start with α = 0.05. Open Chi_Squared_Table2.pdf, PDF page 1. Row df = 1, column χ².050 gives 3.841. The same row gives 2.706 in the .100 column, 5.024 in the .025 column, 6.635 in the .010 column and 7.879 in the .005 column for a P range.",
+     "classTable": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "1",
+      "column": "0.050",
+      "value": 3.841,
+      "actualDf": 1,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Make the decision",
+     "general": [
+      "\\chi^2>\\chi^2_{crit}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "\\chi^2=0.9<2.706<3.841"
+     ],
+     "words": "Do not reject the null hypothesis because the statistic is below the 0.05 cutoff and even below the .100 cutoff (P > 0.10)."
+    }
+   ],
+   "conclusion": "McNemar chi-square = 0.9 with 1 df is below chi-square_0.05(1) = 3.841 and also below chi-square_0.10(1) = 2.706. Do not reject H0 (P > 0.10). There is no evidence of a difference in the proportion of adults with hypertension before and after the low-sodium diet, even though 7 adults improved and 3 got worse. In plain words, this small study could not show that the diet changed how many adults had high blood pressure.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "1",
+    "column": "0.050",
+    "value": 3.841,
+    "actualDf": 1,
+    "approximation": false
+   },
+   "values": {
+    "a": 9,
+    "b": 7,
+    "c": 3,
+    "d": 7,
+    "N": 26,
+    "E": 5.0,
+    "chi2": 0.9,
+    "df": 1,
+    "critical": 3.841,
+    "reject": false,
+    "pRange": "P>0.10",
+    "exactP": 0.34278171114790873,
+    "independentChi2": 0.8134672619047614,
+    "independentExpected": [
+     [
+      7.384615384615385,
+      8.615384615384615
+     ],
+     [
+      4.615384615384615,
+      5.384615384615385
+     ]
+    ]
+   },
+   "module": 27,
+   "tolerance": 0.0045000000000000005,
+   "answerName": "Chi-square",
+   "answer": 0.9
+  },
+  {
+   "id": "p27-heart-rate-vo2max-kmeans",
+   "title": "Single k-Means iteration on five adults (resting heart rate and VO2max)",
+   "topic": "s27ml",
+   "context": "Resting heart rate (RHR; beats/min) and maximal oxygen uptake (VO2max; mL/kg/min, the highest rate of oxygen use during hard exercise) were measured in 5 adults at a sports medicine clinic. The data were then standardized to avoid any issues associated with differences in scale; the scaled data are unitless.",
+   "unit": "unitless (scaled)",
+   "table": {
+    "headers": [
+     "Adult",
+     "RHR",
+     "VO2max"
+    ],
+    "rows": [
+     [
+      1,
+      1,
+      6
+     ],
+     [
+      2,
+      2,
+      8
+     ],
+     [
+      3,
+      4,
+      4
+     ],
+     [
+      4,
+      7,
+      2
+     ],
+     [
+      5,
+      8,
+      3
+     ]
+    ]
+   },
+   "tasks": [
+    "Based on the resulting data listed in the table below, perform a single iteration of the k-Means algorithm with k = 2. Use the Euclidian distance formula for your calculations. Use the following two initial centroids for your calculations: C1: RHR = 3, VO2max = 7. C2: RHR = 6, VO2max = 4.",
+    "As part of your final answer, provide the cluster labels for each of the five data points AND the new centroids of the two updated clusters after this single iteration. Make sure to show your intermediate calculations."
+   ],
+   "hypotheses": null,
+   "symbols": "\\(x_i\\) (feature vector of entry \\(i\\)), \\(c_j\\) (centroid of cluster \\(j\\)), \\(d_{ij}\\) (distance from entry \\(i\\) to centroid \\(j\\)), \\(y_i\\) (cluster label of entry \\(i\\)), \\(n_j\\) (number of entries in cluster \\(j\\)), \\(k\\) (number of clusters).",
+   "steps": [
+    {
+     "title": "Distances for adult 1",
+     "general": [
+      "d(q,r)=\\sqrt{(q_1-r_1)^2+(q_2-r_2)^2}"
+     ],
+     "work": [
+      "d_{11}=\\sqrt{(1-3)^2+(6-7)^2}=\\sqrt{5}=2.23607",
+      "d_{12}=\\sqrt{(1-6)^2+(6-4)^2}=\\sqrt{29}=5.38516"
+     ],
+     "words": "Adult 1 is (1, 6)."
+    },
+    {
+     "title": "Distances for adult 2",
+     "general": [
+      "d(q,r)=\\sqrt{(q_1-r_1)^2+(q_2-r_2)^2}"
+     ],
+     "work": [
+      "d_{21}=\\sqrt{(2-3)^2+(8-7)^2}=\\sqrt{2}=1.41421",
+      "d_{22}=\\sqrt{(2-6)^2+(8-4)^2}=\\sqrt{32}=5.65685"
+     ],
+     "words": "Adult 2 is (2, 8)."
+    },
+    {
+     "title": "Distances for adult 3",
+     "general": [
+      "d(q,r)=\\sqrt{(q_1-r_1)^2+(q_2-r_2)^2}"
+     ],
+     "work": [
+      "d_{31}=\\sqrt{(4-3)^2+(4-7)^2}=\\sqrt{10}=3.16228",
+      "d_{32}=\\sqrt{(4-6)^2+(4-4)^2}=\\sqrt{4}=2"
+     ],
+     "words": "Adult 3 is (4, 4)."
+    },
+    {
+     "title": "Distances for adult 4",
+     "general": [
+      "d(q,r)=\\sqrt{(q_1-r_1)^2+(q_2-r_2)^2}"
+     ],
+     "work": [
+      "d_{41}=\\sqrt{(7-3)^2+(2-7)^2}=\\sqrt{41}=6.40312",
+      "d_{42}=\\sqrt{(7-6)^2+(2-4)^2}=\\sqrt{5}=2.23607"
+     ],
+     "words": "Adult 4 is (7, 2)."
+    },
+    {
+     "title": "Distances for adult 5",
+     "general": [
+      "d(q,r)=\\sqrt{(q_1-r_1)^2+(q_2-r_2)^2}"
+     ],
+     "work": [
+      "d_{51}=\\sqrt{(8-3)^2+(3-7)^2}=\\sqrt{41}=6.40312",
+      "d_{52}=\\sqrt{(8-6)^2+(3-4)^2}=\\sqrt{5}=2.23607"
+     ],
+     "words": "Adult 5 is (8, 3)."
+    },
+    {
+     "title": "Assign labels",
+     "general": [
+      "y_i=\\arg\\min_{j}\\lVert x_i-c_j\\rVert_2,\\quad i=1,\\dots,n,\\ j=1,\\dots,k"
+     ],
+     "work": [
+      "y_1=1\\ (2.23607<5.38516)",
+      "y_2=1\\ (1.41421<5.65685)",
+      "y_3=2\\ (2<3.16228)",
+      "y_4=2\\ (2.23607<6.40312)",
+      "y_5=2\\ (2.23607<6.40312)"
+     ],
+     "words": "Each adult goes to the centroid with the smaller distance."
+    },
+    {
+     "title": "New centroids",
+     "general": [
+      "c_j=\\frac{1}{n_j}\\sum_{i:y_i=j}x_i,\\quad j=1,\\dots,k"
+     ],
+     "work": [
+      "C_1=\\left(\\frac{1+2}{2},\\frac{6+8}{2}\\right)=(1.5,7)",
+      "C_2=\\left(\\frac{4+7+8}{3},\\frac{4+2+3}{3}\\right)=(6.33333,3)"
+     ],
+     "words": "Cluster 1 averages adults 1 and 2. Cluster 2 averages adults 3, 4 and 5. Each feature is averaged separately. The centroid of cluster 2 is not one of the data points."
+    }
+   ],
+   "conclusion": "The labels are adults 1 and 2 in cluster 1 and adults 3, 4 and 5 in cluster 2. After one iteration the new centroids are C1 = (1.5, 7) and C2 = (6.33333, 3).",
+   "source": "Original practice example in the course style",
+   "lookup": null,
+   "values": {
+    "points": [
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "initial": [
+     [
+      3,
+      7
+     ],
+     [
+      6,
+      4
+     ]
+    ],
+    "distC1": [
+     2.23606797749979,
+     1.4142135623730951,
+     3.1622776601683795,
+     6.4031242374328485,
+     6.4031242374328485
+    ],
+    "distC2": [
+     5.385164807134504,
+     5.656854249492381,
+     2.0,
+     2.23606797749979,
+     2.23606797749979
+    ],
+    "labels": [
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    "newC1": [
+     1.5,
+     7.0
+    ],
+    "newC2": [
+     6.333333333333333,
+     3.0
+    ]
+   },
+   "module": 27,
+   "tolerance": 0.03166666666666666,
+   "answerName": "New centroid C2 RHR coordinate",
+   "answer": 6.333333333333333
+  },
+  {
+   "id": "p27-platelet-contamination-rare",
+   "title": "Bacterial contamination of platelet units, a rare condition",
+   "topic": "s27ml",
+   "context": "In a study looking at blood bank safety, 6,000 platelet units (bags of platelets, the blood cells that help clotting, collected from donors for transfusion) were checked with an automated light-scattering sensor. A K-NN classifier based on the sensor readings predicted each unit as Clean or Contaminated. Every unit was also cultured (grown in a nutrient broth to detect bacteria), and culture showed that 9 of the 6,000 units were contaminated with bacteria. Contaminated was the positive class.",
+   "unit": "proportion",
+   "table": {
+    "headers": [
+     "Actual \\ Predicted",
+     "Clean",
+     "Contaminated",
+     "Row total"
+    ],
+    "rows": [
+     [
+      "Clean",
+      5952,
+      39,
+      5991
+     ],
+     [
+      "Contaminated",
+      5,
+      4,
+      9
+     ],
+     [
+      "Column total",
+      5957,
+      43,
+      6000
+     ]
+    ]
+   },
+   "tasks": [
+    "Identify TP, TN, FP and FN.",
+    "Compute the accuracy and the error rate.",
+    "Compute the sensitivity and the specificity.",
+    "Compute the accuracy and the sensitivity of a check that predicts Clean for every unit. Explain the limitation of accuracy."
+   ],
+   "hypotheses": null,
+   "symbols": "\\(TP\\) (true positives), \\(TN\\) (true negatives), \\(FP\\) (false positives), \\(FN\\) (false negatives), \\(n\\) (number of test cases).",
+   "steps": [
+    {
+     "title": "Name the four cells",
+     "general": [
+      "\\text{positive}=\\text{Contaminated},\\ \\text{negative}=\\text{Clean}"
+     ],
+     "work": [
+      "TN=5952,\\ FP=39,\\ FN=5,\\ TP=4"
+     ],
+     "words": "Rows are the culture results and columns are the predicted classes. A contaminated unit that is predicted clean is a false negative."
+    },
+    {
+     "title": "Compute the accuracy",
+     "general": [
+      "\\text{accuracy}=\\frac{TP+TN}{TP+TN+FP+FN}"
+     ],
+     "work": [
+      "\\text{accuracy}=\\frac{4+5952}{4+5952+39+5}=\\frac{5956}{6000}=0.99267"
+     ],
+     "words": "Over 99% of the units are classified correctly."
+    },
+    {
+     "title": "Compute the error rate",
+     "general": [
+      "\\text{error rate}=\\frac{FP+FN}{TP+TN+FP+FN}"
+     ],
+     "work": [
+      "\\text{error rate}=\\frac{39+5}{6000}=\\frac{44}{6000}=0.00733=1-0.99267"
+     ],
+     "words": "Most of the 44 errors are false positives, clean units that are flagged."
+    },
+    {
+     "title": "Compute sensitivity and specificity",
+     "general": [
+      "\\text{sensitivity}=\\frac{TP}{TP+FN}",
+      "\\text{specificity}=\\frac{TN}{TN+FP}"
+     ],
+     "work": [
+      "\\text{sensitivity}=\\frac{4}{4+5}=\\frac{4}{9}=0.44444",
+      "\\text{specificity}=\\frac{5952}{5952+39}=\\frac{5952}{5991}=0.99349"
+     ],
+     "words": "The sensor finds only 4 of the 9 contaminated units. The high accuracy comes from the very large number of clean units."
+    },
+    {
+     "title": "Compare with a check that always predicts Clean",
+     "general": [
+      "\\text{accuracy}=\\frac{TP+TN}{TP+TN+FP+FN}",
+      "\\text{sensitivity}=\\frac{TP}{TP+FN}"
+     ],
+     "work": [
+      "\\text{accuracy}=\\frac{0+5991}{6000}=0.9985",
+      "\\text{sensitivity}=\\frac{0}{0+9}=0"
+     ],
+     "words": "A check that flags nothing is right for all 5991 clean units, so its accuracy is even higher. It misses every contaminated unit, so accuracy alone cannot judge a test for a rare condition."
+    }
+   ],
+   "conclusion": "The sensor classifier has an accuracy of 0.99267 and an error rate of 0.00733, but its sensitivity is only 0.44444 and its specificity is 0.99349. A check that calls every unit clean has an even higher accuracy of 0.9985 with a sensitivity of 0, so accuracy hides the missed units when contamination is rare.",
+   "source": "Original practice example in the course style",
+   "lookup": null,
+   "values": {
+    "TN": 5952,
+    "FP": 39,
+    "FN": 5,
+    "TP": 4,
+    "n": 6000,
+    "accuracy": 0.9926666666666667,
+    "errorRate": 0.007333333333333333,
+    "sensitivity": 0.4444444444444444,
+    "specificity": 0.9934902353530295,
+    "accuracyAlwaysNegative": 0.9985
+   },
+   "module": 27,
+   "tolerance": 0.0049633333333333335,
+   "answerName": "Accuracy",
+   "answer": 0.9926666666666667
+  },
+  {
+   "id": "p27-albuminuria-drug-ranksum",
+   "title": "Urine albumin after a new kidney-protective drug or placebo",
+   "topic": "s27mw",
+   "context": "In a clinical trial, adults with type 2 diabetes and early kidney damage were randomly assigned to a new drug or to placebo. After six months the urine albumin-to-creatinine ratio (UACR, the amount of the protein albumin leaking into the urine, scaled by urine creatinine) was measured in milligrams per gram (mg/g). Eleven patients completed the drug arm and fourteen different patients completed the placebo arm. UACR values are strongly skewed toward high values, so they are not assumed to be Normally distributed.",
+   "unit": "mg/g",
+   "table": {
+    "headers": [
+     "Group",
+     "UACR (mg/g)",
+     "Rank (all 25 together)"
+    ],
+    "rows": [
+     [
+      "Drug",
+      8,
+      1
+     ],
+     [
+      "Drug",
+      11,
+      3
+     ],
+     [
+      "Drug",
+      12,
+      4
+     ],
+     [
+      "Drug",
+      15,
+      7
+     ],
+     [
+      "Drug",
+      15,
+      7
+     ],
+     [
+      "Drug",
+      19,
+      9.5
+     ],
+     [
+      "Drug",
+      22,
+      11
+     ],
+     [
+      "Drug",
+      24,
+      12.5
+     ],
+     [
+      "Drug",
+      26,
+      14.5
+     ],
+     [
+      "Drug",
+      34,
+      18
+     ],
+     [
+      "Drug",
+      40,
+      20
+     ],
+     [
+      "Placebo",
+      10,
+      2
+     ],
+     [
+      "Placebo",
+      14,
+      5
+     ],
+     [
+      "Placebo",
+      15,
+      7
+     ],
+     [
+      "Placebo",
+      19,
+      9.5
+     ],
+     [
+      "Placebo",
+      24,
+      12.5
+     ],
+     [
+      "Placebo",
+      26,
+      14.5
+     ],
+     [
+      "Placebo",
+      29,
+      16
+     ],
+     [
+      "Placebo",
+      33,
+      17
+     ],
+     [
+      "Placebo",
+      38,
+      19
+     ],
+     [
+      "Placebo",
+      45,
+      21
+     ],
+     [
+      "Placebo",
+      52,
+      22
+     ],
+     [
+      "Placebo",
+      66,
+      23
+     ],
+     [
+      "Placebo",
+      85,
+      24
+     ],
+     [
+      "Placebo",
+      120,
+      25
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank all 25 UACR values together, using average ranks for ties, and compute T.",
+    "(ii) Based on the recorded data, is there evidence that UACR is different in these two groups? Make sure to show your intermediate calculations. Give the mean and SD of T, z_T, the printed critical value, the decision and a P range."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{same distribution of UACR with the drug and with placebo}",
+    "alternative": "H_A:\\text{the distributions differ}",
+    "nullWords": "There is no difference in the distributions of the urine albumin-to-creatinine ratio after six months between the drug and placebo groups.",
+    "alternativeWords": "The distributions of the urine albumin-to-creatinine ratio after six months differ between the drug and placebo groups."
+   },
+   "symbols": "\\(T\\) (sum of ranks in the smaller group), \\(n_S\\) (size of the smaller group), \\(n_B\\) (size of the bigger group), \\(\\mu_T\\) (mean of \\(T\\) under the null hypothesis), \\(\\sigma_T\\) (standard deviation of \\(T\\) under the null hypothesis), \\(z_T\\) (standardized rank sum). \\(N\\) (total number of observations, \\(n_S+n_B\\)), \\(\\tau_i\\) (number of tied ranks in the \\(i\\)th set of ties).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{the two population distributions are the same}"
+     ],
+     "work": [
+      "n_S=11\\ (\\text{drug}),\\quad n_B=14\\ (\\text{placebo})"
+     ],
+     "words": "The two groups contain different patients and UACR is strongly skewed, so the procedure is the Mann-Whitney rank-sum test. The null hypothesis is that there is no difference in the distributions of the urine albumin-to-creatinine ratio after six months between the drug and placebo groups."
+    },
+    {
+     "title": "Rank all 25 values and compute T",
+     "general": [
+      "T=\\sum(\\text{ranks in the smaller group})"
+     ],
+     "work": [
+      "8\\to1,\\ 10\\to2,\\ 11\\to3,\\ 12\\to4,\\ 14\\to5",
+      "15,15,15\\to\\frac{6+7+8}{3}=7,\\ 19,19\\to\\frac{9+10}{2}=9.5,\\ 22\\to11,\\ 24,24\\to\\frac{12+13}{2}=12.5,\\ 26,26\\to\\frac{14+15}{2}=14.5",
+      "29\\to16,\\ 33\\to17,\\ 34\\to18,\\ 38\\to19,\\ 40\\to20",
+      "45\\to21,\\ 52\\to22,\\ 66\\to23,\\ 85\\to24,\\ 120\\to25",
+      "T=1+3+4+7+7+9.5+11+12.5+14.5+18+20=107.5",
+      "\\text{placebo sum}=325-107.5=217.5"
+     ],
+     "words": "Most values occur once, but the three values of 15 occupy ranks 6 to 8 and each receives 7, and the pairs 19, 24 and 26 each share two ranks. The drug group is the smaller group."
+    },
+    {
+     "title": "Choose the Normal approximation",
+     "general": [
+      "n_B>8\\Rightarrow T\\sim N(\\mu_T,\\sigma_T^2)"
+     ],
+     "work": [
+      "n_B=14>8"
+     ],
+     "words": "The bigger group has more than 8 observations, so the T table does not apply and T is treated as Normal."
+    },
+    {
+     "title": "Mean of T",
+     "general": [
+      "\\mu_T=\\frac{n_S(n_S+n_B+1)}{2}"
+     ],
+     "work": [
+      "\\mu_T=\\frac{11(11+14+1)}{2}=143"
+     ],
+     "words": "This is the rank sum expected for the drug group if there is no difference between the groups."
+    },
+    {
+     "title": "Tie sum",
+     "general": [
+      "\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)"
+     ],
+     "work": [
+      "(2\\cdot3\\cdot4)+(1\\cdot2\\cdot3)+(1\\cdot2\\cdot3)+(1\\cdot2\\cdot3)=42"
+     ],
+     "words": "The value 15 occurs 3 times (1 set of size 3), and the values 19, 24 and 26 each occur twice (3 sets of size 2). All other values occur once and add nothing."
+    },
+    {
+     "title": "Tie-corrected standard deviation of T",
+     "general": [
+      "\\sigma_T=\\sqrt{\\frac{n_Sn_B(N+1)}{12}-\\frac{n_Sn_B}{12N(N-1)}\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}",
+      "N=n_S+n_B"
+     ],
+     "work": [
+      "N=11+14=25",
+      "\\frac{11(14)(26)}{12}=333.667",
+      "\\frac{11(14)}{12(25)(24)}(42)=0.898333",
+      "\\sigma_T=\\sqrt{333.667-0.898333}=\\sqrt{332.768}=18.2419"
+     ],
+     "words": "There are ties, so the tie-corrected form is used, with N - 1 = 24 in the denominator of the tie term. The ties lower the variance from 333.667 to 332.768."
+    },
+    {
+     "title": "Compute z_T",
+     "general": [
+      "z_T=\\frac{|T-\\mu_T|-\\frac12}{\\sigma_T}"
+     ],
+     "work": [
+      "z_T=\\frac{|107.5-143|-0.5}{18.2419}=\\frac{35}{18.2419}=1.91866"
+     ],
+     "words": "The continuity correction subtracts one half from the distance between T and its mean before dividing by the standard deviation."
+    },
+    {
+     "title": "Read the critical value",
+     "general": [
+      "z_{\\text{critical}}=t_{0.05}(\\infty)"
+     ],
+     "work": [
+      "z_{0.05}=1.9600"
+     ],
+     "words": "Open t_table.pdf, PDF page 2. In the infinity row and the two-tailed 0.05 column, the printed value is 1.9600.",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "∞",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Make the decision and bracket P",
+     "general": [
+      "|z_T|>z_{\\text{critical}}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "|z_T|=1.91866<1.9600",
+      "t_{0.10}(\\infty)=1.6449<1.91866<t_{0.05}(\\infty)=1.9600",
+      "0.05<P<0.10"
+     ],
+     "words": "The statistic is below 1.96, so the null hypothesis is not rejected. In the infinity row it passes the 0.10 column (1.6449) but not the 0.05 column (1.9600), so 0.05 < P < 0.10. The result is close to the cutoff but does not reach it. Without the tie correction the SD would be 18.2665 and z_T = 1.91607, so the decision is the same either way."
+    }
+   ],
+   "conclusion": "T = 107.5 gives z_T = 1.91866, which is less than 1.9600, so the null hypothesis is not rejected (0.05 < P < 0.10). The data do not show a difference in urine albumin after six months between the drug and placebo groups.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "∞",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "drug": [
+     8,
+     11,
+     12,
+     15,
+     15,
+     19,
+     22,
+     24,
+     26,
+     34,
+     40
+    ],
+    "placebo": [
+     10,
+     14,
+     15,
+     19,
+     24,
+     26,
+     29,
+     33,
+     38,
+     45,
+     52,
+     66,
+     85,
+     120
+    ],
+    "nS": 11,
+    "nB": 14,
+    "T": 107.5,
+    "muT": 143.0,
+    "tieSum": 42,
+    "varianceNoTies": 333.6666666666667,
+    "sigmaT": 18.241938858940774,
+    "zT": 1.918655701602998,
+    "critical": 1.96,
+    "exactP": 0.052140485484811774,
+    "reject": false
+   },
+   "module": 27,
+   "tolerance": 0.00959327850801499,
+   "answerName": "z_T statistic",
+   "answer": 1.918655701602998
+  },
+  {
+   "id": "p27-cgm-fasting-glucose-signedrank",
+   "title": "Fasting glucose before and after three months of CGM use",
+   "topic": "s27wilcoxon",
+   "context": "In a study looking at type 2 diabetes, thirteen patients had fasting plasma glucose (the blood sugar level after at least 8 hours without food) measured in milligrams per deciliter (mg/dL). Each patient was evaluated before starting to wear a continuous glucose monitor (CGM, a small skin sensor that reads glucose every few minutes and sends it to a phone) and again after three months of use. The differences were not assumed to be Normally distributed.",
+   "unit": "mg/dL",
+   "table": {
+    "headers": [
+     "Patient",
+     "Before CGM (mg/dL)",
+     "After 3 months (mg/dL)",
+     "Difference (after - before)",
+     "Rank of |difference|",
+     "Signed rank"
+    ],
+    "rows": [
+     [
+      1,
+      112,
+      104,
+      -8,
+      7.5,
+      -7.5
+     ],
+     [
+      2,
+      98,
+      101,
+      3,
+      2,
+      2
+     ],
+     [
+      3,
+      126,
+      118,
+      -8,
+      7.5,
+      -7.5
+     ],
+     [
+      4,
+      104,
+      104,
+      0,
+      "dropped",
+      "dropped"
+     ],
+     [
+      5,
+      131,
+      122,
+      -9,
+      10,
+      -10
+     ],
+     [
+      6,
+      118,
+      121,
+      3,
+      2,
+      2
+     ],
+     [
+      7,
+      109,
+      103,
+      -6,
+      4,
+      -4
+     ],
+     [
+      8,
+      122,
+      110,
+      -12,
+      11,
+      -11
+     ],
+     [
+      9,
+      101,
+      104,
+      3,
+      2,
+      2
+     ],
+     [
+      10,
+      115,
+      107,
+      -8,
+      7.5,
+      -7.5
+     ],
+     [
+      11,
+      127,
+      119,
+      -8,
+      7.5,
+      -7.5
+     ],
+     [
+      12,
+      108,
+      108,
+      0,
+      "dropped",
+      "dropped"
+     ],
+     [
+      13,
+      119,
+      112,
+      -7,
+      5,
+      -5
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Compute the differences (after - before), drop any zero difference, rank the magnitudes with average ranks for ties, attach the signs and compute W.",
+    "(ii) Based on the recorded data, is there evidence that fasting plasma glucose is different before and after three months of CGM use? Make sure to show your intermediate calculations. Give sigma_W, z_W, the printed critical value, the decision and a P range."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{no difference in fasting glucose before and after three months of CGM use}",
+    "alternative": "H_A:\\text{fasting glucose differs before and after three months of CGM use}",
+    "nullWords": "There is no difference in the distributions of fasting plasma glucose before and after three months of CGM use.",
+    "alternativeWords": "The distributions of fasting plasma glucose differ before and after three months of CGM use."
+   },
+   "symbols": "\\(W\\) (sum of the signed ranks), \\(n\\) (number of nonzero differences), \\(\\mu_W\\) (mean of \\(W\\) under the null hypothesis), \\(\\sigma_W\\) (standard deviation of \\(W\\) under the null hypothesis), \\(z_W\\) (standardized signed-rank sum). \\(\\tau_i\\) (number of tied ranks in the \\(i\\)th set of ties).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{signed differences centered on zero}"
+     ],
+     "work": [
+      "n=11>8"
+     ],
+     "words": "The same patients are measured before and after, so the procedure is the Wilcoxon signed-rank test. With 11 nonzero differences the Normal approximation is used. The null hypothesis is that there is no difference in the distributions of fasting plasma glucose before and after three months of CGM use."
+    },
+    {
+     "title": "Compute the differences and drop zeros",
+     "general": [
+      "d_i=\\text{after}_i-\\text{before}_i"
+     ],
+     "work": [
+      "d=(-8,3,-8,0,-9,3,-6,-12,3,-8,-8,0,-7)",
+      "n=13-2=11"
+     ],
+     "words": "Patients 4 and 12 have the same fasting glucose before and after, so those two differences of zero are dropped and n becomes 11. With more than 8 nonzero differences the Normal approximation is used."
+    },
+    {
+     "title": "Rank the magnitudes with ties",
+     "general": [
+      "\\text{tied rank}=\\text{average of the ranks the tied values occupy}"
+     ],
+     "work": [
+      "|d|\\ \\text{sorted}=3,3,3,6,7,8,8,8,8,9,12",
+      "3,3,3\\to\\frac{1+2+3}{3}=2",
+      "8,8,8,8\\to\\frac{6+7+8+9}{4}=7.5",
+      "\\text{signed ranks}=(-7.5,+2,-7.5,-10,+2,-4,-11,+2,-7.5,-7.5,-5)"
+     ],
+     "words": "The three magnitudes of 3 occupy ranks 1 to 3 and each receives 2, and the four magnitudes of 8 occupy ranks 6 to 9 and each receives 7.5. Patients 2, 6 and 9 have a higher glucose after, so their ranks are positive."
+    },
+    {
+     "title": "Compute W",
+     "general": [
+      "W=\\sum\\operatorname{sign}(d_i)\\operatorname{rank}|d_i|"
+     ],
+     "work": [
+      "W=6-60=-54",
+      "\\text{check}\\ \\frac{11(12)}{2}-2(60)=-54"
+     ],
+     "words": "The positive ranks add to 6 and the negative ranks add to 60, so W is negative because most values are lower after."
+    },
+    {
+     "title": "Tie sum",
+     "general": [
+      "\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)"
+     ],
+     "work": [
+      "(3\\cdot4\\cdot5)+(2\\cdot3\\cdot4)=84"
+     ],
+     "words": "There are two sets of ties, of sizes 4 and 3."
+    },
+    {
+     "title": "Tie-corrected standard deviation of W",
+     "general": [
+      "\\sigma_W=\\sqrt{\\frac{n(n+1)(2n+1)}{6}-\\sum\\frac{(\\tau_i-1)\\tau_i(\\tau_i+1)}{12}}"
+     ],
+     "work": [
+      "\\frac{11(12)(23)}{6}=506",
+      "\\sigma_W=\\sqrt{506-\\frac{84}{12}}=\\sqrt{499}=22.3383"
+     ],
+     "words": "The ties reduce the variance by 7, from 506 to 499."
+    },
+    {
+     "title": "Compute z_W",
+     "general": [
+      "z_W=\\frac{|W|-1/2}{\\sigma_W}"
+     ],
+     "work": [
+      "z_W=\\frac{54-0.5}{22.3383}=2.39499"
+     ],
+     "words": "The mean of W under the null hypothesis is zero, so only the continuity correction is subtracted from |W|."
+    },
+    {
+     "title": "Read the critical value",
+     "general": [
+      "z_{\\text{critical}}=t_{0.05}(\\infty)"
+     ],
+     "work": [
+      "z_{0.05}=1.9600"
+     ],
+     "words": "Open t_table.pdf, PDF page 2. In the infinity row and the two-tailed 0.05 column, the printed value is 1.9600.",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "∞",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Make the decision and bracket P",
+     "general": [
+      "|z_W|>z_{\\text{critical}}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "|z_W|=2.39499>1.9600",
+      "t_{0.02}(\\infty)=2.3263<2.39499<t_{0.01}(\\infty)=2.5758",
+      "0.01<P<0.02"
+     ],
+     "words": "The statistic exceeds 1.96, so the null hypothesis is rejected. In the infinity row it passes the 0.02 column (2.3263) but not the 0.01 column (2.5758), so 0.01 < P < 0.02. For comparison, a paired t test on the same differences gives t = -2.95664."
+    }
+   ],
+   "conclusion": "W = -54 and z_W = 2.39499 exceeds 1.9600, so the null hypothesis is rejected (0.01 < P < 0.02). In these data fasting plasma glucose is lower after three months of CGM use than before it.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "∞",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "before": [
+     112.0,
+     98.0,
+     126.0,
+     104.0,
+     131.0,
+     118.0,
+     109.0,
+     122.0,
+     101.0,
+     115.0,
+     127.0,
+     108.0,
+     119.0
+    ],
+    "after": [
+     104.0,
+     101.0,
+     118.0,
+     104.0,
+     122.0,
+     121.0,
+     103.0,
+     110.0,
+     104.0,
+     107.0,
+     119.0,
+     108.0,
+     112.0
+    ],
+    "differences": [
+     -8.0,
+     3.0,
+     -8.0,
+     0.0,
+     -9.0,
+     3.0,
+     -6.0,
+     -12.0,
+     3.0,
+     -8.0,
+     -8.0,
+     0.0,
+     -7.0
+    ],
+    "n": 11,
+    "W": -54.0,
+    "tieSum": 84,
+    "varianceNoTies": 506.0,
+    "sigmaW": 22.338307903688676,
+    "zW": 2.394988923541772,
+    "critical": 1.96,
+    "exactNormalP": 0.01662086736692323,
+    "pairedT": -2.9566372851390548,
+    "reject": true
+   },
+   "module": 27,
+   "tolerance": 0.011974944617708861,
+   "answerName": "z_W statistic",
+   "answer": 2.394988923541772
+  },
+  {
+   "id": "p27-catheter-coating-cfu-kw",
+   "title": "Bacterial attachment to four urinary catheter materials",
+   "topic": "s27kw",
+   "context": "In a laboratory test of urinary catheter materials, 20 catheter segments were divided into four groups of five, uncoated, silver alloy coated, antibiotic coated and hydrophilic coated (a slippery water-attracting surface). Each segment was soaked for 72 hours in urine inoculated with Escherichia coli (E. coli, a common cause of urinary tract infection), and the bacteria attached to the surface were counted as colony-forming units (CFU, the number of colonies that grow on a culture plate) per centimeter of catheter (CFU/cm). The counts are strongly skewed.",
+   "unit": "CFU/cm",
+   "table": {
+    "headers": [
+     "Uncoated (CFU/cm)",
+     "Rank",
+     "Silver alloy (CFU/cm)",
+     "Rank",
+     "Antibiotic (CFU/cm)",
+     "Rank",
+     "Hydrophilic (CFU/cm)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      264,
+      20,
+      39,
+      7,
+      22,
+      3,
+      241,
+      18
+     ],
+     [
+      168,
+      14,
+      21,
+      2,
+      47,
+      10,
+      170,
+      15
+     ],
+     [
+      147,
+      13,
+      37,
+      5,
+      221,
+      17,
+      20,
+      1
+     ],
+     [
+      261,
+      19,
+      33,
+      4,
+      85,
+      11,
+      38,
+      6
+     ],
+     [
+      113,
+      12,
+      45,
+      9,
+      212,
+      16,
+      44,
+      8
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank all 20 counts together and find each group's rank sum and mean rank.",
+    "(ii) Is there a difference in bacterial attachment among the four catheter materials? You cannot assume that the counts are Normally distributed. (Note: If a difference exists, do not identify which groups are different.) Use a significance level of α = 0.05 for your inference."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{count distributions are the same for the four materials}",
+    "alternative": "H_A:\\text{the count distributions differ}",
+    "nullWords": "There is no difference in bacterial attachment among the four catheter materials.",
+    "alternativeWords": "Bacterial attachment differs among the four catheter materials."
+   },
+   "symbols": "\\(k\\) (number of treatment groups), \\(n_t\\) (number of observations in group \\(t\\)), \\(N\\) (total number of observations), \\(R_{ts}\\) (rank of observation \\(s\\) in group \\(t\\)), \\(R_t\\) (rank sum of group \\(t\\)), \\(\\bar R_t\\) (mean rank of group \\(t\\)), \\(\\bar R\\) (mean of all ranks), \\(D\\) (sum of weighted squared differences), \\(H\\) (Kruskal-Wallis statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{count distributions are the same for the four materials}",
+      "H_A:\\text{the count distributions differ}"
+     ],
+     "work": [
+      "k=4,\\quad n_1=5,\\ n_2=5,\\ n_3=5,\\ n_4=5",
+      "\\alpha=0.05"
+     ],
+     "words": "There are four groups made of different catheter segments and the counts are strongly skewed, so the procedure is the Kruskal-Wallis test. The null hypothesis is that there is no difference in bacterial attachment among the four catheter materials."
+    },
+    {
+     "title": "Rank all observations together",
+     "general": [
+      "\\text{rank }1=\\text{smallest},\\ \\dots,\\ \\text{rank }N=\\text{largest}",
+      "N=\\sum_{t=1}^{k}n_t=n_1+n_2+\\cdots+n_k"
+     ],
+     "work": [
+      "N=5+5+5+5=20",
+      "20\\to1,\\ 21\\to2,\\ 22\\to3,\\ \\dots,\\ 261\\to19,\\ 264\\to20"
+     ],
+     "words": "All 20 counts are ranked in one list regardless of group, from 20 (rank 1, hydrophilic) to 264 (rank 20, uncoated). No two values are equal, so there are no tied ranks."
+    },
+    {
+     "title": "Rank sums and mean ranks",
+     "general": [
+      "R_t=\\sum_{s=1}^{n_t}R_{ts}",
+      "\\bar R_t=\\frac{1}{n_t}\\sum_{s=1}^{n_t}R_{ts}"
+     ],
+     "work": [
+      "R_1=78,\\quad \\bar R_1=\\frac{78}{5}=15.6",
+      "R_2=27,\\quad \\bar R_2=\\frac{27}{5}=5.4",
+      "R_3=57,\\quad \\bar R_3=\\frac{57}{5}=11.4",
+      "R_4=48,\\quad \\bar R_4=\\frac{48}{5}=9.6",
+      "\\text{check}\\ 78+27+57+48=210=\\frac{20(21)}{2}"
+     ],
+     "words": "The ranks in each group are added and divided by the group size. The rank sums 78, 27, 57 and 48 add to 210, which is 20(21)/2, so no rank is missing."
+    },
+    {
+     "title": "Mean of all ranks",
+     "general": [
+      "\\bar R=\\frac{1+2+3+\\cdots+N}{N}=\\frac{N+1}{2}"
+     ],
+     "work": [
+      "\\bar R=\\frac{20+1}{2}=10.5"
+     ],
+     "words": "The overall mean rank is (N + 1)/2 = 10.5, the value every group mean rank would be near if there were no difference among the groups."
+    },
+    {
+     "title": "Sum of weighted squared differences D",
+     "general": [
+      "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+     ],
+     "work": [
+      "D=5(15.6-10.5)^2+5(5.4-10.5)^2+5(11.4-10.5)^2+5(9.6-10.5)^2=268.2"
+     ],
+     "words": "Each group's squared distance from 10.5 is weighted by its size n_t, and the weighted squares add to D = 268.2."
+    },
+    {
+     "title": "Kruskal-Wallis statistic H",
+     "general": [
+      "H=\\frac{D}{N(N+1)/12}"
+     ],
+     "work": [
+      "H=\\frac{268.2}{20(21)/12}=\\frac{268.2}{35}=7.6629"
+     ],
+     "words": "D is divided by N(N + 1)/12 = 35, which gives H = 7.6629."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties}\\Rightarrow CF=1,\\ H\\ \\text{unchanged}"
+     ],
+     "words": "No two counts are tied, so the correction factor equals 1 and H stays 7.6629."
+    },
+    {
+     "title": "Degrees of freedom and critical value",
+     "general": [
+      "H\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+     ],
+     "work": [
+      "\\nu=4-1=3",
+      "\\chi^2_{0.05}(3)=7.815",
+      "\\chi^2_{0.025}(3)=9.348,\\quad \\chi^2_{0.01}(3)=11.345"
+     ],
+     "words": "There are k = 4 groups, so ν = 3. Chi_Squared_Table2.pdf, row 3, prints 6.251 in the 0.100 column, 7.815 in the 0.050 column, 9.348 in the 0.025 column and 11.345 in the 0.010 column.",
+     "tableLookup": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "3",
+      "column": "0.050",
+      "value": 7.815,
+      "actualDf": 3,
+      "approximation": false,
+      "otherColumns": {
+       "0.025": 9.348,
+       "0.010": 11.345,
+       "0.005": 12.838
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "H>\\chi^2_{\\alpha}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "H=7.6629<\\chi^2_{0.05}(3)=7.815\\Rightarrow\\text{do not reject }H_0",
+      "6.251<7.6629<7.815\\Rightarrow0.05<P<0.10"
+     ],
+     "words": "H = 7.6629 is smaller than 7.815, so the null hypothesis is not rejected. It is larger than 6.251 in the 0.100 column, so 0.05 < P < 0.10. The result is close to the cutoff but does not reach it."
+    }
+   ],
+   "conclusion": "H = 7.6629 is smaller than the critical value 7.815 (ν = 3), so the null hypothesis is not rejected (0.05 < P < 0.10). There is no evidence of a difference in bacterial attachment among the four catheter materials.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "3",
+    "column": "0.050",
+    "value": 7.815,
+    "actualDf": 3,
+    "approximation": false,
+    "otherColumns": {
+     "0.025": 9.348,
+     "0.010": 11.345,
+     "0.005": 12.838
+    }
+   },
+   "values": {
+    "groups": [
+     [
+      264,
+      168,
+      147,
+      261,
+      113
+     ],
+     [
+      39,
+      21,
+      37,
+      33,
+      45
+     ],
+     [
+      22,
+      47,
+      221,
+      85,
+      212
+     ],
+     [
+      241,
+      170,
+      20,
+      38,
+      44
+     ]
+    ],
+    "n": [
+     5,
+     5,
+     5,
+     5
+    ],
+    "N": 20,
+    "Rt": [
+     78.0,
+     27.0,
+     57.0,
+     48.0
+    ],
+    "meanRanks": [
+     15.6,
+     5.4,
+     11.4,
+     9.6
+    ],
+    "Rbar": 10.5,
+    "D": 268.2,
+    "H": 7.662857142857143,
+    "tieSum": 0,
+    "CF": 1.0,
+    "Hcorrected": 7.662857142857143,
+    "nu": 3,
+    "critical": 7.815,
+    "Prange": "0.05 < P < 0.10"
+   },
+   "module": 27,
+   "tolerance": 0.0383,
+   "answerName": "Kruskal-Wallis H",
+   "answer": 7.6629
+  },
+  {
+   "id": "p27-antiemetic-nausea-friedties",
+   "title": "Nausea scores with three antiemetic regimens, ties within patients",
+   "topic": "s27friedman",
+   "context": "In a clinical trial, twelve patients receiving the same chemotherapy every three weeks were given a different antiemetic (anti-nausea) regimen with each of three cycles, regimen A, regimen B and regimen C, in random order. On the day after each cycle the patient rated nausea on a 0 to 10 scale (0 = no nausea, 10 = worst nausea imaginable). Several patients gave the same rating to two regimens.",
+   "unit": "nausea score (0-10)",
+   "table": {
+    "headers": [
+     "Patient",
+     "Regimen A (0-10)",
+     "Rank",
+     "Regimen B (0-10)",
+     "Rank",
+     "Regimen C (0-10)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      1,
+      6,
+      3,
+      4,
+      2,
+      3,
+      1
+     ],
+     [
+      2,
+      7,
+      3,
+      5,
+      1.5,
+      5,
+      1.5
+     ],
+     [
+      3,
+      5,
+      2.5,
+      5,
+      2.5,
+      3,
+      1
+     ],
+     [
+      4,
+      8,
+      3,
+      6,
+      2,
+      4,
+      1
+     ],
+     [
+      5,
+      6,
+      2.5,
+      6,
+      2.5,
+      5,
+      1
+     ],
+     [
+      6,
+      5,
+      3,
+      4,
+      1.5,
+      4,
+      1.5
+     ],
+     [
+      7,
+      4,
+      2,
+      3,
+      1,
+      5,
+      3
+     ],
+     [
+      8,
+      6,
+      2.5,
+      6,
+      2.5,
+      5,
+      1
+     ],
+     [
+      9,
+      6,
+      3,
+      5,
+      2,
+      2,
+      1
+     ],
+     [
+      10,
+      4,
+      2.5,
+      4,
+      2.5,
+      3,
+      1
+     ],
+     [
+      11,
+      5,
+      1.5,
+      5,
+      1.5,
+      6,
+      3
+     ],
+     [
+      12,
+      3,
+      1.5,
+      5,
+      3,
+      3,
+      1.5
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank within each patient, using average ranks for ties, and compute the rank sums and χ²_r.",
+    "(ii) Compute the correction factor for ties and the corrected χ²_r.",
+    "(iii) Are there differences in nausea score between regimens A, B and C? You can assume there were no carry-over effects between treatment conditions."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{nausea scores are the same with the three regimens}",
+    "alternative": "H_A:\\text{nausea scores differ among the regimens}",
+    "nullWords": "There is no difference in the patients' nausea scores across the three antiemetic regimens.",
+    "alternativeWords": "The patients' nausea scores differ across the three antiemetic regimens."
+   },
+   "symbols": "\\(k\\) (number of treatments, the observations per subject), \\(n\\) (number of subjects), \\(R_{ts}\\) (rank of treatment \\(t\\) within subject \\(s\\)), \\(R_t\\) (rank sum of treatment \\(t\\)), \\(S\\) (sum of squared differences), \\(\\chi_r^2\\) (Friedman statistic), \\(\\nu\\) (degrees of freedom), \\(\\tau_{ij}\\) (number of tied ranks in the \\(i\\)th set of ties within subject \\(j\\)), \\(CF\\) (correction factor).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{nausea scores are the same with the three regimens}",
+      "H_A:\\text{nausea scores differ among the regimens}"
+     ],
+     "work": [
+      "k=3\\ \\text{treatments},\\quad n=12\\ \\text{subjects}",
+      "\\alpha=0.05"
+     ],
+     "words": "The same twelve patients receive all three regimens and the nausea rating is ordinal, so the statistical test is the Friedman test. The null hypothesis is that there is no difference in the patients' nausea scores across the three antiemetic regimens."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "\\text{ranks }1,\\dots,k\\ \\text{within each subject}"
+     ],
+     "work": [
+      "\\text{patient }1:\\ 6\\to3,\\ 4\\to2,\\ 3\\to1",
+      "\\text{patient }2:\\ (7,5,5)\\to(3,1.5,1.5)",
+      "\\text{patient }3:\\ (5,5,3)\\to(2.5,2.5,1)",
+      "\\text{patient }5:\\ (6,6,5)\\to(2.5,2.5,1)"
+     ],
+     "words": "Each patient's three values are ranked from 1 (least nausea) to 3 (most nausea) within that patient. Patients 2, 3, 5, 6, 8, 10, 11 and 12 have tied values, which share the average of the positions they occupy."
+    },
+    {
+     "title": "Rank sum for each treatment",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\sum_t R_t=\\frac{nk(k+1)}{2}"
+     ],
+     "work": [
+      "R_1=30,\\quad R_2=24.5,\\quad R_3=17.5",
+      "\\text{check}\\ 30+24.5+17.5=72=\\frac{12\\cdot3(3+1)}{2}",
+      "\\text{expected under }H_0:\\ \\frac{12(3+1)}{2}=24"
+     ],
+     "words": "The ranks are added down each column. The rank sums 30, 24.5 and 17.5 add to 72 = 12(3)(4)/2, while 24 is expected for each under the null hypothesis."
+    },
+    {
+     "title": "Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [
+      "\\sum R_t^2=900+600.25+306.25=1806.5",
+      "\\chi_r^2=\\frac{12}{12\\cdot3(3+1)}(1806.5)-3\\cdot12(3+1)=150.5417-144=6.5417"
+     ],
+     "words": "The squared rank sums add to 1806.5, and the computing form gives 150.5417 - 144 = 6.5417, the uncorrected statistic."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)}",
+      "\\chi^2_{r,\\text{corrected}}=\\frac{\\chi_r^2}{CF}"
+     ],
+     "work": [
+      "\\sum\\sum(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)=8(2-1)(2)(2+1)=48",
+      "CF=1-\\frac{48}{12\\cdot3(3^2-1)}=1-\\frac{48}{288}=0.83333",
+      "\\chi^2_{r,\\text{corrected}}=\\frac{6.5417}{0.83333}=7.85"
+     ],
+     "words": "Only ties inside the same patient count. There are eight ties of two values, each contributing (2 - 1)(2)(2 + 1) = 6, so the double sum is 48. With nk(k² - 1) = 12(3)(8) = 288, CF = 1 - 48/288 = 0.83333, and the corrected statistic is 6.5417/0.83333 = 7.85."
+    },
+    {
+     "title": "Critical value from the Friedman table",
+     "general": [
+      "k=3,\\ n\\le15\\Rightarrow\\text{Friedman table (Table 10-14)}"
+     ],
+     "work": [
+      "n=12,\\ k=3:\\ 6.17\\ (P=.050),\\ 8.67\\ (P=.011)"
+     ],
+     "words": "Because k = 3 and n = 12 is at most 15, the exact Friedman table applies. Friedman_ChiSquared_Table.pdf, k = 3 treatments, row n = 12, prints 6.17 with P = .050 and 8.67 with P = .011.",
+     "tableLookup": {
+      "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+      "page": 1,
+      "row": "n = 12",
+      "column": "k = 3 treatments, chi_r^2 with P = .050",
+      "value": 6.17,
+      "pValue": 0.05,
+      "printed": [
+       [
+        6.17,
+        0.05
+       ],
+       [
+        8.67,
+        0.011
+       ]
+      ],
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "\\chi_r^2\\ge\\text{critical value}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "\\chi^2_{r,\\text{corrected}}=7.85>6.17\\ (P=.050)\\Rightarrow\\text{reject }H_0",
+      "6.17<7.85<8.67\\Rightarrow0.011<P<0.050",
+      "\\text{uncorrected }6.5417>6.17"
+     ],
+     "words": "The corrected χ²_r = 7.85 exceeds 6.17 but not 8.67, so the null hypothesis is rejected with 0.011 < P < 0.050. The uncorrected 6.5417 leads to the same decision and the same P range."
+    }
+   ],
+   "conclusion": "The corrected χ²_r = 7.85 exceeds the critical value 6.17 for k = 3, n = 12 (P = .050), so the null hypothesis is rejected (0.011 < P < 0.050). There is a difference in nausea scores across the three antiemetic regimens.",
+   "source": "Original practice example in the course style",
+   "lookup": {
+    "path": "sources/tables/Friedman_ChiSquared_Table.pdf",
+    "page": 1,
+    "row": "n = 12",
+    "column": "k = 3 treatments, chi_r^2 with P = .050",
+    "value": 6.17,
+    "pValue": 0.05,
+    "printed": [
+     [
+      6.17,
+      0.05
+     ],
+     [
+      8.67,
+      0.011
+     ]
+    ],
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "matrix": [
+     [
+      6,
+      4,
+      3
+     ],
+     [
+      7,
+      5,
+      5
+     ],
+     [
+      5,
+      5,
+      3
+     ],
+     [
+      8,
+      6,
+      4
+     ],
+     [
+      6,
+      6,
+      5
+     ],
+     [
+      5,
+      4,
+      4
+     ],
+     [
+      4,
+      3,
+      5
+     ],
+     [
+      6,
+      6,
+      5
+     ],
+     [
+      6,
+      5,
+      2
+     ],
+     [
+      4,
+      4,
+      3
+     ],
+     [
+      5,
+      5,
+      6
+     ],
+     [
+      3,
+      5,
+      3
+     ]
+    ],
+    "n": 12,
+    "k": 3,
+    "Rt": [
+     30.0,
+     24.5,
+     17.5
+    ],
+    "sumRt2": 1806.5,
+    "chi2r": 6.541666666666657,
+    "tieSum": 48,
+    "CF": 0.8333333333333334,
+    "chi2rCorrected": 7.849999999999988,
+    "Prange": "0.011 < P < 0.050"
+   },
+   "module": 27,
+   "tolerance": 0.0393,
+   "answerName": "Corrected Friedman statistic χ²_r",
+   "answer": 7.85
+  },
+  {
+   "id": "p27-cvc-infection-km",
+   "title": "Days to catheter-related bloodstream infection with tunneled central venous catheters",
+   "topic": "s27survival",
+   "context": "Fifteen patients receiving long-term intravenous nutrition had a tunneled central venous catheter (a long-term intravenous line passed under the skin into a large vein near the heart) placed and were followed for up to 90 days for a catheter-related bloodstream infection (CRBSI, bacteria in the blood traced to the catheter). Catheters removed for other reasons and catheters still in place without infection at 90 days were censored. The days to CRBSI for patients 1 to 15 were 40, 90+, 12, 52+, 90+, 18+, 75, 31+, 90+, 25, 60+, 18, 90+, 40 and 90+ (censored observations are indicated by a “+” next to their entry).",
+   "unit": "days",
+   "table": {
+    "headers": [
+     "Patient",
+     "Survival time t_i (days)",
+     "Interval i",
+     "Number at risk n_i",
+     "Infections d_i",
+     "F_i = (n_i − d_i)/n_i",
+     "Cumulative Ŝ(t_i)"
+    ],
+    "rows": [
+     [
+      "3",
+      "12",
+      1,
+      15,
+      1,
+      0.933,
+      0.933
+     ],
+     [
+      "12",
+      "18",
+      2,
+      14,
+      1,
+      0.929,
+      0.867
+     ],
+     [
+      "6",
+      "18+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "10",
+      "25",
+      3,
+      12,
+      1,
+      0.917,
+      0.794
+     ],
+     [
+      "8",
+      "31+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "1 and 14",
+      "40",
+      4,
+      10,
+      2,
+      0.8,
+      0.636
+     ],
+     [
+      "4",
+      "52+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "11",
+      "60+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "7",
+      "75",
+      5,
+      6,
+      1,
+      0.833,
+      0.53
+     ],
+     [
+      "2, 5, 9, 13 and 15",
+      "90+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Construct the survival table with the number at risk, the number of infections, the fraction surviving each interval and the cumulative survival. DO NOT use R.",
+    "(ii) Describe the Kaplan-Meier curve. What is the median time to CRBSI?",
+    "(iii) Give the cumulative survival at 75 days."
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)).",
+   "steps": [
+    {
+     "title": "Name the procedure",
+     "general": [
+      "\\hat S(t_j)=\\prod_{i=1}^{m}F_i=\\prod_{i=1}^{m}\\left(\\frac{n_i-d_i}{n_i}\\right),\\quad t_m\\le t_j"
+     ],
+     "work": [
+      "12,\\ 18,\\ 18^{+},\\ 25,\\ 31^{+},\\ 40,\\ 40,\\ 52^{+},\\ 60^{+},\\ 75,\\ 90^{+},\\ 90^{+},\\ 90^{+},\\ 90^{+},\\ 90^{+}",
+      "\\hat S(t_0)=1"
+     ],
+     "words": "Nine patients are censored, so the surviving fraction cannot be found by dividing by the original 15. The Kaplan-Meier product-limit estimate multiplies the fraction surviving each interval, starting from \\(\\hat S(t_0)=1\\). Tied event times form one interval with \\(d_i\\) larger than 1 (two at 40 days). At 18 days an event and a censored time coincide, so the event is counted first and the censored patient is still at risk at 18 days."
+    },
+    {
+     "title": "Fraction surviving each interval and cumulative survival",
+     "general": [
+      "F_i=\\frac{n_i-d_i}{n_i}",
+      "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1})"
+     ],
+     "work": [
+      "i=1:\\ t=12,\\ F_{1}=\\frac{15-1}{15}=0.933,\\ \\hat S=0.933\\times1.000=0.933",
+      "i=2:\\ t=18,\\ F_{2}=\\frac{14-1}{14}=0.929,\\ \\hat S=0.929\\times0.933=0.867",
+      "i=3:\\ t=25,\\ F_{3}=\\frac{12-1}{12}=0.917,\\ \\hat S=0.917\\times0.867=0.794",
+      "i=4:\\ t=40,\\ F_{4}=\\frac{10-2}{10}=0.800,\\ \\hat S=0.800\\times0.794=0.636",
+      "i=5:\\ t=75,\\ F_{5}=\\frac{6-1}{6}=0.833,\\ \\hat S=0.833\\times0.636=0.530"
+     ],
+     "words": "The number at risk \\(n_i\\) counts the patients whose time is at or beyond \\(t_i\\). Each row's fraction surviving is \\((n_i-d_i)/n_i\\), and the cumulative survival is that fraction times the cumulative survival of the row above. The censored rows (18+, 31+, 52+, 60+, 90+) have no fraction of their own and only lower the next \\(n_i\\), so 18+ before 25, 31+ before 40 and 52+ and 60+ before 75 leave the count."
+    },
+    {
+     "title": "Kaplan-Meier curve",
+     "general": [
+      "\\hat S(t)=\\hat S(t_i)\\ \\text{for}\\ t_i\\le t<t_{i+1}"
+     ],
+     "work": [
+      "\\hat S=1\\ (0\\le t<12),\\ 0.933,\\ 0.867,\\ 0.794,\\ 0.636,\\ 0.530\\ (t\\ge75)"
+     ],
+     "words": "The estimate is a step function. It stays flat between event times and drops only at an event time, and after the last event at 75 days it stays at 0.530 until the last censored time at 90 days."
+    },
+    {
+     "title": "Median survival time",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed }t_j\\text{ with }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [
+      "\\hat S(75)=0.530>0.5",
+      "\\text{no observed }t_j\\text{ with }\\hat S(t_j)\\le0.5\\Rightarrow t_{\\text{median}}\\ \\text{not reached}"
+     ],
+     "words": "The lowest value of the curve is 0.530 at 75 days, still above 0.5. No observed time has \\(\\hat S(t_j)\\le0.5\\), so the median survival time is not reached within the follow-up and cannot be given for these data."
+    }
+   ],
+   "conclusion": "The cumulative survival estimates are 0.933, 0.867, 0.794, 0.636 and 0.530 at 12, 18, 25, 40 and 75 days. The curve never falls to 0.5, so the median survival time is not reached, and the estimated probability of remaining free of infection beyond 75 days is 0.530.",
+   "source": "Original practice example in the course style",
+   "lookup": null,
+   "values": {
+    "times": [
+     "40",
+     "90+",
+     "12",
+     "52+",
+     "90+",
+     "18+",
+     "75",
+     "31+",
+     "90+",
+     "25",
+     "60+",
+     "18",
+     "90+",
+     "40",
+     "90+"
+    ],
+    "F": [
+     0.9333333333333333,
+     0.9285714285714286,
+     0.9166666666666666,
+     0.8,
+     0.8333333333333334
+    ],
+    "S": [
+     0.9333333333333333,
+     0.8666666666666667,
+     0.7944444444444444,
+     0.6355555555555555,
+     0.5296296296296297
+    ],
+    "median": null
+   },
+   "module": 27,
+   "tolerance": 0.001,
+   "answerName": "Cumulative survival Ŝ(75)",
+   "answer": 0.52963
+  },
+  {
+   "id": "p27-sepsis-antibody-routput",
+   "title": "Reading survfit and survdiff output for septic mice given an antibody or saline",
+   "topic": "s27r",
+   "context": "Researchers interested in sepsis (a life-threatening body-wide reaction to infection) did a study in mice. Twenty mice with sepsis induced by cecal ligation and puncture (a surgical model that lets gut bacteria leak into the abdomen) were randomly assigned to saline or to an experimental antibody, ten in each group, and observed for up to 72 hours (h). The data are entered with one row per mouse: Time (hours to the death or to the last follow-up), Event (1 = death, 0 = alive at the end of observation) and Group (1 = saline, 2 = antibody). The fit is Fit <- survfit(Surv(Time, Event) ~ Group, data = Data, conf.type = \"plain\", type = \"kaplan-meier\"). The table holds summary(Fit) for Group = 1. For Group = 2 the last row of summary(Fit) is time 44, n.risk 7, n.event 1, survival 0.6, std.err 0.1549. The log-rank test survdiff(Surv(Time, Event) ~ Group, data = Data, rho = 0) prints N = 10 and 10, Observed 8 and 4, Expected 4.18 and 7.82, (O−E)^2/E 3.49 and 1.87, (O−E)^2/V 5.65 and 5.65, and Chisq = 5.6 on 1 degrees of freedom, p = 0.02.",
+   "unit": "hours",
+   "table": {
+    "headers": [
+     "time",
+     "n.risk",
+     "n.event",
+     "survival",
+     "std.err",
+     "lower 95% CI",
+     "upper 95% CI"
+    ],
+    "rows": [
+     [
+      "8",
+      10,
+      1,
+      0.9,
+      0.0949,
+      0.7141,
+      1.0
+     ],
+     [
+      "12",
+      9,
+      1,
+      0.8,
+      0.1265,
+      0.5521,
+      1.0
+     ],
+     [
+      "14",
+      8,
+      2,
+      0.6,
+      0.1549,
+      0.2964,
+      0.904
+     ],
+     [
+      "18",
+      6,
+      1,
+      0.5,
+      0.1581,
+      0.1901,
+      0.81
+     ],
+     [
+      "22",
+      5,
+      1,
+      0.4,
+      0.1549,
+      0.0964,
+      0.704
+     ],
+     [
+      "26",
+      4,
+      1,
+      0.3,
+      0.1449,
+      0.016,
+      0.584
+     ],
+     [
+      "34",
+      3,
+      1,
+      0.2,
+      0.1265,
+      0.0,
+      0.448
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Explain what n.risk, n.event, survival and std.err in the summary table are in the notation of the survival table.",
+    "(ii) Find the median survival time of the saline group from the summary table.",
+    "(iii) Using the survdiff output, is there a difference in survival between the two groups? Use a significance level of α = 0.05 for your inference."
+   ],
+   "hypotheses": {
+    "null": "H_0:S_{\\text{saline}}(t)=S_{\\text{antibody}}(t)",
+    "alternative": "H_A:S_{\\text{saline}}(t)\\ne S_{\\text{antibody}}(t)",
+    "nullWords": "The survival curves of septic mice given saline and septic mice given the antibody are the same.",
+    "alternativeWords": "The survival curves of the two groups of septic mice differ."
+   },
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)), \\(s_{\\hat S(t_j)}\\) (standard error of \\(\\hat S(t_j)\\)), \\(z_\\alpha\\) (two-tailed critical value from the infinity row of the t table), \\(S(t_j)\\) (true survival function), \\(O\\) (observed deaths in a group), \\(E\\) (expected deaths in a group under the null hypothesis), \\(\\chi^2\\) (log-rank chi-square printed by survdiff).",
+   "steps": [
+    {
+     "title": "Match the output columns to the survival table",
+     "general": [
+      "\\text{n.risk}=n_i,\\ \\text{n.event}=d_i,\\ \\text{survival}=\\hat S(t_i),\\ \\text{std.err}=s_{\\hat S(t_i)}"
+     ],
+     "work": [
+      "t=8:\\ n_1=10,\\ d_1=1,\\ \\hat S=\\frac{10-1}{10}=0.9",
+      "s_{\\hat S(8)}=0.9\\sqrt{\\frac{1}{10(9)}}=0.0949"
+     ],
+     "words": "Each row of summary(Fit) is one interval of the survival table, so the printed survival is the Kaplan-Meier product-limit estimate and std.err is its standard error from the same formula as the hand calculation."
+    },
+    {
+     "title": "Plain confidence limits",
+     "general": [
+      "\\hat S(t_j)\\pm z_\\alpha\\cdot s_{\\hat S(t_j)}"
+     ],
+     "work": [
+      "t=8:\\ 0.9\\pm1.96(0.0949)=(0.714,\\ 1.086)\\to(0.714,\\ 1.000)",
+      "t=34:\\ 0.2\\pm1.96(0.1265)=(-0.048,\\ 0.448)\\to(0.000,\\ 0.448)"
+     ],
+     "words": "The option conf.type = \"plain\" gives the interval estimate plus or minus 1.96 standard errors, truncated at 1 and 0."
+    },
+    {
+     "title": "Median survival time of the saline group",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed }t_j\\text{ with }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [
+      "\\hat S(14)=0.6>0.5",
+      "\\hat S(18)=0.5\\le0.5\\Rightarrow t_{\\text{median}}=18\\ \\text{hours}"
+     ],
+     "words": "The survival column first falls to 0.5 or below in the row for 18 hours, so the median survival time of the saline group is 18 hours. The printed survival there equals 0.5, and it counts because the rule uses less than or equal to 0.5. The antibody curve stays at 0.6 after 44 hours, so its median is not reached."
+    },
+    {
+     "title": "State the log-rank hypotheses",
+     "general": [
+      "H_0:S_{\\text{saline}}(t)=S_{\\text{antibody}}(t)"
+     ],
+     "work": [
+      "\\text{rho}=0\\Rightarrow\\text{log-rank test}"
+     ],
+     "words": "The argument rho = 0 makes survdiff run the log-rank test. The null hypothesis is that the survival curves of septic mice given saline and septic mice given the antibody are the same."
+    },
+    {
+     "title": "Read observed and expected deaths",
+     "general": [
+      "\\sum O=\\sum E=\\text{total deaths}"
+     ],
+     "work": [
+      "O_1=8,\\ E_1=4.18",
+      "O_2=4,\\ E_2=7.82",
+      "8+4=4.18+7.82=12"
+     ],
+     "words": "The saline group has 8 deaths against 4.18 expected under the null hypothesis, and the antibody group has 4 against 7.82. Observed minus expected for group 1 is \\(U_L\\), about 3.82."
+    },
+    {
+     "title": "Relate the chi-square to U_L and s_UL",
+     "general": [
+      "\\chi^2=\\frac{(O-E)^2}{V}=\\left(\\frac{U_L}{s_{U_L}}\\right)^2"
+     ],
+     "work": [
+      "\\left(\\frac{3.819}{1.607}\\right)^2=5.65",
+      "\\chi^2=5.6,\\ \\nu=1"
+     ],
+     "words": "The (O−E)^2/V column equals the squared ratio of \\(U_L\\) to its standard error, 5.65. survdiff applies no one-half continuity correction, so its chi-square is larger than \\(z^2=2.066^2=4.27\\), the square of the hand z with the correction."
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "P<\\alpha\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "p=0.02<0.05\\Rightarrow\\text{reject }H_0"
+     ],
+     "words": "The printed P value 0.02 is below 0.05, so the null hypothesis is rejected, the same decision as the hand log-rank test with z = 2.066."
+    }
+   ],
+   "conclusion": "summary(Fit) reproduces the saline survival table with its standard errors and plain 95% limits, and the saline median survival time is 18 hours. survdiff gives Chisq = 5.6 on 1 degree of freedom with p = 0.02, so the survival curves of the two groups differ, with more saline deaths (8) than expected (4.18).",
+   "source": "Original practice example in the course style",
+   "lookup": null,
+   "values": {
+    "saline": [
+     "8",
+     "12",
+     "14",
+     "14",
+     "18",
+     "22",
+     "26",
+     "34",
+     "48+",
+     "72+"
+    ],
+    "antibody": [
+     "20",
+     "28",
+     "36",
+     "44",
+     "60+",
+     "72+",
+     "72+",
+     "72+",
+     "72+",
+     "72+"
+    ],
+    "median": 18.0,
+    "antibodyLast": 0.6,
+    "survdiff": {
+     "N": [
+      10,
+      10
+     ],
+     "Observed": [
+      8,
+      4
+     ],
+     "Expected": [
+      4.18,
+      7.82
+     ],
+     "OE2E": [
+      3.49,
+      1.87
+     ],
+     "OE2V": [
+      5.65,
+      5.65
+     ],
+     "Chisq": 5.6,
+     "df": 1,
+     "p": 0.02
+    },
+    "summaryPrinted": [
+     [
+      8.0,
+      10.0,
+      1.0,
+      0.9,
+      0.0949,
+      0.7141,
+      1.0
+     ],
+     [
+      12.0,
+      9.0,
+      1.0,
+      0.8,
+      0.1265,
+      0.5521,
+      1.0
+     ],
+     [
+      14.0,
+      8.0,
+      2.0,
+      0.6,
+      0.1549,
+      0.2964,
+      0.904
+     ],
+     [
+      18.0,
+      6.0,
+      1.0,
+      0.5,
+      0.1581,
+      0.1901,
+      0.81
+     ],
+     [
+      22.0,
+      5.0,
+      1.0,
+      0.4,
+      0.1549,
+      0.0964,
+      0.704
+     ],
+     [
+      26.0,
+      4.0,
+      1.0,
+      0.3,
+      0.1449,
+      0.016,
+      0.584
+     ],
+     [
+      34.0,
+      3.0,
+      1.0,
+      0.2,
+      0.1265,
+      0.0,
+      0.448
+     ]
+    ]
+   },
+   "module": 27,
+   "tolerance": 0.5,
+   "answerName": "Saline median survival time (hours)",
+   "answer": 18.0
+  }
+ ]
+}

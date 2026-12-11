@@ -1,0 +1,3644 @@
+{
+ "notes": [
+  "All data are invented for practice. Critical values are the printed ones. Chi_Squared_Table2.pdf page 1 rows 2, 3 and 5 (ν = 5 for k = 6 readers, 9.236, 11.070, 12.833, 15.086, 16.750). Friedman_ChiSquared_Table.pdf page 1, k = 3 rows n = 5 (5.20 P = .093, 6.40 P = .039, 8.40 P = .008) and n = 11 (6.54 P = .043, 8.91 P = .011), and k = 4 row n = 8 (7.65 P = .049, 10.35 P = .010).",
+  "Friedman k = 4 rows use the chi_r^2 values visible in sources/tables/Friedman_ChiSquared_Table.pdf, whose k = 4 P column is cropped on the right. The P values come from the same Table 10-14 on sources/session25.pdf page 11, recorded exactly as in the lecture case s25-orig-lactate-friedk4 (step tableLookup on the class file with pSource, case lookup on page 11 with a note). The solution words call it the complete copy of Table 10-14.",
+  "s25choose has one Kruskal-Wallis design and one Friedman design. Each starts with an added step 'Choose the statistical test' that rules out the Mann-Whitney and Wilcoxon tests (two groups or two measurements), the other rank test (different individuals versus same subjects) and the parametric analog (one-way or repeated measures analysis of variance, because the data are not Normal). The Friedman-design choose case uses the values keys and step layout of the Friedman lecture cases, so it has 8 steps, while the Kruskal-Wallis lecture choose case s25-mood-kw has 9. The check script compares step counts with the ref case that has the same values keys.",
+  "A Friedman table result counts as reaching a printed value when it is at or above it (as in the ref FEV1 and mood cases). The 0.05-level cutoff is the smallest printed value whose P is at most 0.05, so in rows whose first printed P is above .05 (k = 3, n = 5, 6, 7 and k = 4, n = 3, 4, 7) the first value is not the cutoff. A statistic equal to a printed value gets that printed P. Chi-square P ranges use the printed columns of Chi_Squared_Table2.pdf, and a non-rejecting chi-square result is placed against the 0.100 column (P > 0.10 or 0.05 < P < 0.10). The friedchi cases that use the chi-square table carry the extra values keys nu and critical, as s25-orig-sleep-friedchi does.",
+  "Outcome mix. Do not reject: n25-saccade-distractor-kw (P > 0.10), n25-tbi-outcome-kwties (P > 0.10) and n25-stroop-time-of-day-friedk4 (P > 0.049). n25-dbs-tapping-choose lands exactly on the printed 6.40 in row n = 5, whose first printed value 5.20 has P = .093, so P = 0.039. Chi-square approximation: n25-migraine-acute-friedchi (k = 4, n = 10, with ties inside nine patients, the correction moves P from 0.01 < P < 0.025 to 0.005 < P < 0.01) and n25-low-vision-print-size-friedchi (k = 6, ν = 5).",
+  "Quiz. Six numeric questions are tied to cases and recomputed by the check script, and four are conceptual. m2-n25-qa05 and m2-n25-qa06 use the chi-square P range as a distractor for a case that must use the Friedman table, and the reverse.",
+  "Wording. context and tasks keep the course phrases with their punctuation, including the curly quotes in 'Note: you still need to “test” the null hypothesis, even though the question was phrased using an alternative hypothesis.' and '(Note: If a difference exists, do not identify which groups are different.)'. words, conclusion and the hypotheses in words contain no colons or semicolons. As in the ref cases, the tables show the ranks next to the data because the cases are worked solutions."
+ ],
+ "session": 27,
+ "cases": [
+  {
+   "id": "n27-visual-search-older-adults",
+   "title": "Visual search time in younger and older adults",
+   "topic": "s27ci",
+   "context": "In a large online study looking at visual search (finding one target shape among many distractor shapes on a screen), search time (time elapsed between the appearance of the display and the subject's key press) was recorded for 412 adults aged 20 to 30 years (Younger) and 388 adults aged 60 to 70 years (Older). The table below shows the mean and standard deviation (SD) of search time in milliseconds (ms) for each group. Assume that any quantities of interest are Normally distributed.",
+   "unit": "ms",
+   "table": {
+    "headers": [
+     "Group",
+     "Sample size",
+     "Mean Search Time (ms)",
+     "SD (ms)"
+    ],
+    "rows": [
+     [
+      "Younger",
+      412,
+      1184,
+      236
+     ],
+     [
+      "Older",
+      388,
+      1231,
+      251
+     ]
+    ]
+   },
+   "tasks": [
+    "What is the 95% confidence interval for the difference in mean search time between the Younger and Older groups?",
+    "Using only your confidence interval, is there evidence that mean search time is different in these two groups? Please state how you reached your conclusions."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\mu_1-\\mu_2=0",
+    "alternative": "H_A:\\mu_1-\\mu_2\\ne0",
+    "nullWords": "The population mean search time is the same in the Younger and Older groups.",
+    "alternativeWords": "The population mean search time is different in the Younger and Older groups."
+   },
+   "symbols": "\\(\\bar x_i\\) (group sample mean), \\(s_i\\) (group sample SD), \\(n_i\\) (group sample size), \\(s^2\\) (pooled variance), \\(s_d\\) (SE of the difference), \\(d\\) (sample difference), \\(\\Delta\\) (population difference).",
+   "steps": [
+    {
+     "title": "Define the contrast and hypotheses",
+     "general": [
+      "\\Delta=\\mu_1-\\mu_2"
+     ],
+     "work": [
+      "\\Delta=\\mu_{\\mathrm{younger}}-\\mu_{\\mathrm{older}}"
+     ],
+     "words": "The procedure is a pooled two-sample t confidence interval for the difference between two independent means. Keep the direction Younger minus Older throughout. The null hypothesis says that the population mean search time is the same in the Younger and Older groups. The two-sided alternative says that the two population means are different."
+    },
+    {
+     "title": "Calculate the observed difference",
+     "general": [
+      "d=\\bar x_1-\\bar x_2"
+     ],
+     "work": [
+      "d=1184-1231=-47"
+     ],
+     "words": "This is the sample estimate of the population difference in ms."
+    },
+    {
+     "title": "Square both group SDs",
+     "general": [
+      "v_1=s_1^2",
+      "v_2=s_2^2"
+     ],
+     "work": [
+      "v_1=236^2=55696",
+      "v_2=251^2=63001"
+     ],
+     "words": "Each SD is squared before pooling, giving variances in squared measurement units."
+    },
+    {
+     "title": "Pool both variance contributions",
+     "general": [
+      "s^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}"
+     ],
+     "work": [
+      "(n_1-1)s_1^2=(412-1)(55696)=22891056",
+      "(n_2-1)s_2^2=(388-1)(63001)=24381387",
+      "s^2=\\frac{22891056+24381387}{412+388-2}=\\frac{47272443}{798}=59238.65"
+     ],
+     "words": "Weight each group variance by its own degrees of freedom, add the contributions, and divide by the combined degrees of freedom."
+    },
+    {
+     "title": "Calculate the SE of the difference",
+     "general": [
+      "s_d=\\sqrt{\\frac{s^2}{n_1}+\\frac{s^2}{n_2}}"
+     ],
+     "work": [
+      "s_d=\\sqrt{\\frac{59238.65}{412}+\\frac{59238.65}{388}}=\\sqrt{296.4601}=17.21802"
+     ],
+     "words": "Add the two mean-variance contributions inside the root, then take the root. This restores the original measurement units."
+    },
+    {
+     "title": "Find degrees of freedom and the t cutoff",
+     "general": [
+      "\\nu=n_1+n_2-2",
+      "t_c=t_\\alpha(\\nu)"
+     ],
+     "work": [
+      "\\nu=412+388-2=798",
+      "\\alpha=1-0.95=0.05",
+      "t_{0.05}(798)\\approx t_{0.05}(\\infty)=1.9600"
+     ],
+     "words": "The printed t table has no row for 798 degrees of freedom (df). On PDF page 2, the infinity row and combined two-tail 0.05 column give 1.9600. This is a Normal approximation for a large df, not an exact lookup. A conservative printed alternative is row 200, value 1.972, which gives a slightly wider interval and the same decision.",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "infinity",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": 798,
+      "approximation": true
+     }
+    },
+    {
+     "title": "Calculate the margin",
+     "general": [
+      "M=t_c s_d"
+     ],
+     "work": [
+      "M=1.96(17.21802)=33.74731"
+     ],
+     "words": "Multiply the positive cutoff by the standard error of the difference."
+    },
+    {
+     "title": "Calculate both bounds",
+     "general": [
+      "L=d-M",
+      "U=d+M"
+     ],
+     "work": [
+      "L=-47-33.74731=-80.74731",
+      "U=-47+33.74731=-13.25269"
+     ],
+     "words": "The bounds retain the Younger minus Older subtraction order."
+    },
+    {
+     "title": "Make the decision using the interval",
+     "general": [
+      "0\\notin[L,U]\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "[-80.74731,-13.25269]"
+     ],
+     "words": "Zero is outside the interval. Reject the equal-means null at the matching two-sided 0.05 level, so P < 0.05. No separate t statistic is required."
+    }
+   ],
+   "conclusion": "The 95% confidence interval for Younger minus Older is -80.74731 to -13.25269 ms. The interval does not contain 0, so there is a difference in mean search time (P < 0.05), with Younger lower.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "infinity",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": 798,
+    "approximation": true
+   },
+   "values": {
+    "n1": 412,
+    "n2": 388,
+    "x1": 1184,
+    "x2": 1231,
+    "s1": 236,
+    "s2": 251,
+    "confidence": 0.95,
+    "df": 798,
+    "variance": 59238.65037593985,
+    "se": 17.218015737565242,
+    "critical": 1.96,
+    "difference": -47,
+    "margin": 33.74731084562787,
+    "lower": -80.74731084562788,
+    "upper": -13.252689154372128,
+    "reject": true
+   },
+   "module": 27,
+   "tolerance": 0.4037365542281394,
+   "alternativeTableAnswer": {
+    "row": "200",
+    "critical": 1.972,
+    "lower": -80.95392703447865
+   },
+   "answerName": "Lower endpoint",
+   "answer": -80.74731084562788
+  },
+  {
+   "id": "n27-b-amygdala-anxiety",
+   "title": "Amygdala response to fearful faces and trait anxiety",
+   "topic": "s27reg",
+   "context": "In a study looking at mood and threat processing, 10 adults completed a trait anxiety questionnaire (a score from 20 to 80, where higher means more anxious). Each adult then viewed fearful and neutral faces during functional magnetic resonance imaging (fMRI), and the amygdala response was recorded as the percent signal change (%) for fearful faces compared with neutral faces. The data are listed in the table below. Note: some useful summations have already been calculated for you below, which you can use. In answering the questions below, DO NOT use R. Assume that any quantities of interest are Normally distributed.",
+   "unit": "",
+   "table": {
+    "headers": [
+     "Subject",
+     "Trait anxiety score x",
+     "Amygdala response y (%)",
+     "x²",
+     "y²",
+     "xy"
+    ],
+    "rows": [
+     [
+      1,
+      28,
+      0.21,
+      784,
+      0.0441,
+      5.88
+     ],
+     [
+      2,
+      31,
+      0.35,
+      961,
+      0.1225,
+      10.85
+     ],
+     [
+      3,
+      35,
+      0.18,
+      1225,
+      0.0324,
+      6.3
+     ],
+     [
+      4,
+      38,
+      0.42,
+      1444,
+      0.1764,
+      15.96
+     ],
+     [
+      5,
+      41,
+      0.39,
+      1681,
+      0.1521,
+      15.99
+     ],
+     [
+      6,
+      44,
+      0.55,
+      1936,
+      0.3025,
+      24.2
+     ],
+     [
+      7,
+      47,
+      0.48,
+      2209,
+      0.2304,
+      22.56
+     ],
+     [
+      8,
+      52,
+      0.71,
+      2704,
+      0.5041,
+      36.92
+     ],
+     [
+      9,
+      55,
+      0.52,
+      3025,
+      0.2704,
+      28.6
+     ],
+     [
+      10,
+      60,
+      0.8,
+      3600,
+      0.64,
+      48
+     ],
+     [
+      "Total",
+      431,
+      4.61,
+      19569,
+      2.4749,
+      215.26
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Calculate the correlation (Pearson coefficient) between amygdala response and trait anxiety score.",
+    "(ii) Is the correlation different from zero? Use a significance level of α = 0.05 for your inference, then give the P range."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\rho=0",
+    "alternative": "H_A:\\rho\\ne0",
+    "nullWords": "There is no linear relationship between amygdala response and trait anxiety score in the population, so the population correlation is zero.",
+    "alternativeWords": "Amygdala response and trait anxiety score are linearly related in the population, so the population correlation is not zero."
+   },
+   "symbols": "\\(r\\) (sample correlation coefficient), \\(\\rho\\) (population correlation), \\(b\\) (slope), \\(n\\) (number of pairs), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "Calculate the deviation totals from the sums",
+     "general": [
+      "\\sum(x-\\bar x)^2=\\sum x^2-\\frac{(\\sum x)^2}{n}",
+      "\\sum(y-\\bar y)^2=\\sum y^2-\\frac{(\\sum y)^2}{n}",
+      "\\sum(x-\\bar x)(y-\\bar y)=\\sum xy-\\frac{\\sum x\\sum y}{n}"
+     ],
+     "work": [
+      "\\sum(x-\\bar x)^2=19569-\\frac{431^2}{10}=19569-18576.1=992.9",
+      "\\sum(y-\\bar y)^2=2.4749-\\frac{4.61^2}{10}=2.4749-2.12521=0.34969",
+      "\\sum(x-\\bar x)(y-\\bar y)=215.26-\\frac{431(4.61)}{10}=215.26-198.691=16.569"
+     ],
+     "words": "The totals in the bottom row of the table give the three deviation totals that the correlation needs."
+    },
+    {
+     "title": "Calculate r from the deviation totals",
+     "general": [
+      "r=\\frac{\\sum(x-\\bar x)(y-\\bar y)}{\\sqrt{\\sum(x-\\bar x)^2\\sum(y-\\bar y)^2}}"
+     ],
+     "work": [
+      "r=\\frac{16.569}{\\sqrt{(992.9)(0.34969)}}=\\frac{16.569}{\\sqrt{347.2072}}=\\frac{16.569}{18.6335}=0.8892051"
+     ],
+     "words": "The units cancel, so r has no units."
+    },
+    {
+     "title": "Check with the slope relation",
+     "general": [
+      "b=\\frac{\\sum(x-\\bar x)(y-\\bar y)}{\\sum(x-\\bar x)^2}",
+      "r=\\frac{\\sqrt{\\sum(x-\\bar x)^2}}{\\sqrt{\\sum(y-\\bar y)^2}}\\cdot b"
+     ],
+     "work": [
+      "b=\\frac{16.569}{992.9}=0.01668748",
+      "r=\\sqrt{\\frac{992.9}{0.34969}}(0.01668748)=53.28576(0.01668748)=0.8892051"
+     ],
+     "words": "The slope relation gives the same value, and r has the same sign as b."
+    },
+    {
+     "title": "Square r",
+     "general": [
+      "r^2"
+     ],
+     "work": [
+      "r^2=0.8892051^2=0.7906857"
+     ],
+     "words": "About 79.07% of the variation in amygdala response is accounted for by the linear relationship with trait anxiety score."
+    },
+    {
+     "title": "Calculate the t statistic",
+     "general": [
+      "t=r\\sqrt{\\frac{n-2}{1-r^2}}"
+     ],
+     "work": [
+      "t=0.8892051\\sqrt{\\frac{8}{0.2093143}}=0.8892051\\sqrt{38.22003}=5.497275"
+     ],
+     "words": "The null hypothesis states that the population correlation is zero. This statistic equals the slope statistic b divided by its standard error for the same data."
+    },
+    {
+     "title": "Find the degrees of freedom and the 0.05 cutoff",
+     "general": [
+      "\\nu=n-2",
+      "t_c=t_{0.05}(\\nu)"
+     ],
+     "work": [
+      "\\nu=10-2=8",
+      "t_{0.05}(8)=2.306"
+     ],
+     "words": "Start with α = 0.05. Open t_table.pdf, PDF page 1, row 8, two-tailed column 0.05. The printed cutoff is 2.306.",
+     "classTable": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 1,
+      "row": "8",
+      "column": "0.05",
+      "value": 2.306,
+      "actualDf": 8,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Decide and give the P range",
+     "general": [
+      "|t|>t_{0.001}(\\nu)\\Rightarrow P<0.001"
+     ],
+     "work": [
+      "5.497275>2.306",
+      "t_{0.001}(8)=5.041",
+      "5.497275>5.041\\Rightarrow P<0.001"
+     ],
+     "words": "Reject the null hypothesis of zero correlation. Row 8, column 0.001 prints 5.041. The statistic exceeds the largest printed cutoff, so P < 0.001.",
+     "classTable": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 1,
+      "row": "8",
+      "column": "0.001",
+      "value": 5.041,
+      "actualDf": 8,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Interpret r",
+     "general": [
+      "r\\to+1"
+     ],
+     "work": [
+      "r=0.889"
+     ],
+     "words": "A value this close to +1 indicates a strong positive linear relationship, so adults with higher trait anxiety tend to show a larger amygdala response to fearful faces. A correlation does not show that one causes the other."
+    }
+   ],
+   "conclusion": "The correlation is r = 0.8892. The statistic t = 5.497 with ν = 8 exceeds \\(t_{0.05}(8)=2.306\\) and \\(t_{0.001}(8)=5.041\\), so the correlation is different from zero (P < 0.001).",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 1,
+    "row": "8",
+    "column": "0.05",
+    "value": 2.306,
+    "actualDf": 8,
+    "approximation": false
+   },
+   "values": {
+    "n": 10,
+    "sxy": 16.56899999999999,
+    "sxx": 992.9000000000015,
+    "syy": 0.34968999999999983,
+    "r": 0.8892050818725568,
+    "r2": 0.7906856776279804,
+    "t": 5.497274918217989,
+    "df": 8,
+    "critical": 2.306,
+    "reject": true
+   },
+   "module": 27,
+   "tolerance": 0.004446025409362784,
+   "answerName": "Correlation coefficient r",
+   "answer": 0.8892050818725568
+  },
+  {
+   "id": "n27-b-absolute-pitch-start-age",
+   "title": "Absolute pitch and the age at which lessons began",
+   "topic": "s27reg",
+   "context": "A study was reported concerning absolute pitch (naming a musical note with no reference tone) in 50 conservatory students. Each student took a note-naming test and was scored as having absolute pitch (coded 1) or not (coded 0). The age at which music lessons began (StartAge, in years) was recorded and ranged from 3 to 14 years. R fitted glm(AP ~ StartAge, family = \"binomial\") and printed the coefficient table below.",
+   "unit": "probability",
+   "table": {
+    "headers": [
+     "Term",
+     "Estimate",
+     "Std. Error",
+     "z value",
+     "Pr(>|z|)"
+    ],
+    "rows": [
+     [
+      "(Intercept)",
+      1.43806,
+      0.80818,
+      1.779,
+      "0.0752"
+     ],
+     [
+      "StartAge",
+      -0.26473,
+      0.10317,
+      -2.566,
+      "0.0103"
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Based on the R output, is the trend between the probability of absolute pitch and StartAge statistically significant?",
+    "(ii) What is the probability of absolute pitch for a student who began lessons at age 4? What is it for a student who began at age 12?",
+    "(iii) The odds of absolute pitch for a student who began lessons at age 4 are __ : 1.",
+    "(iv) By what factor do the odds of absolute pitch change for each additional year of StartAge?"
+   ],
+   "hypotheses": {
+    "null": "H_0:\\beta_1=0",
+    "alternative": "H_1:\\beta_1\\ne0",
+    "nullWords": "The probability of absolute pitch does not change with the age at which lessons began.",
+    "alternativeWords": "The probability of absolute pitch changes with the age at which lessons began."
+   },
+   "symbols": "\\(b_0, b_1\\) (maximum-likelihood estimates), \\(x\\) (age at which lessons began, in years), \\(p\\) (probability of absolute pitch), \\(e^{b_1}\\) (odds multiplier per year).",
+   "steps": [
+    {
+     "title": "Test the StartAge coefficient",
+     "general": [
+      "z=\\frac{b_1}{s_{b_1}}"
+     ],
+     "work": [
+      "z=\\frac{-0.26473}{0.10317}=-2.566",
+      "|-2.566|>1.960;\\ |-2.566|>2.3263;\\ |-2.566|<2.5758"
+     ],
+     "words": "The procedure is logistic regression, because the outcome is yes or no. Use the infinity row of t_table.pdf, PDF page 2, for the Normal cutoffs. The magnitude exceeds the 0.05 cutoff of 1.960 and the 0.02 cutoff of 2.3263, but it falls just short of the 0.01 cutoff of 2.5758. The null hypothesis is rejected with 0.01 < P < 0.02. R prints 0.0103.",
+     "classTable": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "∞",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Probability for lessons from age 4",
+     "general": [
+      "p=\\frac{1}{1+e^{-(b_0+b_1x)}}"
+     ],
+     "work": [
+      "b_0+b_1(4)=1.43806-0.26473(4)=0.37914",
+      "p=\\frac{1}{1+e^{-0.37914}}=0.5937"
+     ],
+     "words": "For a student who began at age 4 the estimated probability of absolute pitch is about 0.59."
+    },
+    {
+     "title": "Probability for lessons from age 12",
+     "general": [
+      "p=\\frac{1}{1+e^{-(b_0+b_1x)}}"
+     ],
+     "work": [
+      "b_0+b_1(12)=1.43806-0.26473(12)=-1.73870",
+      "p=\\frac{1}{1+e^{1.73870}}=0.1495"
+     ],
+     "words": "The slope is negative, so the probability falls as the starting age rises. For a student who began at age 12 it is about 0.15."
+    },
+    {
+     "title": "Odds for lessons from age 4",
+     "general": [
+      "\\text{odds}=\\frac{p}{1-p}=e^{b_0+b_1x}"
+     ],
+     "work": [
+      "\\text{odds}=e^{0.37914}=1.46",
+      "\\frac{0.5937}{1-0.5937}=1.46"
+     ],
+     "words": "Both routes give the same odds, about 1.46 to 1. Odds above 1 mean that absolute pitch is more likely than not at this starting age."
+    },
+    {
+     "title": "Odds multiplier per year",
+     "general": [
+      "\\frac{\\text{odds}(x+1)}{\\text{odds}(x)}=e^{b_1}"
+     ],
+     "work": [
+      "e^{-0.26473}=0.7674"
+     ],
+     "words": "Each additional year before lessons begin multiplies the odds of absolute pitch by about 0.767, a 23% decrease in the odds."
+    }
+   ],
+   "conclusion": "The trend between the probability of absolute pitch and StartAge is statistically significant (z = -2.566, 0.01 < P < 0.02). The estimated probability is 0.5937 for lessons from age 4 and 0.1495 for lessons from age 12. The odds of absolute pitch at a starting age of 4 are about 1.46 to 1, and the odds fall by a factor of 0.7674 for each additional year.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "∞",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "b0": 1.43806,
+    "b1": -0.26473,
+    "p4": 0.5936656646573863,
+    "p12": 0.14947813397762652,
+    "odds4": 1.4610275652851694,
+    "oddsPerYear": 0.7674131235495231,
+    "z": -2.5659590966366195,
+    "halfwayAge": 5.432176179503644
+   },
+   "module": 27,
+   "tolerance": 0.002968,
+   "answerName": "Probability",
+   "answer": 0.5936656646573863
+  },
+  {
+   "id": "n27-b-maze-lesion",
+   "title": "Radial maze errors before and after a hippocampal lesion",
+   "topic": "s27paired",
+   "context": "Researchers interested in spatial memory did a study to evaluate the effect of a hippocampal lesion (surgical damage to the hippocampus, a brain structure used for remembering places) on performance in an eight-arm radial maze. Each rat was evaluated in a test session before the lesion (measurement 1) and again in a test session two weeks after the lesion (measurement 2). The number of working memory errors (entries into an arm that was already visited in that session) was recorded.",
+   "unit": "errors",
+   "table": {
+    "headers": [
+     "Rat",
+     "Before lesion (errors)",
+     "After lesion (errors)"
+    ],
+    "rows": [
+     [
+      1,
+      6,
+      11
+     ],
+     [
+      2,
+      8,
+      12
+     ],
+     [
+      3,
+      5,
+      9
+     ],
+     [
+      4,
+      9,
+      10
+     ],
+     [
+      5,
+      7,
+      13
+     ],
+     [
+      6,
+      4,
+      3
+     ],
+     [
+      7,
+      8,
+      12
+     ],
+     [
+      8,
+      6,
+      11
+     ],
+     [
+      9,
+      7,
+      9
+     ],
+     [
+      10,
+      5,
+      10
+     ]
+    ]
+   },
+   "tasks": [
+    "Based on the recorded data, is there evidence that the number of working memory errors is different in these two states? Assume that any quantities of interest are Normally distributed. DO NOT use R.",
+    "Provide your result in a single complete sentence that would convey your conclusion in a way that could be understood by a non-expert in statistics or medicine (e.g., a typical reader of a local newspaper)."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\delta=0",
+    "alternative": "H_A:\\delta\\ne0",
+    "nullWords": "The hippocampal lesion produces no change in the mean number of working memory errors (the true mean after-minus-before difference is zero).",
+    "alternativeWords": "The hippocampal lesion changes the mean number of working memory errors (the true mean after-minus-before difference is not zero)."
+   },
+   "symbols": "\\(d_i\\) (difference in subject \\(i\\)), \\(\\bar d\\) (mean difference), \\(s_d\\) (SD of the differences), \\(s_{\\bar d}\\) (standard error of the mean difference), \\(\\delta\\) (true mean difference), \\(n\\) (number of subjects), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\delta=0",
+      "H_A:\\delta\\ne0"
+     ],
+     "work": [
+      "\\delta=\\mu_{\\mathrm{after}}-\\mu_{\\mathrm{before}}"
+     ],
+     "words": "Each rat is measured under both conditions, so the procedure is the paired t test on the within-rat differences. The hippocampal lesion produces no change in the mean number of working memory errors (the true mean after-minus-before difference is zero). The hippocampal lesion changes the mean number of working memory errors (the true mean after-minus-before difference is not zero)."
+    },
+    {
+     "title": "Form one difference per rat",
+     "general": [
+      "d_i=x1_i-x2_i,\\quad i=1,\\dots,n"
+     ],
+     "work": [
+      "d_i=(11-6,12-8,9-5,10-9,13-7,3-4,12-8,11-6,9-7,10-5)",
+      "d_i=(5,4,4,1,6,-1,4,5,2,5),\\quad n=10"
+     ],
+     "words": "Subtract in the same direction for every rat (after minus before). Rat 6 has a difference of the opposite sign and it keeps its minus sign. The analysis now uses only these 10 numbers."
+    },
+    {
+     "title": "Calculate the mean difference",
+     "general": [
+      "\\bar d=\\frac{1}{n}\\sum_{i=1}^{n}d_i"
+     ],
+     "work": [
+      "\\bar d=\\frac{35}{10}=3.5"
+     ],
+     "words": "The mean difference estimates the true mean change \\(\\delta\\) in errors."
+    },
+    {
+     "title": "Calculate the SD of the differences",
+     "general": [
+      "s_d^2=\\frac{1}{n-1}\\sum_{i=1}^{n}(d_i-\\bar d)^2",
+      "s_d=\\sqrt{s_d^2}"
+     ],
+     "work": [
+      "\\sum(d_i-\\bar d)^2=42.5",
+      "s_d^2=\\frac{42.5}{9}=4.72222",
+      "s_d=\\sqrt{4.72222}=2.17307"
+     ],
+     "words": "Square each deviation of a difference from the mean difference, add them, divide by \\(n-1\\), and take the root."
+    },
+    {
+     "title": "Calculate the standard error of the mean difference",
+     "general": [
+      "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+     ],
+     "work": [
+      "s_{\\bar d}=\\frac{2.17307}{\\sqrt{10}}=0.687184"
+     ],
+     "words": "The standard error describes how much the mean difference varies from sample to sample."
+    },
+    {
+     "title": "Calculate the t statistic",
+     "general": [
+      "t=\\frac{\\bar d-\\delta}{s_{\\bar d}}=\\frac{\\bar d}{s_{\\bar d}}\\quad(\\delta=0\\text{ under }H_0)"
+     ],
+     "work": [
+      "t=\\frac{3.5}{0.687184}=5.09325"
+     ],
+     "words": "Under the null hypothesis the true mean difference is zero, so the numerator is the mean difference itself."
+    },
+    {
+     "title": "Find the degrees of freedom and the critical value",
+     "general": [
+      "\\nu=n-1",
+      "t_c=t_{0.05}(\\nu)"
+     ],
+     "work": [
+      "\\nu=10-1=9",
+      "t_{0.05}(9)=2.262"
+     ],
+     "words": "Start with \\(\\alpha=0.05\\). Open t_table.pdf, PDF page 1. Use row 9 and the two-tailed 0.05 column. The printed cutoff is 2.262.",
+     "classTable": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 1,
+      "row": "9",
+      "column": "0.05",
+      "value": 2.262,
+      "actualDf": 9,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Make the decision and bracket P",
+     "general": [
+      "|t|>t_\\alpha(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "|t|=5.09325>t_{0.05}(9)=2.262",
+      "|t|=5.09325>t_{0.001}(9)=4.781",
+      "P<0.001"
+     ],
+     "words": "The statistic exceeds the 0.05 cutoff, so reject the null hypothesis. In row 9 it also passes the 0.001 column (4.781), which is the last printed column, so P < 0.001."
+    }
+   ],
+   "conclusion": "The mean after-minus-before difference is 3.5 errors, t = 5.09325 with 9 degrees of freedom, beyond the cutoff 2.262. Reject the null hypothesis. There is a difference in the number of working memory errors between the two states (P < 0.001). In plain words, the rats made about three and a half more maze errors per session after the lesion than before it, and this change is larger than chance alone would explain.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 1,
+    "row": "9",
+    "column": "0.05",
+    "value": 2.262,
+    "actualDf": 9,
+    "approximation": false
+   },
+   "values": {
+    "n": 10,
+    "differences": [
+     5,
+     4,
+     4,
+     1,
+     6,
+     -1,
+     4,
+     5,
+     2,
+     5
+    ],
+    "dbar": 3.5,
+    "sumSqDev": 42.5,
+    "varianceD": 4.722222222222222,
+    "sd": 2.173067468400883,
+    "se": 0.6871842709362768,
+    "t": 5.093248125762992,
+    "df": 9,
+    "critical": 2.262,
+    "exactP": 0.0006510644456964673,
+    "reject": true
+   },
+   "module": 27,
+   "tolerance": 0.02546624062881496,
+   "answerName": "t statistic",
+   "answer": 5.093248125762992
+  },
+  {
+   "id": "n27-b-motion-coherence-colour",
+   "title": "Motion coherence threshold with white, red and green dots",
+   "topic": "s27rmanova",
+   "context": "A study was reported concerning motion perception. Four subjects with normal vision viewed a field of moving dots and judged whether the dots drifted to the left or to the right. The motion coherence threshold (the smallest percentage of dots that must move in the same direction for the subject to be correct on 75% of trials) was measured in percent (%) for each subject with white dots, with red dots and with green dots, in random order. Assume that any quantities of interest are Normally distributed.",
+   "unit": "%",
+   "table": {
+    "headers": [
+     "Subject",
+     "White dots Threshold (%)",
+     "Red dots Threshold (%)",
+     "Green dots Threshold (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      12.4,
+      13.6,
+      11.8
+     ],
+     [
+      "2",
+      9.6,
+      9.4,
+      10.3
+     ],
+     [
+      "3",
+      15.2,
+      16.1,
+      14.6
+     ],
+     [
+      "4",
+      11,
+      12.2,
+      11.5
+     ]
+    ]
+   },
+   "tasks": [
+    "Is there a difference in motion coherence threshold under the three conditions? DO NOT use R. Make sure to show your intermediate calculations.",
+    "Use a significance level of \\(\\alpha=0.05\\) for your inference. Provide your result in a single complete sentence that would convey your conclusion in a way that could be understood by a non-expert in statistics or medicine (e.g., a typical reader of a local newspaper)."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\mu_{white}=\\mu_{red}=\\mu_{green}",
+    "alternative": "H_A:\\text{not all three population means are equal}",
+    "nullWords": "The mean motion coherence threshold is the same with white, red and green dots.",
+    "alternativeWords": "The mean motion coherence threshold differs for at least one of the three dot colours."
+   },
+   "symbols": "\\(x_{ts}\\) (observation for treatment \\(t\\), subject \\(s\\)), \\(m\\) (number of treatments), \\(n\\) (number of subjects), \\(\\bar S_s\\) (subject mean), \\(\\bar T_t\\) (treatment mean), \\(\\bar X\\) (grand mean), \\(SS\\) (sum of squares), \\(DF\\) (degrees of freedom), \\(MS\\) (mean square), \\(F\\) (F statistic).",
+   "steps": [
+    {
+     "title": "State the procedure and design",
+     "general": [
+      "x_{ts},\\quad t=1,\\dots,m,\\quad s=1,\\dots,n"
+     ],
+     "work": [
+      "m=3\\ \\text{treatments},\\quad n=4\\ \\text{subjects}"
+     ],
+     "words": "The same 4 subjects are measured under all 3 dot colours, so the observations are repeated measures on the same subjects. The procedure is repeated measures ANOVA. It removes the differences between subjects from the error term before comparing the colours."
+    },
+    {
+     "title": "State the hypotheses",
+     "general": [
+      "H_0:\\mu_1=\\mu_2=\\dots=\\mu_m"
+     ],
+     "work": [
+      "H_0:\\mu_{white}=\\mu_{red}=\\mu_{green}"
+     ],
+     "words": "The mean motion coherence threshold is the same with white, red and green dots. The mean motion coherence threshold differs for at least one of the three dot colours."
+    },
+    {
+     "title": "Calculate each subject mean",
+     "general": [
+      "\\bar S_s=\\frac{1}{m}\\sum_{t=1}^{m}x_{ts}"
+     ],
+     "work": [
+      "\\bar S_1=\\frac{12.4+13.6+11.8}{3}=12.6",
+      "\\bar S_2=\\frac{9.6+9.4+10.3}{3}=9.7667",
+      "\\bar S_3=\\frac{15.2+16.1+14.6}{3}=15.3",
+      "\\bar S_4=\\frac{11+12.2+11.5}{3}=11.5667"
+     ],
+     "words": "Average each subject across all 3 treatments. Each row of the table gives one subject mean."
+    },
+    {
+     "title": "Calculate the treatment means and the grand mean",
+     "general": [
+      "\\bar T_t=\\frac{1}{n}\\sum_{s=1}^{n}x_{ts}",
+      "\\bar X=\\frac{1}{m}\\sum_{t=1}^{m}\\bar T_t"
+     ],
+     "work": [
+      "\\bar T_1=\\frac{12.4+9.6+15.2+11}{4}=12.05",
+      "\\bar T_2=\\frac{13.6+9.4+16.1+12.2}{4}=12.825",
+      "\\bar T_3=\\frac{11.8+10.3+14.6+11.5}{4}=12.05",
+      "\\bar X=\\frac{12.05+12.825+12.05}{3}=12.3083"
+     ],
+     "words": "Average each column over the 4 subjects. The grand mean is the mean of all 12 observations, which equals the mean of the treatment means."
+    },
+    {
+     "title": "Calculate the within-subjects sum of squares",
+     "general": [
+      "SS_{wit\\,subjs}=\\sum_{s=1}^{n}\\sum_{t=1}^{m}(x_{ts}-\\bar S_s)^2=\\sum_{s=1}^{n}SS_s"
+     ],
+     "work": [
+      "SS_1=(12.4-12.6)^2+(13.6-12.6)^2+(11.8-12.6)^2=1.68",
+      "SS_2=(9.6-9.7667)^2+(9.4-9.7667)^2+(10.3-9.7667)^2=0.4467",
+      "SS_3=(15.2-15.3)^2+(16.1-15.3)^2+(14.6-15.3)^2=1.14",
+      "SS_4=(11-11.5667)^2+(12.2-11.5667)^2+(11.5-11.5667)^2=0.7267",
+      "SS_{wit\\,subjs}=1.68+0.4467+1.14+0.7267=3.9933"
+     ],
+     "words": "Each subject is compared only with its own mean, so differences between subjects never enter this sum. It holds the treatment effect plus residual scatter."
+    },
+    {
+     "title": "Calculate the treatment sum of squares",
+     "general": [
+      "SS_{treat}=n\\sum_{t=1}^{m}(\\bar T_t-\\bar X)^2"
+     ],
+     "work": [
+      "SS_{treat}=4\\left[(12.05-12.3083)^2+(12.825-12.3083)^2+(12.05-12.3083)^2\\right]=1.6017"
+     ],
+     "words": "Multiply by n because each treatment mean involves n subjects."
+    },
+    {
+     "title": "Calculate the residual sum of squares",
+     "general": [
+      "SS_{res}=SS_{wit\\,subjs}-SS_{treat}"
+     ],
+     "work": [
+      "SS_{res}=3.9933-1.6017=2.3917"
+     ],
+     "words": "The residual is the within-subject variation that the treatment means do not explain."
+    },
+    {
+     "title": "Find the degrees of freedom and mean squares",
+     "general": [
+      "DF_{treat}=m-1,\\quad DF_{res}=(n-1)(m-1)",
+      "MS_{treat}=\\frac{SS_{treat}}{DF_{treat}},\\quad MS_{res}=\\frac{SS_{res}}{DF_{res}}"
+     ],
+     "work": [
+      "DF_{treat}=3-1=2,\\quad DF_{res}=(4-1)(3-1)=6",
+      "MS_{treat}=\\frac{1.6017}{2}=0.800833,\\quad MS_{res}=\\frac{2.3917}{6}=0.398611"
+     ],
+     "words": "Each sum of squares is divided by its own degrees of freedom to give a variance estimate."
+    },
+    {
+     "title": "Calculate the F statistic",
+     "general": [
+      "F=\\frac{MS_{treat}}{MS_{res}}"
+     ],
+     "work": [
+      "F=\\frac{0.800833}{0.398611}=2.0091"
+     ],
+     "words": "Treatment variance is compared with residual variance. Values near 1 or below are what equal treatment means produce."
+    },
+    {
+     "title": "Find the critical value",
+     "general": [
+      "F_{crit}=F_{\\alpha}(DF_{treat},DF_{res})=F_{\\alpha}(\\nu_n,\\nu_d)"
+     ],
+     "work": [
+      "F_{0.05}(2,6)=5.14",
+      "F_{0.01}(2,6)=10.92"
+     ],
+     "words": "Start with α = 0.05. Open F_table.pdf, PDF page 1. Use numerator column ν_n=2 and denominator row ν_d=6. The lightface entry 5.14 is the 0.05 cutoff and the boldface entry 10.92 is the 0.01 cutoff. Swapping the two df selects a different, wrong cell.",
+     "classTable": {
+      "path": "sources/tables/F_table.pdf",
+      "page": 1,
+      "row": "6",
+      "column": "2 (0.05 lightface)",
+      "value": 5.14,
+      "actualDf": [
+       2,
+       6
+      ],
+      "approximation": false
+     }
+    },
+    {
+     "title": "Make the decision",
+     "general": [
+      "F>F_{crit}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "F=2.0091<5.14"
+     ],
+     "words": "The F statistic is below the 0.05 cutoff, so do not reject the null hypothesis (P > 0.05)."
+    }
+   ],
+   "conclusion": "F = 2.009 with 2 and 6 degrees of freedom is below F_0.05(2,6) = 5.14. Do not reject H0 (P > 0.05). There is no evidence of a difference in mean motion coherence threshold under the three dot colours. In plain words, this study does not show that the colour of the dots changes how well people see which way they move. No pairwise comparisons are made because the overall test does not reject.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/F_table.pdf",
+    "page": 1,
+    "row": "6",
+    "column": "2 (0.05 lightface)",
+    "value": 5.14,
+    "actualDf": [
+     2,
+     6
+    ],
+    "approximation": false
+   },
+   "values": {
+    "n": 4,
+    "m": 3,
+    "subjectMeans": [
+     12.6,
+     9.766666666666667,
+     15.299999999999999,
+     11.566666666666668
+    ],
+    "treatmentMeans": [
+     12.05,
+     12.825,
+     12.05
+    ],
+    "grandMean": 12.308333333333332,
+    "subjectSS": [
+     1.6799999999999982,
+     0.4466666666666673,
+     1.1400000000000028,
+     0.7266666666666658
+    ],
+    "ssWithin": 3.993333333333334,
+    "ssTreat": 1.6016666666666608,
+    "ssRes": 2.3916666666666733,
+    "ssBetween": 48.13583333333329,
+    "ssTotal": 52.12916666666667,
+    "dfTreat": 2,
+    "dfRes": 6,
+    "msTreat": 0.8008333333333304,
+    "msRes": 0.3986111111111122,
+    "F": 2.0090592334494644,
+    "exactP": 0.21483016502609573,
+    "critical": 5.14,
+    "critical01": 10.92,
+    "reject": false,
+    "pRange": "P>0.05"
+   },
+   "module": 27,
+   "tolerance": 0.010045,
+   "answerName": "F statistic",
+   "answer": 2.0090592334494644
+  },
+  {
+   "id": "n27-b-phantom-pain-mirror",
+   "title": "Phantom limb pain before and after mirror therapy",
+   "topic": "s27mcnemar",
+   "context": "A study was reported concerning phantom limb pain (pain felt in a limb that has been amputated). Twenty-eight amputees were asked whether they had felt phantom limb pain in the past week. Each subject was asked before and again after four weeks of mirror therapy (watching the reflection of the intact limb move in a mirror placed where the missing limb would be). The table below shows the number of subjects with each pair of answers.",
+   "unit": "subjects",
+   "table": {
+    "headers": [
+     "Before (rows) by After (columns)",
+     "After therapy: pain",
+     "After therapy: no pain"
+    ],
+    "rows": [
+     [
+      "Before therapy: pain",
+      6,
+      15
+     ],
+     [
+      "Before therapy: no pain",
+      5,
+      2
+     ]
+    ]
+   },
+   "tasks": [
+    "Based on the recorded data, is there evidence that the presence of phantom limb pain is different before and after mirror therapy? DO NOT use R.",
+    "Use a significance level of \\(\\alpha=0.05\\) for your inference and apply the Yates correction (the continuity correction for a 2 x 2 table). Please state how you reached your conclusions."
+   ],
+   "hypotheses": {
+    "null": "H_0:P(\\text{pain}\\to\\text{no pain})=P(\\text{no pain}\\to\\text{pain})",
+    "alternative": "H_A:P(\\text{pain}\\to\\text{no pain})\\ne P(\\text{no pain}\\to\\text{pain})",
+    "nullWords": "Mirror therapy has no effect on phantom limb pain, so a subject whose answer changes is equally likely to change from pain to no pain as from no pain to pain.",
+    "alternativeWords": "The two directions of change are not equally likely, so the presence of phantom limb pain differs before and after mirror therapy."
+   },
+   "symbols": "\\(a,d\\) (subjects with the same result both times), \\(b,c\\) (subjects whose result changes), \\(E\\) (expected number in each change cell), \\(\\chi^2\\) (McNemar chi-square), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure",
+     "general": [
+      "\\begin{array}{c|cc}&\\text{O1}&\\text{O2}\\\\\\hline \\text{O1}&a&b\\\\ \\text{O2}&c&d\\end{array}"
+     ],
+     "work": [
+      "a=6,\\ b=15,\\ c=5,\\ d=2"
+     ],
+     "words": "Each amputee answers twice, before and after the therapy, so the two answers are paired nominal data. This design is the nominal version of the paired t test, and the procedure is McNemar's test."
+    },
+    {
+     "title": "State the hypotheses",
+     "general": [
+      "H_0:P(\\text{O1}\\to\\text{O2})=P(\\text{O2}\\to\\text{O1})"
+     ],
+     "work": [
+      "H_0:P(\\text{pain}\\to\\text{no pain})=P(\\text{no pain}\\to\\text{pain})"
+     ],
+     "words": "Mirror therapy has no effect on phantom limb pain, so a subject whose answer changes is equally likely to change from pain to no pain as from no pain to pain. The two directions of change are not equally likely, so the presence of phantom limb pain differs before and after mirror therapy."
+    },
+    {
+     "title": "Show why the independent chi-square is wrong here",
+     "general": [
+      "E_{ij}=\\frac{R_iC_j}{N},\\quad \\chi^2=\\sum_i\\sum_j\\frac{(|O_{ij}-E_{ij}|-\\frac12)^2}{E_{ij}}"
+     ],
+     "work": [
+      "E_{11}=\\frac{21(11)}{28}=8.25,\\ E_{12}=12.75,\\ E_{21}=2.75,\\ E_{22}=4.25",
+      "\\chi^2=2.446<\\chi^2_{0.05}(1)=3.841"
+     ],
+     "words": "Treating the before and after answers as two independent samples gives chi-square = 2.446, which would wrongly suggest no change. The rows and columns describe the same subjects, so they are not independent and this test is not valid for the design."
+    },
+    {
+     "title": "Identify the subjects who change",
+     "general": [
+      "b=\\text{O1}\\to\\text{O2},\\quad c=\\text{O2}\\to\\text{O1}"
+     ],
+     "work": [
+      "b=15,\\quad c=5,\\quad b+c=20"
+     ],
+     "words": "Only discordant subjects carry information about a change. Here b counts subjects with pain before and no pain after and c counts subjects with no pain before and pain after. The concordant cells a = 6 and d = 2 do not enter the statistic."
+    },
+    {
+     "title": "Calculate the expected number in each change cell",
+     "general": [
+      "E=\\frac{b+c}{2}"
+     ],
+     "work": [
+      "E=\\frac{15+5}{2}=10"
+     ],
+     "words": "If the null hypothesis is true, the changes split evenly in the two directions."
+    },
+    {
+     "title": "Calculate the McNemar chi-square with Yates correction",
+     "general": [
+      "\\chi^2=\\frac{(|b-E|-\\frac12)^2}{E}+\\frac{(|c-E|-\\frac12)^2}{E}"
+     ],
+     "work": [
+      "\\chi^2=\\frac{(|15-10|-\\frac12)^2}{10}+\\frac{(|5-10|-\\frac12)^2}{10}=4.05"
+     ],
+     "words": "Subtract one half from each absolute difference before squaring because the table is 2 x 2 (Yates correction)."
+    },
+    {
+     "title": "Find the critical value",
+     "general": [
+      "\\nu=1,\\quad \\chi^2_{crit}=\\chi^2_{\\alpha}(1)"
+     ],
+     "work": [
+      "\\chi^2_{0.05}(1)=3.841"
+     ],
+     "words": "Start with α = 0.05. Open Chi_Squared_Table2.pdf, PDF page 1. Row df = 1, column χ².050 gives 3.841. The same row gives 2.706 in the .100 column, 5.024 in the .025 column, 6.635 in the .010 column and 7.879 in the .005 column for a P range.",
+     "classTable": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "1",
+      "column": "0.050",
+      "value": 3.841,
+      "actualDf": 1,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Make the decision",
+     "general": [
+      "\\chi^2>\\chi^2_{crit}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "\\chi^2=4.05>3.841,\\quad 0.025<P<0.05"
+     ],
+     "words": "Reject the null hypothesis because the statistic is above the cutoff. The P range is 0.025<P<0.05."
+    }
+   ],
+   "conclusion": "McNemar chi-square = 4.05 with 1 df exceeds chi-square_0.05(1) = 3.841 but not chi-square_0.025(1) = 5.024. Reject H0, 0.025 < P < 0.05. There is a difference in the presence of phantom limb pain before and after mirror therapy. Of the 20 subjects who changed, 15 lost the pain and 5 gained it. The statistic is only a little above the cutoff, so the evidence is modest.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "1",
+    "column": "0.050",
+    "value": 3.841,
+    "actualDf": 1,
+    "approximation": false
+   },
+   "values": {
+    "a": 6,
+    "b": 15,
+    "c": 5,
+    "d": 2,
+    "N": 28,
+    "E": 10,
+    "chi2": 4.05,
+    "df": 1,
+    "critical": 3.841,
+    "reject": true,
+    "pRange": "0.025<P<0.05",
+    "exactP": 0.0441713449084427,
+    "independentChi2": 2.445632798573975,
+    "independentExpected": [
+     [
+      8.25,
+      12.75
+     ],
+     [
+      2.75,
+      4.25
+     ]
+    ]
+   },
+   "module": 27,
+   "tolerance": 0.02025,
+   "answerName": "Chi-square",
+   "answer": 4.05
+  },
+  {
+   "id": "n27-b-meditation-eeg-kmeans",
+   "title": "Single k-means iteration: EEG power during a breathing exercise",
+   "topic": "s27ml",
+   "context": "In a study of meditation, electroencephalography (EEG, a recording of the brain's electrical activity from the scalp) was used to measure alpha power (Alpha, the strength of the 8 to 12 Hz brain rhythm, in μV²) and theta power (Theta, the strength of the 4 to 8 Hz brain rhythm, in μV²) in 5 adults during a slow breathing exercise. The data were standardized to avoid any issues associated with differences in scale; the scaled data are unitless.",
+   "unit": "unitless (scaled)",
+   "table": {
+    "headers": [
+     "Subject",
+     "Alpha",
+     "Theta"
+    ],
+    "rows": [
+     [
+      1,
+      2,
+      6
+     ],
+     [
+      2,
+      3,
+      8
+     ],
+     [
+      3,
+      5,
+      3
+     ],
+     [
+      4,
+      8,
+      2
+     ],
+     [
+      5,
+      7,
+      5
+     ]
+    ]
+   },
+   "tasks": [
+    "Based on the resulting data listed in the table below, perform a single iteration of the k-Means algorithm with k = 2. Use the Euclidian distance formula for your calculations. Use the following two initial centroids: C1 (Alpha = 3, Theta = 3) and C2 (Alpha = 6, Theta = 6).",
+    "As part of your final answer, provide the cluster labels for each of the 5 data points AND the new centroids of the two updated clusters after this single iteration. Make sure to show your intermediate calculations."
+   ],
+   "hypotheses": null,
+   "symbols": "\\(x_i\\) (feature vector of entry \\(i\\)), \\(c_j\\) (centroid of cluster \\(j\\)), \\(d_{ij}\\) (distance from entry \\(i\\) to centroid \\(j\\)), \\(y_i\\) (cluster label of entry \\(i\\)), \\(n_j\\) (number of entries in cluster \\(j\\)), \\(k\\) (number of clusters).",
+   "steps": [
+    {
+     "title": "Distances for subject 1",
+     "general": [
+      "d(q,r)=\\sqrt{(q_1-r_1)^2+(q_2-r_2)^2}"
+     ],
+     "work": [
+      "d_{11}=\\sqrt{(2-3)^2+(6-3)^2}=\\sqrt{10}=3.16228",
+      "d_{12}=\\sqrt{(2-6)^2+(6-6)^2}=\\sqrt{16}=4"
+     ],
+     "words": "Subject 1 is (2, 6)."
+    },
+    {
+     "title": "Distances for subject 2",
+     "general": [
+      "d(q,r)=\\sqrt{(q_1-r_1)^2+(q_2-r_2)^2}"
+     ],
+     "work": [
+      "d_{21}=\\sqrt{(3-3)^2+(8-3)^2}=\\sqrt{25}=5",
+      "d_{22}=\\sqrt{(3-6)^2+(8-6)^2}=\\sqrt{13}=3.60555"
+     ],
+     "words": "Subject 2 is (3, 8)."
+    },
+    {
+     "title": "Distances for subject 3",
+     "general": [
+      "d(q,r)=\\sqrt{(q_1-r_1)^2+(q_2-r_2)^2}"
+     ],
+     "work": [
+      "d_{31}=\\sqrt{(5-3)^2+(3-3)^2}=\\sqrt{4}=2",
+      "d_{32}=\\sqrt{(5-6)^2+(3-6)^2}=\\sqrt{10}=3.16228"
+     ],
+     "words": "Subject 3 is (5, 3)."
+    },
+    {
+     "title": "Distances for subject 4",
+     "general": [
+      "d(q,r)=\\sqrt{(q_1-r_1)^2+(q_2-r_2)^2}"
+     ],
+     "work": [
+      "d_{41}=\\sqrt{(8-3)^2+(2-3)^2}=\\sqrt{26}=5.09902",
+      "d_{42}=\\sqrt{(8-6)^2+(2-6)^2}=\\sqrt{20}=4.47214"
+     ],
+     "words": "Subject 4 is (8, 2)."
+    },
+    {
+     "title": "Distances for subject 5",
+     "general": [
+      "d(q,r)=\\sqrt{(q_1-r_1)^2+(q_2-r_2)^2}"
+     ],
+     "work": [
+      "d_{51}=\\sqrt{(7-3)^2+(5-3)^2}=\\sqrt{20}=4.47214",
+      "d_{52}=\\sqrt{(7-6)^2+(5-6)^2}=\\sqrt{2}=1.41421"
+     ],
+     "words": "Subject 5 is (7, 5)."
+    },
+    {
+     "title": "Assign labels",
+     "general": [
+      "y_i=\\arg\\min_{j}\\lVert x_i-c_j\\rVert_2,\\quad i=1,\\dots,n,\\ j=1,\\dots,k"
+     ],
+     "work": [
+      "y_1=1\\ (3.16228<4)",
+      "y_2=2\\ (3.60555<5)",
+      "y_3=1\\ (2<3.16228)",
+      "y_4=2\\ (4.47214<5.09902)",
+      "y_5=2\\ (1.41421<4.47214)"
+     ],
+     "words": "Each subject goes to the centroid with the smaller distance."
+    },
+    {
+     "title": "New centroids",
+     "general": [
+      "c_j=\\frac{1}{n_j}\\sum_{i:y_i=j}x_i,\\quad j=1,\\dots,k"
+     ],
+     "work": [
+      "C_1=\\left(\\frac{2+5}{2},\\frac{6+3}{2}\\right)=(3.5,4.5)",
+      "C_2=\\left(\\frac{3+8+7}{3},\\frac{8+2+5}{3}\\right)=(6,5)"
+     ],
+     "words": "Cluster 1 averages subjects 1 and 3. Cluster 2 averages subjects 2, 4 and 5. Each feature is averaged separately."
+    }
+   ],
+   "conclusion": "The labels are subjects 1 and 3 in cluster 1 and subjects 2, 4 and 5 in cluster 2. After one iteration the new centroids are C1 = (3.5, 4.5) and C2 = (6, 5).",
+   "source": "Original neuroscience practice example",
+   "lookup": null,
+   "values": {
+    "points": [
+     [
+      2,
+      6
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      7,
+      5
+     ]
+    ],
+    "initial": [
+     [
+      3,
+      3
+     ],
+     [
+      6,
+      6
+     ]
+    ],
+    "distC1": [
+     3.1622776601683795,
+     5.0,
+     2.0,
+     5.0990195135927845,
+     4.47213595499958
+    ],
+    "distC2": [
+     4.0,
+     3.605551275463989,
+     3.1622776601683795,
+     4.47213595499958,
+     1.4142135623730951
+    ],
+    "labels": [
+     1,
+     2,
+     1,
+     2,
+     2
+    ],
+    "newC1": [
+     3.5,
+     4.5
+    ],
+    "newC2": [
+     6.0,
+     5.0
+    ]
+   },
+   "module": 27,
+   "tolerance": 0.0175,
+   "answerName": "New centroid C1 Alpha coordinate",
+   "answer": 3.5
+  },
+  {
+   "id": "n27-b-dyslexia-screen-sensspec",
+   "title": "Classroom dyslexia screening test in second grade",
+   "topic": "s27ml",
+   "context": "In a reading study, 240 second-grade children took a 10-minute dyslexia screening test (letter-sound knowledge and rapid naming of colors and objects). All children also had a full assessment by a reading specialist, which found dyslexia (a specific difficulty learning to read despite adequate teaching) in 30 children. The screening results against the full assessment are shown below. Dyslexia is the positive class.",
+   "unit": "proportion",
+   "table": {
+    "headers": [
+     "Actual \\ Predicted",
+     "No dyslexia",
+     "Dyslexia",
+     "Row total"
+    ],
+    "rows": [
+     [
+      "No dyslexia",
+      176,
+      34,
+      210
+     ],
+     [
+      "Dyslexia",
+      5,
+      25,
+      30
+     ],
+     [
+      "Column total",
+      181,
+      59,
+      240
+     ]
+    ]
+   },
+   "tasks": [
+    "Identify TP, TN, FP and FN.",
+    "Compute the sensitivity and the specificity of the screening test.",
+    "Compute the accuracy and state which kind of error the screening test makes more often."
+   ],
+   "hypotheses": null,
+   "symbols": "\\(TP\\) (true positives), \\(TN\\) (true negatives), \\(FP\\) (false positives), \\(FN\\) (false negatives), \\(n\\) (number of test cases).",
+   "steps": [
+    {
+     "title": "Name the four cells",
+     "general": [
+      "\\text{positive}=\\text{Dyslexia},\\ \\text{negative}=\\text{No dyslexia}"
+     ],
+     "work": [
+      "TN=176,\\ FP=34,\\ FN=5,\\ TP=25"
+     ],
+     "words": "Rows are the specialist's findings and columns are the screening results. A child with dyslexia who passes the screen is a false negative."
+    },
+    {
+     "title": "Compute the sensitivity",
+     "general": [
+      "\\text{sensitivity}=\\frac{TP}{TP+FN}"
+     ],
+     "work": [
+      "\\text{sensitivity}=\\frac{25}{25+5}=\\frac{25}{30}=0.83333"
+     ],
+     "words": "Only the dyslexia row is used. The screen flags 25 of the 30 children with dyslexia."
+    },
+    {
+     "title": "Compute the specificity",
+     "general": [
+      "\\text{specificity}=\\frac{TN}{TN+FP}"
+     ],
+     "work": [
+      "\\text{specificity}=\\frac{176}{176+34}=\\frac{176}{210}=0.8381"
+     ],
+     "words": "Only the no-dyslexia row is used. The screen clears 176 of the 210 children without dyslexia."
+    },
+    {
+     "title": "Compute the accuracy",
+     "general": [
+      "\\text{accuracy}=\\frac{TP+TN}{TP+TN+FP+FN}"
+     ],
+     "work": [
+      "\\text{accuracy}=\\frac{25+176}{240}=\\frac{201}{240}=0.8375"
+     ],
+     "words": "There are 34 false positives and 5 false negatives. Most errors are children without dyslexia who are flagged, and the full assessment then clears them."
+    }
+   ],
+   "conclusion": "The screening test finds 25 of the 30 children with dyslexia, a sensitivity of 0.83333, and clears 176 of the 210 children without dyslexia, a specificity of 0.8381. The accuracy is 0.8375, and most of the errors are false positives.",
+   "source": "Original neuroscience practice example",
+   "lookup": null,
+   "values": {
+    "TN": 176,
+    "FP": 34,
+    "FN": 5,
+    "TP": 25,
+    "n": 240,
+    "accuracy": 0.8375,
+    "sensitivity": 0.8333333333333334,
+    "specificity": 0.8380952380952381
+   },
+   "module": 27,
+   "tolerance": 0.004166666666666667,
+   "answerName": "Sensitivity",
+   "answer": 0.8333333333333334
+  },
+  {
+   "id": "n27-b-freezing-extinction",
+   "title": "Freezing time in mice with and without extinction training",
+   "topic": "s27mw",
+   "context": "Researchers interested in fear memory did a study in mice using fear conditioning (pairing a tone with a mild foot shock so the tone alone comes to cause fear). One day after conditioning, mice were randomly assigned to extinction training (the tone played 30 times with no shock) or to no extinction training. On the next day each mouse heard the tone for 5 minutes and freezing time (complete stillness except for breathing) was recorded in seconds (s). Ten mice had extinction training and twelve did not. Freezing times were skewed to the right, with a few very long times.",
+   "unit": "s",
+   "table": {
+    "headers": [
+     "Group",
+     "Freezing time (s)",
+     "Rank (all 22 together)"
+    ],
+    "rows": [
+     [
+      "Extinction",
+      38,
+      1
+     ],
+     [
+      "Extinction",
+      52,
+      4
+     ],
+     [
+      "Extinction",
+      61,
+      6
+     ],
+     [
+      "Extinction",
+      45,
+      2
+     ],
+     [
+      "Extinction",
+      120,
+      16
+     ],
+     [
+      "Extinction",
+      74,
+      9.5
+     ],
+     [
+      "Extinction",
+      49,
+      3
+     ],
+     [
+      "Extinction",
+      58,
+      5
+     ],
+     [
+      "Extinction",
+      212,
+      21
+     ],
+     [
+      "Extinction",
+      66,
+      8
+     ],
+     [
+      "No extinction",
+      95,
+      13
+     ],
+     [
+      "No extinction",
+      140,
+      18
+     ],
+     [
+      "No extinction",
+      77,
+      11
+     ],
+     [
+      "No extinction",
+      188,
+      20
+     ],
+     [
+      "No extinction",
+      102,
+      14
+     ],
+     [
+      "No extinction",
+      63,
+      7
+     ],
+     [
+      "No extinction",
+      256,
+      22
+     ],
+     [
+      "No extinction",
+      131,
+      17
+     ],
+     [
+      "No extinction",
+      88,
+      12
+     ],
+     [
+      "No extinction",
+      74,
+      9.5
+     ],
+     [
+      "No extinction",
+      162,
+      19
+     ],
+     [
+      "No extinction",
+      110,
+      15
+     ]
+    ]
+   },
+   "tasks": [
+    "Rank all 22 freezing times together, using average ranks for ties, and compute T for the smaller group.",
+    "Based on the recorded data, is there evidence that freezing time is different in these two groups? Do not assume that the freezing times are Normally distributed. Make sure to show your intermediate calculations.",
+    "Provide your result in a single complete sentence that would convey your conclusion in a way that could be understood by a non-expert in statistics or medicine (e.g., a typical reader of a local newspaper)."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{same distribution of freezing time with and without extinction}",
+    "alternative": "H_A:\\text{the distributions differ}",
+    "nullWords": "There is no difference in the distributions of freezing time to the tone between mice with and without extinction training.",
+    "alternativeWords": "The distributions of freezing time to the tone differ between mice with and without extinction training."
+   },
+   "symbols": "\\(T\\) (sum of ranks in the smaller group), \\(n_S\\) (size of the smaller group), \\(n_B\\) (size of the bigger group), \\(\\mu_T\\) (mean of \\(T\\) under the null hypothesis), \\(\\sigma_T\\) (standard deviation of \\(T\\) under the null hypothesis), \\(z_T\\) (standardized rank sum). \\(\\tau_i\\) (number of tied ranks in the \\(i\\)th set of ties). \\(N\\) (total number of observations).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{the two population distributions are the same}"
+     ],
+     "work": [
+      "n_S=10,\\quad n_B=12"
+     ],
+     "words": "The two groups contain different mice and the data are skewed with a few very long times, so the procedure is the Mann-Whitney rank-sum test. The null hypothesis is that there is no difference in the distributions of freezing time to the tone between the two groups."
+    },
+    {
+     "title": "Rank all 22 values and compute T",
+     "general": [
+      "T=\\sum(\\text{ranks in the smaller group})"
+     ],
+     "work": [
+      "38\\to1,\\ 45\\to2,\\ 49\\to3,\\ 52\\to4,\\ 58\\to5,\\ 61\\to6,\\ 63\\to7,\\ 66\\to8,\\ 74,74\\to\\frac{9+10}{2}=9.5",
+      "77\\to11,\\ 88\\to12,\\ 95\\to13,\\ 102\\to14,\\ 110\\to15,\\ 120\\to16,\\ 131\\to17,\\ 140\\to18,\\ 162\\to19,\\ 188\\to20",
+      "212\\to21,\\ 256\\to22",
+      "T=1+2+3+4+5+6+8+9.5+16+21=75.5",
+      "\\text{no extinction sum}=253-75.5=177.5"
+     ],
+     "words": "All 22 values are ranked in one list, and tied values receive the average of the ranks they occupy. The extinction group is the smaller group, so T is the sum of its ranks."
+    },
+    {
+     "title": "Choose the Normal approximation",
+     "general": [
+      "n_B>8\\Rightarrow T\\sim N(\\mu_T,\\sigma_T^2)"
+     ],
+     "work": [
+      "n_B=12>8"
+     ],
+     "words": "The bigger group has more than 8 observations, so the T table does not apply and T is treated as Normal."
+    },
+    {
+     "title": "Mean of T",
+     "general": [
+      "\\mu_T=\\frac{n_S(n_S+n_B+1)}{2}"
+     ],
+     "work": [
+      "\\mu_T=\\frac{10(10+12+1)}{2}=115"
+     ],
+     "words": "This is the rank sum expected for the extinction group if there is no difference between the groups."
+    },
+    {
+     "title": "Tie sum",
+     "general": [
+      "\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)"
+     ],
+     "work": [
+      "(1\\cdot2\\cdot3)=6"
+     ],
+     "words": "There is one set of size 2. Each set of size \\(\\tau_i\\) adds \\((\\tau_i-1)\\tau_i(\\tau_i+1)\\)."
+    },
+    {
+     "title": "Tie-corrected standard deviation of T",
+     "general": [
+      "\\sigma_T=\\sqrt{\\frac{n_Sn_B(N+1)}{12}-\\frac{n_Sn_B}{12N(N-1)}\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}"
+     ],
+     "work": [
+      "N=n_S+n_B=22",
+      "\\frac{10(12)(23)}{12}=230",
+      "\\frac{10(12)}{12(22)(21)}(6)=0.12987",
+      "\\sigma_T=\\sqrt{230-0.12987}=\\sqrt{229.87}=15.1615"
+     ],
+     "words": "The ties reduce the variance of T from 230 to 229.87, so the standard deviation drops from 15.1658 to 15.1615."
+    },
+    {
+     "title": "Compute z_T",
+     "general": [
+      "z_T=\\frac{|T-\\mu_T|-\\frac12}{\\sigma_T}"
+     ],
+     "work": [
+      "z_T=\\frac{|75.5-115|-0.5}{15.1615}=\\frac{39}{15.1615}=2.57231"
+     ],
+     "words": "The continuity correction subtracts one half from the distance between T and its mean before dividing by the standard deviation."
+    },
+    {
+     "title": "Read the critical value",
+     "general": [
+      "z_{\\text{critical}}=t_{0.05}(\\infty)"
+     ],
+     "work": [
+      "z_{0.05}=1.9600"
+     ],
+     "words": "Start with \\(\\alpha=0.05\\). Open t_table.pdf, PDF page 2. In the infinity row and the two-tailed 0.05 column, the printed value is 1.9600.",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "∞",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Make the decision and bracket P",
+     "general": [
+      "|z_T|>z_{\\text{critical}}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "|z_T|=2.57231>1.9600",
+      "t_{0.02}(\\infty)=2.3263<2.57231<t_{0.01}(\\infty)=2.5758",
+      "0.01<P<0.02"
+     ],
+     "words": "The statistic exceeds 1.96, so the null hypothesis is rejected. In the infinity row it passes the 0.02 column (2.3263) but not the 0.01 column (2.5758), so 0.01 < P < 0.02."
+    }
+   ],
+   "conclusion": "T = 75.5 gives z_T = 2.57231, which exceeds 1.9600, so the null hypothesis is rejected (0.01 < P < 0.02). There is a difference in freezing time to the tone between the two groups. Mice that had extinction training spent less time frozen with fear when they heard the tone again.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "∞",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "extinction": [
+     38,
+     52,
+     61,
+     45,
+     120,
+     74,
+     49,
+     58,
+     212,
+     66
+    ],
+    "noExtinction": [
+     95,
+     140,
+     77,
+     188,
+     102,
+     63,
+     256,
+     131,
+     88,
+     74,
+     162,
+     110
+    ],
+    "groups": [
+     "extinction",
+     "noExtinction"
+    ],
+    "nS": 10,
+    "nB": 12,
+    "N": 22,
+    "T": 75.5,
+    "muT": 115.0,
+    "tieSum": 6,
+    "tieSets": [
+     2
+    ],
+    "varianceNoTies": 230.0,
+    "sigmaTNoTies": 15.165750888103101,
+    "sigmaT": 15.16146859212952,
+    "zT": 2.5723101797833303,
+    "critical": 1.96,
+    "exactP": 0.007562097345379079,
+    "reject": true
+   },
+   "module": 27,
+   "tolerance": 0.012861550898916652,
+   "answerName": "z_T statistic",
+   "answer": 2.5723101797833303
+  },
+  {
+   "id": "n27-b-tic-habit-reversal",
+   "title": "Tic counts before and after habit reversal training",
+   "topic": "s27wilcoxon",
+   "context": "In a study looking at Tourette syndrome (a disorder with sudden, repeated movements or sounds called tics), nine patients were video-recorded for 5 minutes while seated at rest, and the number of tics was counted. Each patient was evaluated before 3 weeks of habit reversal training (practice in noticing the urge that comes before a tic and making a competing movement instead) (measurement 1) and again after it (measurement 2). Tic counts are small integers and are not Normally distributed.",
+   "unit": "tics",
+   "table": {
+    "headers": [
+     "Patient",
+     "Before training (tics)",
+     "After training (tics)",
+     "Difference (after - before)",
+     "Rank of |difference|",
+     "Signed rank"
+    ],
+    "rows": [
+     [
+      1,
+      9,
+      4,
+      -5,
+      5.5,
+      -5.5
+     ],
+     [
+      2,
+      7,
+      7,
+      0,
+      "dropped",
+      "dropped"
+     ],
+     [
+      3,
+      12,
+      6,
+      -6,
+      7,
+      -7
+     ],
+     [
+      4,
+      6,
+      5,
+      -1,
+      1.5,
+      -1.5
+     ],
+     [
+      5,
+      10,
+      3,
+      -7,
+      8,
+      -8
+     ],
+     [
+      6,
+      8,
+      4,
+      -4,
+      4,
+      -4
+     ],
+     [
+      7,
+      11,
+      8,
+      -3,
+      3,
+      -3
+     ],
+     [
+      8,
+      7,
+      2,
+      -5,
+      5.5,
+      -5.5
+     ],
+     [
+      9,
+      9,
+      10,
+      1,
+      1.5,
+      1.5
+     ]
+    ]
+   },
+   "tasks": [
+    "Compute the differences (after - before), drop any zero difference, rank the magnitudes with average ranks for ties, attach the signs and compute W.",
+    "Based on the recorded data, is there evidence that the number of tics is different in these two states? Do not assume that the differences are Normally distributed. Make sure to show your intermediate calculations.",
+    "Provide your result in a single complete sentence that would convey your conclusion in a way that could be understood by a non-expert in statistics or medicine (e.g., a typical reader of a local newspaper)."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{no difference in tic counts before and after training}",
+    "alternative": "H_A:\\text{tic counts differ before and after training}",
+    "nullWords": "There is no difference in the distributions of tic counts before and after habit reversal training.",
+    "alternativeWords": "The distributions of tic counts differ before and after habit reversal training."
+   },
+   "symbols": "\\(W\\) (sum of the signed ranks), \\(n\\) (number of nonzero differences), \\(\\mu_W\\) (mean of \\(W\\) under the null hypothesis), \\(\\sigma_W\\) (standard deviation of \\(W\\) under the null hypothesis), \\(z_W\\) (standardized signed-rank sum).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{signed differences centered on zero}"
+     ],
+     "work": [
+      "9\\ \\text{patients}"
+     ],
+     "words": "Each patient is measured twice, so the procedure is the Wilcoxon signed-rank test. The null hypothesis is that there is no difference in the distributions of tic counts before and after habit reversal training."
+    },
+    {
+     "title": "Drop the zero difference",
+     "general": [
+      "n=\\text{number of nonzero differences}"
+     ],
+     "work": [
+      "d=(-5,0,-6,-1,-7,-4,-3,-5,1)",
+      "n=9-1=8\\le8"
+     ],
+     "words": "Patient 2 has no change, so that difference is dropped and n becomes 8. The W table applies."
+    },
+    {
+     "title": "Rank the magnitudes and attach signs",
+     "general": [
+      "\\operatorname{sign}(d_i)\\operatorname{rank}|d_i|"
+     ],
+     "work": [
+      "|d|\\ \\text{sorted}=1,1,3,4,5,5,6,7",
+      "1,1\\to\\frac{1+2}{2}=1.5,\\ 3\\to3,\\ 4\\to4,\\ 5,5\\to\\frac{5+6}{2}=5.5,\\ 6\\to7,\\ 7\\to8",
+      "\\text{signed ranks}=(-5.5,-7,-1.5,-8,-4,-3,-5.5,+1.5)"
+     ],
+     "words": "Tied magnitudes share the average of the ranks they occupy. Each rank then takes the sign of its difference."
+    },
+    {
+     "title": "Compute W",
+     "general": [
+      "W=\\sum\\operatorname{sign}(d_i)\\operatorname{rank}|d_i|"
+     ],
+     "work": [
+      "W=1.5-34.5=-33",
+      "\\text{check}\\ 2(1.5)-\\frac{8(9)}{2}=-33"
+     ],
+     "words": "The positive ranks add to 1.5 and the negative ranks add to 34.5."
+    },
+    {
+     "title": "Read the critical value",
+     "general": [
+      "W_{\\text{critical}}\\ \\text{for}\\ n"
+     ],
+     "work": [
+      "n=8\\Rightarrow32\\ (P=.024),\\quad28\\ (P=.054)"
+     ],
+     "words": "Open WilcoxonW_Table.pdf, PDF page 1, row n = 8. The printed critical values are 32 with P = .024 and 28 with P = .054. The value 32 is the one whose P does not exceed 0.05.",
+     "tableLookup": {
+      "path": "sources/tables/WilcoxonW_Table.pdf",
+      "page": 1,
+      "row": "n = 8",
+      "column": "Critical value (P = .024)",
+      "value": 32,
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Make the decision and bracket P",
+     "general": [
+      "|W|\\ge W_{\\text{critical}}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "|W|=33\\ge32",
+      "P<0.024"
+     ],
+     "words": "The magnitude 33 reaches the critical value of 32, so the null hypothesis is rejected. It is beyond the largest printed critical value for n = 8, so P < 0.024."
+    }
+   ],
+   "conclusion": "W = -33 with n = 8, and |W| = 33 reaches the critical value of 32, so the null hypothesis is rejected (P < 0.024). There is a difference in tic counts before and after habit reversal training. Patients had fewer tics during the 5-minute recording after three weeks of habit reversal training than before it.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/WilcoxonW_Table.pdf",
+    "page": 1,
+    "row": "n = 8",
+    "column": "Critical value (P = .024)",
+    "value": 32,
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "before": [
+     9,
+     7,
+     12,
+     6,
+     10,
+     8,
+     11,
+     7,
+     9
+    ],
+    "after": [
+     4,
+     7,
+     6,
+     5,
+     3,
+     4,
+     8,
+     2,
+     10
+    ],
+    "differences": [
+     -5,
+     0,
+     -6,
+     -1,
+     -7,
+     -4,
+     -3,
+     -5,
+     1
+    ],
+    "n": 8,
+    "W": -33.0,
+    "patterns": 256,
+    "critical": 32,
+    "critical2": 28,
+    "tableP": 0.024,
+    "tieSets": [
+     2,
+     2
+    ],
+    "exactP": 0.0234375,
+    "reject": true
+   },
+   "module": 27,
+   "tolerance": 0.165,
+   "answerName": "Signed-rank sum W",
+   "answer": -33.0
+  },
+  {
+   "id": "n27-zebra-finch-syllables-kwties",
+   "title": "Song syllable types in zebra finches raised with three kinds of tutoring",
+   "topic": "s27kw",
+   "context": "Researchers interested in vocal learning did a study of song in zebra finches (songbirds in which young males copy the song of an adult tutor). Young males were raised with a live adult tutor, with only recorded tutor song played through a speaker, or with no tutor at all. At 120 days of age each bird's song was recorded, and the number of distinct syllable types (different sound units in the song) was counted. Six birds had a live tutor, seven different birds heard recorded song and six different birds had no tutor. The counts are small whole numbers with ties.",
+   "unit": "syllable types",
+   "table": {
+    "headers": [
+     "Live tutor (syllable types)",
+     "Rank",
+     "Recorded song (syllable types)",
+     "Rank",
+     "No tutor (syllable types)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      14,
+      17,
+      10,
+      8,
+      8,
+      2.5
+     ],
+     [
+      12,
+      13,
+      11,
+      10.5,
+      9,
+      5
+     ],
+     [
+      15,
+      18,
+      9,
+      5,
+      7,
+      1
+     ],
+     [
+      13,
+      15.5,
+      12,
+      13,
+      10,
+      8
+     ],
+     [
+      16,
+      19,
+      10,
+      8,
+      9,
+      5
+     ],
+     [
+      12,
+      13,
+      13,
+      15.5,
+      8,
+      2.5
+     ],
+     [
+      "",
+      "",
+      11,
+      10.5,
+      "",
+      ""
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank all 19 counts together, using average ranks for ties, and compute H and the corrected H.",
+    "(ii) Is there a difference in the number of syllable types among the three rearing conditions? Assume that the counts are not Normally distributed. Make sure to show your intermediate calculations."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{syllable count distributions are the same in the three rearing conditions}",
+    "alternative": "H_A:\\text{the syllable count distributions differ}",
+    "nullWords": "There is no difference in the number of syllable types among birds raised with a live tutor, with recorded song and with no tutor.",
+    "alternativeWords": "The number of syllable types differs among the three rearing conditions."
+   },
+   "symbols": "\\(k\\) (number of treatment groups), \\(n_t\\) (number of observations in group \\(t\\)), \\(N\\) (total number of observations), \\(R_{ts}\\) (rank of observation \\(s\\) in group \\(t\\)), \\(R_t\\) (rank sum of group \\(t\\)), \\(\\bar R_t\\) (mean rank of group \\(t\\)), \\(\\bar R\\) (mean of all ranks), \\(D\\) (sum of weighted squared differences), \\(H\\) (Kruskal-Wallis statistic), \\(\\nu\\) (degrees of freedom), \\(\\tau_i\\) (number of tied observations in the \\(i\\)th set of ties), \\(CF\\) (correction factor).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{syllable count distributions are the same in the three rearing conditions}",
+      "H_A:\\text{the syllable count distributions differ}"
+     ],
+     "work": [
+      "k=3,\\quad n_1=6,\\ n_2=7,\\ n_3=6",
+      "\\alpha=0.05"
+     ],
+     "words": "The three groups are made of different birds and the counts are not assumed Normal, so the statistical test is the Kruskal-Wallis test. The null hypothesis is that there is no difference in the number of syllable types among birds raised with a live tutor, with recorded song and with no tutor."
+    },
+    {
+     "title": "Rank all observations together",
+     "general": [
+      "\\text{rank }1=\\text{smallest},\\ \\dots,\\ \\text{rank }N=\\text{largest}",
+      "N=\\sum_{t=1}^{k}n_t=n_1+n_2+\\cdots+n_k"
+     ],
+     "work": [
+      "N=6+7+6=19",
+      "7\\to1,\\ 8,8\\to2.5,\\ 9,9,9\\to5,\\ 10,10,10\\to8,\\ 11,11\\to10.5,\\ 12,12,12\\to13,\\ 13,13\\to15.5,\\ 14\\to17,\\ 15\\to18,\\ 16\\to19"
+     ],
+     "words": "All 19 counts are ranked together regardless of group. Tied values share the average of the positions they occupy. The two values of 8 fill positions 2 to 3 and share rank 2.5. The three values of 9 fill positions 4 to 6 and share rank 5. The three values of 10 fill positions 7 to 9 and share rank 8. The two values of 11 fill positions 10 to 11 and share rank 10.5. The three values of 12 fill positions 12 to 14 and share rank 13. The two values of 13 fill positions 15 to 16 and share rank 15.5."
+    },
+    {
+     "title": "Rank sums and mean ranks",
+     "general": [
+      "R_t=\\sum_{s=1}^{n_t}R_{ts}",
+      "\\bar R_t=\\frac{1}{n_t}\\sum_{s=1}^{n_t}R_{ts}"
+     ],
+     "work": [
+      "R_1=95.5,\\quad \\bar R_1=\\frac{95.5}{6}=15.9167",
+      "R_2=70.5,\\quad \\bar R_2=\\frac{70.5}{7}=10.0714",
+      "R_3=24,\\quad \\bar R_3=\\frac{24}{6}=4",
+      "\\text{check}\\ 95.5+70.5+24=190=\\frac{19(20)}{2}"
+     ],
+     "words": "The midranks in each group are added and divided by the group size. The rank sums 95.5, 70.5 and 24 add to 190, which is 19(20)/2, so no rank is missing."
+    },
+    {
+     "title": "Mean of all ranks",
+     "general": [
+      "\\bar R=\\frac{1+2+3+\\cdots+N}{N}=\\frac{N+1}{2}"
+     ],
+     "work": [
+      "\\bar R=\\frac{19+1}{2}=10"
+     ],
+     "words": "The overall mean rank is (N + 1)/2 = 10, the value every group mean rank would be near if there were no difference among the groups."
+    },
+    {
+     "title": "Sum of weighted squared differences D",
+     "general": [
+      "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+     ],
+     "work": [
+      "D=6(15.9167-10)^2+7(10.0714-10)^2+6(4-10)^2=426.0774"
+     ],
+     "words": "Each group's squared distance from 10 is weighted by its size n_t, and the weighted squares add to D = 426.0774."
+    },
+    {
+     "title": "Kruskal-Wallis statistic H",
+     "general": [
+      "H=\\frac{D}{N(N+1)/12}"
+     ],
+     "work": [
+      "H=\\frac{426.0774}{19(20)/12}=\\frac{426.0774}{31.6667}=13.4551"
+     ],
+     "words": "D is divided by N(N + 1)/12 = 31.6667, which gives the uncorrected H = 13.4551."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}",
+      "H_{\\text{corrected}}=\\frac{H}{CF}"
+     ],
+     "work": [
+      "\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)=(2-1)(2)(2+1)+(3-1)(3)(3+1)+(3-1)(3)(3+1)+(2-1)(2)(2+1)+(3-1)(3)(3+1)+(2-1)(2)(2+1)=90",
+      "CF=1-\\frac{90}{19(19^2-1)}=1-\\frac{90}{6840}=0.98684",
+      "H_{\\text{corrected}}=\\frac{13.4551}{0.98684}=13.6345"
+     ],
+     "words": "There are six sets of tied values (two values of 8, three values of 9, three values of 10, two values of 11, three values of 12 and two values of 13). Each set adds (τ - 1)τ(τ + 1), so the sum is 6 + 24 + 24 + 6 + 24 + 6 = 90. Then CF = 1 - 90/6840 = 0.98684 and the corrected H is 13.4551/0.98684 = 13.6345."
+    },
+    {
+     "title": "Degrees of freedom and critical value",
+     "general": [
+      "H\\sim\\chi^2(\\nu),\\quad \\nu=k-1"
+     ],
+     "work": [
+      "\\nu=3-1=2",
+      "\\chi^2_{0.05}(2)=5.991",
+      "\\chi^2_{0.025}(2)=7.378,\\quad \\chi^2_{0.01}(2)=9.210"
+     ],
+     "words": "There are k = 3 groups, so ν = 2. Chi_Squared_Table2.pdf, row 2, prints 5.991 in the 0.050 column, 7.378 in the 0.025 column, 9.210 in the 0.010 column and 10.597 in the 0.005 column.",
+     "tableLookup": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "2",
+      "column": "0.050",
+      "value": 5.991,
+      "actualDf": 2,
+      "approximation": false,
+      "otherColumns": {
+       "0.025": 7.378,
+       "0.010": 9.21,
+       "0.005": 10.597
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "H>\\chi^2_{\\alpha}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "H_{\\text{corrected}}=13.6345>\\chi^2_{0.05}(2)=5.991\\Rightarrow\\text{reject }H_0",
+      "13.6345>10.597\\Rightarrow P<0.005",
+      "\\text{uncorrected }H=13.4551>5.991"
+     ],
+     "words": "The corrected H = 13.6345 is larger than 5.991, so the null hypothesis is rejected. The printed columns that bracket 13.6345 give P < 0.005. The uncorrected H = 13.4551 leads to the same decision."
+    }
+   ],
+   "conclusion": "The corrected H = 13.6345 is larger than the critical value 5.991 (ν = 2), so the null hypothesis is rejected (P < 0.005). There is a difference in the number of syllable types among the three rearing conditions.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "2",
+    "column": "0.050",
+    "value": 5.991,
+    "actualDf": 2,
+    "approximation": false,
+    "otherColumns": {
+     "0.025": 7.378,
+     "0.010": 9.21,
+     "0.005": 10.597
+    }
+   },
+   "values": {
+    "groups": [
+     [
+      14,
+      12,
+      15,
+      13,
+      16,
+      12
+     ],
+     [
+      10,
+      11,
+      9,
+      12,
+      10,
+      13,
+      11
+     ],
+     [
+      8,
+      9,
+      7,
+      10,
+      9,
+      8
+     ]
+    ],
+    "n": [
+     6,
+     7,
+     6
+    ],
+    "N": 19,
+    "Rt": [
+     95.5,
+     70.5,
+     24.0
+    ],
+    "meanRanks": [
+     15.916666666666666,
+     10.071428571428571,
+     4.0
+    ],
+    "Rbar": 10.0,
+    "D": 426.0773809523809,
+    "H": 13.455075187969923,
+    "tieSum": 90,
+    "CF": 0.9868421052631579,
+    "Hcorrected": 13.634476190476189,
+    "nu": 2,
+    "critical": 5.991,
+    "Prange": "P < 0.005"
+   },
+   "module": 27,
+   "tolerance": 0.0682,
+   "answerName": "Corrected Kruskal-Wallis H",
+   "answer": 13.6345
+  },
+  {
+   "id": "n27-music-positive-affect-friedchi",
+   "title": "Positive mood after favorite music, classical music and silence (n = 18)",
+   "topic": "s27friedman",
+   "context": "Researchers interested in music and emotion did a study to evaluate mood after listening to music. Eighteen volunteers each listened for 15 minutes to self-chosen favorite music, to unfamiliar classical music and to silence (control) on three separate days in random order. Afterward each volunteer completed the Positive and Negative Affect Schedule (PANAS, a mood questionnaire), whose positive affect score ranges from 10 to 50 (higher = more positive mood). The scores are sums of ordinal ratings and are not assumed to be Normally distributed.",
+   "unit": "PANAS positive affect (10-50)",
+   "table": {
+    "headers": [
+     "Volunteer",
+     "Favorite music (10-50)",
+     "Rank",
+     "Classical music (10-50)",
+     "Rank",
+     "Silence (10-50)",
+     "Rank"
+    ],
+    "rows": [
+     [
+      1,
+      34,
+      3,
+      27,
+      1,
+      32,
+      2
+     ],
+     [
+      2,
+      30,
+      2,
+      33,
+      3,
+      26,
+      1
+     ],
+     [
+      3,
+      38,
+      3,
+      36,
+      2,
+      30,
+      1
+     ],
+     [
+      4,
+      38,
+      3,
+      34,
+      2,
+      32,
+      1
+     ],
+     [
+      5,
+      39,
+      3,
+      35,
+      2,
+      32,
+      1
+     ],
+     [
+      6,
+      24,
+      1,
+      29,
+      3,
+      27,
+      2
+     ],
+     [
+      7,
+      23,
+      3,
+      22,
+      2,
+      20,
+      1
+     ],
+     [
+      8,
+      27,
+      3,
+      20,
+      1,
+      24,
+      2
+     ],
+     [
+      9,
+      30,
+      3,
+      28,
+      2,
+      24,
+      1
+     ],
+     [
+      10,
+      34,
+      2,
+      35,
+      3,
+      32,
+      1
+     ],
+     [
+      11,
+      29,
+      1,
+      35,
+      3,
+      34,
+      2
+     ],
+     [
+      12,
+      27,
+      2,
+      30,
+      3,
+      26,
+      1
+     ],
+     [
+      13,
+      38,
+      3,
+      34,
+      2,
+      29,
+      1
+     ],
+     [
+      14,
+      37,
+      3,
+      32,
+      1,
+      33,
+      2
+     ],
+     [
+      15,
+      27,
+      1,
+      29,
+      2,
+      32,
+      3
+     ],
+     [
+      16,
+      33,
+      2,
+      29,
+      1,
+      36,
+      3
+     ],
+     [
+      17,
+      38,
+      3,
+      34,
+      2,
+      29,
+      1
+     ],
+     [
+      18,
+      30,
+      2,
+      36,
+      3,
+      25,
+      1
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Rank within each volunteer and compute the rank sums and χ²_r.",
+    "(ii) Decide which table gives the critical value.",
+    "(iii) Are there differences in positive affect score between favorite music, classical music and silence? You can assume there were no carry-over effects between treatment conditions. (Note: If a difference exists, do not identify which groups are different.)"
+   ],
+   "hypotheses": {
+    "null": "H_0:\\text{positive affect is the same after the three conditions}",
+    "alternative": "H_A:\\text{positive affect differs among the conditions}",
+    "nullWords": "There is no difference in positive affect scores among favorite music, classical music and silence.",
+    "alternativeWords": "Positive affect scores differ among favorite music, classical music and silence."
+   },
+   "symbols": "\\(k\\) (number of treatments, the observations per subject), \\(n\\) (number of subjects), \\(R_{ts}\\) (rank of treatment \\(t\\) within subject \\(s\\)), \\(R_t\\) (rank sum of treatment \\(t\\)), \\(S\\) (sum of squared differences), \\(\\chi_r^2\\) (Friedman statistic), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\text{positive affect is the same after the three conditions}",
+      "H_A:\\text{positive affect differs among the conditions}"
+     ],
+     "work": [
+      "k=3\\ \\text{treatments},\\quad n=18\\ \\text{subjects}",
+      "\\alpha=0.05"
+     ],
+     "words": "The same eighteen volunteers complete all three conditions and the scores are not assumed Normal, so the statistical test is the Friedman test. The null hypothesis is that there is no difference in positive affect scores among favorite music, classical music and silence."
+    },
+    {
+     "title": "Rank within each subject",
+     "general": [
+      "\\text{ranks }1,\\dots,k\\ \\text{within each subject}"
+     ],
+     "work": [
+      "\\text{volunteer }1:\\ 34\\to3,\\ 27\\to1,\\ 32\\to2",
+      "\\text{volunteer }18:\\ 30\\to2,\\ 36\\to3,\\ 25\\to1"
+     ],
+     "words": "Each volunteer's three values are ranked from 1 (lowest score) to 3 (highest score) within that volunteer. No volunteer has two equal values."
+    },
+    {
+     "title": "Rank sum for each treatment",
+     "general": [
+      "R_t=\\sum_{s=1}^{n}R_{ts}",
+      "\\sum_t R_t=\\frac{nk(k+1)}{2}"
+     ],
+     "work": [
+      "R_1=43,\\quad R_2=38,\\quad R_3=27",
+      "\\text{check}\\ 43+38+27=108=\\frac{18\\cdot3(3+1)}{2}",
+      "\\text{expected under }H_0:\\ \\frac{18(3+1)}{2}=36"
+     ],
+     "words": "The ranks are added down each column. The rank sums 43, 38 and 27 add to 108 = 18(3)(4)/2, while 36 is expected for each under the null hypothesis."
+    },
+    {
+     "title": "Friedman statistic",
+     "general": [
+      "\\chi_r^2=\\frac{12}{nk(k+1)}\\left(\\sum_{t=1}^{k}R_t^2\\right)-3n(k+1)"
+     ],
+     "work": [
+      "\\sum R_t^2=1849+1444+729=4022",
+      "\\chi_r^2=\\frac{12}{18\\cdot3(3+1)}(4022)-3\\cdot18(3+1)=223.4444-216=7.4444"
+     ],
+     "words": "The squared rank sums add to 4022, and the computing form gives 223.4444 - 216 = 7.4444."
+    },
+    {
+     "title": "Correction factor for ties",
+     "general": [
+      "CF=1-\\frac{\\sum_j\\sum_i(\\tau_{ij}-1)\\tau_{ij}(\\tau_{ij}+1)}{nk(k^2-1)}"
+     ],
+     "work": [
+      "\\text{no ties within any subject}\\Rightarrow CF=1"
+     ],
+     "words": "No volunteer has tied values, so no correction is needed."
+    },
+    {
+     "title": "Critical value from the chi-square table",
+     "general": [
+      "k=3,\\ n>15\\Rightarrow\\chi_r^2\\sim\\chi^2(\\nu),\\ \\nu=k-1"
+     ],
+     "work": [
+      "\\nu=3-1=2",
+      "\\chi^2_{0.05}(2)=5.991",
+      "\\chi^2_{0.025}(2)=7.378,\\quad \\chi^2_{0.01}(2)=9.210"
+     ],
+     "words": "Because k = 3 and n = 18 is more than 15, the Friedman table has no row, and χ²_r is compared with the chi-square distribution with ν = k - 1 = 2. Chi_Squared_Table2.pdf, row 2, prints 5.991 in the 0.050 column, 7.378 in the 0.025 column and 9.210 in the 0.010 column.",
+     "tableLookup": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "2",
+      "column": "0.050",
+      "value": 5.991,
+      "actualDf": 2,
+      "approximation": false,
+      "otherColumns": {
+       "0.025": 7.378,
+       "0.010": 9.21,
+       "0.005": 10.597
+      }
+     }
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "\\chi_r^2\\ge\\text{critical value}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "\\chi_r^2=7.4444>\\chi^2_{0.05}(2)=5.991\\Rightarrow\\text{reject }H_0",
+      "7.378<7.4444<9.210\\Rightarrow0.01<P<0.025"
+     ],
+     "words": "χ²_r = 7.4444 is larger than 5.991, so the null hypothesis is rejected. The printed columns that bracket 7.4444 give 0.01 < P < 0.025."
+    }
+   ],
+   "conclusion": "χ²_r = 7.4444 exceeds the chi-square critical value 5.991 (ν = 2), so the null hypothesis is rejected (0.01 < P < 0.025). There is a difference in positive affect scores among favorite music, classical music and silence.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "2",
+    "column": "0.050",
+    "value": 5.991,
+    "actualDf": 2,
+    "approximation": false,
+    "otherColumns": {
+     "0.025": 7.378,
+     "0.010": 9.21,
+     "0.005": 10.597
+    }
+   },
+   "values": {
+    "matrix": [
+     [
+      34,
+      27,
+      32
+     ],
+     [
+      30,
+      33,
+      26
+     ],
+     [
+      38,
+      36,
+      30
+     ],
+     [
+      38,
+      34,
+      32
+     ],
+     [
+      39,
+      35,
+      32
+     ],
+     [
+      24,
+      29,
+      27
+     ],
+     [
+      23,
+      22,
+      20
+     ],
+     [
+      27,
+      20,
+      24
+     ],
+     [
+      30,
+      28,
+      24
+     ],
+     [
+      34,
+      35,
+      32
+     ],
+     [
+      29,
+      35,
+      34
+     ],
+     [
+      27,
+      30,
+      26
+     ],
+     [
+      38,
+      34,
+      29
+     ],
+     [
+      37,
+      32,
+      33
+     ],
+     [
+      27,
+      29,
+      32
+     ],
+     [
+      33,
+      29,
+      36
+     ],
+     [
+      38,
+      34,
+      29
+     ],
+     [
+      30,
+      36,
+      25
+     ]
+    ],
+    "n": 18,
+    "k": 3,
+    "Rt": [
+     43.0,
+     38.0,
+     27.0
+    ],
+    "sumRt2": 4022.0,
+    "chi2r": 7.444444444444429,
+    "tieSum": 0,
+    "CF": 1.0,
+    "chi2rCorrected": 7.444444444444429,
+    "Prange": "0.01 < P < 0.025",
+    "nu": 2,
+    "critical": 5.991
+   },
+   "module": 27,
+   "tolerance": 0.0372,
+   "answerName": "Friedman statistic χ²_r",
+   "answer": 7.4444
+  },
+  {
+   "id": "n27-concussion-symptoms-median",
+   "title": "Days to symptom resolution after sport-related concussion, with confidence limits",
+   "topic": "s27survival",
+   "context": "In a study looking at sport-related concussion (a mild traumatic brain injury caused by a blow to the head or body), twelve college athletes completed a 22-item symptom checklist every day after their injury. The time in days until symptoms resolved (a checklist score back to the athlete's preseason baseline) was recorded. Athletes who stopped reporting were censored. The days for athletes 1 to 12 were 9, 7, 14+, 5, 21, 7, 10+, 12, 9, 25+, 18 and 7, where a “+” marks a censored observation.",
+   "unit": "days",
+   "table": {
+    "headers": [
+     "Athlete",
+     "Survival time t_i (days)",
+     "Interval i",
+     "Number without event n_i",
+     "Events d_i",
+     "F_i = (n_i − d_i)/n_i",
+     "Cumulative Ŝ(t_i)",
+     "s_Ŝ(t_i)",
+     "Lower 95% CI",
+     "Upper 95% CI"
+    ],
+    "rows": [
+     [
+      "4",
+      "5",
+      1,
+      12,
+      1,
+      0.917,
+      0.917,
+      0.08,
+      "0.760",
+      "1.000*"
+     ],
+     [
+      "2, 6 and 12",
+      "7",
+      2,
+      11,
+      3,
+      0.727,
+      0.667,
+      0.136,
+      "0.400",
+      "0.933"
+     ],
+     [
+      "1 and 9",
+      "9",
+      3,
+      8,
+      2,
+      0.75,
+      0.5,
+      0.144,
+      "0.217",
+      "0.783"
+     ],
+     [
+      "7",
+      "10+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "8",
+      "12",
+      4,
+      5,
+      1,
+      0.8,
+      0.4,
+      0.146,
+      "0.114",
+      "0.686"
+     ],
+     [
+      "3",
+      "14+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ],
+     [
+      "11",
+      "18",
+      5,
+      3,
+      1,
+      0.667,
+      0.267,
+      0.146,
+      "0.000*",
+      "0.553"
+     ],
+     [
+      "5",
+      "21",
+      6,
+      2,
+      1,
+      0.5,
+      0.133,
+      0.119,
+      "0.000*",
+      "0.367"
+     ],
+     [
+      "10",
+      "25+",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Build the survival table with every interval's n_i, d_i, fraction without the event and cumulative fraction. DO NOT use R.",
+    "(ii) Compute the standard error and the 95% confidence interval at each event time, truncating at 0 and 1.",
+    "(iii) What is the median time to symptom resolution, and what is its 95% confidence interval?"
+   ],
+   "hypotheses": null,
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)), \\(s_{\\hat S(t_j)}\\) (standard error of \\(\\hat S(t_j)\\)), \\(z_\\alpha\\) (two-tailed critical value from the infinity row of the t table), \\(S(t_j)\\) (true survival function).",
+   "steps": [
+    {
+     "title": "Name the procedure and order the times",
+     "general": [
+      "\\hat S(t_j)=\\prod_{i=1}^{m}\\left(\\frac{n_i-d_i}{n_i}\\right),\\quad t_m\\le t_j"
+     ],
+     "work": [
+      "5,\\ 7,\\ 7,\\ 7,\\ 9,\\ 9,\\ 10^{+},\\ 12,\\ 14^{+},\\ 18,\\ 21,\\ 25^{+}"
+     ],
+     "words": "Three athletes are censored, so the Kaplan-Meier product-limit estimate is used. Tied event times form one interval with \\(d_i\\) larger than 1 (three at 7 and two at 9 days)."
+    },
+    {
+     "title": "Numbers at risk",
+     "general": [
+      "n_i=n_{i-1}-d_{i-1}-(\\text{censored between }t_{i-1}\\text{ and }t_i)"
+     ],
+     "work": [
+      "n_1=12",
+      "n_{2}=12-1=11",
+      "n_{3}=11-3=8",
+      "n_{4}=8-2-1=5\\quad(10^{+}\\ \\text{leaves})",
+      "n_{5}=5-1-1=3\\quad(14^{+}\\ \\text{leaves})",
+      "n_{6}=3-1=2"
+     ],
+     "words": "The censored athletes leave the count after their censoring time, so the athlete censored at 10 days is removed before 12 days and the athlete censored at 14 days is removed before 18 days."
+    },
+    {
+     "title": "Fraction without the event and cumulative fraction",
+     "general": [
+      "F_i=\\frac{n_i-d_i}{n_i}",
+      "\\hat S(t_i)=F_i\\cdot\\hat S(t_{i-1}),\\quad\\hat S(t_0)=1"
+     ],
+     "work": [
+      "i=1:\\ t=5,\\ F=\\frac{12-1}{12}=0.917,\\ \\hat S=0.917\\times1.000=0.917",
+      "i=2:\\ t=7,\\ F=\\frac{11-3}{11}=0.727,\\ \\hat S=0.727\\times0.917=0.667",
+      "i=3:\\ t=9,\\ F=\\frac{8-2}{8}=0.750,\\ \\hat S=0.750\\times0.667=0.500",
+      "i=4:\\ t=12,\\ F=\\frac{5-1}{5}=0.800,\\ \\hat S=0.800\\times0.500=0.400",
+      "i=5:\\ t=18,\\ F=\\frac{3-1}{3}=0.667,\\ \\hat S=0.667\\times0.400=0.267",
+      "i=6:\\ t=21,\\ F=\\frac{2-1}{2}=0.500,\\ \\hat S=0.500\\times0.267=0.133"
+     ],
+     "words": "Each interval's fraction without the event is multiplied by the cumulative fraction of the row above. The three events at 7 days make the fraction for that interval 8/11. The cumulative fraction falls to exactly 0.500 at 9 days."
+    },
+    {
+     "title": "Median time to event",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed }t_j\\text{ with }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [
+      "\\hat S(7)=0.667>0.5",
+      "\\hat S(9)=0.500\\le0.5\\Rightarrow t_{\\text{median}}=9\\ \\text{days}"
+     ],
+     "words": "The rule uses less than or equal to 0.5, so the median time to symptom resolution is 9 days, where the estimate equals 0.500. Taking the first time strictly below 0.5 would wrongly give 12 days."
+    },
+    {
+     "title": "Read the critical value",
+     "general": [
+      "z_\\alpha=t_{\\alpha}(\\infty)"
+     ],
+     "work": [
+      "z_{0.05}=1.9600"
+     ],
+     "words": "In the infinity row of the class t table, the two-tailed 0.05 column prints 1.9600, so the 95% interval uses \\(z_{0.05}=1.96\\).",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "∞",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": null,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Standard errors and 95% confidence intervals",
+     "general": [
+      "s_{\\hat S(t_j)}=\\hat S(t_j)\\sqrt{\\sum_{t_i\\le t_j}\\frac{d_i}{n_i(n_i-d_i)}}",
+      "\\hat S(t_j)-z_\\alpha s_{\\hat S(t_j)}<S(t_j)<\\hat S(t_j)+z_\\alpha s_{\\hat S(t_j)}"
+     ],
+     "work": [
+      "t=5:\\ s=0.917\\sqrt{0.0076}=0.080,\\ 0.917\\pm1.96(0.080)=(0.760,\\ 1.073)",
+      "t=7:\\ s=0.667\\sqrt{0.0417}=0.136,\\ 0.667\\pm1.96(0.136)=(0.400,\\ 0.933)",
+      "t=9:\\ s=0.500\\sqrt{0.0833}=0.144,\\ 0.500\\pm1.96(0.144)=(0.217,\\ 0.783)",
+      "t=12:\\ s=0.400\\sqrt{0.1333}=0.146,\\ 0.400\\pm1.96(0.146)=(0.114,\\ 0.686)",
+      "t=18:\\ s=0.267\\sqrt{0.3000}=0.146,\\ 0.267\\pm1.96(0.146)=(-0.020,\\ 0.553)",
+      "t=21:\\ s=0.133\\sqrt{0.8000}=0.119,\\ 0.133\\pm1.96(0.119)=(-0.100,\\ 0.367)",
+      "t=5:\\ \\text{upper}\\to1.000,\\quad t=18:\\ \\text{lower}\\to0.000,\\quad t=21:\\ \\text{lower}\\to0.000"
+     ],
+     "words": "The running sum of \\(d_i/(n_i(n_i-d_i))\\) gives each standard error, and each interval is the estimate plus or minus 1.96 standard errors. A survival function cannot go above 1 or below 0, so the upper limit at 5 days is truncated at 1.000 and the lower limits at 18 and 21 days are truncated at 0.000."
+    },
+    {
+     "title": "95% confidence interval for the median",
+     "general": [
+      "\\text{lower limit: first }t_j\\text{ with lower CI}\\le0.5,\\quad\\text{upper limit: first }t_j\\text{ with upper CI}\\le0.5"
+     ],
+     "work": [
+      "\\text{lower CI}: 0.760,\\ 0.400\\le0.5\\Rightarrow7",
+      "\\text{upper CI}: 1.000,\\ 0.933,\\ 0.783,\\ 0.686,\\ 0.553,\\ 0.367\\le0.5\\Rightarrow21",
+      "95\\%\\ \\text{CI for the median}=[7,\\ 21]"
+     ],
+     "words": "The lower confidence curve first reaches 0.5 or below at 7 days, and the upper curve first does so at 21 days."
+    }
+   ],
+   "conclusion": "The cumulative fraction still with symptoms is 0.917, 0.667, 0.500, 0.400, 0.267 and 0.133 at 5, 7, 9, 12, 18 and 21 days. The median time to symptom resolution is 9 days, with a 95% confidence interval of [7, 21] days.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "∞",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": null,
+    "approximation": false
+   },
+   "values": {
+    "times": [
+     "9",
+     "7",
+     "14+",
+     "5",
+     "21",
+     "7",
+     "10+",
+     "12",
+     "9",
+     "25+",
+     "18",
+     "7"
+    ],
+    "S": [
+     0.9166666666666666,
+     0.6666666666666666,
+     0.5,
+     0.4,
+     0.26666666666666666,
+     0.13333333333333333
+    ],
+    "se": [
+     0.07978559231302818,
+     0.13608276348795434,
+     0.14433756729740643,
+     0.1460593486680443,
+     0.1460593486680443,
+     0.11925695879998878
+    ],
+    "median": 9.0,
+    "medianCI": [
+     7.0,
+     21.0
+    ]
+   },
+   "module": 27,
+   "tolerance": 0.5,
+   "answerName": "Median time to event (days)",
+   "answer": 9.0
+  },
+  {
+   "id": "n27-bipolar-episode-routput",
+   "title": "Reading survfit and survdiff output for weeks to a new mood episode in bipolar disorder",
+   "topic": "s27r",
+   "context": "In a study looking at bipolar disorder (a mood disorder with episodes of depression and of mania), twenty-two adults in remission were randomly assigned to usual care (twelve adults) or to a 12-session group psychoeducation program (classes on recognizing early warning signs and keeping regular sleep, ten adults), and were followed for up to 52 weeks for a new mood episode. The data are entered with one row per patient: Time (weeks to a new mood episode or to the last follow-up), Event (1 = new mood episode, 0 = censored) and Group (1 = usual-care, 2 = psychoeducation). The fit is Fit <- survfit(Surv(Time, Event) ~ Group, data = Data, conf.type = \"plain\", type = \"kaplan-meier\"). The table holds summary(Fit) for Group = 1. For Group = 2 the last row of summary(Fit) is time 38, n.risk 7, n.event 1, survival 0.686, std.err 0.1515. The log-rank test survdiff(Surv(Time, Event) ~ Group, data = Data, rho = 0) prints N = 12 and 10, Observed 9 and 3, Expected 4.95 and 7.05, (O−E)^2/E 3.32 and 2.33, (O−E)^2/V 5.88 and 5.88, and Chisq = 5.9 on 1 degrees of freedom, p = 0.02.",
+   "unit": "weeks",
+   "table": {
+    "headers": [
+     "time",
+     "n.risk",
+     "n.event",
+     "survival",
+     "std.err",
+     "lower 95% CI",
+     "upper 95% CI"
+    ],
+    "rows": [
+     [
+      "5",
+      12,
+      1,
+      0.917,
+      0.0798,
+      0.76,
+      1.0
+     ],
+     [
+      "9",
+      11,
+      2,
+      0.75,
+      0.125,
+      0.505,
+      0.995
+     ],
+     [
+      "12",
+      9,
+      1,
+      0.667,
+      0.1361,
+      0.4,
+      0.933
+     ],
+     [
+      "14",
+      8,
+      1,
+      0.583,
+      0.1423,
+      0.304,
+      0.862
+     ],
+     [
+      "20",
+      6,
+      1,
+      0.486,
+      0.1481,
+      0.196,
+      0.776
+     ],
+     [
+      "26",
+      5,
+      1,
+      0.389,
+      0.147,
+      0.101,
+      0.677
+     ],
+     [
+      "40",
+      3,
+      1,
+      0.259,
+      0.1442,
+      0.0,
+      0.542
+     ],
+     [
+      "46",
+      2,
+      1,
+      0.13,
+      0.1166,
+      0.0,
+      0.358
+     ]
+    ]
+   },
+   "tasks": [
+    "(i) Explain what n.risk, n.event, survival and std.err in the summary table are in the notation of the survival table.",
+    "(ii) Find the median time to a new mood episode of the usual-care group from the summary table, and check the first row by hand.",
+    "(iii) Using the survdiff output, is there a difference in time to a new mood episode between the two groups? Use a significance level of α = 0.05 for your inference."
+   ],
+   "hypotheses": {
+    "null": "H_0:S_{\\text{usual care}}(t)=S_{\\text{psychoeducation}}(t)",
+    "alternative": "H_A:S_{\\text{usual care}}(t)\\ne S_{\\text{psychoeducation}}(t)",
+    "nullWords": "The curves for time to a new mood episode are the same with usual care and with group psychoeducation.",
+    "alternativeWords": "The curves for time to a new mood episode differ between usual care and group psychoeducation."
+   },
+   "symbols": "\\(t_i\\) (survival time of interval \\(i\\)), \\(i\\) (interval number, one per distinct event time), \\(n_i\\) (number at risk, known to be alive or event-free at the beginning of interval \\(i\\)), \\(d_i\\) (number of deaths or events at the end of interval \\(i\\)), \\(F_i\\) (fraction surviving interval \\(i\\)), \\(\\hat S(t_i)\\) (Kaplan-Meier product-limit estimate of the survival function at \\(t_i\\)), \\(s_{\\hat S(t_j)}\\) (standard error of \\(\\hat S(t_j)\\)), \\(z_\\alpha\\) (two-tailed critical value from the infinity row of the t table), \\(S(t_j)\\) (true survival function), \\(O\\) (observed deaths in a group), \\(E\\) (expected deaths in a group under the null hypothesis), \\(\\chi^2\\) (log-rank chi-square printed by survdiff).",
+   "steps": [
+    {
+     "title": "Match the output columns to the survival table",
+     "general": [
+      "\\text{n.risk}=n_i,\\ \\text{n.event}=d_i,\\ \\text{survival}=\\hat S(t_i),\\ \\text{std.err}=s_{\\hat S(t_i)}"
+     ],
+     "work": [
+      "t=5:\\ n_1=12,\\ d_1=1,\\ \\hat S=\\frac{12-1}{12}=0.917",
+      "s_{\\hat S(5)}=0.917\\sqrt{\\frac{1}{12(11)}}=0.0798"
+     ],
+     "words": "Each row of summary(Fit) is one interval of the survival table, so the printed survival is the Kaplan-Meier product-limit estimate and std.err is its standard error from the same formula as the hand calculation. Weeks with only censored patients, such as 33, do not appear as rows."
+    },
+    {
+     "title": "Plain confidence limits",
+     "general": [
+      "\\hat S(t_j)\\pm z_\\alpha\\cdot s_{\\hat S(t_j)}"
+     ],
+     "work": [
+      "t=5:\\ 0.917\\pm1.96(0.0798)=(0.760,\\ 1.073)\\to(0.760,\\ 1.000)",
+      "t=46:\\ 0.130\\pm1.96(0.1166)=(-0.099,\\ 0.358)\\to(0.000,\\ 0.358)"
+     ],
+     "words": "The option conf.type = \"plain\" gives the interval estimate plus or minus 1.96 standard errors, truncated at 1 and 0."
+    },
+    {
+     "title": "Median survival time of the usual-care group",
+     "general": [
+      "t_{\\text{median}}=\\text{smallest observed }t_j\\text{ with }\\hat S(t_j)\\le0.5"
+     ],
+     "work": [
+      "\\hat S(14)=0.583>0.5",
+      "\\hat S(20)=0.486\\le0.5\\Rightarrow t_{\\text{median}}=20\\ \\text{weeks}"
+     ],
+     "words": "The survival column first falls to 0.5 or below in the row for 20 weeks, so the median time to a new mood episode of the usual-care group is 20 weeks. The psychoeducation curve stays at 0.686 after 38 weeks, so its median is not reached."
+    },
+    {
+     "title": "State the log-rank hypotheses",
+     "general": [
+      "H_0:S_{\\text{usual care}}(t)=S_{\\text{psychoeducation}}(t)"
+     ],
+     "work": [
+      "\\text{rho}=0\\Rightarrow\\text{log-rank test}"
+     ],
+     "words": "The argument rho = 0 makes survdiff run the log-rank test. The null hypothesis is that the curves for time to a new mood episode are the same with usual care and with group psychoeducation."
+    },
+    {
+     "title": "Read observed and expected episodes",
+     "general": [
+      "\\sum O=\\sum E=\\text{total deaths}"
+     ],
+     "work": [
+      "O_1=9,\\ E_1=4.95",
+      "O_2=3,\\ E_2=7.05",
+      "9+3=4.95+7.05=12"
+     ],
+     "words": "The usual-care group has 9 episodes against 4.95 expected under the null hypothesis, and the psychoeducation group has 3 against 7.05. Observed minus expected for group 1 is \\(U_L\\), about 4.05."
+    },
+    {
+     "title": "Relate the chi-square to U_L and s_UL",
+     "general": [
+      "\\chi^2=\\frac{(O-E)^2}{V}=\\left(\\frac{U_L}{s_{U_L}}\\right)^2"
+     ],
+     "work": [
+      "\\left(\\frac{4.053}{1.672}\\right)^2=5.88",
+      "\\chi^2=5.9,\\ \\nu=1"
+     ],
+     "words": "The (O−E)^2/V column equals the squared ratio of \\(U_L\\) to its standard error, 5.88. survdiff applies no one-half continuity correction, so its chi-square is larger than \\(z^2=2.125^2=4.52\\), the square of the hand z with the correction."
+    },
+    {
+     "title": "Decision and conclusion",
+     "general": [
+      "P<\\alpha\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "p=0.02<0.05\\Rightarrow\\text{reject }H_0"
+     ],
+     "words": "The printed P value 0.02 is below 0.05, so the null hypothesis is rejected, the same decision as the hand log-rank test with z = 2.125."
+    }
+   ],
+   "conclusion": "summary(Fit) reproduces the usual-care survival table with its standard errors and plain 95% limits, and the usual-care median time to a new mood episode is 20 weeks. survdiff gives Chisq = 5.9 on 1 degree of freedom with p = 0.02, so the curves for time to a new mood episode differ, with more usual-care episodes (9) than expected (4.95).",
+   "source": "Original neuroscience practice example",
+   "lookup": null,
+   "values": {
+    "usualCare": [
+     "5",
+     "9",
+     "9",
+     "12",
+     "14",
+     "14+",
+     "20",
+     "26",
+     "33+",
+     "40",
+     "46",
+     "52+"
+    ],
+    "psychoeducation": [
+     "16",
+     "24",
+     "32+",
+     "38",
+     "45+",
+     "52+",
+     "52+",
+     "52+",
+     "52+",
+     "52+"
+    ],
+    "median": 20.0,
+    "psychoeducationLast": 0.6857142857142856,
+    "survdiff": {
+     "N": [
+      12,
+      10
+     ],
+     "Observed": [
+      9,
+      3
+     ],
+     "Expected": [
+      4.95,
+      7.05
+     ],
+     "OE2E": [
+      3.32,
+      2.33
+     ],
+     "OE2V": [
+      5.88,
+      5.88
+     ],
+     "Chisq": 5.9,
+     "df": 1,
+     "p": 0.02
+    },
+    "summaryPrinted": [
+     [
+      5.0,
+      12.0,
+      1.0,
+      0.917,
+      0.0798,
+      0.76,
+      1.0
+     ],
+     [
+      9.0,
+      11.0,
+      2.0,
+      0.75,
+      0.125,
+      0.505,
+      0.995
+     ],
+     [
+      12.0,
+      9.0,
+      1.0,
+      0.667,
+      0.1361,
+      0.4,
+      0.933
+     ],
+     [
+      14.0,
+      8.0,
+      1.0,
+      0.583,
+      0.1423,
+      0.304,
+      0.862
+     ],
+     [
+      20.0,
+      6.0,
+      1.0,
+      0.486,
+      0.1481,
+      0.196,
+      0.776
+     ],
+     [
+      26.0,
+      5.0,
+      1.0,
+      0.389,
+      0.147,
+      0.101,
+      0.677
+     ],
+     [
+      40.0,
+      3.0,
+      1.0,
+      0.259,
+      0.1442,
+      0.0,
+      0.542
+     ],
+     [
+      46.0,
+      2.0,
+      1.0,
+      0.13,
+      0.1166,
+      0.0,
+      0.358
+     ]
+    ]
+   },
+   "module": 27,
+   "tolerance": 0.5,
+   "answerName": "Usual-care median time to a new mood episode (weeks)",
+   "answer": 20.0
+  }
+ ],
+ "questions": [
+  {
+   "id": "m2-n27-qb01",
+   "module": 27,
+   "topic": "s27ci",
+   "stem": "Visual search time was recorded for 412 Younger adults (mean 1184 ms, SD 236 ms) and 388 Older adults (mean 1231 ms, SD 251 ms). The standard error of the difference is 17.21802 ms. What is the lower endpoint of the 95% confidence interval for Younger minus Older?",
+   "options": [
+    "\\(-13.25269\\) ms",
+    "\\(-64.21802\\) ms",
+    "\\(13.25269\\) ms",
+    "\\(-80.74731\\) ms"
+   ],
+   "correct": 3,
+   "why": "With 798 degrees of freedom the infinity row of the t table gives 1.96, so the margin is 1.96 times the standard error. The lower endpoint is the difference of -47 ms minus that margin.",
+   "case": "n27-visual-search-older-adults",
+   "equations": [
+    "L=d-t_c s_d",
+    "L=-47-1.96(17.21802)=-80.74731"
+   ]
+  },
+  {
+   "id": "m2-n27-qb02",
+   "module": 27,
+   "topic": "s27reg",
+   "stem": "For 10 adults, amygdala response y (%) and trait anxiety score x give \\(\\sum(x-\\bar x)(y-\\bar y)=16.569\\), \\(\\sum(x-\\bar x)^2=992.9\\) and \\(\\sum(y-\\bar y)^2=0.34969\\). Calculate the correlation (Pearson coefficient).",
+   "options": [
+    "\\(0.7907\\)",
+    "\\(0.8892\\)",
+    "\\(0.01669\\)",
+    "\\(47.38\\)"
+   ],
+   "correct": 1,
+   "why": "r = 16.569/√(992.9·0.34969) = 0.8892. The value 0.7907 is r², and 0.01669 is the slope b, which divides by Σ(x − x̄)² only.",
+   "case": "n27-b-amygdala-anxiety",
+   "equations": [
+    "r=\\frac{\\sum(x-\\bar x)(y-\\bar y)}{\\sqrt{\\sum(x-\\bar x)^2\\sum(y-\\bar y)^2}}",
+    "r=\\frac{16.569}{18.6335}=0.8892051"
+   ]
+  },
+  {
+   "id": "m2-n27-qb03",
+   "module": 27,
+   "topic": "s27reg",
+   "stem": "A logistic regression of absolute pitch (yes or no) on the age at which music lessons began gives a StartAge coefficient of −0.26473 with P = 0.0103. What does the negative coefficient say?",
+   "options": [
+    "The probability of absolute pitch falls by 0.26473 for each additional year.",
+    "Starting age is not related to absolute pitch, because the coefficient is below 0.",
+    "The odds of absolute pitch are multiplied by about 0.767 for each additional year, so the probability falls as the starting age rises.",
+    "The odds of absolute pitch are 0.26473 to 1 at every starting age."
+   ],
+   "correct": 2,
+   "why": "The coefficient is the change in the log odds per year, so the odds are multiplied by e to the power −0.26473, which is 0.767. A multiplier below 1 means the probability falls as x rises.",
+   "case": null,
+   "equations": [
+    "\\frac{\\text{odds}(x+1)}{\\text{odds}(x)}=e^{b_1}",
+    "e^{-0.26473}=0.7674"
+   ]
+  },
+  {
+   "id": "m2-n27-qb04",
+   "module": 27,
+   "topic": "s27paired",
+   "stem": "For the radial maze errors of ten rats before and after a hippocampal lesion, what is the SD of the after-minus-before differences \\(s_d\\)?",
+   "options": [
+    "\\(2.06155\\) errors",
+    "\\(4.72222\\) errors",
+    "\\(2.17307\\) errors",
+    "\\(0.687184\\) errors"
+   ],
+   "correct": 2,
+   "why": "The squared deviations sum to 42.5. Dividing by n − 1 = 9 gives 4.72222 and its root is 2.17307. Dividing by n, skipping the root, or dividing again by the root of n gives the other values.",
+   "case": "n27-b-maze-lesion",
+   "equations": [
+    "s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}",
+    "s_d=\\sqrt{\\frac{42.5}{9}}=2.17307"
+   ]
+  },
+  {
+   "id": "m2-n27-qb05",
+   "module": 27,
+   "topic": "s27rmanova",
+   "stem": "Contrast sensitivity is measured in the same 5 subjects under dim, medium and bright room lighting. Why is a repeated-measures ANOVA used here and not a one-way ANOVA?",
+   "options": [
+    "Because there are only 5 subjects, and a one-way ANOVA needs at least 10 per group",
+    "Because the same subjects are measured under all three conditions, so differences between subjects can be removed from the error term",
+    "Because contrast sensitivity is a nominal variable",
+    "Because three conditions always require a Holm correction before any F test"
+   ],
+   "correct": 1,
+   "why": "A one-way ANOVA assumes three independent groups. Here every subject gives three values, so the test uses the residual left after the subject differences are taken out.",
+   "case": null,
+   "equations": [
+    "SS_{res}=SS_{wit\\,subjs}-SS_{treat}"
+   ]
+  },
+  {
+   "id": "m2-n27-qb06",
+   "module": 27,
+   "topic": "s27mcnemar",
+   "stem": "In the phantom limb pain study of 28 amputees, 6 had pain both times, 15 changed from pain to no pain, 5 changed from no pain to pain and 2 had no pain both times. What is the expected number E in each change cell?",
+   "options": [
+    "\\(10\\)",
+    "\\(7\\)",
+    "\\(14\\)",
+    "\\(20\\)"
+   ],
+   "correct": 0,
+   "why": "Only the 20 subjects who changed are used, and under the null hypothesis they split evenly, so E = (15 + 5)/2 = 10. Dividing all 28 subjects by 4 gives 7 and by 2 gives 14, and both wrongly include the subjects who did not change.",
+   "case": "n27-b-phantom-pain-mirror",
+   "equations": [
+    "E=\\frac{b+c}{2}",
+    "E=\\frac{15+5}{2}=10"
+   ]
+  },
+  {
+   "id": "m2-n27-qb07",
+   "module": 27,
+   "topic": "s27ml",
+   "stem": "Reaction time (about 200 to 700 ms) and error rate (about 0.01 to 0.20) were measured in 30 children and are to be clustered with the k-Means algorithm and the Euclidean distance. Why are the two measures standardized first?",
+   "options": [
+    "Otherwise reaction time, which has much larger numbers, would decide almost all of the distance",
+    "Standardizing gives every child a cluster label before the algorithm starts",
+    "The Euclidean distance cannot be calculated for values that have units",
+    "Standardizing fixes the number of clusters at k = 2"
+   ],
+   "correct": 0,
+   "why": "The Euclidean distance adds squared differences across features, so a feature with a large numeric range dominates. Standardizing puts both features on a comparable, unitless scale.",
+   "case": null,
+   "equations": [
+    "d(q,r)=\\sqrt{\\sum_{i=1}^{m}(q_i-r_i)^2}"
+   ]
+  },
+  {
+   "id": "m2-n27-qb08",
+   "module": 27,
+   "topic": "s27ml",
+   "stem": "In a recognition memory test, Old (studied word) is the positive class. A participant responds Old to a word that was never studied. Which cell of the confusion matrix is this response?",
+   "options": [
+    "True positive (hit)",
+    "False negative (miss)",
+    "True negative (correct rejection)",
+    "False positive (false alarm)"
+   ],
+   "correct": 3,
+   "why": "The actual class is New (negative) and the prediction is Old (positive), so it is a false positive. In memory research this is called a false alarm.",
+   "case": null,
+   "equations": [
+    "FP=\\text{actual negative, predicted positive}"
+   ]
+  },
+  {
+   "id": "m2-n27-qb09",
+   "module": 27,
+   "topic": "s27mw",
+   "stem": "For the freezing times of 10 mice with extinction training and 12 without, T = 75.5, \\(\\mu_T=115\\) and \\(\\sigma_T=15.1615\\). What is \\(z_T\\)?",
+   "options": [
+    "\\(2.60529\\)",
+    "\\(4.08931\\)",
+    "\\(0.169661\\)",
+    "\\(2.57231\\)"
+   ],
+   "correct": 3,
+   "why": "The distance 39.5 minus the continuity correction 0.5 is 39, and 39 divided by 15.1615 is 2.57231. The other values skip the correction, use the bigger group's mean, or divide by the variance.",
+   "case": "n27-b-freezing-extinction",
+   "equations": [
+    "z_T=\\frac{|T-\\mu_T|-\\frac12}{\\sigma_T}",
+    "z_T=\\frac{|75.5-115|-0.5}{15.1615}=2.57231"
+   ]
+  },
+  {
+   "id": "m2-n27-qb10",
+   "module": 27,
+   "topic": "s27wilcoxon",
+   "stem": "For the tic counts of nine patients before and after habit reversal training, one patient shows no change. What is W (after minus before)?",
+   "options": [
+    "\\(-33\\)",
+    "\\(-39\\)",
+    "\\(-34.5\\)",
+    "\\(1.5\\)"
+   ],
+   "correct": 0,
+   "why": "Dropping the zero leaves n = 8. The only positive rank is 1.5 and the negative ranks add to 34.5, so W = 1.5 - 34.5 = -33. Keeping the zero as a rank gives -39, and -34.5 or 1.5 are only one side of the sum.",
+   "case": "n27-b-tic-habit-reversal",
+   "equations": [
+    "W=\\sum\\operatorname{sign}(d_i)\\operatorname{rank}|d_i|",
+    "W=1.5-34.5=-33"
+   ]
+  },
+  {
+   "id": "m2-n27-qb11",
+   "module": 27,
+   "topic": "s27kw",
+   "stem": "A Kruskal-Wallis test on anxiety scores of three groups of different patients rejects the null hypothesis. What does this show?",
+   "options": [
+    "At least one group differs from the others, without showing which one",
+    "All three groups differ from each other",
+    "The group with the largest rank sum differs from the other two",
+    "The group means differ, because H tests means"
+   ],
+   "correct": 0,
+   "why": "H measures how far the mean ranks spread from (N + 1)/2, so a large H shows that the groups are not all the same. It does not identify which groups differ.",
+   "case": null,
+   "equations": []
+  },
+  {
+   "id": "m2-n27-qb12",
+   "module": 27,
+   "topic": "s27friedman",
+   "stem": "In a memory study with k = 3 conditions and n = 6 subjects, \\(\\chi_r^2=7.00\\). The Friedman table row n = 6 prints 5.33 (P = .072), 6.33 (P = .052) and 9.00 (P = .008). What is the decision at the 0.05 level?",
+   "options": [
+    "Reject \\(H_0\\), because 7.00 is larger than 6.33",
+    "Reject \\(H_0\\), because 7.00 is larger than the chi-square value 5.991",
+    "The table cannot be used because n = 6 is below 8",
+    "Do not reject \\(H_0\\), because the smallest printed value with P at most 0.05 is 9.00"
+   ],
+   "correct": 3,
+   "why": "The value 6.33 has P = .052, which is above 0.05, so the 0.05-level cutoff in this row is 9.00 (P = .008). Since 7.00 is below 9.00, P is above 0.05 and the null hypothesis is not rejected.",
+   "case": null,
+   "equations": [
+    "6.33\\ (P=.052)<7.00<9.00\\ (P=.008)"
+   ]
+  },
+  {
+   "id": "m2-n27-qb13",
+   "module": 27,
+   "topic": "s27survival",
+   "stem": "In the concussion study, \\(\\hat S\\) is 0.667 at 7 days, exactly 0.500 at 9 days and 0.400 at 12 days. What is the median time to symptom resolution?",
+   "options": [
+    "\\(12\\ \\text{days}\\)",
+    "\\(7\\ \\text{days}\\)",
+    "\\(10.5\\ \\text{days}\\)",
+    "\\(9\\ \\text{days}\\)"
+   ],
+   "correct": 3,
+   "why": "The rule is the smallest observed time with Ŝ ≤ 0.5, and Ŝ equals 0.500 at 9 days. Requiring a value strictly below 0.5 gives 12 days.",
+   "case": "n27-concussion-symptoms-median",
+   "equations": [
+    "\\hat S(9)=0.500\\le0.5"
+   ]
+  },
+  {
+   "id": "m2-n27-qb14",
+   "module": 27,
+   "topic": "s27r",
+   "stem": "For the bipolar disorder data, survdiff prints (O−E)^2/V = 5.88, and by hand \\(U_L=4.053\\) and \\(s_{U_L}=1.672\\). What is the hand log-rank z with the continuity correction?",
+   "options": [
+    "\\(2.125\\)",
+    "\\(2.424\\)",
+    "\\(5.877\\)",
+    "\\(4.516\\)"
+   ],
+   "correct": 0,
+   "why": "z = (4.053 − 0.5)/1.672 = 2.125. The square root of the survdiff chi-square, 2.424, has no continuity correction.",
+   "case": "n27-bipolar-episode-routput",
+   "equations": [
+    "z=\\frac{4.053-0.5}{1.672}=2.125"
+   ]
+  }
+ ]
+}

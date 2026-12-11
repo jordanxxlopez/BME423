@@ -297,3 +297,7 @@ Session 25 (Kruskal-Wallis H with the chi-square table and its tie correction, F
 ## MODULE II · Final exam page
 
 `m2-final.js` adds "Final exam · start here" as the first workspace page. Its data file `m2-final-data.js` is built by `authoring/build_m2_final.py`, which recomputes and asserts every supplemental answer. The page has five tabs: exam facts (Session 27 pages 82–86), a 40-scenario select-the-test drill on the 23-test list, the five supplemental final questions as worked cases, the Session 27 deck grouped by its 12 sections with links to the teaching sessions, and two timed 90-minute papers drawn from the checked practice banks. Rerun the build after adding practice packs so the papers pick them up.
+
+## MODULE II · Session 27 (Final Exam Review)
+
+`authoring/module2/make_session27.py` builds `session27.json`. Each of the 86 review pages is matched to the Session 17–26 slide it repeats and reuses that slide's checked explanation. Pages 1, 23 and 82–86 have their own text. It has 13 review methods with example cases copied from the teaching sessions, the five supplemental final questions, and a 73-question quiz that includes the select-the-test scenarios on the exam's 17-test list. `make_session27_extra.py` copies one checked course-style problem and two neuroscience problems per review section. Plain concepts and Order to memorize for Session 27 cover choosing the test and writing a full answer.
