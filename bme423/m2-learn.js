@@ -58,6 +58,20 @@
   const q=qs.find(x=>x.id===s.q[m.id])||qs[0],pick=s.answered[q.id];
   const opts=q.options.map((o,k)=>{const st=pick===undefined?'':k===q.correct?' m2g-right':k===pick?' m2g-wrong':'';return `<button class="m2g-opt${st}" data-m2g-pick="${esc(q.id)}:${k}" ${pick!==undefined?'disabled':''}>${String.fromCharCode(65+k)}. ${rich(o)}</button>`}).join('');
   return `<p class="m2g-stem">${rich(q.stem)}</p><div class="m2g-opts">${opts}</div>${pick!==undefined?`<p class="feedback ${pick===q.correct?'':'wrong'}" role="status">${pick===q.correct?'✓ Correct.':'Not this one. The answer is '+String.fromCharCode(65+q.correct)+'.'} ${rich(q.why||'')}</p>${(q.equations||[]).map(displayMath).join('')}`:''}<div class="row">${qs.length>1?`<button data-m2g-another>Another question · ${qs.length} for this method</button>`:''}<button data-m2-quiz-topic="${esc(m.id)}">Quiz this method</button></div>`}
+ // Apply the method to real questions: one worked in full, then the rest one at a time to try.
+ function applyList(m){const rank=c=>/^fs-/.test(c.id)?0:/^m3-/.test(c.id)?1:c.coursePractice||/^(u3-)?p\d/.test(c.id)?2:/^(u3-)?n\d|^m3n-/.test(c.id)?3:4;
+  const L=M2.cases.filter(c=>c.topic===m.id&&c.steps&&c.steps.length).sort((a,b)=>rank(a)-rank(b));const ex=m2Cases.get(m.example);if(ex&&ex.steps&&!L.includes(ex))L.push(ex);return L}
+ // Select the test: scenarios answered by the three questions, as step cards.
+ function selectApply(m,num){const F=typeof BME_M2_FINAL!=='undefined'?BME_M2_FINAL:null;if(!F)return '';const items=F.items,s=gs();s.apply??={};const i=Math.min(s.apply[m.id]||0,items.length-1),it=items[i];
+  const steps=x=>[{title:'How many groups or variables, and same or different subjects?',general:[],work:[],words:x.design+'.'},{title:'What kind of data?',general:[],work:[],words:x.scale+'.'},{title:'Which test?',general:[],work:[],words:`${x.answer}) ${F.options[x.answer-1]}. ${x.why}`}];
+  const show=s.selShow&&s.selShow[it.id];
+  return `<h3>${num}. Apply it · scenarios answered step by step</h3><div class="row rapid-navigation" role="group" aria-label="Scenarios"><button data-m2g-apply="-1" ${i?'':'disabled'}>‹ Previous</button><label class="rapid-select" style="flex:1 1 260px;min-width:0"><span class="sr-only">Choose a scenario</span><select id="m2GuideApply" aria-label="Choose a scenario" style="width:100%">${items.map((x,j)=>`<option value="${j}" ${j===i?'selected':''}>${j+1} of ${items.length} · ${esc(x.text.slice(0,70))}</option>`).join('')}</select></label><button class="primary" data-m2g-apply="1" ${i<items.length-1?'':'disabled'}>Next ›</button></div><div class="m2g-apply card"><p class="m2g-stem">${esc(it.text)}</p>${i<3||show?`<div class="m2-steps">${steps(it).map((x,j)=>m2StepHTML(x,j)).join('')}</div>`:`<button class="primary" data-m2g-selshow="${esc(it.id)}">Show the answer, step by step</button>`}</div>`}
+ function applyHTML(m,num){if(!m.example&&/select/i.test(m.id))return selectApply(m,num);const L=applyList(m);if(!L.length)return '';const s=gs();s.apply??={};const first=L[0],rest=L.slice(1);const i=Math.min(s.apply[m.id]||0,Math.max(0,rest.length-1));
+  const kind=c=>/^fs-/.test(c.id)?'Supplemental final question':/^m3-/.test(c.id)?'Written like the final':/^(u3-)?n\d|^m3n-/.test(c.id)?'Neuroscience':c.coursePractice||/^(u3-)?p\d/.test(c.id)?'Course style':'Lecture example';
+  const worked=`<h3>${num}. Apply it · a real question, step by step</h3><p class="small muted">${esc(kind(first))} · every step written out, with the general equation and then the numbers.</p><div class="m2g-apply">${m2CaseHTML(first,true)}</div>`;
+  if(!rest.length)return worked;
+  const c=rest[i];
+  return worked+`<h3>${num+1}. Now try one · ${rest.length} more question${rest.length>1?'s':''}</h3><div class="row rapid-navigation" role="group" aria-label="Practice questions for this method"><button data-m2g-apply="-1" ${i?'':'disabled'}>‹ Previous</button><label class="rapid-select" style="flex:1 1 260px;min-width:0"><span class="sr-only">Choose a practice question</span><select id="m2GuideApply" aria-label="Choose a practice question" style="width:100%">${rest.map((x,j)=>`<option value="${j}" ${j===i?'selected':''}>${j+1} of ${rest.length} · ${esc(kind(x))} · ${esc(x.title)}</option>`).join('')}</select></label><button class="primary" data-m2g-apply="1" ${i<rest.length-1?'':'disabled'}>Next ›</button></div><div class="m2g-apply">${m2CaseHTML(c,false)}</div>`}
  function guide(){
   const s=gs(),list=methods(),m=list[s.index],n=sessionOf(m),w=m2Cases.get(m.example)||casesOf(m.id)[0];
   const read=list.filter(x=>state.moduleII.read.includes('method:'+x.id)).length;
@@ -72,20 +86,23 @@
    <h3>2. Know the shorter method</h3><div class="shortcut"><p>${rich(m.shortcut||'')}</p></div>
    <h3>3. Know the equations</h3>${(m.formula||[]).map(displayMath).join('')}<p class="symbol-key">${rich(m.symbols||(w&&w.symbols)||'')}</p>
    ${order?`<h3>4. Know the order of a full answer</h3>${order}`:''}
-   ${quizOf(m.id).length?`<h3>${order?'5':'4'}. Check yourself</h3><div class="m2g-check">${selfCheck(m)}</div>`:''}
+   ${applyHTML(m,order?5:4)}
+   ${quizOf(m.id).length?`<h3>${(order?5:4)+((!m.example&&/select/i.test(m.id))?1:applyList(m).length?(applyList(m).length>1?2:1):0)}. Check yourself</h3><div class="m2g-check">${selfCheck(m)}</div>`:''}
    <div class="rapid-success"><strong>Before moving on</strong>${m2Read('method:'+m.id)}<div class="row"><button data-m2g-learn="${s.index}">Learn this method in full</button><button data-module="${n}">Session ${n} collection</button></div></div>
   </article>${gnav()}`}
 
  const prevScreen=m2Screen;m2Screen=function(){return view==='m2methods'?learn():view==='m2guide'?guide():prevScreen()};
  function gGo(i){const s=gs();s.index=i;save();render();const h=document.getElementById('m2GuideHeading');if(h){h.scrollIntoView({block:'start'});h.focus({preventScroll:true})}}
  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||view!=='m2guide')return;const d=b.dataset,s=gs(),m=methods()[s.index];
+  if(d.m2gSelshow!==undefined){e.stopImmediatePropagation();s.selShow??={};s.selShow[d.m2gSelshow]=true;save();const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(d.m2gApply!==undefined){e.stopImmediatePropagation();const m=methods()[s.index];s.apply??={};const n=(!m.example&&/select/i.test(m.id)&&typeof BME_M2_FINAL!=='undefined')?BME_M2_FINAL.items.length:applyList(m).length-1;s.apply[m.id]=Math.max(0,Math.min(n-1,(s.apply[m.id]||0)+Number(d.m2gApply)));save();const y=window.scrollY;render();window.scrollTo(0,y);return}
   if(d.m2gMove!==undefined){e.stopImmediatePropagation();gGo(Math.max(0,Math.min(methods().length-1,s.index+Number(d.m2gMove))));return}
   if(d.m2gResume!==undefined){e.stopImmediatePropagation();const i=methods().findIndex(x=>!state.moduleII.read.includes('method:'+x.id));gGo(i<0?methods().length-1:i);return}
   if(d.m2gLearn!==undefined){e.stopImmediatePropagation();ls().index=Number(d.m2gLearn);save();go('m2methods');return}
   if(d.m2gPick){e.stopImmediatePropagation();const [qid,k]=[d.m2gPick.slice(0,d.m2gPick.lastIndexOf(':')),Number(d.m2gPick.slice(d.m2gPick.lastIndexOf(':')+1))];s.answered[qid]=k;save();render();return}
   if(d.m2gAnother!==undefined){e.stopImmediatePropagation();const qs=quizOf(m.id),cur=qs.findIndex(x=>x.id===s.q[m.id]),q=qs[(Math.max(0,cur)+1)%qs.length];s.q[m.id]=q.id;delete s.answered[q.id];save();render();return}
  },true);
- document.addEventListener('change',e=>{if(e.target.id==='m2GuideMethod')gGo(Number(e.target.value))});
+ document.addEventListener('change',e=>{if(e.target.id==='m2GuideMethod')gGo(Number(e.target.value));if(e.target.id==='m2GuideApply'){const s=gs(),m=methods()[s.index];s.apply??={};s.apply[m.id]=Number(e.target.value);save();const y=window.scrollY;render();window.scrollTo(0,y)}});
 
  function goTo(i){const s=ls();s.index=i;save();render();const h=document.getElementById('m2LearnHeading');if(h){h.scrollIntoView({block:'start'});h.focus({preventScroll:true})}}
  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||view!=='m2methods')return;const d=b.dataset,s=ls(),m=methods()[s.index];
