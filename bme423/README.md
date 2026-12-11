@@ -305,3 +305,7 @@ Session 25 (Kruskal-Wallis H with the chi-square table and its tie correction, F
 ## MODULE III · Final exam
 
 Module III is the final exam workspace (Sessions 17–26 only). `authoring/build_m3.py` writes `m3-data.js`. It has 13 units in lecture order, each weighted heavy, medium or light by its emphasis in the final review, the supplemental questions and Homework 4. It also generates 24 exam-style versions of the five supplemental question types, and every cutoff comes from the printed class tables, transcribed and checked against the t distribution. Each unit's course-style, neuroscience and quiz items are drawn from the checked Module II banks by weight, and there are five 90-minute practice finals. `m3-final.js` draws the screens. Everything opens inside Module III, with Back, Previous and Next. `course-module-buttons.js` routes the Module III button to it for BME423 only.
+
+### MODULE III rebuilt in the Module II format (2026-12-10)
+
+Module III now runs on the Module II screens. `m3-scope.js` swaps in the Module III lists when Module III is opened, and the data comes from `m3-scope-data.js`, built by `authoring/build_m3_scope.py`. Each unit is a collection of lesson cards with the teaching and the worked case inside the card. New final-exam neuroscience problems are in `authoring/m3/neuro/part_a.json` and `part_b.json`, with their check scripts. `m3-final.js` was removed. `build_m3.py` still builds `m3-data.js`, which is now an input to `build_m3_scope.py` only.

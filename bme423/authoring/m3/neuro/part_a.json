@@ -1,0 +1,2326 @@
+{
+ "cases": [
+  {
+   "id": "m3n-a01",
+   "title": "School start time and total sleep in adolescents",
+   "topic": "twoMeans",
+   "context": "Researchers interested in adolescent sleep did a study to evaluate total sleep time (the minutes of sleep between falling asleep at night and the final morning awakening) on school nights. Students at two high schools wore a wrist actigraph (a watch-like device that estimates sleep from movement) for one school week. One school starts classes at 8:30 a.m. (Later start, 240 students) and the other starts at 7:30 a.m. (Earlier start, 260 students). The table below shows the mean and standard deviation (SD) of the average nightly total sleep time in minutes (min) for each group.",
+   "unit": "min",
+   "table": {
+    "headers": [
+     "Group",
+     "Number of subjects",
+     "Mean Total Sleep Time (min)",
+     "SD (min)"
+    ],
+    "rows": [
+     [
+      "Later start",
+      240,
+      412.6,
+      38.4
+     ],
+     [
+      "Earlier start",
+      260,
+      391.8,
+      41.2
+     ]
+    ]
+   },
+   "tasks": [
+    "Find the 95% confidence interval of the difference in mean total sleep time between the Later start and Earlier start groups. Is this difference statistically significant at a level of significance of 0.05?"
+   ],
+   "hypotheses": {
+    "null": "H_0:\\mu_1-\\mu_2=0",
+    "alternative": "H_A:\\mu_1-\\mu_2\\ne0",
+    "nullWords": "The null hypothesis is that there is no difference in mean total sleep time on school nights between students at the later start school and students at the earlier start school.",
+    "alternativeWords": "The alternative hypothesis is that mean total sleep time is different at the two schools."
+   },
+   "symbols": "\\(\\bar x_i\\) (group sample mean), \\(s_i\\) (group sample SD), \\(n_i\\) (group sample size), \\(s^2\\) (pooled variance), \\(s_d\\) (SE of the difference), \\(d\\) (sample difference), \\(\\Delta\\) (population difference).",
+   "steps": [
+    {
+     "title": "Define the contrast and hypotheses",
+     "general": [
+      "\\Delta=\\mu_1-\\mu_2"
+     ],
+     "work": [
+      "\\Delta=\\mu_{\\mathrm{later}}-\\mu_{\\mathrm{earlier}}"
+     ],
+     "words": "The procedure is a pooled t confidence interval for the difference between two independent means, because the two groups hold different subjects. The direction Later start minus Earlier start is kept throughout. The null hypothesis is that there is no difference in mean total sleep time on school nights between students at the later start school and students at the earlier start school. The alternative hypothesis is that mean total sleep time is different at the two schools."
+    },
+    {
+     "title": "Calculate the observed difference",
+     "general": [
+      "d=\\bar x_1-\\bar x_2"
+     ],
+     "work": [
+      "d=412.6-391.8=20.8"
+     ],
+     "words": "This is the sample estimate of the population difference in minutes."
+    },
+    {
+     "title": "Square both group SDs",
+     "general": [
+      "v_1=s_1^2",
+      "v_2=s_2^2"
+     ],
+     "work": [
+      "v_1=38.4^2=1474.56",
+      "v_2=41.2^2=1697.44"
+     ],
+     "words": "Each SD is squared before pooling, which gives variances in squared measurement units."
+    },
+    {
+     "title": "Pool both variance contributions",
+     "general": [
+      "s^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}"
+     ],
+     "work": [
+      "(n_1-1)s_1^2=(240-1)(1474.56)=352419.8",
+      "(n_2-1)s_2^2=(260-1)(1697.44)=439637",
+      "s^2=\\frac{352419.8+439637}{240+260-2}=\\frac{792056.8}{498}=1590.476"
+     ],
+     "words": "Each group variance is weighted by its own degrees of freedom. The contributions are added and divided by the combined degrees of freedom."
+    },
+    {
+     "title": "Calculate the SE of the difference",
+     "general": [
+      "s_d=\\sqrt{\\frac{s^2}{n_1}+\\frac{s^2}{n_2}}"
+     ],
+     "work": [
+      "s_d=\\sqrt{\\frac{1590.476}{240}+\\frac{1590.476}{260}}=\\sqrt{12.74419}=3.569901"
+     ],
+     "words": "The two variance contributions are added inside the root, and the root restores the original measurement units."
+    },
+    {
+     "title": "Find degrees of freedom and the t cutoff",
+     "general": [
+      "\\nu=n_1+n_2-2",
+      "t_c=t_\\alpha(\\nu)"
+     ],
+     "work": [
+      "\\nu=240+260-2=498",
+      "\\alpha=1-0.95=0.05",
+      "t_{0.05}(498)\\approx t_{0.05}(\\infty)=1.96"
+     ],
+     "words": "The t table has no row for 498 degrees of freedom (df). The infinity row and the two-tailed 0.05 column give 1.96, which is the Normal approximation for a large df. Row 200 is the largest printed finite row and gives 1.972, a slightly wider interval with the same decision.",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 2,
+      "row": "infinity",
+      "column": "0.05",
+      "value": 1.96,
+      "actualDf": 498,
+      "approximation": true
+     }
+    },
+    {
+     "title": "Calculate the margin",
+     "general": [
+      "M=t_c s_d"
+     ],
+     "work": [
+      "M=1.96(3.569901)=6.997006"
+     ],
+     "words": "The margin is the positive cutoff times the standard error of the difference."
+    },
+    {
+     "title": "Calculate both bounds",
+     "general": [
+      "L=d-M",
+      "U=d+M"
+     ],
+     "work": [
+      "L=20.8-6.997006=13.80299",
+      "U=20.8+6.997006=27.79701"
+     ],
+     "words": "The bounds keep the Later start minus Earlier start subtraction order."
+    },
+    {
+     "title": "Make the decision using the interval",
+     "general": [
+      "0\\notin[L,U]\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "[13.80299,27.79701]"
+     ],
+     "words": "Zero is outside the interval, so the interval does not contain 0. The null hypothesis of equal means is rejected at the matching two-sided 0.05 level, so P < 0.05. No separate t statistic is needed."
+    }
+   ],
+   "conclusion": "The 95% confidence interval for Later start minus Earlier start is 13.80 to 27.80 min. The interval does not contain 0, so the difference is statistically significant at the 0.05 level (P < 0.05). There is a difference in mean total sleep time between the two schools, and students at the later start school sleep about 20.8 min longer on average. The schools were not randomly assigned, so the data show an association and not a proven effect of start time.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 2,
+    "row": "infinity",
+    "column": "0.05",
+    "value": 1.96,
+    "actualDf": 498,
+    "approximation": true
+   },
+   "values": {
+    "n1": 240,
+    "n2": 260,
+    "x1": 412.6,
+    "x2": 391.8,
+    "s1": 38.4,
+    "s2": 41.2,
+    "confidence": 0.95,
+    "df": 498,
+    "variance": 1590.4755020080322,
+    "se": 3.56990122099036,
+    "critical": 1.96,
+    "difference": 20.80000000000001,
+    "margin": 6.997006393141105,
+    "lower": 13.802993606858905,
+    "upper": 27.797006393141118,
+    "reject": true
+   },
+   "module": 17,
+   "tolerance": 0.069015,
+   "answerName": "Lower endpoint",
+   "answer": 13.802993606858905,
+   "alternativeTableAnswer": {
+    "row": "200",
+    "critical": 1.972,
+    "lower": 13.760154792207022
+   }
+  },
+  {
+   "id": "m3n-a02",
+   "title": "Background music while studying a word list",
+   "topic": "twoMeans",
+   "context": "Researchers interested in whether background music affects memory did a study with 27 university students. The students were randomly assigned to study a list of 40 unrelated words for 5 minutes either with instrumental music playing (Music, 14 students) or in silence (Silence, 13 students). After a 10-minute delay (filled with simple arithmetic), each student wrote down as many of the words as possible. The table below shows the mean and standard deviation (SD) of the number of words recalled in each group. Assume that any quantities of interest are Normally distributed.",
+   "unit": "words",
+   "table": {
+    "headers": [
+     "Group",
+     "Number of subjects",
+     "Mean Words Recalled (words)",
+     "SD (words)"
+    ],
+    "rows": [
+     [
+      "Music",
+      14,
+      21.6,
+      5.4
+     ],
+     [
+      "Silence",
+      13,
+      23.9,
+      6.1
+     ]
+    ]
+   },
+   "tasks": [
+    "What is the 95% confidence interval for the difference in the mean number of words recalled between the Music and Silence groups? DO NOT use R. Make sure to show your intermediate calculations.",
+    "Using only your calculations for the interval, is there evidence that the mean number of words recalled is different in these two groups? Please state how you reached your conclusions."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\mu_1-\\mu_2=0",
+    "alternative": "H_A:\\mu_1-\\mu_2\\ne0",
+    "nullWords": "The null hypothesis is that the mean number of words recalled is the same for students who study with music and students who study in silence.",
+    "alternativeWords": "The alternative hypothesis is that the mean number of words recalled is different in the two conditions."
+   },
+   "symbols": "\\(\\bar x_i\\) (group sample mean), \\(s_i\\) (group sample SD), \\(n_i\\) (group sample size), \\(s^2\\) (pooled variance), \\(s_d\\) (SE of the difference), \\(d\\) (sample difference), \\(\\Delta\\) (population difference).",
+   "steps": [
+    {
+     "title": "Define the contrast and hypotheses",
+     "general": [
+      "\\Delta=\\mu_1-\\mu_2"
+     ],
+     "work": [
+      "\\Delta=\\mu_{\\mathrm{music}}-\\mu_{\\mathrm{silence}}"
+     ],
+     "words": "The procedure is a pooled t confidence interval for the difference between two independent means, because the two groups hold different subjects. The direction Music minus Silence is kept throughout. The null hypothesis is that the mean number of words recalled is the same for students who study with music and students who study in silence. The alternative hypothesis is that the mean number of words recalled is different in the two conditions."
+    },
+    {
+     "title": "Calculate the observed difference",
+     "general": [
+      "d=\\bar x_1-\\bar x_2"
+     ],
+     "work": [
+      "d=21.6-23.9=-2.3"
+     ],
+     "words": "This is the sample estimate of the population difference in words recalled."
+    },
+    {
+     "title": "Square both group SDs",
+     "general": [
+      "v_1=s_1^2",
+      "v_2=s_2^2"
+     ],
+     "work": [
+      "v_1=5.4^2=29.16",
+      "v_2=6.1^2=37.21"
+     ],
+     "words": "Each SD is squared before pooling, which gives variances in squared measurement units."
+    },
+    {
+     "title": "Pool both variance contributions",
+     "general": [
+      "s^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}"
+     ],
+     "work": [
+      "(n_1-1)s_1^2=(14-1)(29.16)=379.08",
+      "(n_2-1)s_2^2=(13-1)(37.21)=446.52",
+      "s^2=\\frac{379.08+446.52}{14+13-2}=\\frac{825.6}{25}=33.024"
+     ],
+     "words": "Each group variance is weighted by its own degrees of freedom. The contributions are added and divided by the combined degrees of freedom."
+    },
+    {
+     "title": "Calculate the SE of the difference",
+     "general": [
+      "s_d=\\sqrt{\\frac{s^2}{n_1}+\\frac{s^2}{n_2}}"
+     ],
+     "work": [
+      "s_d=\\sqrt{\\frac{33.024}{14}+\\frac{33.024}{13}}=\\sqrt{4.899165}=2.213406"
+     ],
+     "words": "The two variance contributions are added inside the root, and the root restores the original measurement units."
+    },
+    {
+     "title": "Find degrees of freedom and the t cutoff",
+     "general": [
+      "\\nu=n_1+n_2-2",
+      "t_c=t_\\alpha(\\nu)"
+     ],
+     "work": [
+      "\\nu=14+13-2=25",
+      "\\alpha=1-0.95=0.05",
+      "t_{0.05}(25)=2.060"
+     ],
+     "words": "Row 25 and the two-tailed 0.05 column of the t table give 2.060. The column already holds the combined probability of both tails, so it is not halved again.",
+     "tableLookup": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 1,
+      "row": "25",
+      "column": "0.05",
+      "value": 2.06,
+      "actualDf": 25,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Calculate the margin",
+     "general": [
+      "M=t_c s_d"
+     ],
+     "work": [
+      "M=2.06(2.213406)=4.559616"
+     ],
+     "words": "The margin is the positive cutoff times the standard error of the difference."
+    },
+    {
+     "title": "Calculate both bounds",
+     "general": [
+      "L=d-M",
+      "U=d+M"
+     ],
+     "work": [
+      "L=-2.3-4.559616=-6.859616",
+      "U=-2.3+4.559616=2.259616"
+     ],
+     "words": "The bounds keep the Music minus Silence subtraction order."
+    },
+    {
+     "title": "Make the decision using the interval",
+     "general": [
+      "0\\in[L,U]\\Rightarrow\\text{do not reject }H_0"
+     ],
+     "work": [
+      "[-6.859616,2.259616]"
+     ],
+     "words": "The lower bound is negative and the upper bound is positive, so the interval contains 0. The null hypothesis of equal means is not rejected at the 0.05 level, so P > 0.05. Zero is a plausible value for the population difference."
+    }
+   ],
+   "conclusion": "The 95% confidence interval for Music minus Silence is -6.860 to 2.260 words. The interval contains 0, so the null hypothesis is not rejected (P > 0.05). There is no evidence of a difference in the mean number of words recalled between studying with music and studying in silence. This does not show that the two means are equal, because the interval is wide and also allows a sizable difference in either direction.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 1,
+    "row": "25",
+    "column": "0.05",
+    "value": 2.06,
+    "actualDf": 25,
+    "approximation": false
+   },
+   "values": {
+    "n1": 14,
+    "n2": 13,
+    "x1": 21.6,
+    "x2": 23.9,
+    "s1": 5.4,
+    "s2": 6.1,
+    "confidence": 0.95,
+    "df": 25,
+    "variance": 33.023999999999994,
+    "se": 2.2134057095717528,
+    "critical": 2.06,
+    "difference": -2.299999999999997,
+    "margin": 4.559615761717811,
+    "lower": -6.859615761717808,
+    "upper": 2.2596157617178134,
+    "reject": false
+   },
+   "module": 17,
+   "tolerance": 0.034298,
+   "answerName": "Lower endpoint",
+   "answer": -6.859615761717808
+  },
+  {
+   "id": "m3n-a03",
+   "title": "Hours awake and attention lapses",
+   "topic": "s18slope",
+   "context": "In a study looking at sustained attention during sleep loss, 10 healthy adults stayed awake in a sleep laboratory under supervision. Each subject was tested once with the psychomotor vigilance task (PVT, a 10-minute test in which a counter appears at random times and must be stopped with a button press as fast as possible), after a different number of hours awake. The table below shows the hours awake (h) and the number of lapses (responses slower than 500 milliseconds) for each subject. Note: some useful summations have already been calculated for you below, which you can use. The summations are Σx = 220, Σx² = 6160, Σ(x − x̄)² = 1320, Σy = 51, Σy² = 357, Σ(y − ȳ)² = 96.9, Σxy = 1464 and Σ(x − x̄)(y − ȳ) = 342.",
+   "unit": "",
+   "table": {
+    "headers": [
+     "Subject",
+     "Hours Awake (h)",
+     "Lapses (count)"
+    ],
+    "rows": [
+     [
+      1,
+      4,
+      1
+     ],
+     [
+      2,
+      8,
+      2
+     ],
+     [
+      3,
+      12,
+      2
+     ],
+     [
+      4,
+      16,
+      4
+     ],
+     [
+      5,
+      20,
+      3
+     ],
+     [
+      6,
+      24,
+      6
+     ],
+     [
+      7,
+      28,
+      7
+     ],
+     [
+      8,
+      32,
+      6
+     ],
+     [
+      9,
+      36,
+      9
+     ],
+     [
+      10,
+      40,
+      11
+     ]
+    ]
+   },
+   "tasks": [
+    "Calculate the slope b and the intercept a of the regression line of lapses on hours awake. DO NOT use R. Make sure to show your intermediate calculations.",
+    "Based on your calculations for b, is the trend between lapses and hours awake statistically significant?",
+    "What are the 95% confidence intervals for the slope and for the intercept of the line of means?"
+   ],
+   "hypotheses": {
+    "null": "H_0:\\beta=0",
+    "alternative": "H_A:\\beta\\ne0",
+    "nullWords": "The null hypothesis is that there is no linear trend between the number of lapses and hours awake, so the slope of the line of means is zero.",
+    "alternativeWords": "The alternative hypothesis is that the mean number of lapses changes linearly with hours awake, so the slope of the line of means is not zero."
+   },
+   "symbols": "\\(b\\) (sample slope), \\(s_b\\) (SE of the slope), \\(a\\) (sample intercept), \\(s_a\\) (SE of the intercept), \\(s_{y|x}\\) (standard error of the estimate), \\(\\beta\\) (population slope), \\(\\alpha_{LOM}\\) (population intercept), \\(\\nu\\) (degrees of freedom), \\(t_\\alpha(\\nu)\\) (two-tailed critical value).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\beta=0",
+      "H_A:\\beta\\ne0"
+     ],
+     "work": [
+      "H_0:\\beta_{\\text{lapses}}=0"
+     ],
+     "words": "The procedure is the t test for the slope of a regression line. The null hypothesis is that there is no linear trend between the number of lapses and hours awake, so the slope of the line of means is zero."
+    },
+    {
+     "title": "Calculate the slope and intercept",
+     "general": [
+      "b=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sum(x_i-\\bar x)^2}",
+      "a=\\bar y-b\\bar x"
+     ],
+     "work": [
+      "b=\\frac{342}{1320}=0.2590909",
+      "\\bar x=\\frac{220}{10}=22,\\ \\bar y=\\frac{51}{10}=5.1",
+      "a=5.1-(0.2590909)(22)=-0.6"
+     ],
+     "words": "The slope is positive. The mean number of lapses is estimated to rise by 0.2591 for each additional hour awake, which is about one more lapse for every 4 hours."
+    },
+    {
+     "title": "Calculate the standard error of the estimate",
+     "general": [
+      "s_x^2=\\frac{\\sum(x_i-\\bar x)^2}{n-1},\\quad s_y^2=\\frac{\\sum(y_i-\\bar y)^2}{n-1}",
+      "s_{y|x}=\\sqrt{\\frac{n-1}{n-2}\\left(s_y^2-b^2s_x^2\\right)}"
+     ],
+     "work": [
+      "s_x^2=\\frac{1320}{9}=146.6667,\\ s_y^2=\\frac{96.9}{9}=10.76667",
+      "s_{y|x}=\\sqrt{\\frac{9}{8}(10.76667-9.845455)}=\\sqrt{1.036364}=1.018019"
+     ],
+     "words": "Subjects with the same hours awake scatter about the line with an SD of about 1.02 lapses."
+    },
+    {
+     "title": "Calculate the coefficient standard errors",
+     "general": [
+      "s_b=\\frac{1}{\\sqrt{n-1}}\\frac{s_{y|x}}{s_x}",
+      "s_a=s_{y|x}\\sqrt{\\frac{1}{n}+\\frac{\\bar x^2}{(n-1)s_x^2}}"
+     ],
+     "work": [
+      "s_b=\\frac{1}{\\sqrt{9}}\\cdot\\frac{1.018019}{12.1106}=0.02802006",
+      "s_a=1.018019\\sqrt{\\frac{1}{10}+\\frac{22^2}{1320}}=1.018019\\sqrt{0.4666667}=0.6954397"
+     ],
+     "words": "Here \\(s_x=12.1106\\) h and \\((n-1)s_x^2\\) equals the supplied sum 1320."
+    },
+    {
+     "title": "Calculate the t statistic",
+     "general": [
+      "t=\\frac{b-\\beta}{s_b}=\\frac{b}{s_b}"
+     ],
+     "work": [
+      "t=\\frac{0.2590909}{0.02802006}=9.246621"
+     ],
+     "words": "Under the null hypothesis β = 0, so the statistic is the slope divided by its standard error."
+    },
+    {
+     "title": "Find the degrees of freedom",
+     "general": [
+      "\\nu=n-2"
+     ],
+     "work": [
+      "\\nu=10-2=8"
+     ],
+     "words": "Two coefficients, the slope and the intercept, are estimated from the data."
+    },
+    {
+     "title": "Find the 0.05 critical value",
+     "general": [
+      "t_c=t_{0.05}(\\nu)"
+     ],
+     "work": [
+      "t_{0.05}(8)=2.306"
+     ],
+     "words": "The 0.05 level is checked first. Row 8 and the two-tailed 0.05 column of the t table give 2.306.",
+     "classTable": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 1,
+      "row": "8",
+      "column": "0.05",
+      "value": 2.306,
+      "actualDf": 8,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Make the decision",
+     "general": [
+      "|t|>t_{0.05}(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "9.246621>2.306"
+     ],
+     "words": "The size of the statistic exceeds the cutoff, so the null hypothesis of no trend is rejected."
+    },
+    {
+     "title": "Find the P range",
+     "general": [
+      "|t|>t_{0.001}(\\nu)\\Rightarrow P<0.001"
+     ],
+     "work": [
+      "t_{0.001}(8)=5.041",
+      "9.246621>5.041\\Rightarrow P<0.001"
+     ],
+     "words": "Row 8 and the 0.001 column give 5.041. The statistic exceeds the largest printed cutoff, so P < 0.001.",
+     "classTable": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 1,
+      "row": "8",
+      "column": "0.001",
+      "value": 5.041,
+      "actualDf": 8,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Construct the 95% interval for the slope",
+     "general": [
+      "b-t_{0.05}(\\nu)s_b<\\beta<b+t_{0.05}(\\nu)s_b"
+     ],
+     "work": [
+      "M=2.306(0.02802006)=0.06461427",
+      "0.2590909-0.06461427<\\beta<0.2590909+0.06461427",
+      "0.1944766<\\beta<0.3237052"
+     ],
+     "words": "The interval contains only positive values and does not contain 0, which agrees with the test."
+    },
+    {
+     "title": "Construct the 95% interval for the intercept",
+     "general": [
+      "a-t_{0.05}(\\nu)s_a<\\alpha_{LOM}<a+t_{0.05}(\\nu)s_a"
+     ],
+     "work": [
+      "M=2.306(0.6954397)=1.603684",
+      "-0.6-1.603684<\\alpha_{LOM}<-0.6+1.603684",
+      "-2.203684<\\alpha_{LOM}<1.003684"
+     ],
+     "words": "The intercept is the height of the line of means at hours awake equal to zero."
+    }
+   ],
+   "conclusion": "The trend between lapses and hours awake is statistically significant, because |t| = 9.247 with ν = 8 exceeds \\(t_{0.05}(8)=2.306\\) and also \\(t_{0.001}(8)=5.041\\) (P < 0.001). The mean number of lapses rises by about 0.259 for each additional hour awake. The 95% confidence interval for the slope is 0.1945 to 0.3237 lapses/h and does not contain 0. The 95% confidence interval for the intercept is -2.204 to 1.004 lapses.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 1,
+    "row": "8",
+    "column": "0.05",
+    "value": 2.306,
+    "actualDf": 8,
+    "approximation": false
+   },
+   "values": {
+    "n": 10,
+    "b": 0.2590909090909091,
+    "sb": 0.02802006364985899,
+    "a": -0.6000000000000005,
+    "sa": 0.6954396908692829,
+    "df": 8,
+    "t": 9.246621004453463,
+    "critical": 2.306,
+    "critical001": 5.041,
+    "slopeLower": 0.19447664231433426,
+    "slopeUpper": 0.32370517586748393,
+    "interceptLower": -2.203683927144567,
+    "interceptUpper": 1.003683927144566,
+    "reject": true,
+    "tRaw": 9.246621004453463
+   },
+   "module": 18,
+   "tolerance": 0.046233,
+   "answerName": "t statistic",
+   "answer": 9.246621004453463
+  },
+  {
+   "id": "m3n-a04",
+   "title": "Morning light exposure and depression score",
+   "topic": "s18slope",
+   "context": "Researchers interested in light and mood did a study with 12 adults who reported low mood during winter. Each subject wore a wrist light sensor for one winter week and then completed a depression questionnaire (scored from 0 to 27 points, where a higher score means more symptoms). The table below shows the average daily minutes (min) of morning bright-light exposure (light brighter than 1000 lux before 10 a.m.) and the questionnaire score (points) for each subject. Note: some useful summations have already been calculated for you below, which you can use. The summations are Σx = 390, Σx² = 16250, Σ(x − x̄)² = 3575, Σy = 157, Σy² = 2123, Σ(y − ȳ)² = 68.91667, Σxy = 4930 and Σ(x − x̄)(y − ȳ) = −172.5.",
+   "unit": "",
+   "table": {
+    "headers": [
+     "Subject",
+     "Morning Light (min/day)",
+     "Depression Score (points)"
+    ],
+    "rows": [
+     [
+      1,
+      5,
+      14
+     ],
+     [
+      2,
+      10,
+      17
+     ],
+     [
+      3,
+      15,
+      11
+     ],
+     [
+      4,
+      20,
+      15
+     ],
+     [
+      5,
+      25,
+      12
+     ],
+     [
+      6,
+      30,
+      16
+     ],
+     [
+      7,
+      35,
+      9
+     ],
+     [
+      8,
+      40,
+      14
+     ],
+     [
+      9,
+      45,
+      13
+     ],
+     [
+      10,
+      50,
+      10
+     ],
+     [
+      11,
+      55,
+      15
+     ],
+     [
+      12,
+      60,
+      11
+     ]
+    ]
+   },
+   "tasks": [
+    "Calculate the slope b and the intercept a of the regression line of depression score on morning light exposure. DO NOT use R. Make sure to show your intermediate calculations.",
+    "Based on your calculations for b, is the trend between depression score and morning light exposure statistically significant?",
+    "What are the 95% confidence intervals for the slope and for the intercept of the line of means?"
+   ],
+   "hypotheses": {
+    "null": "H_0:\\beta=0",
+    "alternative": "H_A:\\beta\\ne0",
+    "nullWords": "The null hypothesis is that there is no linear trend between depression score and daily morning light exposure, so the slope of the line of means is zero.",
+    "alternativeWords": "The alternative hypothesis is that the mean depression score changes linearly with daily morning light exposure, so the slope of the line of means is not zero."
+   },
+   "symbols": "\\(b\\) (sample slope), \\(s_b\\) (SE of the slope), \\(a\\) (sample intercept), \\(s_a\\) (SE of the intercept), \\(s_{y|x}\\) (standard error of the estimate), \\(\\beta\\) (population slope), \\(\\alpha_{LOM}\\) (population intercept), \\(\\nu\\) (degrees of freedom), \\(t_\\alpha(\\nu)\\) (two-tailed critical value).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\beta=0",
+      "H_A:\\beta\\ne0"
+     ],
+     "work": [
+      "H_0:\\beta_{\\text{score}}=0"
+     ],
+     "words": "The procedure is the t test for the slope of a regression line. The null hypothesis is that there is no linear trend between depression score and daily morning light exposure, so the slope of the line of means is zero."
+    },
+    {
+     "title": "Calculate the slope and intercept",
+     "general": [
+      "b=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sum(x_i-\\bar x)^2}",
+      "a=\\bar y-b\\bar x"
+     ],
+     "work": [
+      "b=\\frac{-172.5}{3575}=-0.04825175",
+      "\\bar x=\\frac{390}{12}=32.5,\\ \\bar y=\\frac{157}{12}=13.08333",
+      "a=13.08333-(-0.04825175)(32.5)=14.65152"
+     ],
+     "words": "The slope is negative but small. The mean score is estimated to fall by 0.04825 points for each additional minute of morning light, which is about 0.5 points for every 10 minutes."
+    },
+    {
+     "title": "Calculate the standard error of the estimate",
+     "general": [
+      "s_x^2=\\frac{\\sum(x_i-\\bar x)^2}{n-1},\\quad s_y^2=\\frac{\\sum(y_i-\\bar y)^2}{n-1}",
+      "s_{y|x}=\\sqrt{\\frac{n-1}{n-2}\\left(s_y^2-b^2s_x^2\\right)}"
+     ],
+     "work": [
+      "s_x^2=\\frac{3575}{11}=325,\\ s_y^2=\\frac{68.91667}{11}=6.265152",
+      "s_{y|x}=\\sqrt{\\frac{11}{10}(6.265152-0.7566751)}=\\sqrt{6.059324}=2.461569"
+     ],
+     "words": "Subjects with the same light exposure scatter about the line with an SD of about 2.46 points, which is large compared with the change along the line."
+    },
+    {
+     "title": "Calculate the coefficient standard errors",
+     "general": [
+      "s_b=\\frac{1}{\\sqrt{n-1}}\\frac{s_{y|x}}{s_x}",
+      "s_a=s_{y|x}\\sqrt{\\frac{1}{n}+\\frac{\\bar x^2}{(n-1)s_x^2}}"
+     ],
+     "work": [
+      "s_b=\\frac{1}{\\sqrt{11}}\\cdot\\frac{2.461569}{18.02776}=0.04116936",
+      "s_a=2.461569\\sqrt{\\frac{1}{12}+\\frac{32.5^2}{3575}}=2.461569\\sqrt{0.3787879}=1.514991"
+     ],
+     "words": "Here \\(s_x=18.02776\\) min and \\((n-1)s_x^2\\) equals the supplied sum 3575."
+    },
+    {
+     "title": "Calculate the t statistic",
+     "general": [
+      "t=\\frac{b-\\beta}{s_b}=\\frac{b}{s_b}"
+     ],
+     "work": [
+      "t=\\frac{-0.04825175}{0.04116936}=-1.172031"
+     ],
+     "words": "Under the null hypothesis β = 0, so the statistic is the slope divided by its standard error."
+    },
+    {
+     "title": "Find the degrees of freedom",
+     "general": [
+      "\\nu=n-2"
+     ],
+     "work": [
+      "\\nu=12-2=10"
+     ],
+     "words": "Two coefficients, the slope and the intercept, are estimated from the data."
+    },
+    {
+     "title": "Find the 0.05 critical value",
+     "general": [
+      "t_c=t_{0.05}(\\nu)"
+     ],
+     "work": [
+      "t_{0.05}(10)=2.228"
+     ],
+     "words": "The 0.05 level is checked first. Row 10 and the two-tailed 0.05 column of the t table give 2.228.",
+     "classTable": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 1,
+      "row": "10",
+      "column": "0.05",
+      "value": 2.228,
+      "actualDf": 10,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Make the decision",
+     "general": [
+      "|t|<t_{0.05}(\\nu)\\Rightarrow\\text{do not reject }H_0"
+     ],
+     "work": [
+      "1.172031<2.228"
+     ],
+     "words": "The size of the statistic is below the 0.05 cutoff, so the null hypothesis of no trend is not rejected."
+    },
+    {
+     "title": "State the P range",
+     "general": [
+      "|t|<t_{0.05}(\\nu)\\Rightarrow P>0.05"
+     ],
+     "work": [
+      "1.172031<2.228\\Rightarrow P>0.05"
+     ],
+     "words": "The statistic does not reach the 0.05 cutoff, so P > 0.05. The stricter columns of row 10, such as 0.001 with 4.587, are not needed."
+    },
+    {
+     "title": "Construct the 95% interval for the slope",
+     "general": [
+      "b-t_{0.05}(\\nu)s_b<\\beta<b+t_{0.05}(\\nu)s_b"
+     ],
+     "work": [
+      "M=2.228(0.04116936)=0.09172532",
+      "-0.04825175-0.09172532<\\beta<-0.04825175+0.09172532",
+      "-0.1399771<\\beta<0.04347358"
+     ],
+     "words": "The interval runs from a negative to a positive value, so it contains 0, which agrees with the test."
+    },
+    {
+     "title": "Construct the 95% interval for the intercept",
+     "general": [
+      "a-t_{0.05}(\\nu)s_a<\\alpha_{LOM}<a+t_{0.05}(\\nu)s_a"
+     ],
+     "work": [
+      "M=2.228(1.514991)=3.375401",
+      "14.65152-3.375401<\\alpha_{LOM}<14.65152+3.375401",
+      "11.27611<\\alpha_{LOM}<18.02692"
+     ],
+     "words": "The intercept is the height of the line of means at light exposure equal to zero."
+    }
+   ],
+   "conclusion": "The trend between depression score and morning light exposure is not statistically significant, because |t| = 1.172 with ν = 10 is below \\(t_{0.05}(10)=2.228\\) (P > 0.05). There is no evidence of a linear trend between the two variables in this sample. The 95% confidence interval for the slope is -0.1400 to 0.04347 points/min and contains 0. The 95% confidence interval for the intercept is 11.28 to 18.03 points.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 1,
+    "row": "10",
+    "column": "0.05",
+    "value": 2.228,
+    "actualDf": 10,
+    "approximation": false
+   },
+   "values": {
+    "n": 12,
+    "b": -0.04825174825174825,
+    "sb": 0.04116935519052878,
+    "a": 14.651515151515152,
+    "sa": 1.5149912502652638,
+    "df": 10,
+    "t": -1.172030701681935,
+    "critical": 2.228,
+    "critical001": 4.587,
+    "slopeLower": -0.13997707161624637,
+    "slopeUpper": 0.04347357511274987,
+    "interceptLower": 11.276114645924144,
+    "interceptUpper": 18.02691565710616,
+    "reject": false,
+    "tRaw": -1.172030701681935
+   },
+   "module": 18,
+   "tolerance": 0.00586,
+   "answerName": "t statistic",
+   "answer": -1.172030701681935
+  },
+  {
+   "id": "m3n-a05",
+   "title": "Directional microphone and speech understanding in noise",
+   "topic": "s20paired",
+   "context": "Researchers interested in hearing aid settings did a study to evaluate speech understanding in a noisy setting. Eleven adults who wear hearing aids listened to recorded sentences presented in multitalker babble (the sound of many people talking at once, as in a busy restaurant). Each subject was evaluated with the directional microphone (a setting that favors sound from in front of the listener) turned off (measurement 1) and again with it turned on (measurement 2). The score was the percentage of key words repeated correctly (% correct).",
+   "unit": "% correct",
+   "table": {
+    "headers": [
+     "Subject",
+     "Microphone Off (% correct)",
+     "Microphone On (% correct)"
+    ],
+    "rows": [
+     [
+      1,
+      52,
+      58
+     ],
+     [
+      2,
+      61,
+      63
+     ],
+     [
+      3,
+      47,
+      55
+     ],
+     [
+      4,
+      70,
+      66
+     ],
+     [
+      5,
+      58,
+      66
+     ],
+     [
+      6,
+      64,
+      70
+     ],
+     [
+      7,
+      49,
+      47
+     ],
+     [
+      8,
+      55,
+      61
+     ],
+     [
+      9,
+      67,
+      64
+     ],
+     [
+      10,
+      60,
+      69
+     ],
+     [
+      11,
+      57,
+      60
+     ]
+    ]
+   },
+   "tasks": [
+    "Based on the recorded data, is there evidence that the word recognition score is different in these two settings? Assume that any quantities of interest are Normally distributed."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\delta=0",
+    "alternative": "H_A:\\delta\\ne0",
+    "nullWords": "The null hypothesis is that there is no difference in mean word recognition score between the directional microphone turned on and turned off (the true mean on minus off difference is zero).",
+    "alternativeWords": "The alternative hypothesis is that the mean word recognition score is different with the directional microphone on and off (the true mean on minus off difference is not zero)."
+   },
+   "symbols": "\\(d_i\\) (difference in subject \\(i\\)), \\(\\bar d\\) (mean difference), \\(s_d\\) (SD of the differences), \\(s_{\\bar d}\\) (standard error of the mean difference), \\(\\delta\\) (true mean difference), \\(n\\) (number of subjects), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\delta=0",
+      "H_A:\\delta\\ne0"
+     ],
+     "work": [
+      "\\delta=\\mu_{\\mathrm{on}}-\\mu_{\\mathrm{off}}"
+     ],
+     "words": "Each subject is measured under both conditions, so the procedure is the paired t test on the within-subject differences. The null hypothesis is that there is no difference in mean word recognition score between the directional microphone turned on and turned off (the true mean on minus off difference is zero). The alternative hypothesis is that the mean word recognition score is different with the directional microphone on and off (the true mean on minus off difference is not zero)."
+    },
+    {
+     "title": "Form one difference per subject",
+     "general": [
+      "d_i=x1_i-x2_i,\\quad i=1,\\dots,n"
+     ],
+     "work": [
+      "d_i=(58-52,63-61,55-47,66-70,66-58,70-64,47-49,61-55,64-67,69-60,60-57)",
+      "d_i=(6,2,8,-4,8,6,-2,6,-3,9,3),\\quad n=11"
+     ],
+     "words": "Every difference is taken in the same direction, microphone on minus microphone off. Subjects 4, 7 and 9 score lower with the microphone on, so their differences are negative and keep their sign. The analysis now uses only these 11 numbers."
+    },
+    {
+     "title": "Calculate the mean difference",
+     "general": [
+      "\\bar d=\\frac{1}{n}\\sum_{i=1}^{n}d_i"
+     ],
+     "work": [
+      "\\bar d=\\frac{39}{11}=3.545455"
+     ],
+     "words": "The mean difference estimates the true mean change \\(\\delta\\) in percentage points."
+    },
+    {
+     "title": "Calculate the SD of the differences",
+     "general": [
+      "s_d^2=\\frac{1}{n-1}\\sum_{i=1}^{n}(d_i-\\bar d)^2",
+      "s_d=\\sqrt{s_d^2}"
+     ],
+     "work": [
+      "\\sum(d_i-\\bar d)^2=220.7273",
+      "s_d^2=\\frac{220.7273}{10}=22.07273",
+      "s_d=\\sqrt{22.07273}=4.698162"
+     ],
+     "words": "Each deviation of a difference from the mean difference is squared. The squares are added and divided by \\(n-1\\), and the root gives the SD."
+    },
+    {
+     "title": "Calculate the standard error of the mean difference",
+     "general": [
+      "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+     ],
+     "work": [
+      "s_{\\bar d}=\\frac{4.698162}{\\sqrt{11}}=1.416549"
+     ],
+     "words": "The standard error describes how much the mean difference varies from sample to sample."
+    },
+    {
+     "title": "Calculate the t statistic",
+     "general": [
+      "t=\\frac{\\bar d-\\delta}{s_{\\bar d}}=\\frac{\\bar d}{s_{\\bar d}}\\quad(\\delta=0\\text{ under }H_0)"
+     ],
+     "work": [
+      "t=\\frac{3.545455}{1.416549}=2.502881"
+     ],
+     "words": "Under the null hypothesis the true mean difference is zero, so the numerator is the mean difference itself."
+    },
+    {
+     "title": "Find the degrees of freedom and the critical value",
+     "general": [
+      "\\nu=n-1",
+      "t_c=t_{0.05}(\\nu)"
+     ],
+     "work": [
+      "\\nu=11-1=10",
+      "t_{0.05}(10)=2.228"
+     ],
+     "words": "The 0.05 level is checked first. Row 10 and the two-tailed 0.05 column of the t table give 2.228.",
+     "classTable": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 1,
+      "row": "10",
+      "column": "0.05",
+      "value": 2.228,
+      "actualDf": 10,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Make the decision and bracket P",
+     "general": [
+      "|t|>t_\\alpha(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "|t|=2.502881>t_{0.05}(10)=2.228",
+      "|t|=2.502881<t_{0.02}(10)=2.764",
+      "0.02<P<0.05"
+     ],
+     "words": "The statistic exceeds the 0.05 cutoff, so the null hypothesis is rejected. In row 10 it does not reach the 0.02 column (2.764), so 0.02 < P < 0.05."
+    }
+   ],
+   "conclusion": "The mean on minus off difference is 3.545 % correct, and t = 2.503 with 10 degrees of freedom exceeds \\(t_{0.05}(10)=2.228\\) but not \\(t_{0.02}(10)=2.764\\). The null hypothesis is rejected with 0.02 < P < 0.05. There is a difference in word recognition score between the two settings, and the mean score is higher with the directional microphone turned on.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 1,
+    "row": "10",
+    "column": "0.05",
+    "value": 2.228,
+    "actualDf": 10,
+    "approximation": false
+   },
+   "values": {
+    "n": 11,
+    "differences": [
+     6.0,
+     2.0,
+     8.0,
+     -4.0,
+     8.0,
+     6.0,
+     -2.0,
+     6.0,
+     -3.0,
+     9.0,
+     3.0
+    ],
+    "dbar": 3.5454545454545454,
+    "sumSqDev": 220.72727272727272,
+    "varianceD": 22.07272727272727,
+    "sd": 4.69816211647994,
+    "se": 1.4165491767841785,
+    "t": 2.502881370841897,
+    "df": 10,
+    "critical": 2.228,
+    "exactP": 0.031291981217211245,
+    "reject": true
+   },
+   "module": 20,
+   "tolerance": 0.012514,
+   "answerName": "t statistic",
+   "answer": 2.502881370841897
+  },
+  {
+   "id": "m3n-a06",
+   "title": "Negative mood after a city walk and a park walk",
+   "topic": "s20paired",
+   "context": "Researchers interested in the effect of natural settings on mood did a study with 10 adults. Each subject was evaluated after a 30-minute walk along a busy city street (measurement 1) and again, on a different day, after a 30-minute walk through a large park (measurement 2). The order of the two walks was randomized. Negative mood was measured with a questionnaire scored from 10 to 50 points, where a higher score means more negative mood (feeling upset, irritable or nervous).",
+   "unit": "points",
+   "table": {
+    "headers": [
+     "Subject",
+     "City Walk (points)",
+     "Park Walk (points)"
+    ],
+    "rows": [
+     [
+      1,
+      31,
+      27
+     ],
+     [
+      2,
+      27,
+      26
+     ],
+     [
+      3,
+      35,
+      30
+     ],
+     [
+      4,
+      24,
+      25
+     ],
+     [
+      5,
+      29,
+      24
+     ],
+     [
+      6,
+      33,
+      29
+     ],
+     [
+      7,
+      26,
+      25
+     ],
+     [
+      8,
+      30,
+      26
+     ],
+     [
+      9,
+      28,
+      27
+     ],
+     [
+      10,
+      32,
+      28
+     ]
+    ]
+   },
+   "tasks": [
+    "Based on the recorded data, is there evidence that the negative mood score is different after these two walks? Assume that any quantities of interest are Normally distributed."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\delta=0",
+    "alternative": "H_A:\\delta\\ne0",
+    "nullWords": "The null hypothesis is that there is no difference in mean negative mood score after a park walk and after a city walk (the true mean park minus city difference is zero).",
+    "alternativeWords": "The alternative hypothesis is that the mean negative mood score is different after the two walks (the true mean park minus city difference is not zero)."
+   },
+   "symbols": "\\(d_i\\) (difference in subject \\(i\\)), \\(\\bar d\\) (mean difference), \\(s_d\\) (SD of the differences), \\(s_{\\bar d}\\) (standard error of the mean difference), \\(\\delta\\) (true mean difference), \\(n\\) (number of subjects), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure and hypotheses",
+     "general": [
+      "H_0:\\delta=0",
+      "H_A:\\delta\\ne0"
+     ],
+     "work": [
+      "\\delta=\\mu_{\\mathrm{park}}-\\mu_{\\mathrm{city}}"
+     ],
+     "words": "Each subject is measured under both conditions, so the procedure is the paired t test on the within-subject differences. The null hypothesis is that there is no difference in mean negative mood score after a park walk and after a city walk (the true mean park minus city difference is zero). The alternative hypothesis is that the mean negative mood score is different after the two walks (the true mean park minus city difference is not zero)."
+    },
+    {
+     "title": "Form one difference per subject",
+     "general": [
+      "d_i=x1_i-x2_i,\\quad i=1,\\dots,n"
+     ],
+     "work": [
+      "d_i=(27-31,26-27,30-35,25-24,24-29,29-33,25-26,26-30,27-28,28-32)",
+      "d_i=(-4,-1,-5,1,-5,-4,-1,-4,-1,-4),\\quad n=10"
+     ],
+     "words": "Every difference is taken in the same direction, park minus city. Most differences are negative because the scores are lower after the park walk. Subject 4 has a positive difference and keeps its sign. The analysis now uses only these 10 numbers."
+    },
+    {
+     "title": "Calculate the mean difference",
+     "general": [
+      "\\bar d=\\frac{1}{n}\\sum_{i=1}^{n}d_i"
+     ],
+     "work": [
+      "\\bar d=\\frac{-28}{10}=-2.8"
+     ],
+     "words": "The mean difference is negative, so the scores are lower on average after the park walk."
+    },
+    {
+     "title": "Calculate the SD of the differences",
+     "general": [
+      "s_d^2=\\frac{1}{n-1}\\sum_{i=1}^{n}(d_i-\\bar d)^2",
+      "s_d=\\sqrt{s_d^2}"
+     ],
+     "work": [
+      "\\sum(d_i-\\bar d)^2=39.6",
+      "s_d^2=\\frac{39.6}{9}=4.4",
+      "s_d=\\sqrt{4.4}=2.097618"
+     ],
+     "words": "Each deviation of a difference from the mean difference is squared. The squares are added and divided by \\(n-1\\), and the root gives the SD."
+    },
+    {
+     "title": "Calculate the standard error of the mean difference",
+     "general": [
+      "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+     ],
+     "work": [
+      "s_{\\bar d}=\\frac{2.097618}{\\sqrt{10}}=0.663325"
+     ],
+     "words": "The standard error describes how much the mean difference varies from sample to sample."
+    },
+    {
+     "title": "Calculate the t statistic",
+     "general": [
+      "t=\\frac{\\bar d-\\delta}{s_{\\bar d}}=\\frac{\\bar d}{s_{\\bar d}}\\quad(\\delta=0\\text{ under }H_0)"
+     ],
+     "work": [
+      "t=\\frac{-2.8}{0.663325}=-4.221159"
+     ],
+     "words": "Under the null hypothesis the true mean difference is zero, so the numerator is the mean difference itself. The sign of t follows the direction of subtraction and does not affect the two-sided test."
+    },
+    {
+     "title": "Find the degrees of freedom and the critical value",
+     "general": [
+      "\\nu=n-1",
+      "t_c=t_{0.05}(\\nu)"
+     ],
+     "work": [
+      "\\nu=10-1=9",
+      "t_{0.05}(9)=2.262"
+     ],
+     "words": "The 0.05 level is checked first. Row 9 and the two-tailed 0.05 column of the t table give 2.262.",
+     "classTable": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 1,
+      "row": "9",
+      "column": "0.05",
+      "value": 2.262,
+      "actualDf": 9,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Make the decision and bracket P",
+     "general": [
+      "|t|>t_\\alpha(\\nu)\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "|t|=4.221159>t_{0.005}(9)=3.690",
+      "|t|=4.221159<t_{0.002}(9)=4.297",
+      "0.002<P<0.005"
+     ],
+     "words": "The statistic exceeds the 0.05 cutoff, so the null hypothesis is rejected. In row 9 it also passes the 0.005 column (3.690) but not the 0.002 column (4.297), so 0.002 < P < 0.005."
+    }
+   ],
+   "conclusion": "The mean park minus city difference is -2.800 points, and |t| = 4.221 with 9 degrees of freedom exceeds \\(t_{0.005}(9)=3.690\\) but not \\(t_{0.002}(9)=4.297\\). The null hypothesis is rejected with 0.002 < P < 0.005. There is a difference in negative mood score between the two walks, and the mean score is lower after the park walk.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/t_table.pdf",
+    "page": 1,
+    "row": "9",
+    "column": "0.05",
+    "value": 2.262,
+    "actualDf": 9,
+    "approximation": false
+   },
+   "values": {
+    "n": 10,
+    "differences": [
+     -4.0,
+     -1.0,
+     -5.0,
+     1.0,
+     -5.0,
+     -4.0,
+     -1.0,
+     -4.0,
+     -1.0,
+     -4.0
+    ],
+    "dbar": -2.8,
+    "sumSqDev": 39.6,
+    "varianceD": 4.4,
+    "sd": 2.0976176963403033,
+    "se": 0.6633249580710799,
+    "t": -4.221158824088691,
+    "df": 9,
+    "critical": 2.262,
+    "exactP": 0.0022356179572671792,
+    "reject": true
+   },
+   "module": 20,
+   "tolerance": 0.021106,
+   "answerName": "t statistic",
+   "answer": -4.221158824088691
+  },
+  {
+   "id": "m3n-a07",
+   "title": "Pitch matching before and after a singing course",
+   "topic": "s21mcnemar",
+   "context": "A study looked at whether a short group singing course changes pitch matching (singing back a single played note to within a quarter of a semitone) in adults who described themselves as poor singers. Each of 39 adults was tested before the 6-week course and again after it, and each time was classified as passing or failing the pitch-matching test. The results are shown in the table below.",
+   "unit": "adults",
+   "table": {
+    "headers": [
+     "Before course (rows) by After course (columns)",
+     "After: pass",
+     "After: fail"
+    ],
+    "rows": [
+     [
+      "Before: pass",
+      9,
+      4
+     ],
+     [
+      "Before: fail",
+      14,
+      12
+     ]
+    ]
+   },
+   "tasks": [
+    "Based on the data below, is there evidence that there is a difference in pitch-matching performance before and after the course?"
+   ],
+   "hypotheses": {
+    "null": "H_0:P(\\text{pass}\\to\\text{fail})=P(\\text{fail}\\to\\text{pass})",
+    "alternative": "H_A:P(\\text{pass}\\to\\text{fail})\\ne P(\\text{fail}\\to\\text{pass})",
+    "nullWords": "The null hypothesis is that there is no difference in pitch-matching performance before and after the course, so an adult whose result changes is equally likely to change from pass to fail as from fail to pass.",
+    "alternativeWords": "The alternative hypothesis is that the two directions of change are not equally likely, so pitch-matching performance is different before and after the course."
+   },
+   "symbols": "\\(a,d\\) (subjects with the same result both times), \\(b,c\\) (subjects whose result changes), \\(E\\) (expected number in each change cell), \\(\\chi^2\\) (McNemar chi-square), \\(\\nu\\) (degrees of freedom).",
+   "steps": [
+    {
+     "title": "State the procedure",
+     "general": [
+      "\\begin{array}{c|cc}&\\text{O1}&\\text{O2}\\\\\\hline \\text{O1}&a&b\\\\ \\text{O2}&c&d\\end{array}"
+     ],
+     "work": [
+      "a=9,\\ b=4,\\ c=14,\\ d=12"
+     ],
+     "words": "Each adult is classified twice, before and after the course, so the two classifications are paired nominal data. This design is the nominal counterpart of the paired t test, and McNemar's test is the procedure."
+    },
+    {
+     "title": "State the hypotheses",
+     "general": [
+      "H_0:P(\\text{O1}\\to\\text{O2})=P(\\text{O2}\\to\\text{O1})"
+     ],
+     "work": [
+      "H_0:P(\\text{pass}\\to\\text{fail})=P(\\text{fail}\\to\\text{pass})"
+     ],
+     "words": "The null hypothesis is that there is no difference in pitch-matching performance before and after the course, so an adult whose result changes is equally likely to change in either direction. The alternative hypothesis is that the two directions of change are not equally likely."
+    },
+    {
+     "title": "Show why the independent chi-square is wrong here",
+     "general": [
+      "E_{ij}=\\frac{R_iC_j}{N},\\quad \\chi^2=\\sum_i\\sum_j\\frac{(|O_{ij}-E_{ij}|-\\frac12)^2}{E_{ij}}"
+     ],
+     "work": [
+      "E_{11}=\\frac{13(23)}{39}=7.6667,\\ E_{12}=5.3333,\\ E_{21}=15.333,\\ E_{22}=10.667",
+      "\\chi^2=0.3312<\\chi^2_{0.05}(1)=3.841"
+     ],
+     "words": "Treating the before and after results as two independent samples gives chi-square = 0.3312. The rows and the columns describe the same adults, so they are not independent, and this test is not valid for the design."
+    },
+    {
+     "title": "Identify the subjects who change",
+     "general": [
+      "b=\\text{O1}\\to\\text{O2},\\quad c=\\text{O2}\\to\\text{O1}"
+     ],
+     "work": [
+      "b=4,\\quad c=14,\\quad b+c=18"
+     ],
+     "words": "Only the adults whose result changes carry information about a change. Here b counts adults who passed before and failed after, and c counts adults who failed before and passed after. The cells a = 9 and d = 12 do not enter the statistic."
+    },
+    {
+     "title": "Calculate the expected number in each change cell",
+     "general": [
+      "E=\\frac{b+c}{2}"
+     ],
+     "work": [
+      "E=\\frac{4+14}{2}=9"
+     ],
+     "words": "If the null hypothesis is true, the changes split evenly between the two directions."
+    },
+    {
+     "title": "Calculate the McNemar chi-square with Yates correction",
+     "general": [
+      "\\chi^2=\\frac{(|b-E|-\\frac12)^2}{E}+\\frac{(|c-E|-\\frac12)^2}{E}"
+     ],
+     "work": [
+      "\\chi^2=\\frac{(|4-9|-\\frac12)^2}{9}+\\frac{(|14-9|-\\frac12)^2}{9}=2.25+2.25=4.5"
+     ],
+     "words": "One half is subtracted from each absolute difference before squaring because the table is 2 x 2 (Yates correction)."
+    },
+    {
+     "title": "Find the critical value",
+     "general": [
+      "\\nu=1,\\quad \\chi^2_{crit}=\\chi^2_{\\alpha}(1)"
+     ],
+     "work": [
+      "\\chi^2_{0.05}(1)=3.841",
+      "\\chi^2_{0.025}(1)=5.024"
+     ],
+     "words": "The 0.05 level is checked first. In the chi-square table, row df = 1 and the 0.050 column give 3.841. The same row gives 5.024 in the 0.025 column, 6.635 in the 0.010 column and 7.879 in the 0.005 column for a P range.",
+     "classTable": {
+      "path": "sources/tables/Chi_Squared_Table2.pdf",
+      "page": 1,
+      "row": "1",
+      "column": "0.050",
+      "value": 3.841,
+      "actualDf": 1,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Make the decision",
+     "general": [
+      "\\chi^2>\\chi^2_{crit}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "\\chi^2=4.5>3.841,\\quad \\chi^2<5.024,\\quad 0.025<P<0.05"
+     ],
+     "words": "The statistic exceeds the 0.05 cutoff but not the 0.025 cutoff, so the null hypothesis is rejected with 0.025 < P < 0.05."
+    }
+   ],
+   "conclusion": "McNemar chi-square = 4.5 with 1 degree of freedom exceeds \\(\\chi^2_{0.05}(1)=3.841\\) but not \\(\\chi^2_{0.025}(1)=5.024\\). The null hypothesis is rejected with 0.025 < P < 0.05. There is a difference in pitch-matching performance before and after the course. Of the 18 adults whose result changed, 14 went from fail to pass and 4 went from pass to fail.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/Chi_Squared_Table2.pdf",
+    "page": 1,
+    "row": "1",
+    "column": "0.050",
+    "value": 3.841,
+    "actualDf": 1,
+    "approximation": false
+   },
+   "values": {
+    "a": 9,
+    "b": 4,
+    "c": 14,
+    "d": 12,
+    "N": 39,
+    "E": 9.0,
+    "chi2": 4.5,
+    "df": 1,
+    "critical": 3.841,
+    "reject": true,
+    "pRange": "0.025<P<0.05",
+    "exactP": 0.033894853524689315,
+    "independentChi2": 0.33118206521739135,
+    "independentExpected": [
+     [
+      7.666666666666667,
+      5.333333333333333
+     ],
+     [
+      15.333333333333334,
+      10.666666666666666
+     ]
+    ]
+   },
+   "module": 21,
+   "tolerance": 0.0225,
+   "answerName": "Chi-square",
+   "answer": 4.5
+  },
+  {
+   "id": "m3n-a08",
+   "title": "Reading the R summary for speech reception in noise",
+   "topic": "s19mlrtest",
+   "context": "In a study looking at listening in noise in older adults, the speech reception threshold in noise (the signal-to-noise ratio at which half of the sentences are repeated correctly, in decibels (dB SNR); a lower value means better listening in noise) was measured in 30 adults aged 55 to 80 years. Speech reception threshold (\"SRT\"; dB SNR) is the dependent variable; age (\"Age\"; years), pure-tone average (\"PTA\"; the mean hearing threshold at 0.5, 1, 2 and 4 kHz, in decibels hearing level (dB HL)) and working memory span (\"Span\"; the longest list of digits recalled in reverse order) are the independent variables. We are interested in investigating if these listener measures can \"explain\" the speech reception threshold. The R call summary(lm(SRT ~ Age + PTA + Span, data = hearing)) printed the first summary below, and the second summary is the refit described in Part d.",
+   "unit": "dB SNR",
+   "table": {
+    "headers": [
+     "Term",
+     "Estimate",
+     "Std. Error",
+     "t value",
+     "Pr(>|t|)"
+    ],
+    "rows": [
+     [
+      "(Intercept)",
+      -3.43923,
+      3.23625,
+      -1.063,
+      0.2977
+     ],
+     [
+      "Age",
+      0.01086,
+      0.03754,
+      0.289,
+      0.7747
+     ],
+     [
+      "PTA",
+      0.15513,
+      0.03208,
+      4.836,
+      "5.18e-05"
+     ],
+     [
+      "Span",
+      -0.80761,
+      0.29536,
+      -2.734,
+      0.0111
+     ],
+     [
+      "Residual SE 1.474 on 26 df",
+      "Multiple R² 0.5391",
+      "Adjusted R² 0.4859",
+      "F 10.14 on 3 and 26 DF",
+      "p 0.000134"
+     ]
+    ]
+   },
+   "tasks": [
+    "a) Based on the R results, show how you would reject the null hypothesis of no relation between SRT and all of the variables above (i.e., the null hypothesis that all of the coefficients are zero). Provide the alternate hypothesis as part of your answer.",
+    "b) Based on the R results, which explanatory variables are statistically significant? Provide the null and alternate hypotheses you are testing and summarize the test using the R results for each variable.",
+    "c) Provide a 95% confidence interval for each of the three coefficients, using the printed t table. Based on these confidence intervals, make an inference about the significance of each explanatory variable. Do these results agree with your conclusions in Part b)?",
+    "d) Not all of the explanatory variables had statistically significant coefficients, so the analysis was re-done with only those that were statistically significant (second R summary). Using the resulting regression equation, estimate the SRT of a listener who has a PTA of 35 dB HL and a Span of 5 digits. You can do this later calculation by-hand."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\beta_1=\\beta_2=\\beta_3=0",
+    "alternative": "H_1:\\text{at least one }\\beta_j\\ne0",
+    "nullWords": "The null hypothesis is that none of the three variables (age, pure-tone average, working memory span) is related to the mean speech reception threshold.",
+    "alternativeWords": "The alternative hypothesis is that at least one of the three variables is related to the mean speech reception threshold."
+   },
+   "symbols": "\\(R^2\\) (multiple R-squared), \\(k\\) (number of independent variables), \\(n\\) (number of subjects), \\(MS_{mod}, MS_{res}\\) (model and residual mean squares), \\(b_j\\) (coefficient), \\(s_{b_j}\\) (its standard error).",
+   "steps": [
+    {
+     "title": "Find the F degrees of freedom",
+     "general": [
+      "df_{mod}=k",
+      "df_{res}=n-k-1"
+     ],
+     "work": [
+      "df_{mod}=3",
+      "df_{res}=30-3-1=26"
+     ],
+     "words": "Three independent variables are tested together, so 26 degrees of freedom remain for the residuals. R prints the same 3 and 26 DF."
+    },
+    {
+     "title": "Recompute F from R squared",
+     "general": [
+      "F=\\frac{MS_{mod}}{MS_{res}}=\\frac{R^2/k}{(1-R^2)/(n-k-1)}"
+     ],
+     "work": [
+      "F=\\frac{0.5391/3}{(1-0.5391)/26}=\\frac{0.1797}{0.017727}=10.14"
+     ],
+     "words": "Dividing SS_mod and SS_res by SS_tot turns them into R² and 1 − R², so F can be checked from the printed R². R prints 10.14."
+    },
+    {
+     "title": "Compare with the F cutoff",
+     "general": [
+      "F>F_{0.05}(df_{mod},df_{res})"
+     ],
+     "work": [
+      "10.14>F_{0.05}(3,26)=2.98",
+      "10.14>F_{0.01}(3,26)=4.64"
+     ],
+     "words": "In the F table, numerator column 3 and denominator row 26 give the lightface 0.05 value 2.98 and the boldface 0.01 value 4.64. F is larger than both, so the null hypothesis of no relation is rejected with P < 0.01 from the table. R prints P = 0.000134. At least one of the three coefficients is not zero.",
+     "classTable": {
+      "path": "sources/tables/F_table.pdf",
+      "page": 1,
+      "row": "ν_d=26",
+      "column": "ν_n=3 (lightface, P<.05)",
+      "value": 2.98,
+      "actualDf": 26,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Test the age coefficient",
+     "general": [
+      "t=\\frac{b_1}{s_{b_1}},\\ \\nu=n-k-1"
+     ],
+     "work": [
+      "t=\\frac{0.01086}{0.03754}=0.2893",
+      "0.2893<t_{0.05}(26)=2.056"
+     ],
+     "words": "For each variable the null hypothesis is that its coefficient is zero, and the alternative is that it is not zero. Row 26 and the 0.05 column of the t table give 2.056. The age statistic is far below this cutoff, so the age coefficient is not statistically significant (P > 0.05). R prints 0.7747.",
+     "classTable": {
+      "path": "sources/tables/t_table.pdf",
+      "page": 1,
+      "row": "26",
+      "column": "0.05",
+      "value": 2.056,
+      "actualDf": 26,
+      "approximation": false
+     }
+    },
+    {
+     "title": "Test the PTA coefficient",
+     "general": [
+      "t=\\frac{b_2}{s_{b_2}}"
+     ],
+     "work": [
+      "t=\\frac{0.15513}{0.03208}=4.836",
+      "4.836>2.056",
+      "4.836>t_{0.001}(26)=3.707"
+     ],
+     "words": "The PTA coefficient is significant. The statistic is larger than 3.707, the 0.001 cutoff of row 26, so P < 0.001. R prints 5.18e-05."
+    },
+    {
+     "title": "Test the span coefficient",
+     "general": [
+      "t=\\frac{b_3}{s_{b_3}}"
+     ],
+     "work": [
+      "t=\\frac{-0.80761}{0.29536}=-2.734",
+      "|-2.734|>t_{0.02}(26)=2.479",
+      "|-2.734|<t_{0.01}(26)=2.779"
+     ],
+     "words": "The span coefficient is significant at the 0.05 level. Its size lies between 2.479 (0.02 column) and 2.779 (0.01 column), so 0.01 < P < 0.02. R prints 0.0111."
+    },
+    {
+     "title": "Build 95% intervals for the slopes",
+     "general": [
+      "b_j\\pm t_{0.05}(\\nu)s_{b_j}"
+     ],
+     "work": [
+      "0.01086\\pm2.056(0.03754)=[-0.066322,\\ 0.088042]",
+      "0.15513\\pm2.056(0.03208)=[0.089174,\\ 0.22109]",
+      "-0.80761\\pm2.056(0.29536)=[-1.4149,\\ -0.20035]"
+     ],
+     "words": "The Age interval contains 0, so age is not significant. The PTA interval is entirely positive and the Span interval is entirely negative, so neither contains 0 and both variables are significant. These results agree with the t tests."
+    },
+    {
+     "title": "Predict by hand from the refit",
+     "general": [
+      "\\hat y=b_0+b_1x_1+b_2x_2"
+     ],
+     "work": [
+      "\\hat y=-2.6740+0.1534(35)-0.8049(5)=-1.3295",
+      "\\hat y=-2.6740+5.369-4.0245=-1.3295"
+     ],
+     "words": "Age is dropped, and the refit with PTA and Span gives the equation. A PTA of 35 dB HL and a span of 5 digits are substituted. The result is a mean SRT in dB SNR."
+    }
+   ],
+   "conclusion": "The null hypothesis of no relation is rejected (F = 10.14 on 3 and 26 df exceeds \\(F_{0.01}(3,26)=4.64\\), so P < 0.01 from the printed table, and R prints P = 0.000134). PTA (P < 0.001) and Span (0.01 < P < 0.02) are statistically significant and Age is not (P > 0.05). The mean SRT is higher (worse) at a higher PTA and lower (better) at a longer span. The 95% intervals are -0.06632 to 0.08804 for Age, 0.08917 to 0.2211 for PTA and -1.415 to -0.2003 for Span, which agree with the t tests. From the refit, the estimated SRT of a listener with a PTA of 35 dB HL and a span of 5 digits is -1.329 dB SNR.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/F_table.pdf",
+    "page": 1,
+    "row": "ν_d=26",
+    "column": "ν_n=3 (lightface, P<.05)",
+    "value": 2.98,
+    "actualDf": 26,
+    "approximation": false
+   },
+   "values": {
+    "n": 30,
+    "k": 3,
+    "R2": 0.5391,
+    "F": 10.137123020177912,
+    "dfMod": 3,
+    "dfRes": 26,
+    "Fcritical": 2.98,
+    "tAge": 0.28929142248268513,
+    "tPTA": 4.83572319201995,
+    "tSpan": -2.7343242145178768,
+    "tcritical": 2.056,
+    "ciAge": [
+     -0.06632224,
+     0.08804224
+    ],
+    "ciPTA": [
+     0.08917351999999999,
+     0.22108647999999997
+    ],
+    "ciSpan": [
+     -1.41487016,
+     -0.20034984
+    ],
+    "refitB0": -2.674,
+    "refitPTA": 0.1534,
+    "refitSpan": -0.8049,
+    "prediction": -1.329499999999999,
+    "reject": true
+   },
+   "module": 19,
+   "tolerance": 0.006647,
+   "answerName": "Predicted SRT",
+   "answer": -1.329499999999999,
+   "rCode": "summary(lm(SRT ~ Age + PTA + Span, data = hearing))\nsummary(lm(SRT ~ PTA + Span, data = hearing))",
+   "rOutput": [
+    "Call:",
+    "lm(formula = SRT ~ Age + PTA + Span, data = hearing)",
+    "",
+    "Residuals:",
+    "    Min      1Q  Median      3Q     Max ",
+    "-3.6455 -0.7342 -0.0346  0.8722  2.8411 ",
+    "",
+    "Coefficients:",
+    "            Estimate Std. Error t value Pr(>|t|)    ",
+    "(Intercept) -3.43923    3.23625  -1.063   0.2977    ",
+    "Age          0.01086    0.03754   0.289   0.7747    ",
+    "PTA          0.15513    0.03208   4.836 5.18e-05 ***",
+    "Span        -0.80761    0.29536  -2.734   0.0111 *  ",
+    "---",
+    "Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1",
+    "",
+    "Residual standard error: 1.474 on 26 degrees of freedom",
+    "Multiple R-squared:  0.5391,\tAdjusted R-squared:  0.4859 ",
+    "F-statistic: 10.14 on 3 and 26 DF,  p-value: 0.000134",
+    "",
+    "",
+    "Call:",
+    "lm(formula = SRT ~ PTA + Span, data = hearing)",
+    "",
+    "Residuals:",
+    "    Min      1Q  Median      3Q     Max ",
+    "-3.5920 -0.7815 -0.0911  0.8661  2.9469 ",
+    "",
+    "Coefficients:",
+    "            Estimate Std. Error t value Pr(>|t|)    ",
+    "(Intercept)  -2.6740     1.8315  -1.460  0.15584    ",
+    "PTA           0.1534     0.0310   4.950 3.48e-05 ***",
+    "Span         -0.8049     0.2902  -2.774  0.00992 ** ",
+    "---",
+    "Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1",
+    "",
+    "Residual standard error: 1.449 on 27 degrees of freedom",
+    "Multiple R-squared:  0.5376,\tAdjusted R-squared:  0.5034 ",
+    "F-statistic:  15.7 on 2 and 27 DF,  p-value: 3.004e-05"
+   ],
+   "rData": {
+    "SRT": [
+     -2.6,
+     -1.3,
+     -2.9,
+     -0.1,
+     -1.2,
+     -6.7,
+     -3.3,
+     -1,
+     -6.9,
+     -0.3,
+     -1.1,
+     1.1,
+     -3.4,
+     -2,
+     -0.9,
+     0.8,
+     -6.1,
+     -2.8,
+     -2.6,
+     -2.6,
+     -1.8,
+     -1.5,
+     -2.7,
+     -1.6,
+     -3.4,
+     -2,
+     0.5,
+     1.2,
+     -3.9,
+     -3.8
+    ],
+    "Age": [
+     59,
+     78,
+     72,
+     55,
+     75,
+     73,
+     73,
+     71,
+     70,
+     67,
+     66,
+     57,
+     60,
+     69,
+     65,
+     57,
+     57,
+     58,
+     64,
+     58,
+     61,
+     64,
+     76,
+     59,
+     67,
+     73,
+     76,
+     77,
+     72,
+     78
+    ],
+    "PTA": [
+     19.1,
+     33.5,
+     18.7,
+     28.1,
+     34,
+     23.4,
+     25.5,
+     25.7,
+     19.1,
+     45.7,
+     36.6,
+     43.4,
+     32.2,
+     28.6,
+     33,
+     49.7,
+     18.1,
+     31.4,
+     29.4,
+     30,
+     53,
+     28.8,
+     26.5,
+     36.4,
+     27.5,
+     39.6,
+     38.2,
+     31.2,
+     30.4,
+     27.6
+    ],
+    "Span": [
+     6,
+     6,
+     5,
+     3,
+     4,
+     5,
+     6,
+     5,
+     7,
+     5,
+     5,
+     4,
+     6,
+     5,
+     6,
+     5,
+     6,
+     6,
+     5,
+     5,
+     7,
+     6,
+     5,
+     6,
+     5,
+     6,
+     7,
+     4,
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "m3n-a09",
+   "title": "Letter spacing and reading speed in dyslexia",
+   "topic": "s21rmAnova",
+   "context": "Six adults with dyslexia (a specific difficulty with accurate and fluent word reading) participated in a study to evaluate three letter-spacing formats for on-screen text. Each subject read three passages of matched difficulty: one with standard letter spacing, one with wide spacing (letters 20% farther apart) and one with extra-wide spacing (letters 40% farther apart). Reading speed was recorded in words per minute (wpm). The data are shown in the table below. Are there differences in reading speed between standard, wide and extra-wide spacing? You can assume there were no carry-over effects between conditions. Assume that any quantities of interest are Normally distributed.",
+   "unit": "wpm",
+   "table": {
+    "headers": [
+     "Subject",
+     "Standard (wpm)",
+     "Wide (wpm)",
+     "Extra-wide (wpm)"
+    ],
+    "rows": [
+     [
+      "1",
+      142,
+      151,
+      149
+     ],
+     [
+      "2",
+      118,
+      131,
+      119
+     ],
+     [
+      "3",
+      165,
+      166,
+      176
+     ],
+     [
+      "4",
+      97,
+      109,
+      104
+     ],
+     [
+      "5",
+      130,
+      128,
+      141
+     ],
+     [
+      "6",
+      151,
+      163,
+      156
+     ]
+    ]
+   },
+   "tasks": [
+    "Are there differences in reading speed between standard, wide and extra-wide spacing? (Note: If a difference exists, do not identify which groups are different.)",
+    "Make sure to show your intermediate calculations. DO NOT use R."
+   ],
+   "hypotheses": {
+    "null": "H_0:\\mu_{standard}=\\mu_{wide}=\\mu_{xwide}",
+    "alternative": "H_A:\\text{not all three population means are equal}",
+    "nullWords": "The null hypothesis is that the mean reading speed of adults with dyslexia is the same with standard, wide and extra-wide letter spacing.",
+    "alternativeWords": "The alternative hypothesis is that the mean reading speed differs for at least one of the three spacing formats."
+   },
+   "symbols": "\\(x_{ts}\\) (observation for treatment \\(t\\), subject \\(s\\)), \\(m\\) (number of treatments), \\(n\\) (number of subjects), \\(\\bar S_s\\) (subject mean), \\(\\bar T_t\\) (treatment mean), \\(\\bar X\\) (grand mean), \\(SS\\) (sum of squares), \\(DF\\) (degrees of freedom), \\(MS\\) (mean square), \\(F\\) (F statistic).",
+   "steps": [
+    {
+     "title": "State the procedure and design",
+     "general": [
+      "x_{ts},\\quad t=1,\\dots,m,\\quad s=1,\\dots,n"
+     ],
+     "work": [
+      "m=3\\ \\text{treatments},\\quad n=6\\ \\text{subjects}"
+     ],
+     "words": "The same 6 readers are measured under all 3 spacing formats, so the observations are repeated measures on the same subjects. Repeated measures ANOVA is the procedure. It removes the large differences between readers from the error term before the formats are compared."
+    },
+    {
+     "title": "State the hypotheses",
+     "general": [
+      "H_0:\\mu_1=\\mu_2=\\dots=\\mu_m"
+     ],
+     "work": [
+      "H_0:\\mu_{standard}=\\mu_{wide}=\\mu_{xwide}"
+     ],
+     "words": "The null hypothesis is that the mean reading speed is the same with standard, wide and extra-wide spacing. The alternative hypothesis is that the mean reading speed differs for at least one of the three formats."
+    },
+    {
+     "title": "Calculate each subject mean",
+     "general": [
+      "\\bar S_s=\\frac{1}{m}\\sum_{t=1}^{m}x_{ts}"
+     ],
+     "work": [
+      "\\bar S_1=\\frac{142+151+149}{3}=147.33",
+      "\\bar S_2=\\frac{118+131+119}{3}=122.67",
+      "\\bar S_3=\\frac{165+166+176}{3}=169",
+      "\\bar S_4=\\frac{97+109+104}{3}=103.33",
+      "\\bar S_5=\\frac{130+128+141}{3}=133",
+      "\\bar S_6=\\frac{151+163+156}{3}=156.67"
+     ],
+     "words": "Each reader is averaged across all 3 formats. Each row of the table gives one subject mean."
+    },
+    {
+     "title": "Calculate the treatment means and the grand mean",
+     "general": [
+      "\\bar T_t=\\frac{1}{n}\\sum_{s=1}^{n}x_{ts}",
+      "\\bar X=\\frac{1}{m}\\sum_{t=1}^{m}\\bar T_t"
+     ],
+     "work": [
+      "\\bar T_1=\\frac{142+118+165+97+130+151}{6}=133.83",
+      "\\bar T_2=\\frac{151+131+166+109+128+163}{6}=141.33",
+      "\\bar T_3=\\frac{149+119+176+104+141+156}{6}=140.83",
+      "\\bar X=\\frac{133.83+141.33+140.83}{3}=138.67"
+     ],
+     "words": "Each column is averaged over the 6 readers. The grand mean is the mean of all 18 observations, which equals the mean of the treatment means."
+    },
+    {
+     "title": "Calculate the within-subjects sum of squares",
+     "general": [
+      "SS_{wit\\,subjs}=\\sum_{s=1}^{n}\\sum_{t=1}^{m}(x_{ts}-\\bar S_s)^2=\\sum_{s=1}^{n}SS_s"
+     ],
+     "work": [
+      "SS_{1}=(142-147.33)^2+(151-147.33)^2+(149-147.33)^2=44.667",
+      "SS_{2}=(118-122.67)^2+(131-122.67)^2+(119-122.67)^2=104.67",
+      "SS_{3}=(165-169)^2+(166-169)^2+(176-169)^2=74",
+      "SS_{4}=(97-103.33)^2+(109-103.33)^2+(104-103.33)^2=72.667",
+      "SS_{5}=(130-133)^2+(128-133)^2+(141-133)^2=98",
+      "SS_{6}=(151-156.67)^2+(163-156.67)^2+(156-156.67)^2=72.667",
+      "SS_{wit\\,subjs}=44.667+104.67+74+72.667+98+72.667=466.67"
+     ],
+     "words": "Each reader is compared only with that reader's own mean, so differences between readers never enter this sum. It holds the treatment effect plus residual scatter."
+    },
+    {
+     "title": "Calculate the treatment sum of squares",
+     "general": [
+      "SS_{treat}=n\\sum_{t=1}^{m}(\\bar T_t-\\bar X)^2"
+     ],
+     "work": [
+      "SS_{treat}=6\\left[(133.83-138.67)^2+(141.33-138.67)^2+(140.83-138.67)^2\\right]=211"
+     ],
+     "words": "The sum is multiplied by n because each treatment mean involves n subjects."
+    },
+    {
+     "title": "Calculate the residual sum of squares",
+     "general": [
+      "SS_{res}=SS_{wit\\,subjs}-SS_{treat}"
+     ],
+     "work": [
+      "SS_{res}=466.67-211=255.67"
+     ],
+     "words": "The residual is the within-subject variation that the treatment means do not explain."
+    },
+    {
+     "title": "Find the degrees of freedom and mean squares",
+     "general": [
+      "DF_{treat}=m-1,\\quad DF_{res}=(n-1)(m-1)",
+      "MS_{treat}=\\frac{SS_{treat}}{DF_{treat}},\\quad MS_{res}=\\frac{SS_{res}}{DF_{res}}"
+     ],
+     "work": [
+      "DF_{treat}=3-1=2,\\quad DF_{res}=(6-1)(3-1)=10",
+      "MS_{treat}=\\frac{211}{2}=105.5",
+      "MS_{res}=\\frac{255.67}{10}=25.567"
+     ],
+     "words": "Each sum of squares is divided by its own degrees of freedom to give a variance estimate."
+    },
+    {
+     "title": "Calculate the F statistic",
+     "general": [
+      "F=\\frac{MS_{treat}}{MS_{res}}"
+     ],
+     "work": [
+      "F=\\frac{105.5}{25.567}=4.1265"
+     ],
+     "words": "Treatment variance is compared with residual variance. Values near 1 or below are what equal treatment means produce."
+    },
+    {
+     "title": "Find the critical value",
+     "general": [
+      "F_{crit}=F_{\\alpha}(DF_{treat},DF_{res})=F_{\\alpha}(\\nu_n,\\nu_d)"
+     ],
+     "work": [
+      "F_{0.05}(2,10)=4.10",
+      "F_{0.01}(2,10)=7.56"
+     ],
+     "words": "The 0.05 level is checked first. In the F table, numerator column ν_n = 2 and denominator row ν_d = 10 give the lightface entry 4.10 (the 0.05 cutoff) and the boldface entry 7.56 (the 0.01 cutoff). Swapping the two df would select a different, wrong cell.",
+     "classTable": {
+      "path": "sources/tables/F_table.pdf",
+      "page": 1,
+      "row": "10",
+      "column": "2 (0.05 lightface)",
+      "value": 4.1,
+      "actualDf": [
+       2,
+       10
+      ],
+      "approximation": false
+     }
+    },
+    {
+     "title": "Make the decision",
+     "general": [
+      "F>F_{crit}\\Rightarrow\\text{reject }H_0"
+     ],
+     "work": [
+      "F=4.1265>4.10,\\quad F<7.56\\Rightarrow 0.01<P<0.05"
+     ],
+     "words": "F is just above the 0.05 cutoff and below the 0.01 cutoff, so the null hypothesis is rejected with 0.01 < P < 0.05. The result is close to the cutoff, so the evidence is modest."
+    }
+   ],
+   "conclusion": "F = 4.1265 with 2 and 10 degrees of freedom exceeds \\(F_{0.05}(2,10)=4.10\\) but not \\(F_{0.01}(2,10)=7.56\\). The null hypothesis is rejected with 0.01 < P < 0.05. There is a difference in mean reading speed across the standard, wide and extra-wide spacing formats. Holm-corrected pairwise paired t tests would be needed to locate the difference.",
+   "source": "Original neuroscience practice example",
+   "lookup": {
+    "path": "sources/tables/F_table.pdf",
+    "page": 1,
+    "row": "10",
+    "column": "2 (0.05 lightface)",
+    "value": 4.1,
+    "actualDf": [
+     2,
+     10
+    ],
+    "approximation": false
+   },
+   "values": {
+    "n": 6,
+    "m": 3,
+    "subjectMeans": [
+     147.33333333333334,
+     122.66666666666667,
+     169.0,
+     103.33333333333333,
+     133.0,
+     156.66666666666666
+    ],
+    "treatmentMeans": [
+     133.83333333333334,
+     141.33333333333334,
+     140.83333333333334
+    ],
+    "grandMean": 138.66666666666666,
+    "subjectSS": [
+     44.666666666666664,
+     104.66666666666669,
+     74.0,
+     72.66666666666667,
+     98.0,
+     72.66666666666666
+    ],
+    "ssWithin": 466.66666666666663,
+    "ssTreat": 211.00000000000003,
+    "ssRes": 255.6666666666666,
+    "ssBetween": 8567.333333333334,
+    "ssTotal": 9034.0,
+    "dfTreat": 2,
+    "dfRes": 10,
+    "msTreat": 105.50000000000001,
+    "msRes": 25.56666666666666,
+    "F": 4.126466753585399,
+    "exactP": 0.04935562335422123,
+    "critical": 4.1,
+    "critical01": 7.56,
+    "reject": true,
+    "pRange": "0.01<P<0.05"
+   },
+   "module": 21,
+   "tolerance": 0.020632,
+   "answerName": "F statistic",
+   "answer": 4.126466753585399
+  }
+ ],
+ "questions": [
+  {
+   "id": "m3n-qa01",
+   "module": 17,
+   "topic": "twoMeans",
+   "stem": "In the school start time study (240 Later start students, mean 412.6 min, SD 38.4 min, and 260 Earlier start students, mean 391.8 min, SD 41.2 min), what is the lower endpoint of the 95% confidence interval for Later start minus Earlier start, using the infinity row of the t table?",
+   "options": [
+    "\\(-57.3663\\) min",
+    "\\(13.803\\) min",
+    "\\(11.6046\\) min",
+    "\\(-4.17862\\) min"
+   ],
+   "correct": 1,
+   "why": "The SE of the difference is 3.569901 min, so the margin is 1.96 times 3.569901 and the lower endpoint is 13.803 min. The other values come from using the pooled SD in place of the SE, from the 0.01 column (2.5758) in place of the 0.05 column, and from leaving out the square root in the SE.",
+   "case": "m3n-a01",
+   "equations": [
+    "L=(\\bar x_1-\\bar x_2)-t_{0.05}(\\infty)s_d",
+    "L=20.8-1.96(3.569901)=13.80299"
+   ]
+  },
+  {
+   "id": "m3n-qa02",
+   "module": 17,
+   "topic": "twoMeans",
+   "stem": "In the background music study (Music n = 14, mean 21.6 words, SD 5.4, and Silence n = 13, mean 23.9 words, SD 6.1), which statement gives the correct 95% confidence interval for Music minus Silence and the correct conclusion?",
+   "options": [
+    "\\(-14.14\\) to \\(9.538\\) words. It contains 0, so there is no evidence of a difference.",
+    "\\(-6.860\\) to \\(2.260\\) words. It contains 0, so the two population means are shown to be equal.",
+    "\\(-6.860\\) to \\(2.260\\) words. It contains 0, so there is no evidence of a difference.",
+    "\\(-6.638\\) to \\(2.038\\) words. It contains 0, so there is no evidence of a difference."
+   ],
+   "correct": 2,
+   "why": "The pooled variance is 33.024, the SE of the difference is 2.213406 words and \\(t_{0.05}(25)=2.060\\), so the interval is -6.860 to 2.260 words. An interval that contains 0 gives no evidence of a difference, but it does not prove the means are equal. The other intervals use the pooled SD in place of the SE, or 1.96 in place of the t cutoff for 25 df.",
+   "case": "m3n-a02",
+   "equations": [
+    "(\\bar x_1-\\bar x_2)\\pm t_{0.05}(\\nu)s_d",
+    "-2.3\\pm2.060(2.213406)"
+   ]
+  },
+  {
+   "id": "m3n-qa03",
+   "module": 18,
+   "topic": "s18slope",
+   "stem": "In the hours awake study (n = 10, b = 0.2590909 lapses/h, \\(s_{y|x}=1.018019\\) lapses, \\(s_x=12.1106\\) h), what is the t statistic for the slope?",
+   "options": [
+    "\\(3.08221\\)",
+    "\\(8.7178\\)",
+    "\\(0.254505\\)",
+    "\\(9.24662\\)"
+   ],
+   "correct": 3,
+   "why": "The SE of the slope is \\(s_{y|x}/(\\sqrt{n-1}\\,s_x)=0.02802006\\), so t = 0.2590909/0.02802006 = 9.24662. The other values leave out the \\(\\sqrt{n-1}\\), use \\(\\sqrt{n-2}\\) in its place, or divide the slope by \\(s_{y|x}\\) alone.",
+   "case": "m3n-a03",
+   "equations": [
+    "s_b=\\frac{1}{\\sqrt{n-1}}\\frac{s_{y|x}}{s_x},\\quad t=\\frac{b}{s_b}",
+    "t=\\frac{0.2590909}{0.02802006}=9.246621"
+   ]
+  },
+  {
+   "id": "m3n-qa04",
+   "module": 18,
+   "topic": "s18slope",
+   "stem": "In the morning light study (n = 12, b = -0.04825175 points/min, \\(s_b=0.04116936\\) points/min), what is the 95% confidence interval for the population slope β?",
+   "options": [
+    "\\(-0.1289\\) to \\(0.03244\\) points/min",
+    "\\(-0.1389\\) to \\(0.04236\\) points/min",
+    "\\(-0.1400\\) to \\(0.04347\\) points/min",
+    "\\(-0.1787\\) to \\(0.08221\\) points/min"
+   ],
+   "correct": 2,
+   "why": "The interval uses \\(t_{0.05}(10)=2.228\\) because ν = n − 2 = 10. The other intervals use 1.96, row 11 (n − 1) or the 0.01 column (3.169) of row 10. Every version contains 0, so the trend is not statistically significant.",
+   "case": "m3n-a04",
+   "equations": [
+    "b\\pm t_{0.05}(\\nu)s_b,\\quad \\nu=n-2",
+    "-0.04825175\\pm2.228(0.04116936)"
+   ]
+  },
+  {
+   "id": "m3n-qa05",
+   "module": 20,
+   "topic": "s20paired",
+   "stem": "In the directional microphone study (11 hearing aid users, microphone on minus microphone off), what is the t statistic?",
+   "options": [
+    "\\(0.754647\\)",
+    "\\(1.19652\\)",
+    "\\(2.50288\\)",
+    "\\(2.62504\\)"
+   ],
+   "correct": 2,
+   "why": "The mean difference is 3.545455 and its standard error is \\(s_d/\\sqrt n=1.416549\\), so t = 2.50288. The other values divide by \\(s_d\\) without \\(\\sqrt n\\), treat the two columns as independent groups, or divide the sum of squares by n in place of n − 1.",
+   "case": "m3n-a05",
+   "equations": [
+    "t=\\frac{\\bar d}{s_d/\\sqrt n}",
+    "t=\\frac{3.545455}{1.416549}=2.502881"
+   ]
+  },
+  {
+   "id": "m3n-qa06",
+   "module": 20,
+   "topic": "s20paired",
+   "stem": "In the city walk and park walk study (n = 10), the paired t statistic is \\(t=-4.22116\\). Which P range does the printed t table give?",
+   "options": [
+    "\\(0.001<P<0.002\\)",
+    "\\(P<0.001\\)",
+    "\\(P>0.05\\)",
+    "\\(0.002<P<0.005\\)"
+   ],
+   "correct": 3,
+   "why": "With ν = n − 1 = 9, |t| = 4.221 lies between 3.690 (0.005 column) and 4.297 (0.002 column), so 0.002 < P < 0.005. Row 10 (ν = n) would give 0.001 < P < 0.002, and the infinity row would give P < 0.001. The negative sign only shows the direction of subtraction, so P > 0.05 is wrong for a two-sided test.",
+   "case": "m3n-a06",
+   "equations": [
+    "\\nu=n-1=9",
+    "t_{0.005}(9)=3.690<4.221159<t_{0.002}(9)=4.297"
+   ]
+  },
+  {
+   "id": "m3n-qa07",
+   "module": 21,
+   "topic": "s21mcnemar",
+   "stem": "In the singing course study, 14 adults changed from fail to pass and 4 changed from pass to fail, while 9 passed both times and 12 failed both times. What is the McNemar chi-square with the Yates correction?",
+   "options": [
+    "\\(4.5\\)",
+    "\\(5.5556\\)",
+    "\\(0.3312\\)",
+    "\\(0.1905\\)"
+   ],
+   "correct": 0,
+   "why": "E = (4 + 14)/2 = 9, and each change cell adds (|O − E| − 1/2)²/E = 2.25, so chi-square = 4.5. Leaving out the Yates correction gives 5.5556, 0.3312 is the independent chi-square that ignores the pairing, and 0.1905 uses the unchanged cells a and d.",
+   "case": "m3n-a07",
+   "equations": [
+    "\\chi^2=\\frac{(|b-E|-\\frac12)^2}{E}+\\frac{(|c-E|-\\frac12)^2}{E}",
+    "\\chi^2=2.25+2.25=4.5"
+   ]
+  },
+  {
+   "id": "m3n-qa08",
+   "module": 19,
+   "topic": "s19mlrtest",
+   "stem": "In the speech reception study (n = 30, three independent variables), R prints Estimate = −0.80761 and Std. Error = 0.29536 for Span. What is the 95% confidence interval for the Span coefficient?",
+   "options": [
+    "\\(-1.6284\\) to \\(0.013195\\)",
+    "\\(-1.103\\) to \\(-0.51225\\)",
+    "\\(-1.4149\\) to \\(-0.20035\\)",
+    "\\(-1.3865\\) to \\(-0.2287\\)"
+   ],
+   "correct": 2,
+   "why": "The coefficient tests have ν = n − k − 1 = 26, and \\(t_{0.05}(26)=2.056\\), so the interval is −0.80761 ± 2.056(0.29536). The other intervals use the 0.01 column (2.779), the standard error alone without a t cutoff, or 1.96.",
+   "case": "m3n-a08",
+   "equations": [
+    "b_j\\pm t_{0.05}(n-k-1)s_{b_j}",
+    "-0.80761\\pm2.056(0.29536)=[-1.4149,\\ -0.20035]"
+   ]
+  },
+  {
+   "id": "m3n-qa09",
+   "module": 21,
+   "topic": "s21rmAnova",
+   "stem": "In the letter spacing study (6 readers, 3 formats), \\(SS_{treat}=211\\), \\(SS_{wit\\,subjs}=466.67\\) and \\(SS_{res}=255.67\\). What is the F statistic?",
+   "options": [
+    "\\(2.2607\\)",
+    "\\(6.1897\\)",
+    "\\(4.1265\\)",
+    "\\(0.17936\\)"
+   ],
+   "correct": 2,
+   "why": "\\(MS_{treat}=211/2=105.5\\) and \\(MS_{res}=255.67/10=25.567\\), so F = 4.1265. The other values divide the within-subjects sum (not the residual) by 10, use 15 residual degrees of freedom from a one-way ANOVA, or run a one-way ANOVA that ignores the subjects.",
+   "case": "m3n-a09",
+   "equations": [
+    "F=\\frac{SS_{treat}/(m-1)}{SS_{res}/((n-1)(m-1))}",
+    "F=\\frac{105.5}{25.567}=4.1265"
+   ]
+  }
+ ],
+ "notes": [
+  "All data are invented for practice. No real study, author or treatment effect is cited.",
+  "m3n-a01 has 498 degrees of freedom, which is beyond the printed rows. It uses the infinity row (1.96) with approximation true, and alternativeTableAnswer records the lower endpoint with row 200 (1.972), in the same form as the existing large-df cases.",
+  "m3n-a08 stores the two R summaries in rOutput (one string per printed line), the R calls in rCode and the invented data in rData, so the output can be refitted. The table holds the coefficient rows of the first summary, as in the existing s19mlrtest cases.",
+  "Cases that do not reject: m3n-a02 (interval contains 0) and m3n-a04 (slope not significant). m3n-a09 lands just above the 0.05 F cutoff."
+ ]
+}

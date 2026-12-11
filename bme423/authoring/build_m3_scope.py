@@ -1,0 +1,137 @@
+"""MODULE III · Final exam, built in the Module II format. Writes m3-scope-data.js (const BME_MODULE_III).
+
+Each unit (lecture order, Sessions 17 to 26, then select the test) becomes a collection with the same
+shape as a Module II session pack: lesson cards with teaching paragraphs, equations, and worked cases
+attached so the work appears inside the card in the order a full answer is written. Methods, cases and
+quiz questions are copies of the checked Module II material, re-tagged to the unit and weighted by the
+emphasis model (authoring/m3/emphasis.json). Course-style and neuroscience problems are copied the same
+way, and the new final-exam neuroscience problems in authoring/m3/neuro join them.
+Unit teaching text: authoring/m3/units/*.json (checked by authoring/m3/check_units.py).
+Card images are copies of the final review pages, written to assets/session3NN/.
+Run after build_m3.py:  python3 bme423/authoring/build_m3_scope.py
+"""
+import json, copy, random, shutil, pathlib, subprocess
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+random.seed(3)
+
+def js_const(path, name):
+    code = f"const fs=require('fs'),vm=require('vm');const c={{}};vm.createContext(c);vm.runInContext(fs.readFileSync({json.dumps(str(path))},'utf8').replace(/^const {name}=/m,'this.{name}='),c);console.log(JSON.stringify(c.{name}))"
+    return json.loads(subprocess.run(['node', '-e', code], capture_output=True, text=True, check=True).stdout)
+B1, B2 = js_const(ROOT / 'module2-data.js', 'BME_MODULE_II'), js_const(ROOT / 'module2-sessions-data.js', 'BME_MODULE_II_EXTRA')
+PR, NE = js_const(ROOT / 'module2-practice-data.js', 'BME_MODULE_II_PRACTICE'), js_const(ROOT / 'module2-neuro-data.js', 'BME_MODULE_II_NEURO')
+M3 = js_const(ROOT / 'm3-data.js', 'BME_M3')
+FINAL = json.loads((ROOT / 'm2-final-data.js').read_text().split('=', 1)[1].rstrip().rstrip(';'))
+E = json.loads((ROOT / 'authoring' / 'm3' / 'emphasis.json').read_text())
+methods_all = {m['id']: m for m in B1['methods'] + B2['methods']}
+for m in B1['methods']: m.setdefault('module', 17)
+cases_all = {c['id']: c for c in B1['cases'] + B2['cases'] + PR['cases'] + NE['cases'] + M3['cases'] + FINAL['supplemental']}
+qs_all = B1['questions'] + B2['questions']
+s27 = next(m for m in B2['modules'] if m['id'] == 27)
+newN = {'cases': [], 'questions': []}
+for part in ('part_a', 'part_b'):
+    p = ROOT / 'authoring' / 'm3' / 'neuro' / f'{part}.json'
+    if p.exists():
+        d = json.loads(p.read_text()); newN['cases'] += d['cases']; newN['questions'] += d['questions']
+
+QUOTA = {3: dict(lect=4, ex=4, prac=8, neuro=6, quiz=20), 2: dict(lect=3, ex=3, prac=5, neuro=4, quiz=14), 1: dict(lect=2, ex=1, prac=3, neuro=2, quiz=8)}
+LEVEL = {'certain': 'on every final', 'very likely': 'very likely on the final', 'likely': 'likely on the final', 'possible': 'possible on the final', 'less likely': 'less likely on the final'}
+modules, methods, cases, questions, practice, ncases, nqs, notes, units = [], [], [], [], [], [], [], [], []
+seen = set()
+
+def add_case(c, uid, topic, new_id=None, bucket=None):
+    c = copy.deepcopy(c); c['id'] = new_id or c['id']
+    if c['id'] in seen: return c['id']
+    c['module'] = uid; c['topic'] = topic; seen.add(c['id'])
+    (bucket if bucket is not None else cases).append(c); return c['id']
+
+for n, u in enumerate(M3['units']):
+    uid = 301 + n; key = u['id']; t = u['text']; w = u['weight']; Q = QUOTA[w]
+    pages = u['pages'] or [83]
+    mmap = {}  # original method id -> unit method id
+    for mid in u['methods']:
+        if mid in methods_all: mmap[mid] = f'u{uid}-{mid}'
+    first = next(iter(mmap.values()), f'u{uid}-select')
+    # cases shown in the cards, in order: the supplemental question, new versions, lecture examples
+    main_ids, ex_ids = [], []
+    for cid in u['supplemental']:
+        c = cases_all[cid]; main_ids.append(add_case(c, uid, mmap.get(c['topic'], first)))
+    for cid in u['examStyle'][: Q['ex'] * (2 if key == 'mw' else 1)]:
+        c = cases_all[cid]; ex_ids.append(add_case(c, uid, mmap.get(c['topic'], first)))
+    lect = [cases_all[i] for i in u['lecture']] + [c for c in B1['cases'] + B2['cases'] if c['topic'] in mmap and c['id'] not in u['lecture']]
+    for c in lect[: Q['lect']]:
+        nid = add_case(c, uid, mmap[c['topic']], 'u3-' + c['id'])
+        (ex_ids if main_ids else main_ids).append(nid)
+    # methods: copies of the unit's methods, each with an example case in this unit
+    for mid, nm in mmap.items():
+        m = copy.deepcopy(methods_all[mid]); m['id'] = nm; m['module'] = uid
+        ex = next((c['id'] for c in cases if c['module'] == uid and c['topic'] == nm), None)
+        if not ex:
+            src = next((c for c in B1['cases'] + B2['cases'] if c['id'] == m['example']), None)
+            ex = add_case(src, uid, nm, 'u3-' + src['id']) if src else (main_ids or ex_ids or [None])[0]
+        m['example'] = ex; m['pages'] = [1]; methods.append(m)
+    if key == 'select':
+        methods.append({'id': first, 'module': uid, 'title': 'Select the test from the design and the data', 'trigger': t['recognize'][0], 'pages': [1],
+                        'formula': [], 'example': None, 'shortcut': ' '.join(t['core'][:2]), 'paragraphs': t['core'][:3], 'symbols': 'No symbols. The answer is one test number from the list.'})
+    # course-style and neuroscience problems, weighted
+    pp = [c for c in PR['cases'] if c['topic'] in mmap]; step = max(1, len(pp) // max(1, Q['prac']))
+    for c in pp[::step][: Q['prac']]: add_case(c, uid, mmap[c['topic']], 'u3-' + c['id'], practice)
+    nn = [c for c in NE['cases'] if c['topic'] in mmap]; step = max(1, len(nn) // max(1, Q['neuro']))
+    keep = nn[::step][: Q['neuro']] + [c for c in newN['cases'] if c['topic'] in mmap]
+    for c in keep:
+        nid = add_case(c, uid, mmap[c['topic']], c['id'] if c['id'].startswith('m3n-') else 'u3-' + c['id'], ncases)
+        for q in [q for q in NE['questions'] + newN['questions'] if q.get('case') == c['id']][:1]:
+            q = copy.deepcopy(q); q['id'] = 'u3-' + q['id']; q['module'] = uid; q['topic'] = mmap[c['topic']]; q['case'] = nid; nqs.append(q)
+    # quiz: lecture questions on the unit's methods, plus the select-the-test scenarios
+    qq = [q for q in qs_all if q['topic'] in mmap]; random.shuffle(qq)
+    for q in qq[: Q['quiz']]:
+        q = copy.deepcopy(q); q['id'] = 'u3-' + q['id']; q['module'] = uid; q['topic'] = mmap[q['topic']]
+        q['case'] = ('u3-' + q['case']) if q.get('case') and ('u3-' + q['case']) in seen else None; questions.append(q)
+    if key == 'select':
+        for q in [q for q in B2['questions'] if q['id'].startswith('s27-sel-')]:
+            q = copy.deepcopy(q); q['id'] = 'u3-' + q['id']; q['module'] = uid; q['topic'] = first; questions.append(q)
+
+    # lesson cards
+    chance = f"This unit is {LEVEL[u['level']]}" + ('.' if key == 'select' else f", with a predicted chance of about {round(u['p'] * 100)}% of being a written problem.")
+    cards = [{'title': 'What the final asks', 'paragraphs': [chance] + t['recognize'], 'core': True},
+             {'title': 'If nothing else, learn this', 'paragraphs': t['core'], 'core': True}]
+    for b in t['ideas']: cards.append({'title': b['heading'][0].upper() + b['heading'][1:], 'paragraphs': b['points'], 'core': w > 1})
+    stepsP = [f"{i + 1}. {s['do']} {s['why']}" for i, s in enumerate(t['steps'])]
+    cards.append({'title': 'The questions to ask, in order' if key == 'select' else 'A full answer, step by step, with the work', 'paragraphs': stepsP, 'case': main_ids[0] if main_ids else None, 'core': True})
+    if t['formulas'] or t['table']:
+        cards.append({'title': 'Formulas and the table to use', 'paragraphs': [f['meaning'] for f in t['formulas']] + ([t['table']['which'], t['table']['how']] if t['table'] else []),
+                      'equations': [f['tex'] for f in t['formulas']], 'core': True})
+    for cid in main_ids[1:] + ex_ids:
+        c = next(x for x in cases if x['id'] == cid)
+        cards.append({'title': 'Worked example · ' + c['title'].split(' · ', 1)[-1], 'paragraphs': [c['tasks'][0] if c.get('tasks') else c['title']], 'case': cid, 'core': False})
+    cards.append({'title': 'Mistakes to avoid', 'paragraphs': t['traps'], 'core': w > 1})
+    cards.append({'title': 'Quick recall', 'paragraphs': [f"{r['q']} {r['a']}" for r in t['recall']], 'core': False})
+    folder = ROOT / 'assets' / f'session{uid}'; folder.mkdir(exist_ok=True)
+    slides = []
+    for i, cd in enumerate(cards, 1):
+        src = pages[(i - 1) % len(pages)]
+        shutil.copyfile(ROOT / 'assets' / 'session27' / f'{src}.webp', folder / f'{i}.webp')
+        slides.append({'page': i, 'title': cd['title'], 'topic': next(iter(mmap.values()), first), 'paragraphs': cd['paragraphs'], 'equations': cd.get('equations', []),
+                       'symbols': '', 'case': cd.get('case'), 'subset': None, 'core': cd['core'], 'module': uid, 'reviewPage': src})
+    for old in folder.glob('*.webp'):
+        if int(old.stem) > len(cards): old.unlink()
+    modules.append({'id': uid, 'title': u['title'], 'date': '', 'count': len(slides), 'pdf': 'sources/session27.pdf', 'slides': slides, 'unitKey': key, 'sessions': u['sessions']})
+    units.append({'id': uid, 'key': key, 'title': u['title'], 'sessions': u['sessions'], 'weight': w, 'p': u['p'], 'level': u['level'], 'evidence': u['evidence'],
+                  'core': t['core'], 'steps': [s['do'] for s in t['steps']], 'formulas': [f['tex'] for f in t['formulas']], 'table': t['table']['which'] if t['table'] else None})
+
+# practice finals with unit case ids
+idmap = {}
+for c in cases + practice: idmap.setdefault(c['id'], c['id'])
+papers = []
+for p in M3['papers']:
+    ids = []
+    for cid in p['cases']:
+        nid = cid if cid in idmap else ('u3-' + cid if 'u3-' + cid in idmap else None)
+        if nid: ids.append(nid)
+    papers.append({**p, 'cases': ids})
+data = {'revision': 'm3s-1', 'modules': modules, 'methods': methods, 'cases': cases + practice + ncases, 'questions': questions,
+        'sourceNotes': [], 'practice': practice, 'neuro': {'cases': ncases, 'questions': nqs}, 'papers': papers, 'units': units}
+(ROOT / 'm3-scope-data.js').write_text('// Built by authoring/build_m3_scope.py. Do not edit by hand.\nconst BME_MODULE_III=' + json.dumps(data, ensure_ascii=False) + ';\n')
+print('wrote m3-scope-data.js', [(m['id'], m['unitKey'], m['count']) for m in modules])
+print('methods', len(methods), 'cases', len(cases), 'practice', len(practice), 'neuro', len(ncases), len(nqs), 'questions', len(questions), 'papers', [len(p['cases']) for p in papers])
+missing = [s['case'] for m in modules for s in m['slides'] if s['case'] and s['case'] not in {c['id'] for c in data['cases']}]
+assert not missing, missing

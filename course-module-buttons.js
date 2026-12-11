@@ -29,7 +29,7 @@
     if (course==='psyc301' && window.PsycCourseFocus) return window.PsycCourseFocus.active();
     if (pending) return 3;
     if (ling) return Number(document.querySelector('#moduleNav [aria-pressed="true"]')?.dataset.module?.replace('module','')) || 2;
-    if (course === 'bme423' && window.BME_M3_READY && typeof view !== 'undefined' && String(view).startsWith('m3')) return 3;
+    if (course === 'bme423' && window.BME_SCOPE && window.BME_SCOPE() === 3 && typeof inModuleII === 'function' && inModuleII()) return 3;
     if (course === 'bme423') return typeof inModuleII === 'function' && inModuleII() ? 2 : (typeof view !== 'undefined' && view === 'courseOverview' ? 0 : 1);
     return (typeof inSecondHalf === 'function' && inSecondHalf()) || (typeof view !== 'undefined' && view === 'home') ? 2 : 1;
   }
@@ -69,8 +69,8 @@
     if (course==='psyc301' && window.PsycCourseFocus) {
       clearPending();window.PsycCourseFocus.open(id==='overview'?window.PsycCourseFocus.active():Number(id));install();return;
     }
-    if (course === 'bme423' && window.BME_M3_READY && typeof go === 'function') {
-      clearPending(); go(id === 'overview' ? 'courseOverview' : id === '1' ? 'home' : id === '2' ? 'm2home' : 'm3home'); install();
+    if (course === 'bme423' && window.BME_ENTER_SCOPE && typeof go === 'function') {
+      clearPending(); window.BME_ENTER_SCOPE(id === '3' ? 3 : 2); go(id === 'overview' ? 'courseOverview' : id === '1' ? 'home' : 'm2home'); install();
       if (id === '1') { const archive = document.querySelector('#moduleIArchive'); if (archive) archive.open = true; }
       return;
     }
