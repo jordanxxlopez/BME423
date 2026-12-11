@@ -603,11 +603,16 @@ def check_routput(c):
     w = c['steps'][5]['work']
     cd = len(repr(sd['OE2V'][0]).split('.')[1]) if '.' in repr(sd['OE2V'][0]) else 0
     need(w[0] == f"\\left(\\frac{{{r3(L['U'])}}}{{{r3(L['s'])}}}\\right)^2={chi:.{cd}f}" and abs(round(chi, cd) - sd['OE2V'][0]) < 1e-12, f'{cid}: chi-square relation {w[0]}')
+    need(w[1] == f"\\chi^2={sd['Chisq']},\\ \\nu=1", f'{cid}: chi-square line {w[1]}')
     rej = chi > CHI1
     need((p < 0.05) == rej, f'{cid}: exact p and chi-square disagree')
     need(c['steps'][6]['work'][0].endswith('\\text{reject }H_0' if rej else '\\text{do not reject }H_0'), f'{cid}: decision line')
     need(('reject' in c['steps'][6]['work'][0]) and (('<0.05' in c['steps'][6]['work'][0]) == rej), f'{cid}: decision comparison')
     mw = c['steps'][2]['work']
+    for line in mw:
+        for tt, sv in re.findall(r'\\hat S\((\d+)\)=([0-9.]+)', line):
+            rr = [r for r in rows1 if r['t'] == float(tt)]
+            need(len(rr) == 1 and abs(float(sv) - round(rr[0]['S'], len(sv.split('.')[1]))) < 1e-9, f'{cid}: median work value {tt} {sv}')
     need(re.search(rf"t_{{\\text{{median}}}}={tstr(m)}\\ ", mw[-1]) is not None, f'{cid}: median line')
     ow = c['steps'][4]['work']
     need(ow[0] == f"O_1={O[0]},\\ E_1={sd['Expected'][0]}" and ow[1] == f"O_2={O[1]},\\ E_2={sd['Expected'][1]}", f'{cid}: observed/expected lines {ow[:2]}')
@@ -628,6 +633,15 @@ for c in D['cases']:
     tp = template_of(c)
     R[cid] = dict(design=check_design, km=lambda c: check_kmlike(c, 'km'), lung=lambda c: check_kmlike(c, 'lung'), gait=lambda c: check_kmlike(c, 'gait'),
                   ci=check_ci, logrank=check_logrank, routput=check_routput)[tp](c)
+    # every "Ŝ(t)=value" quoted in a work line equals the recomputed estimate to its printed decimals
+    rr = R[cid].get('rows') if R[cid] else None
+    rr = R[cid].get('rows1', rr) if R[cid] else rr
+    if rr:
+        for s_ in c['steps']:
+            for line in s_['work']:
+                for tt, sv in re.findall(r'\\hat S\((\d+(?:\.\d+)?)\)=([0-9]+\.[0-9]+)', line):
+                    hit = [r for r in rr if abs(r['t'] - float(tt)) < 1e-9]
+                    need(len(hit) == 1 and abs(float(sv) - round(hit[0]['S'], len(sv.split('.')[1]))) < 1e-9, f'{cid}: quoted estimate Ŝ({tt})={sv}')
 
 from collections import Counter
 cnt = Counter(c['topic'] for c in D['cases'])

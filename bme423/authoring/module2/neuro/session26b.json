@@ -2950,7 +2950,7 @@
     "From the first patient's entry to the attack."
    ],
    "correct": 0,
-   "why": "Every patient has an own clock that starts at entry. The entry month is subtracted from the exit month, and censored times get a plus sign.",
+   "why": "Each patient's clock starts when that patient enters the study, so the entry month is subtracted from the exit month. Censored times get a plus sign.",
    "case": null,
    "equations": []
   },
@@ -2981,6 +2981,6 @@
   "Outcome mix. The log-rank tests reject for n26-kainate-seizure-logrank (z = 2.196, 0.02 < P < 0.05, close to the cutoff) and n26-bipolar-episode-routput (Chisq = 5.9, p = 0.02), and do not reject for n26-insomnia-relapse-logrank (U_L negative, z = 1.544, 0.10 < P < 0.20).",
   "Medians and limits. n26-concussion-symptoms-median has Ŝ exactly 0.500 at 9 days, so the median is 9 days and not 12. n26-smell-recovery-km is 0.508 at 8 weeks, slightly above 0.5, so the median is 13 weeks. In n26-psychosis-relapse-ci the median is 20 months but the upper confidence curve never reaches 0.5 (0.610 at 20 months), so the upper limit of the confidence interval for the median is not reached, which survfit would print as NA.",
   "n26-ms-second-attack-design describes two treatment groups and asks for the test (log-rank) and then for the survival table of one group, the injection group, whose data are shown. The other group is described in words only, because the parts ask for nothing that needs its data.",
-  "Quiz. Six numeric questions are tied to cases and recomputed by the check script, with distractors from named mistakes (ignoring censoring, strictly below 0.5, using the other group's U_L, squaring or not squaring). Four are conceptual."
+  "Quiz. Six numeric questions are tied to cases and recomputed by the check script, with distractors from named mistakes (ignoring censoring, strictly below 0.5, the expected count or the variance in place of U_L, a wrong t table column, squaring or not squaring). Four are conceptual."
  ]
 }
