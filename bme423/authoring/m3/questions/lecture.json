@@ -1,0 +1,697 @@
+{
+ "u3-ci-heart": {
+  "title": "Resting heart rate of engineering students",
+  "context": "The resting heart rate of a sample of ten BME 423 students was measured in beats per minute (beats/min). The results are summarized in the table below. Assume that any quantities of interest are Normally distributed.",
+  "tasks": [
+   "(i) Find the 95% confidence interval for the mean heart rate of BME 423 students. DO NOT use R. Make sure to show your intermediate calculations.",
+   "(ii) Interpret this interval in beats per minute, and explain how it differs from the spread of heart rates of individual students."
+  ],
+  "steps": {
+   "2": "On page 1 of the class t table, use row 9 and the combined two-tail 0.05 column. The cutoff is 2.262. Do not halve the column probability again."
+  }
+ },
+ "u3-ci-urine": {
+  "title": "Daily urine production with a diuretic or a placebo",
+  "context": "A study was done to compare urine production with placebo versus a diuretic (a drug that increases urine output). Ten people were given the diuretic and ten different people were given a placebo, and daily urine production was measured in milliliters per day (mL/day). The results are summarized in the table below. Assume that any quantities of interest are Normally distributed, and that the two populations have the same variance.",
+  "tasks": [
+   "(i) Find the 95% confidence interval of the difference in mean daily urine production between the diuretic and placebo groups (diuretic minus placebo). DO NOT use R. Make sure to show your intermediate calculations.",
+   "(ii) Is this difference statistically significant at a level of significance of 0.05? Answer this question without doing a t test. State the null and alternative hypotheses in symbols and in words, and please state how you reached your conclusions."
+  ],
+  "steps": {
+   "5": "On page 1 of the class t table, use row 18 and the combined two-tail 0.05 column. The cutoff is 2.101. Do not halve the column probability again."
+  }
+ },
+ "u3-ci-aspirin": {
+  "title": "Thrombosis with aspirin or a placebo",
+  "context": "A study was done to compare the incidence of thrombosis (a blood clot that forms inside a blood vessel) with aspirin versus placebo. Of the 25 patients given placebo, 18 developed thrombosis (a proportion of 0.72), and of 19 different patients given aspirin, 6 developed thrombosis (a proportion of 0.32). The results are summarized in the table below.",
+  "tasks": [
+   "(i) Find the 95% confidence interval of the difference in the proportion of patients who develop thrombosis between the placebo and aspirin groups (placebo minus aspirin). Use the pooled estimate of the proportion to find the standard error, and work to two decimal places throughout, so that the standard error is 0.15. DO NOT use R. Make sure to show your intermediate calculations.",
+   "(ii) Is this difference statistically significant at a level of significance of 0.05? Answer this question without doing a test of hypothesis. State which group has the higher probability of thrombosis, and explain the difference between a change in percentage points and a relative reduction."
+  ],
+  "steps": {
+   "2": "Combine event counts and group sizes before taking the fraction. This is the pooled proportion used for the standard error of a difference of two proportions.",
+   "4": "Keep the two group sizes separate inside the square root. The interval uses the standard error rounded to 0.15.",
+   "5": "Use the Normal cutoff 1.96 from the infinite-df row, total two-tail 0.05 column. The proportions and the standard error are carried to two decimal places."
+  }
+ },
+ "u3-ci-aspirin-precision": {
+  "title": "Thrombosis in patients given aspirin or a placebo",
+  "context": "A study was done to compare the incidence of thrombosis (a blood clot that forms inside a blood vessel) with aspirin versus placebo. Of the 25 patients given placebo, 18 developed thrombosis, and of 19 different patients given aspirin, 6 developed thrombosis. The results are summarized in the table below.",
+  "tasks": [
+   "(i) Find the 95% confidence interval of the difference in the proportion of patients who develop thrombosis between the placebo and aspirin groups (placebo minus aspirin). Use the pooled estimate of the proportion to find the standard error. DO NOT use R. Make sure to show your intermediate calculations.",
+   "(ii) Is this difference statistically significant at a level of significance of 0.05? Answer this question without doing a test of hypothesis. State which group has the higher probability of thrombosis, and explain the difference between a change in percentage points and a relative reduction."
+  ],
+  "steps": {
+   "2": "Combine event counts and group sizes before taking the fraction. This is the pooled proportion used for the standard error of a difference of two proportions."
+  }
+ },
+ "u3-ci-survey": {
+  "title": "Non-prescribed stimulant use among college students",
+  "context": "One question on a survey of college students was “Did you take a non-prescribed stimulant in the last year?” Of the 500 students who responded, 177 said “yes.” The results are summarized in the table below.",
+  "tasks": [
+   "(i) Find the 95% confidence interval for the proportion of college students who took stimulants non-medically in the last year. DO NOT use R.",
+   "(ii) Is the proportion of students who took stimulants non-medically in the last year significantly different from 0.5? Answer this question using only your calculation for Part (i). State the null and alternative hypotheses in symbols and in words, and please state how you reached your conclusions."
+  ]
+ },
+ "u3-ci-glucose": {
+  "title": "Fasting glucose with a new drug or a placebo",
+  "context": "A drug is purported to reduce fasting blood glucose levels in pre-diabetic patients. In a trial of 1,700 subjects, 850 subjects received a placebo and 850 subjects received the drug, and fasting plasma glucose was measured in milligrams per deciliter (mg/dL). The following results were obtained (see the table below). Assume that any quantities of interest are Normally distributed, and that the two populations have the same variance.",
+  "tasks": [
+   "a) Compute the 95% confidence interval for the population difference in mean fasting blood glucose levels between the placebo and drug groups (placebo minus drug).",
+   "b) Is there a statistically significant difference between the two groups at a significance level of 0.05? Answer this question without doing a t test. State the null and alternative hypotheses in symbols and in words."
+  ],
+  "steps": {
+   "5": "The class t table has no row for 1698 degrees of freedom. On page 2, the infinity row and combined two-tail 0.05 column give 1.9600. This is a large-df Normal approximation, not an exact finite-df lookup. A conservative alternative is row 200, which gives 1.972."
+  }
+ },
+ "u3-s18-martians-line": {
+  "title": "Height and weight of Martians",
+  "context": "A random sample of 10 Martians was drawn from a population of 200 Martians. The height x of each Martian was measured in centimeters (cm) and the weight y in grams (g). The data are listed in the table below, and the last row gives the column totals of x, y, x² and xy. In answering the questions below, DO NOT use R.",
+  "tasks": [
+   "(i) What are the values of the slope and intercept of the regression line of weight (dependent variable) on height (independent variable)? Note: leave the variables in the units given (cm and g, respectively). Check your intercept with \\(a=\\bar y-b\\bar x\\).",
+   "(ii) The line of means for the population is \\(\\mu_{y|x}=-8+0.5x\\). Compare your regression line with it."
+  ],
+  "steps": {
+   "0": "The least-squares formulas need only these five numbers: n and the four column totals in the bottom row of the table."
+  }
+ },
+ "u3-s18-martians-spread": {
+  "title": "Scatter of Martian weights about the fitted line",
+  "context": "A random sample of 10 Martians had height measured in centimeters (cm) and weight in grams (g), and weight was regressed on height. The data are summarized by the rounded values listed in the table below: the SD of height is 5.0 cm, the SD of weight is 2.4 g, the slope of the regression line is 0.44 g/cm, and the mean height is 36.9 cm. In answering the questions below, DO NOT use R.",
+  "tasks": [
+   "(i) Estimate \\(\\sigma_{y|x}\\), the standard error of the estimate, with \\(s_{y|x}=\\sqrt{\\frac{n-1}{n-2}(s_y^2-b^2s_x^2)}\\).",
+   "(ii) Calculate the standard errors of the regression coefficients a and b (in \\(\\hat y=a+bx\\)), and compare them with the values obtained from the unrounded raw data."
+  ],
+  "steps": {
+   "2": "Using the rounded 1.02 g instead gives 0.068 g/cm. The unrounded data give 0.064 g/cm (step 6).",
+   "4": "With 1.02 g the result is 2.53 g, while the value usually reported for this sample is 2.6 g. The intercept is far less precise than the slope because it is an extrapolation to zero height."
+  }
+ },
+ "u3-s18-martians-trend": {
+  "title": "Is Martian weight related to height?",
+  "context": "A random sample of n = 10 Martians had height measured in centimeters (cm) and weight in grams (g). The regression of weight on height gives the slope b = 0.44 g/cm with standard error s_b = 0.064 g/cm, and the intercept a = −6.0 g with standard error s_a = 2.6 g. These values are listed in the table below.",
+  "tasks": [
+   "(i) Is there a relationship between height and weight in Martians? Use a level of significance of 0.05, state the hypotheses, the test statistic, the degrees of freedom and the critical value, and give a P range.",
+   "(ii) What are the 95% confidence intervals for the slope β and for the intercept of the line of means?"
+  ],
+  "steps": {
+   "3": "On page 1 of the class t table, use row 8 and the two-tailed 0.05 column. The cutoff is 2.306.",
+   "5": "Row 8, column 0.001 of the t table gives 5.041 (sometimes miscopied as 5.401). The statistic exceeds the largest cutoff in the row, so P < 0.001."
+  }
+ },
+ "u3-s18-martians-at40": {
+  "title": "Weight of Martians 40 cm tall",
+  "context": "A regression of weight (g) on height (cm) in a random sample of n = 10 Martians gave \\(\\hat y=-6.0+0.44x\\), with a standard error of the estimate \\(s_{y|x}=1.02\\) g. The mean height of the sample was \\(\\bar x=36.9\\) cm and the SD of height was \\(s_x=5.0\\) cm. These values are listed in the table below.",
+  "tasks": [
+   "(i) Construct a 95% confidence interval for the line of means for Martians who are 40 cm tall.",
+   "(ii) Construct a 95% confidence interval for the weight of a Martian who is 40 cm tall. Explain why this interval is wider than the one in Part (i)."
+  ],
+  "steps": {
+   "3": "On page 1 of the class t table, use row 8 and column 0.05."
+  }
+ },
+ "u3-s18-plutonian-slopes": {
+  "title": "Weight and height in male and female Plutonians",
+  "context": "Researchers studied the relationship between weight in pounds (lb) and height in inches (in) in 18 male and 18 female Plutonians. Separate regressions of weight on height were fitted to the two groups with lm() in R, and the output is summarized in the table below. The female heights total 1138 in with Σx² = 72,200 in², giving a mean of 63.22 in and an SD of 3.859 in.",
+  "tasks": [
+   "Is the relationship between weight and height for males different than that for females? Use a level of significance of 0.05.",
+   "A. Are slopes different for males and females? State the hypotheses in words, the test statistic, ν, the critical value and a P range.",
+   "B. Are intercepts different for males and females?"
+  ],
+  "steps": {
+   "5": "Use row 32 of the t table on page 1, two-tailed column 0.05. Reject equal slopes."
+  }
+ },
+ "u3-s18-martians-r": {
+  "title": "Correlation between Martian height and weight",
+  "context": "A random sample of 10 Martians had height x measured in centimeters (cm) and weight y in grams (g). The sum of the deviation products and the sums of the squared deviations from the means are listed in the table below.",
+  "tasks": [
+   "(i) What is the correlation coefficient between height and weight? Check it with the relation between r and the slope.",
+   "(ii) Is the correlation coefficient different from 0? Use a level of significance of 0.05 and give a P range."
+  ],
+  "steps": {
+   "0": "The units g·cm cancel, so r has no units. Truncated to three decimals, r = 0.925.",
+   "4": "Use row 8 of the t table on page 1, two-tailed column 0.05."
+  }
+ },
+ "u3-s18-plutonian-males": {
+  "title": "Weight and height in male Plutonians",
+  "context": "In a study of weight and height in male Plutonians, weight was measured in pounds (lb) and height in inches (in) in 18 males. There is a significant relationship between weight and height for males. The regression lm(Weight.lbs ~ Height.in) in R gave the coefficients below, a residual standard error of 2.711 lb on 16 degrees of freedom, and multiple R-squared 0.9418. The heights in the data total 1215 in, with Σx² = 82,189 in².",
+  "tasks": [
+   "a. What are the standard errors of b0 and b1?",
+   "b. What are the 95% confidence intervals (CIs) for b0 and b1?",
+   "c. What is the correlation coefficient?",
+   "d. What is the mean weight of a male with a height of 68 inches?",
+   "e. What is the 95% CI for the mean weight in Part (d)?",
+   "f. What is the 95% CI for the weight of a male with a height of 68 inches?"
+  ],
+  "steps": {
+   "1": "Use row 16 of the t table on page 1, two-tailed column 0.05."
+  }
+ },
+ "u3-s19-sbp-least-squares": {
+  "title": "Child blood pressure and the blood pressure of both parents",
+  "context": "In a study of hypertension in families, systolic blood pressure (SBP, the pressure in the arteries while the heart contracts) was measured in millimeters of mercury (mm Hg) in 20 families for the first-born child, the mother and the father. The data are listed in the table below. Child SBP (y) is the dependent variable; mother SBP (x1) and father SBP (x2) are the independent variables.",
+  "tasks": [
+   "(i) Perform a multiple linear regression between SBP of the child (y) and SBP of the mother (x1) together with the SBP of the father (x2). First build \\(X^TX\\) and \\(X^Ty\\) from the sums of the data.",
+   "(ii) Solve \\(b=(X^TX)^{-1}X^Ty\\) for \\(b_0, b_1, b_2\\) and provide the final regression line equation.",
+   "(iii) Use \\(SS_{res}\\) to find \\(s_{y|x}\\) and \\(R^2\\)."
+  ]
+ },
+ "u3-s19-sbp-summary": {
+  "title": "Child blood pressure explained by parental blood pressure",
+  "context": "In a study of hypertension in families, systolic blood pressure (SBP, the pressure in the arteries while the heart contracts) was measured in millimeters of mercury (mm Hg) in 20 families for the first-born child, the mother and the father. Child SBP (SBPchild) is the dependent variable; mother SBP (SBPmother) and father SBP (SBPfather) are the independent variables. A multiple linear regression was run in R with lm(SBPchild ~ SBPmother + SBPfather), and the summary output is shown below.",
+  "tasks": [
+   "(i) Based on your R results, show how you would reject the null hypothesis \\(H_0:\\beta_1=\\beta_2=0\\) (no relation between child SBP and the two parental SBPs). Recompute F from R², compare it with the critical value from the F table, and state your conclusion.",
+   "(ii) Based on your R results, which parental SBPs are statistically significant? Test each coefficient with \\(t=b_j/s_{b_j}\\) and the t table, and give the 95% confidence interval for both slopes.",
+   "(iii) Estimate the mean SBP of a first-born child whose mother has an SBP of 130 mm Hg and whose father has an SBP of 150 mm Hg. You can do this calculation by hand."
+  ],
+  "steps": {
+   "1": "Dividing SS_mod and SS_res by SS_tot turns them into R² and 1 − R², so F can be checked from the R² in the output. R gives 12.61.",
+   "2": "In the F table on page 1, use numerator column 2 and denominator row 17. The lightface value is 3.59 and the boldface value is 6.11. F exceeds both, so P < 0.01 from the table; R gives P = 0.0004388 (P < 0.001).",
+   "3": "Row 17 of the t table on page 1 gives 2.110 at 0.05. The statistic also lies between 3.222 (0.005) and 3.646 (0.002), so 0.002 < P < 0.005, matching R's 0.00238."
+  }
+ },
+ "u3-s19-walk-refit": {
+  "title": "Six-minute walk distance in a rehabilitation program",
+  "context": "A study looked at 32 adults in a rehabilitation program. Six-minute walk distance (the distance walked in six minutes, in meters, m) is the dependent variable; age (\"Age\"; years), body mass index (\"BMI\"; kilograms per square meter, kg/m²) and exercise (\"Exercise\"; hours per week) are the independent variables. A multiple linear regression was run in R, and the summary() output, the confint() output, and a refit with only the significant variables are shown below.",
+  "tasks": [
+   "a) Using the R output, provide the final regression line equation, and show how you would reject the null hypothesis \\(H_0:\\beta_1=\\beta_2=\\beta_3=0\\) with the F statistic.",
+   "b) Based on your R results, which explanatory variables are statistically significant? Confirm your answer with the confint() intervals.",
+   "c) Using the refit regression equation with only the statistically significant variables, estimate the six-minute walk distance of a 68-year-old who exercises 4.5 hours per week. You can do this calculation by hand."
+  ],
+  "steps": {
+   "1": "In the F table on page 1, numerator column 3 and denominator row 28 give 2.95 (lightface) and 4.57 (boldface). Reject the null that all three coefficients are zero; R gives P = 9.43e-07.",
+   "2": "Compare each magnitude with t_0.05(28) = 2.048 from row 28 of the t table on page 1. Age and Exercise exceed it; BMI does not (P = 0.554), so BMI is not significant."
+  }
+ },
+ "u3-s19-chd-age": {
+  "title": "Age and coronary heart disease",
+  "context": "In a study looking at coronary heart disease (CHD, narrowing of the arteries that supply the heart muscle), the age in years (AGE) and the presence (1) or absence (0) of CHD were recorded for 100 subjects. R fit glm(CHD ~ AGE, family = \"binomial\") by maximum likelihood, and the summary is shown below.",
+  "tasks": [
+   "(i) How is coronary heart disease related to age? Based on the R results, is the probability of getting CHD related to age? Use the z value for AGE.",
+   "(ii) Calculate the probability of CHD for a 60-year-old.",
+   "(iii) Calculate the odds of having CHD for a 60-year-old and state them as odds to 1."
+  ],
+  "steps": {
+   "0": "Use the infinity row on page 2 of the class t table for the Normal cutoffs: 1.960 at 0.05 and 3.2905 at 0.001. Reject with P < 0.001; R gives 4.02e-06.",
+   "2": "The logistic function keeps the result between 0 and 1. Rounded to two places, p = 0.79.",
+   "3": "Dividing the rounded probability 0.79 by 0.21 gives 3.76. Carrying p unrounded gives 3.84; rounding p to two places causes the difference."
+  }
+ },
+ "u3-s19-oring-temperature": {
+  "title": "O-ring failure and launch temperature",
+  "context": "Data were collected on the incidence of failures for O-rings (rubber seals in the joints of the booster rockets) in 24 shuttle launches leading up to the Challenger disaster in January 1986. Launch temperatures, in degrees Fahrenheit (°F), were also collected for each event. Failure was recorded as 1 (failure) or 0 (no failure). R fit glm(Failure ~ Temp, family = \"binomial\"), and the summary is shown below.",
+  "tasks": [
+   "(i) How is O-ring failure related to temperature? Based on the R results, is the probability of O-ring failure related to launch temperature?",
+   "(ii) Calculate the probability of failure at 53 °F and at 75 °F.",
+   "(iii) Calculate the factor by which the odds of failure change for each 1 °F increase."
+  ],
+  "steps": {
+   "0": "The magnitude just exceeds the 0.05 Normal cutoff (infinity row on page 2 of the class t table) but not the 0.02 cutoff, so 0.02 < P < 0.05; R gives 0.0493."
+  }
+ },
+ "u3-s20-platelet-paired": {
+  "title": "Platelet aggregation before and after smoking a cigarette",
+  "context": "A study looked at the change in platelet aggregation before and after smoking a cigarette. Maximum platelet aggregation (the percentage of platelets that clump together in response to a stimulus) was measured in eleven people before and after each smoked one cigarette. The change in each person (after minus before) is given in percentage points in the table below. Assume that any quantities of interest are Normally distributed. This data has been adapted from Levine et al., Circulation, 1973.",
+  "tasks": [
+   "(i) Calculate the mean difference, the SD of the differences, and the standard error of the mean difference.",
+   "(ii) Based on the recorded data, is there evidence that platelet aggregation is different before and after smoking a cigarette? Use a level of significance of 0.05. State the null and alternative hypotheses in symbols and in words, and give the t statistic, the degrees of freedom, the critical value, your decision and a P range. DO NOT use R."
+  ],
+  "steps": {
+   "1": "The differences are already given in the table, after minus before, one per subject.",
+   "6": "On page 1 of the class t table, use row 10 and the two-tailed 0.05 column. The cutoff is 2.228."
+  }
+ },
+ "u3-s20-oc-paired": {
+  "title": "Blood pressure without and with oral contraceptives",
+  "context": "A study looked at oral contraceptive use and cardiovascular disease. Systolic blood pressure (SBP) was measured in millimeters of mercury (mmHg) in n = 10 women without oral contraceptive (OC) use (measurement 1) and again with OC use (measurement 2). Assume that any quantities of interest are Normally distributed.",
+  "tasks": [
+   "(i) Calculate the with-minus-without difference for each woman, the mean difference, \\(s_d\\), and \\(s_{\\bar d}\\).",
+   "(ii) Is there a difference in systolic blood pressure? Use a level of significance of 0.05. State the null and alternative hypotheses in symbols and in words, and give t, the degrees of freedom, the critical value, your decision and a P range. DO NOT use R."
+  ],
+  "steps": {
+   "6": "On page 1 of the class t table, use row 9 and the two-tailed 0.05 column. The cutoff is 2.262."
+  }
+ },
+ "u3-s20-oc-unpaired": {
+  "title": "Blood pressure with oral contraceptives, treated as two groups",
+  "context": "Researchers measured systolic blood pressure in millimeters of mercury (mmHg) in ten women while they were not using oral contraceptives (OC) and again while they were using them. The same ten women appear in both groups, but the data are first analyzed as if the two groups were two independent groups of ten different women. The group summaries are given in the table below. Assume that any quantities of interest are Normally distributed.",
+  "tasks": [
+   "(i) Treat the two groups as independent. Based on the recorded data, is there evidence that systolic blood pressure is different with and without oral contraceptives at a level of significance of 0.05? Give the pooled variance, the standard error, t, the degrees of freedom, the critical value and your decision. DO NOT use R.",
+   "(ii) The paired t test on the same data gives t = 3.325 with 9 degrees of freedom. Compare the two results and explain why the conclusions differ."
+  ],
+  "steps": {
+   "4": "On page 1 of the class t table, use row 18 and the two-tailed 0.05 column. The cutoff is 2.101."
+  }
+ },
+ "u3-s20-hr-posture-r": {
+  "title": "Heart rate seated and standing",
+  "context": "Researchers interested in the effect of posture on heart rate did a study of eight volunteers. Resting heart rate was recorded in beats per minute (beats/min) for 5 minutes while seated (measurement 1) and again for 5 minutes while standing (measurement 2).",
+  "tasks": [
+   "(i) Based on the recorded data, is there evidence that resting heart rate is different in these two postures? Assume that any quantities of interest are Normally distributed. DO NOT use R. State the procedure, the hypotheses in words, the general equations, \\(\\bar d\\), \\(s_d\\), \\(s_{\\bar d}\\), t, the degrees of freedom, the critical value, your decision and a P range.",
+   "(ii) Answer the question in Part (i) using the R function t.test(..., paired = TRUE). Show your R code and the output. Mark each of the lines of the output that correspond to sections of your \"by hand\" calculations and answers in Part (i)."
+  ],
+  "steps": {
+   "6": "On page 1 of the class t table, use row 7 and the two-tailed 0.05 column. The cutoff is 2.365.",
+   "9": "R does not print \\(s_d\\) or \\(s_{\\bar d}\\); they are inside t. R reports an exact P value instead of a table bracket, and its interval uses the exact quantile 2.364624 rather than the table value 2.365, so the hand interval differs only in the fourth decimal. The interval excludes 0, which matches rejecting the null hypothesis."
+  }
+ },
+ "u3-s20-breathing-rmanova": {
+  "title": "Heart rate under three breathing patterns",
+  "context": "In a study of breathing and heart rate, four volunteers each had heart rate recorded in beats per minute (beats/min) during three breathing protocols: slow paced breathing, normal breathing, and rapid paced breathing. Assume that any quantities of interest are Normally distributed.",
+  "tasks": [
+   "(i) Calculate the subject means, the treatment means, and the grand mean.",
+   "(ii) Partition the within-subject sum of squares into treatment and residual parts, and give the degrees of freedom of each.",
+   "(iii) Is there a difference in heart rate among the three breathing protocols? Calculate F, use a level of significance of 0.05, state the hypotheses in words, and give a P range. DO NOT use R. (Note: If a difference exists, do not identify which groups are different.)"
+  ],
+  "steps": {
+   "7": "In the F table on page 1, use numerator column \\(\\nu_n=2\\) and denominator row \\(\\nu_d=6\\). The lightface (P < .05) value is 5.14; the boldface (P < .01) value is 10.92."
+  }
+ },
+ "u3-s20-oc-rmanova": {
+  "title": "Blood pressure with and without oral contraceptives as repeated measures",
+  "context": "Researchers measured systolic blood pressure in millimeters of mercury (mmHg) in ten women while they were not using oral contraceptives (OC) and again while they were using them. The two conditions are treated as m = 2 treatments given to the same subjects. Assume that any quantities of interest are Normally distributed.",
+  "tasks": [
+   "(i) Calculate the sum of squares within subjects, the treatment sum of squares, the residual sum of squares, and F. DO NOT use R.",
+   "(ii) Is there a difference in systolic blood pressure with and without oral contraceptives at a level of significance of 0.05? The paired t test on the same data gives t = 3.325; compare your F with the square of this t."
+  ],
+  "steps": {
+   "7": "In the F table on page 1, use numerator column \\(\\nu_n=1\\) and denominator row \\(\\nu_d=9\\). The lightface (P < .05) value is 5.12; the boldface (P < .01) value is 10.56."
+  }
+ },
+ "u3-s21-fev1-rmanova": {
+  "title": "Lung function after endotoxin and salbutamol",
+  "context": "In a study of airway responses, forced expiratory volume in one second (FEV1, the volume of air blown out in the first second of a forced breath) was measured in liters (L) in the same 4 people at baseline (no drug), 1 hour after inhaling endotoxin (a bacterial toxin that inflames the airways), and 2 hours after endotoxin and salbutamol (a drug that opens the airways). Assume that any quantities of interest are Normally distributed.",
+  "tasks": [
+   "(i) Calculate the subject means, treatment means and grand mean, then partition the within-subjects sum of squares into treatment and residual parts.",
+   "(ii) Is there a difference in FEV1 under the 3 exposure conditions? Use a level of significance of 0.05, state the hypotheses in symbols and in words, and give a P range if you reject. DO NOT use R. (Note: If a difference exists, do not identify which groups are different.)"
+  ],
+  "steps": {
+   "9": "In the F table on page 1, use numerator column ν_n=2 and denominator row ν_d=6. The lightface entry 5.14 is the 0.05 cutoff and the boldface entry 10.92 is the 0.01 cutoff. Swapping the two df selects a different, wrong cell."
+  }
+ },
+ "u3-s21-fev1-holm": {
+  "title": "Which exposure conditions change lung function?",
+  "context": "Forced expiratory volume in one second (FEV1) was measured in liters (L) in the same 4 people at baseline, 1 hour after inhaling endotoxin, and 2 hours after endotoxin and salbutamol (m = 3 conditions). A repeated-measures analysis of variance (ANOVA) was performed on the data, resulting in the conclusion that there is a difference in FEV1 among the three conditions (F = 64.053, P < 0.01). From the ANOVA, the treatment means were 3.48 L (baseline), 3.20 L (1 hour after endotoxin) and 3.75 L (2 hours after endotoxin and salbutamol), and the residual mean square was MS_res = 0.0047 with DF_res = 6 residual degrees of freedom.",
+  "tasks": [
+   "Perform the appropriate form of multiple pairwise comparisons, testing every condition against every other condition, using the Holm correction to determine which of the three conditions differ from one another. Use the relevant information from the ANOVA results to do your calculations.",
+   "Present your final/overall conclusion on which conditions are different from one another (and which conditions are not different) using an overall level of significance of 0.05. Please state how you reached your conclusions."
+  ],
+  "steps": {
+   "5": "The 0.0167 column is not in the t table. In row 6 of the t table on page 1, the neighboring columns are 0.02 (3.143) and 0.01 (3.707). Use the stricter 0.01 column, 3.707; a statistic beyond it is significant at 0.0167 as well. |t| = 11.346 > 3.707, so the Endotoxin and Salbutamol & Endotoxin means differ (P<0.001 before adjustment).",
+   "6": "The 0.025 column is not in the t table. In row 6 of the t table on page 1, the neighboring columns are 0.05 (2.447) and 0.02 (3.143). Use the stricter 0.02 column, 3.143; a statistic beyond it is significant at 0.025 as well. |t| = 5.776 > 3.143, so the Baseline and Endotoxin means differ (0.001<P<0.002 before adjustment).",
+   "7": "Row 6 of the t table on page 1, combined two-tail 0.05 column, gives 2.447. |t| = 5.570 > 2.447, so the Baseline and Salbutamol & Endotoxin means differ (0.001<P<0.002 before adjustment)."
+  }
+ },
+ "u3-s21-sbp-rmanova": {
+  "title": "Systolic blood pressure over 12 weeks on a vasodilator",
+  "context": "In a clinical trial, systolic blood pressures are measured in millimeters of mercury (mmHg) in 5 patients at 4, 8 and 12 weeks after administration of a vasodilator (a drug that widens the blood vessels). The same patients are measured at all three times. Assume that any quantities of interest are Normally distributed.",
+  "tasks": [
+   "(i) Calculate the subject means, treatment means and grand mean, then partition the within-subjects sum of squares into treatment and residual parts.",
+   "(ii) Is there a difference in systolic blood pressures over time? Use a level of significance of 0.05, state the hypotheses in symbols and in words, and give a P range if you reject. DO NOT use R. (Note: If a difference exists, do not identify which groups are different.)"
+  ],
+  "steps": {
+   "9": "In the F table on page 1, use numerator column ν_n=2 and denominator row ν_d=8. The lightface entry 4.46 is the 0.05 cutoff and the boldface entry 8.65 is the 0.01 cutoff. Swapping the two df selects a different, wrong cell."
+  }
+ },
+ "u3-s21-p7-mcnemar": {
+  "title": "p7 antigen in tumor cells before and after chemotherapy",
+  "context": "A study looked at the presence of the p7 antigen in breast cancer tumor cells before and after treatment with chemotherapy. Tumor cells from 30 women were tested before and again after chemotherapy. Of the 4 women whose cells were positive before, 4 stayed positive and 0 became negative. Of the 26 women whose cells were negative before, 12 became positive and 14 stayed negative.",
+  "tasks": [
+   "(i) Explain why the observations are paired and identify the women whose p7 status changed.",
+   "(ii) Based on the data below, is there evidence of a difference in p7 antigen expression before and after treatment? Use a level of significance of 0.05 and the Yates correction. State the hypotheses in symbols and in words, and give a P range if you reject."
+  ],
+  "steps": {
+   "6": "On page 1 of the class chi-square table, row df = 1, column χ².050 gives 3.841. The same row gives 6.635 in the .010 column and 7.879 in the .005 column for a P range."
+  }
+ },
+ "u3-s21-bp-machine": {
+  "title": "Hypertension judged by an automated machine and by an experienced person",
+  "context": "A study compared hypertension status (high blood pressure, yes or no) as judged by an automated blood pressure (BP) machine and by an experienced person in 20 subjects. According to the gold standard method, none of these 20 subjects has hypertension. Of the 10 subjects the machine called hypertensive, the person called 3 hypertensive and 7 not hypertensive. Of the 10 subjects the machine called not hypertensive, the person called 1 hypertensive and 9 not hypertensive.",
+  "tasks": [
+   "(i) Explain why the observations are paired and identify the subjects on whom the two methods disagree.",
+   "(ii) Based on the data below, is there evidence of a difference in specificity (the ability of a test to correctly identify true negatives) between the two methods of evaluating hypertension? Use a level of significance of 0.05 and the Yates correction. State the hypotheses in symbols and in words, and give a P range if you reject."
+  ],
+  "steps": {
+   "5": "On page 1 of the class chi-square table, row df = 1, column χ².050 gives 3.841. The same row gives 6.635 in the .010 column and 7.879 in the .005 column for a P range."
+  }
+ },
+ "u3-s21-orig-strep-mcnemar": {
+  "title": "Two rapid strep tests on the same throat swabs",
+  "context": "Two rapid strep tests (bedside tests for the bacterium that causes strep throat), A and B, were run on the same 40 throat swabs. Of the 12 swabs positive on test A, 10 were positive and 2 were negative on test B. Of the 28 swabs negative on test A, 14 were positive and 14 were negative on test B.",
+  "tasks": [
+   "(i) Explain why the observations are paired and identify the swabs on which the two tests disagree.",
+   "(ii) Based on the recorded data, is there evidence of a difference between test A and test B in the proportion of positive results? Use a level of significance of 0.05 and the Yates correction. State the hypotheses in symbols and in words, and give a P range if you reject."
+  ],
+  "steps": {
+   "5": "On page 1 of the class chi-square table, row df = 1, column χ².050 gives 3.841. The same row gives 6.635 in the .010 column and 7.879 in the .005 column for a P range."
+  }
+ },
+ "u3-s22-tomato-nearest": {
+  "title": "Classifying a tomato by its most similar food",
+  "context": "Foods are described by two features scored on the same scale, sweetness and crunchiness. Four labeled foods and their food types are listed in the table below. For tomato: sweetness = 6, crunchiness = 4. The object “tomato” will be assigned to the class of the labeled food it is closest to, using the Euclidean distance.",
+  "tasks": [
+   "(i) How do we classify tomatoes? Calculate the Euclidean distance from the tomato (6, 4) to each of the four labeled foods.",
+   "(ii) Which food is the tomato closest to, and to which class is the tomato assigned? Is this a clustering or a classification problem?"
+  ]
+ },
+ "u3-s22-medicine-distance": {
+  "title": "Three distances between two medicines",
+  "context": "The action of drugs can sometimes be grouped based on their physiochemical characteristics. The table below shows medicines with different molecular weights (MW) and pH values (for this illustration, MW and pH are represented on arbitrary scales). Medicine 1 has (MW, pH) = (1, 1) and medicine 4 has (5, 4). A small distance between two medicines means that they are similar.",
+  "tasks": [
+   "Calculate the Euclidean distance and the Manhattan distance between medicine 1 and medicine 4. Make sure to show your intermediate calculations.",
+   "Calculate the Minkowski distance with p = 3 and compare all three values."
+  ]
+ },
+ "u3-s22-medicines-kmeans": {
+  "title": "Clustering four medicines",
+  "context": "The action of drugs can sometimes be grouped based on their physiochemical characteristics. The table below shows medicines with different molecular weights (MW) and pH values (for this illustration, MW and pH are represented on arbitrary scales). The four medicines have (MW, pH) = (1, 1), (2, 1), (4, 3) and (5, 4). Use k-means clustering with k = 2, the initial centroids c1 = (1, 1) and c2 = (2, 1), and the Euclidean distance.",
+  "tasks": [
+   "(i) Perform iteration 1: calculate all eight distances (each medicine to both centroids), assign the labels, and calculate the new centroids.",
+   "(ii) Perform iteration 2 and give the final labels and centroids."
+  ]
+ },
+ "u3-s22-ages-withinss": {
+  "title": "Choosing the number of clusters for ten ages",
+  "context": "The ages of ten people, 20, 21, 22, 28, 35, 40, 41, 42, 43 and 44 years, were clustered in R with kmeans(age, c(21, 30)). The final clusters were 20, 21, 22, 28 (centroid 22.75) and 35, 40, 41, 42, 43, 44 (centroid 40.83333). The clustering was then repeated with k = 3 and k = 4. The table below shows the size, withinss (within-cluster sum of squares) and tot.withinss (total within-cluster sum of squares) fields of the R output for each k, with k = 1 (all ten ages in one cluster) for comparison.",
+  "tasks": [
+   "(i) Calculate the within-cluster sum of squares for each of the two clusters and tot.withinss for k = 2. Calculate betweenss (between-cluster sum of squares) from the total sum of squares. Make sure to show your intermediate calculations.",
+   "(ii) Using tot.withinss for k = 1 to 4, how many clusters should be used for these ages? Please state how you reached your conclusions."
+  ]
+ },
+ "u3-s22-mesh-knn": {
+  "title": "Quality control of surgical mesh",
+  "context": "Physical testing of surgical mesh includes two attributes: strength of material (x1, measured in kg/m²) and flexibility (x2, measured on an integer scale from 1 to 10; minimum to maximum amount of flexibility). Products are evaluated by surgeons who give a Pass/Fail grade. Surgical mesh sourced from 4 different vendors was tested and assessed by surgeons with the results in the table below (training set). Mesh from a new vendor was tested, resulting in x1 = 7 and x2 = 3.",
+  "tasks": [
+   "(i) Use a K-NN classification with K = 3. Calculate the distances between the attributes of the new vendor's mesh (7, 3) and each of the meshes in the training set, rank order the distances, and identify the K = 3 nearest neighbors.",
+   "(ii) Without doing an expensive evaluation by surgeons, classify the new vendor mesh as Pass or Fail, and give the probability that it will fail the assessment by surgeons."
+  ]
+ },
+ "u3-s23-exercise-k3": {
+  "title": "Classifying a new tumor sample from two image features",
+  "context": "Seven tumor samples have known diagnoses. Two image features (nuclear size and nuclear irregularity) have been converted to dimensionless scores in the table below. A new sample has a score of (4,4).",
+  "tasks": [
+   "(i) Calculate the Euclidean distance from (4, 4) to each of the seven samples and rank the distances.",
+   "(ii) Using the K-NN classifier (Euclidean distance), classify the new sample as benign or malignant with K=3. Include the associated probability of your classification."
+  ]
+ },
+ "u3-s23-radius-minmax": {
+  "title": "Min-max normalization of tumor radius",
+  "context": "In the Wisconsin breast cancer data, radius_mean (the mean radius of the cell nuclei in a sample) is one of the features used to classify breast masses as benign or malignant with K-NN. Before K-NN, every feature is rescaled with the normalize() function (min-max normalization). The R summary() output for radius_mean, shown below, gives a minimum of 6.981, a median of 13.370, a mean of 14.127 and a maximum of 28.110.",
+  "tasks": [
+   "(i) Find the range of radius_mean.",
+   "(ii) Compute the min-max normalized values of the mean (14.127), the median (13.370) and the maximum."
+  ]
+ },
+ "u3-s23-wbcd-k21-accuracy": {
+  "title": "Accuracy of a breast cancer classifier",
+  "context": "The diagnosis and classification of breast cancer often involves a tissue biopsy (image-guided fine needle aspirate biopsy, FNAB), followed by cytology analysis of prepared samples. A K-NN classifier with K = 21 was trained on 469 min-max normalized FNAB samples and tested on the remaining 100 samples. The R CrossTable() output below gives the actual diagnosis (rows) against the predicted diagnosis (columns). Malignant is the positive class.",
+  "tasks": [
+   "(i) Identify TP, TN, FP and FN.",
+   "(ii) Compute the accuracy and the error rate.",
+   "(iii) Compute the sensitivity and the specificity."
+  ],
+  "steps": {
+   "3": "Both match the row proportions 0.949 and 1.000 shown in the CrossTable output. The two errors are malignant samples called benign."
+  }
+ },
+ "u3-s23-wbcd-zscore-sens": {
+  "title": "Breast cancer classifier with z-score scaling",
+  "context": "In a K-NN classifier for breast masses, the features were standardized with scale() (z-scores) instead of min-max normalization, and K-NN with K = 21 was run again on the same 469 training and 100 test samples. The actual diagnosis (rows) is shown against the predicted diagnosis (columns) in the table below. Malignant is the positive class. With min-max normalization, the accuracy was 0.98, the sensitivity 0.949 and the specificity 1.000.",
+  "tasks": [
+   "(i) Identify TP, TN, FP and FN.",
+   "(ii) Compute the accuracy, sensitivity and specificity, and compare them with the results of min-max scaling."
+  ]
+ },
+ "u3-s22-ages-kmeans": {
+  "title": "Clustering ten ages",
+  "context": "The ages of ten people are 20, 21, 22, 28, 35, 40, 41, 42, 43 and 44 years. They are clustered with k-means using k = 2 and the initial centroids c1 = 21 and c2 = 30.",
+  "tasks": [
+   "(i) Perform iteration 1: calculate the distance from every age to both centroids, assign the labels, and calculate the new centroids.",
+   "(ii) Continue iterating until no label changes. Give the final clusters and centroids."
+  ]
+ },
+ "u3-s22-exercise-sbp-crp": {
+  "title": "Clustering patients by blood pressure and C-reactive protein",
+  "context": "Systolic blood pressure (SBP; mmHg) and C-reactive protein (CRP; mg/L) were measured in 3 adult subjects. The data were then standardized to avoid any issues associated with differences in scale; the scaled data are unitless. Use the following two initial centroids for your calculations: C1: SBP = 2, CRP = 2; C2: SBP = 5, CRP = 5.",
+  "tasks": [
+   "Based on the resulting data listed in the table below, perform a single iteration of the k-Means algorithm with k = 2. Use the Euclidian distance formula for your calculations.",
+   "As part of your final answer, provide the cluster labels for each of the three data points AND the new centroids of the two updated clusters after this single iteration."
+  ]
+ },
+ "u3-s22-tomato-knn": {
+  "title": "Classifying a tomato with its three nearest foods",
+  "context": "Foods are described by sweetness and crunchiness, scored on the same scale. Four labeled foods from the training set are listed in the table below. For tomato: sweetness = 6, crunchiness = 4.",
+  "tasks": [
+   "(i) Classify tomato with the K-NN algorithm for K = 3, using the Euclidean distance to the 4 entries in the training set. Identify the 3 nearest neighbors.",
+   "(ii) To which class is the tomato assigned, and what is the probability that it is a fruit?"
+  ],
+  "steps": {
+   "0": "Rounded to one decimal, these are 2.2, 4.2, 3.6 and 1.4."
+  }
+ },
+ "u3-s23-rare-variant": {
+  "title": "Accuracy of a classifier for a rare genetic variant in newborns",
+  "context": "A classifier correctly predicts whether newborns carry a genetic variant associated with a disease in 99,990 out of 100,000 cases. Carrying the variant is the positive class.",
+  "tasks": [
+   "(i) Compute the accuracy and error rate of this classifier.",
+   "(ii) What if the defect is found in only 10 out of 100,000 babies? Build the confusion matrix of a test that always predicts no defect, and compute its accuracy and its sensitivity. Explain the limitation of accuracy."
+  ]
+ },
+ "u3-s24-shapiro-two-samples": {
+  "title": "Checking two samples for Normality",
+  "context": "Before choosing a test, a researcher checked two samples of ten measurements each for Normality with range percentages, qqnorm() and shapiro.test() in R. Sample 2 equals sample 1 except that 60 is replaced by 50 and 68 by 88. The sorted values are shown in the table below.",
+  "tasks": [
+   "(i) For each sample, calculate the mean, the SD, and the percentage of values within one SD of the mean, and compare it with the percentage for Normally distributed data.",
+   "(ii) Give the theoretical quantiles that qqnorm() uses for ten points.",
+   "(iii) The R output below was obtained with shapiro.test(sample1) and shapiro.test(sample2). State the hypotheses, the decision at the 0.05 level, and what it says about using a parametric test.\n\n\tShapiro-Wilk normality test\n\ndata:  sample1\nW = 0.97577, p-value = 0.9386\n\n\n\tShapiro-Wilk normality test\n\ndata:  sample2\nW = 0.75726, p-value = 0.004374"
+  ]
+ },
+ "u3-s24-diuretic-ranksum": {
+  "title": "Urine production with a placebo or a drug",
+  "context": "Daily urine production was measured in milliliters per day (mL/day) in three people given a placebo and in four different people given a drug. Urine production is not assumed to be Normally distributed.",
+  "tasks": [
+   "(i) Rank all seven observations in ascending order regardless of group, and compute T, the sum of ranks in the smaller group.",
+   "(ii) Is T sufficiently extreme to justify rejecting the null hypothesis that the drug had no effect? Use the critical values of T at the level near 0.05. State the hypotheses in words and your conclusion. Note: you still need to “test” the null hypothesis, even though the question was phrased using an alternative hypothesis."
+  ],
+  "steps": {
+   "4": "On page 1 of the class Mann-Whitney T table, in the row n_S = 3, n_B = 4 under probability levels near .05, the critical values are 6 and 18 with P = .057. No .01 entry is given for this row."
+  }
+ },
+ "u3-s24-leboyer-ranksum": {
+  "title": "Alert behavior after Leboyer or conventional delivery",
+  "context": "Twenty infants delivered by conventional gentle techniques (control) and twenty different infants delivered by the Leboyer method (delivery in a dim, quiet room with gentle handling of the newborn) had their minutes of alert behavior recorded during the first hour of life. The times are skewed toward higher values, so they are not assumed to be Normally distributed.",
+  "tasks": [
+   "(i) Rank all 40 times together and compute T.",
+   "(ii) Is there a difference in the distributions of “number of minutes awake in first hour after birth” between the two birth-method groups? Use the Normal approximation at a level of significance of 0.05. Give the mean and SD of T, z_T, the critical value, your decision and a P range."
+  ],
+  "steps": {
+   "1": "No two times are equal, so every rank is a whole number. The groups have equal size, and T is taken from the control group.",
+   "6": "On page 2 of the class t table, the infinity row and the two-tailed 0.05 column give 1.9600."
+  }
+ },
+ "u3-s24-orig-recovery-ranksum": {
+  "title": "Days to normal walking under two rehabilitation protocols",
+  "context": "Four people followed rehabilitation protocol A and six different people followed protocol B, and the number of days until normal walking was recorded. The counts are not assumed to be Normally distributed.",
+  "tasks": [
+   "(i) Rank all ten observations together, using average ranks for ties, and compute T.",
+   "(ii) Based on the recorded data, is there evidence that the number of days to normal walking is different with the two protocols? Use the critical values of T. State the hypotheses in words, your decision and a P range."
+  ],
+  "steps": {
+   "3": "On page 1 of the class Mann-Whitney T table, row n_S = 4, n_B = 6, the critical values near .05 are 12 and 32 with P = .038, and near .01 they are 10 and 34 with P = .010."
+  }
+ },
+ "u3-s24-diuretic-signedrank": {
+  "title": "Urine production before and after a potential diuretic",
+  "context": "Six people had daily urine production measured in milliliters per day (mL/day) before and after taking a potential diuretic. The differences are not assumed to be Normally distributed.",
+  "tasks": [
+   "(i) Compute the differences (after - before), rank their magnitudes, attach the signs and compute W.",
+   "(ii) Based on the recorded data, is there evidence that the drug changes urine production? Use the critical values of W. State the hypotheses in words and your conclusion."
+  ],
+  "steps": {
+   "4": "On page 1 of the class Wilcoxon W table, row n = 6, the critical values are 21 with P = .032 and 19 with P = .062. The value 21 is the one whose P does not exceed 0.05.",
+   "5": "The magnitude 13 is below both critical values, so the null hypothesis is not rejected. Fourteen of the 64 equally likely sign patterns give |W| of 13 or more."
+  }
+ },
+ "u3-s24-platelet-signedrank": {
+  "title": "Platelet aggregation before and after smoking, without assuming Normality",
+  "context": "Eleven people had maximum platelet aggregation (the percentage of platelets that clump together in response to a stimulus) measured before and after smoking one cigarette. The data are analyzed with a nonparametric approach to repeated-measures data, so the differences are not assumed to be Normally distributed. The paired t test on the same data gives t = 4.272 with 10 degrees of freedom.",
+  "tasks": [
+   "(i) Rank the magnitudes of the differences (after - before) with average ranks for ties, attach the signs and compute W.",
+   "(ii) Is there a difference in platelet aggregation before and after smoking a single cigarette? Use the tie-corrected Normal approximation at a level of significance of 0.05. Give sigma_W, z_W, the critical value, your decision and a P range, and compare your result with the paired t test."
+  ],
+  "steps": {
+   "7": "On page 2 of the class t table, the infinity row and the two-tailed 0.05 column give 1.9600."
+  }
+ },
+ "u3-s24-orig-grip-signedrank": {
+  "title": "Grip strength before and after hand therapy",
+  "context": "Nine people had grip strength measured in kilograms (kg) with a hand dynamometer before and after a hand-therapy program. One person showed no change. The differences are not assumed to be Normally distributed.",
+  "tasks": [
+   "(i) Compute the differences (after - before), drop the zero difference, rank the magnitudes with average ranks for ties, attach the signs and compute W.",
+   "(ii) Based on the recorded data, is there evidence that grip strength is different before and after the program? Use the critical values of W. State the hypotheses in words, your decision and a P range."
+  ],
+  "steps": {
+   "4": "On page 1 of the class Wilcoxon W table, row n = 8, the critical values are 32 with P = .024 and 28 with P = .054. The value 32 is the one whose P does not exceed 0.05.",
+   "5": "The magnitude 34 reaches the critical value of 32, so the null hypothesis is rejected. It is beyond the largest critical value listed for n = 8, so P < 0.024."
+  }
+ },
+ "u3-s25-snap-kw": {
+  "title": "Prenatal marijuana exposure and attention at age 10",
+  "context": "Prenatal exposure to marijuana is known to be associated with attention deficits in young children; however, little is known about the long-term effects on cognitive function. Goldschmidt et al. designed a prospective observational study to track children whose mothers used marijuana during pregnancy. They recruited women into the study and evaluated the behavior of their children when they were 10 years old using an assessment instrument for attention deficit disorder called the SNAP score. The children form three groups of different individuals by the mother's average number of joints per day (ADJ) during pregnancy: ADJ = 0, 0 < ADJ ≤ 0.89, and ADJ > 0.89. You cannot assume that the SNAP scores are Normally distributed. This data has been adapted from Goldschmidt et al., Neurotoxicology, 2000.",
+  "tasks": [
+   "(i) Rank all 31 SNAP scores together and find each group's rank sum and mean rank.",
+   "(ii) Compute D and the Kruskal-Wallis statistic H.",
+   "(iii) Do these data support the hypothesis that there is a difference in hyperactivity and attention deficit (SNAP score) across the three exposure groups? Use a level of significance of 0.05. State the null hypothesis in words, the critical value, your decision and your conclusion with a P range. Note: you still need to “test” the null hypothesis, even though the question was phrased using an alternative hypothesis."
+  ],
+  "steps": {
+   "4": "Each group's squared distance from 16 is weighted by its size, with the mean ranks rounded to two decimals. Unrounded mean ranks give D = 626.80.",
+   "7": "There are k = 3 groups, so ν = 2. Row 2 of the class chi-square table gives 5.991 in the 0.050 column, 7.378 in the 0.025 column and 9.210 in the 0.010 column.",
+   "8": "H = 7.58 is larger than 5.991, so the null hypothesis is rejected. H also exceeds 7.378 but not 9.210, so the table places P between 0.01 and 0.025, which also satisfies the coarser statement P < 0.05."
+  }
+ },
+ "u3-s25-mood-kw": {
+  "title": "Mood in three exercise groups",
+  "context": "A study was conducted with the goal of determining if physical exercise influences depression. To test the theory that exercise helps to alleviate depression, three groups of eight depressed individuals were assigned to one of three regimens: Group 1 did not exercise at all, Group 2 jogged for 20 minutes per day, and Group 3 jogged for 60 minutes per day. At the end of one month, the subjects were asked to rate how depressed or happy they were on a 100-point scale (1 = “totally miserable”, 100 = “ecstatically happy”).",
+  "tasks": [
+   "(i) Name the statistical test that should be used and give the reason.",
+   "(ii) State the null hypothesis in words.",
+   "(iii) Does there appear to be a difference in depression/mood levels among the three exercise groups? Rank the scores, compute the rank sums, mean ranks, D and H, and use a level of significance of 0.05."
+  ],
+  "steps": {
+   "7": "There are k = 3 groups, so ν = 2. Row 2 of the class chi-square table gives 5.991 in the 0.050 column and 7.378 in the 0.025 column."
+  }
+ },
+ "u3-s25-orig-pain-kwties": {
+  "title": "Pain scores under three analgesic regimens",
+  "context": "Eighteen different patients recovering from the same knee operation were divided into three groups of six, and each group received one analgesic (pain-relief) regimen, A, B or C. On the second day after the operation each patient rated pain on a 0 to 10 scale (0 = no pain, 10 = worst pain). The ratings are ordinal and contain many tied values.",
+  "tasks": [
+   "(i) Name the statistical test that should be used and give the reason.",
+   "(ii) Rank all 18 scores with midranks for ties and compute R_t, the mean ranks, D and H.",
+   "(iii) Compute the correction factor for ties and the corrected H.",
+   "(iv) Do these data support the hypothesis that there is a difference in pain score across the three regimens? Use a level of significance of 0.05 and give your conclusion with a P range."
+  ],
+  "steps": {
+   "7": "There are k = 3 groups, so ν = 2. Row 2 of the class chi-square table gives 5.991 in the 0.050 column and 7.378 in the 0.025 column."
+  }
+ },
+ "u3-s25-fev1-friedman": {
+  "title": "Lung function after endotoxin and salbutamol, compared by ranks",
+  "context": "Forced expiratory volume in one second (FEV1, the volume of air blown out in the first second of a forced breath) was measured in liters (L) in four people at baseline with no drug, 1 hour after inhaling endotoxin, and 2 hours after endotoxin and salbutamol. The same four people were measured under all three conditions. The FEV1 values are not assumed to be Normally distributed.",
+  "tasks": [
+   "(i) Rank each person's three FEV1 values against that person's own values, and compute the rank sum for each condition.",
+   "(ii) Compute the Friedman statistic.",
+   "(iii) Is there a difference in FEV1 among the three measurement conditions? Use the table of critical values for this statistic at a level of significance of 0.05, and give your conclusion with its P value. (Note: If a difference exists, do not identify which groups are different.)"
+  ],
+  "steps": {
+   "3": "The squared rank sums add to 224, and the computing form gives 56 - 48 = 8.0.",
+   "5": "In the class Friedman table, k = 3 treatments, row n = 4, the pairs are 6.50 with P = .042 and 8.00 with P = .005.",
+   "6": "χ²_r = 8.0 exceeds 6.50 and equals the table value 8.00, so the null hypothesis is rejected with P = 0.005. The test shows that the conditions differ but does not isolate which pairs differ."
+  }
+ },
+ "u3-s25-mood-friedman": {
+  "title": "Mood under three exercise regimens in the same people",
+  "context": "A study was conducted with the goal of determining if physical exercise influences depression. Researchers were concerned that, in a design with three separate groups, the inter-individual variability between the subjects in the different groups could obscure what was really going on, so they had each subject do all three “treatments”. Each of eight depressed subjects had mood evaluated after a month of no exercise, after a month of jogging 20 minutes every day, and after a month of jogging 60 minutes every day, using a 100-point scale (1 = “totally miserable”, 100 = “ecstatically happy”). You can assume the participants did not experience any lasting effects following each regimen.",
+  "tasks": [
+   "(i) Name the statistical test that should be used and give the reason.",
+   "(ii) State the null hypothesis in words.",
+   "(iii) Based on the data in the table below, does exercise appear to affect mood? Rank within each subject, compute R_t and χ²_r, and use a level of significance of 0.05 with the appropriate table."
+  ],
+  "steps": {
+   "5": "In the class Friedman table, k = 3 treatments, row n = 8, the values are 6.25 with P = .047 and 9.00 with P = .010.",
+   "6": "χ²_r = 9 equals the critical value 9.00, so the null hypothesis is rejected with P = 0.01."
+  }
+ },
+ "u3-s25-orig-itch-friedties": {
+  "title": "Itch scores with three eczema creams",
+  "context": "Eight patients with chronic eczema (an itchy inflammation of the skin) each used three creams, a vehicle cream with no active ingredient, cream B and cream C, for one week each, in separate weeks with no carry-over. After each week the patient rated itch on a 0 to 10 scale (0 = no itch, 10 = worst itch). Several patients gave the same score to two creams.",
+  "tasks": [
+   "(i) Name the statistical test that should be used and give the reason.",
+   "(ii) Rank within each patient with midranks for ties and compute R_t and χ²_r.",
+   "(iii) Compute the correction factor for ties and the corrected χ²_r.",
+   "(iv) Are there differences in itch score between the three creams? Use a level of significance of 0.05 with the appropriate table."
+  ],
+  "steps": {
+   "5": "In the class Friedman table, k = 3 treatments, row n = 8, the values are 6.25 with P = .047 and 9.00 with P = .010."
+  }
+ },
+ "u3-s25-orig-sleep-friedchi": {
+  "title": "Reaction time after five amounts of sleep",
+  "context": "Six healthy volunteers each spent five separate nights in a sleep laboratory, sleeping 8, 7, 6, 5 or 4 hours, with recovery nights in between. Simple reaction time (the time taken to respond to a single expected signal) was measured the next morning in milliseconds (ms). The reaction times are not assumed to be Normally distributed.",
+  "tasks": [
+   "(i) Name the statistical test that should be used and give the reason.",
+   "(ii) Rank within each volunteer and compute R_t and χ²_r.",
+   "(iii) Decide which table gives the critical value. Is there a difference in reaction time among the five amounts of sleep? Use a level of significance of 0.05 and give a P range."
+  ],
+  "steps": {
+   "5": "Because k = 5, the Friedman table has no entry, and χ²_r is compared with the chi-square distribution with ν = k - 1 = 4. Row 4 of the class chi-square table gives 9.488 in the 0.050 column, 11.143 in the 0.025 column and 13.277 in the 0.010 column."
+  }
+ },
+ "u3-s26-plutonian-timeline": {
+  "title": "Plutonian deaths due to exposure to second-hand smoke",
+  "context": "A study looked at Plutonian deaths due to exposure to second-hand smoke. Ten Plutonians (A to J) started work in a smoky workplace at different calendar times and were followed until death or until they were lost to follow-up. The study ran from calendar month 0 to 15. The table below gives each Plutonian's calendar month of entry and exit and the outcome; censored observations are indicated by a “+” next to their entry.",
+  "tasks": [
+   "(i) Convert each Plutonian's calendar entry and exit into the time since entering the study, marking censored times with a “+”.",
+   "(ii) Order the survival times and give the interval number, the number known to be alive at the beginning of each interval n_i and the number of deaths d_i.",
+   "(iii) How many Plutonians are at risk at the beginning of the interval that ends at t = 8 months?"
+  ]
+ },
+ "u3-s26-plutonian-km": {
+  "title": "Survival of Plutonians exposed to second-hand smoke",
+  "context": "A study looked at Plutonian deaths due to exposure to second-hand smoke. Ten Plutonians who worked in a smoky workplace were followed until death or loss to follow-up. Their survival times since entering the study were 2, 6, 7, 7, 7+, 8, 9, 11+, 12 and 12+ months, where a “+” marks a Plutonian lost to follow-up (a censored observation).",
+  "tasks": [
+   "(i) Construct the survival table with the number at risk, the number of deaths, the fraction surviving each interval and the cumulative survival. DO NOT use R.",
+   "(ii) Describe the Kaplan-Meier curve. What is the median survival time?",
+   "(iii) Give the cumulative survival at 12 months."
+  ]
+ },
+ "u3-s26-plutonian-ci": {
+  "title": "Confidence limits for the survival of Plutonians exposed to second-hand smoke",
+  "context": "A study looked at Plutonian deaths due to exposure to second-hand smoke. Ten Plutonians who worked in a smoky workplace had survival times since entering the study of 2, 6, 7, 7, 7+, 8, 9, 11+, 12 and 12+ months, where a “+” marks a Plutonian lost to follow-up. The Kaplan-Meier estimates of survival are 0.900, 0.800, 0.600, 0.480, 0.360 and 0.180 at 2, 6, 7, 8, 9 and 12 months.",
+  "tasks": [
+   "(i) Compute the standard error of Ŝ(t) at t = 7 months.",
+   "(ii) Compute the standard error and the 95% confidence interval at every death time, truncating at 0 and 1. Make sure to show your intermediate calculations.",
+   "(iii) What is the 95% confidence interval for the median survival time?"
+  ],
+  "steps": {
+   "3": "On page 2 of the class t table, the infinity row and the two-tailed 0.05 column give 1.9600, so the 95% interval uses \\(z_{0.05}=1.96\\)."
+  }
+ },
+ "u3-s26-hw4-lung": {
+  "title": "Restoration of lung function after treatment for small-airway dysfunction",
+  "context": "A study was done to evaluate the efficacy of a treatment for restoring lung function in subjects who have been diagnosed with a particular form of small-airway dysfunction. Fourteen patients were treated, and the time in days between the start of treatment and the restoration of normal lung function (as determined by a forced expiratory volume test) was recorded; censored (loss to follow-up) observations are indicated by a “+” next to their entry. The event of interest is the restoration of normal lung function, so the survival function is the fraction of patients still without the event.",
+  "tasks": [
+   "a. Construct a survival table (do the calculations manually; do not use R) and show the following columns: time to event; interval number; number without an event at beginning of each interval; number who experienced an event (i.e., restoration of normal lung function) at end of interval; fraction who did not experience an event in interval; cumulative fraction without an event.",
+   "b. Using the data from Part (a), draw a Kaplan-Meier plot. What is the median time to event (i.e., what is the median time before normal lung function is attained)?"
+  ]
+ },
+ "u3-s26-marrow-logrank": {
+  "title": "Survival after autologous or allogenic bone marrow transplant",
+  "context": "Thirty-three people received autologous bone marrow transplants (their own stored marrow) and twenty-one different people received allogenic transplants (marrow from a donor), and the month of death or loss to follow-up was recorded for each person. The table below lists, at every month in which someone in either group died, the number of deaths and the number alive at the beginning of the interval in each group.",
+  "tasks": [
+   "(i) Under the null hypothesis of no difference, compute the fraction of all people at risk who die and the expected number of autologous deaths at each death time.",
+   "(ii) Compute U_L, s²_UL and s_UL. DO NOT use R.",
+   "(iii) Based on the recorded data, is there evidence that survival is different after these two types of transplant? Use a level of significance of 0.05. State the null hypothesis in words, the critical value, your decision with a P range and your conclusion."
+  ],
+  "steps": {
+   "6": "On page 2 of the class t table, the infinity row and the two-tailed 0.05 column give 1.9600."
+  }
+ },
+ "u3-s26-marrow-routput": {
+  "title": "Reading R survival output for bone marrow transplants",
+  "context": "Thirty-three people received autologous bone marrow transplants (their own stored marrow) and twenty-one different people received allogenic transplants (marrow from a donor). The data were entered in R with one row per person: Time (months to the event), Event (1 = death, 0 = lost to follow-up) and Group (1 = autologous, 2 = allogenic). The fit was Fit <- survfit(Surv(Time, Event) ~ Group, data = Data, conf.type = \"plain\", type = \"kaplan-meier\"), and the table below holds summary(Fit) for Group = 1. The log-rank test survdiff(Surv(Time, Event) ~ Group, data = Data, rho = 0) gave N = 33 and 21, Observed 26 and 8, Expected 19.4 and 14.6, (O−E)^2/E 2.22 and 2.96, (O−E)^2/V 5.48 and 5.48, and Chisq = 5.5 on 1 degrees of freedom, p = 0.02.",
+  "tasks": [
+   "(i) Explain what n.risk, n.event, survival and std.err in the summary table are in the notation of the survival table.",
+   "(ii) What is the median survival time of the autologous group?",
+   "(iii) Based on the survdiff output, is there evidence that survival is different in the two transplant groups at a level of significance of 0.05?"
+  ],
+  "steps": {
+   "0": "Each row of summary(Fit) is one interval of the survival table, so the survival column is the Kaplan-Meier product-limit estimate and std.err is its standard error from the same formula as the hand calculation. Months with only censored people, such as 20, do not appear as rows.",
+   "1": "The option conf.type = \"plain\" gives the estimate plus or minus 1.96 standard errors, truncated at 1, the same interval as the hand calculation.",
+   "2": "The survival column first falls to 0.5 or below in the row for 17 months. The allogenic curve stays at 0.606 after 24 months, so its median is not reached.",
+   "5": "The (O−E)^2/V column equals the squared ratio of \\(U_L\\) to its standard error, 5.48, which matches the hand log-rank calculation. survdiff applies no one-half continuity correction, so its chi-square is slightly larger than \\(z^2=2.163^2=4.68\\).",
+   "6": "The P value 0.02 is below 0.05, so the null hypothesis is rejected, the same decision as the hand log-rank test with z = 2.163."
+  }
+ }
+}

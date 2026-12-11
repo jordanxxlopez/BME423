@@ -43,6 +43,8 @@
  const blocksHTML=bs=>bs.map(b=>`<p>${rich(b.text)}</p>${(b.math||[]).map(displayMath).join('')}`).join('');
  const prevSlideText=m2SlideText;m2SlideText=function(s){let h=prevSlideText(s);if(active===3&&s.blocks)h=h.replace(/(<section class="slide-lecture teaching"[^>]*>)[\s\S]*?(<\/section>)/,(m,a,b)=>a+blocksHTML(s.blocks)+b);if(active===3&&s.stepCards)h=h.replace(/(<\/section>)/,'$1<div class="m2-steps m3-stepcards">'+s.stepCards.map((x,i)=>m2StepHTML(x,i)).join('')+'</div>');return h};
  const prevSlideCard=m2SlideCard;m2SlideCard=function(s,open){let h=prevSlideCard(s,open);if(active===3&&s.source)h=h.replace(/Original Session \d+ · PDF page \d+/,esc(s.source)).replace(/alt="[^"]*"/,`alt="${esc(s.source)}"`);return h};
+ // Questions read as exam questions: no symbol list under the question in Module III.
+ const prevPrompt=m2CasePrompt;m2CasePrompt=function(c){const h=prevPrompt(c);return active===3?h.replace(/<p class="symbol-key">[\s\S]*?<\/p><\/div>$/,'</div>'):h};
  const prevHome=m2Home;m2Home=function(){return active===3?home():prevHome()};
  const prevScreen=m2Screen;m2Screen=function(){if(active===3&&view==='m2m3core')return core();
   if(active===3&&view==='m2formulas'){const keep=M2.methods.slice();M2.methods.splice(0,M2.methods.length,...keep.filter(m=>m.example&&m2Cases.has(m.example)));try{return prevScreen()}finally{M2.methods.splice(0,M2.methods.length,...keep)}}

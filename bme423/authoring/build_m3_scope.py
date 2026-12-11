@@ -173,6 +173,31 @@ for p in M3['papers']:
         nid = cid if cid in idmap else ('u3-' + cid if 'u3-' + cid in idmap else None)
         if nid: ids.append(nid)
     papers.append({**p, 'cases': ids})
+# question wording: every question reads like an exam question (authoring/m3/questions, checked by check_questions.py)
+QDIR = ROOT / 'authoring' / 'm3' / 'questions'
+OVR = {}
+for g in ('lecture', 'course', 'neuro'):
+    f = QDIR / f'{g}.json'
+    if f.exists(): OVR.update(json.loads(f.read_text()))
+FS_TITLE = {'fs-q1-carp-ci': 'Reading time with a computer-assisted mammogram protocol', 'fs-q2-warts-mcnemar': 'Duct tape versus cryotherapy for warts',
+            'fs-q3-csf-paired': 'Cerebrospinal fluid flow while awake and asleep', 'fs-q4-pain-friedman': 'Chronic pain under three treatments and a control',
+            'fs-q5-mindfulness-mw': 'Focused time after mindfulness training or classical music (part 1)', 'fs-q5-mindfulness-t': 'Focused time after mindfulness training or classical music (part 2)'}
+for c in cases + practice + ncases:
+    o = OVR.get(c['id'])
+    if o:
+        c['title'], c['context'], c['tasks'] = o['title'], o['context'], o['tasks']
+        for k, w_ in (o.get('steps') or {}).items(): c['steps'][int(k)]['words'] = w_
+    elif c['id'] in FS_TITLE:
+        c['title'] = FS_TITLE[c['id']]
+        if c['id'] == 'fs-q1-carp-ci':
+            c['steps'][3]['words'] = 'The two-tailed t table has no row for 498 degrees of freedom. Row 200 gives 1.972, slightly larger than the exact cutoff 1.965, so the interval is slightly wider than a true 95% interval.'
+    elif c['id'].startswith('m3-') and ' · ' in c['title']:
+        c['title'] = c['title'].split(' · ', 1)[1]
+byid = {c['id']: c for c in cases + practice + ncases}
+for m in modules:
+    for sl in m['slides']:
+        for pre in ('Worked example · ', 'A full answer, step by step · '):
+            if sl['title'].startswith(pre) and sl.get('case') in byid: sl['title'] = pre + byid[sl['case']]['title']
 data = {'revision': 'm3s-1', 'modules': modules, 'methods': methods, 'cases': cases + practice + ncases, 'questions': questions,
         'sourceNotes': [], 'practice': practice, 'neuro': {'cases': ncases, 'questions': nqs}, 'papers': papers, 'units': units}
 (ROOT / 'm3-scope-data.js').write_text('// Built by authoring/build_m3_scope.py. Do not edit by hand.\nconst BME_MODULE_III=' + json.dumps(data, ensure_ascii=False) + ';\n')
