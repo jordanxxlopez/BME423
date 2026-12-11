@@ -149,7 +149,17 @@ for n, u in enumerate(M3['units']):
         slides.append(sl)
     for old in folder.glob('*.webp'):
         if int(old.stem) > len(cards): old.unlink()
-    modules.append({'id': uid, 'title': u['title'], 'date': '', 'count': len(slides), 'pdf': 'sources/session27.pdf', 'slides': slides, 'unitKey': key, 'sessions': u['sessions']})
+    # the combined order used before the split: exam cards (ideas before the full answer), lecture cards, then examples, mistakes, recall
+    tl = lambda s_: s_['title']
+    fs_ = [s_ for s_ in slides if not s_.get('lecture')]; ls_ = [s_ for s_ in slides if s_.get('lecture')]
+    head = [s_ for s_ in fs_ if tl(s_) in ('What the final asks', 'If nothing else, learn this')]
+    full = [s_ for s_ in fs_ if tl(s_).startswith('A full answer') or tl(s_) == 'The questions to ask, in order']
+    eqs = [s_ for s_ in fs_ if tl(s_) == 'Equations and the table to use']
+    tail = [s_ for s_ in fs_ if tl(s_).startswith('Worked example') or tl(s_) in ('Mistakes to avoid', 'Quick recall')]
+    ideas = [s_ for s_ in fs_ if s_ not in head + full + eqs + tail]
+    combined = [s_['page'] for s_ in head + ideas + full + eqs + ls_ + tail]
+    assert sorted(combined) == sorted(s_['page'] for s_ in slides)
+    modules.append({'combinedOrder': combined, 'id': uid, 'title': u['title'], 'date': '', 'count': len(slides), 'pdf': 'sources/session27.pdf', 'slides': slides, 'unitKey': key, 'sessions': u['sessions']})
     units.append({'id': uid, 'key': key, 'title': u['title'], 'sessions': u['sessions'], 'weight': w, 'p': u['p'], 'level': u['level'], 'evidence': u['evidence'],
                   'core': [blk(x) for x in t['core']], 'steps': [blk(s['do'])['text'] for s in t['steps']], 'main': main_ids[0] if main_ids else None, 'formulas': [f['tex'] for f in t['formulas']], 'table': t['table']['which'] if t['table'] else None})
 
