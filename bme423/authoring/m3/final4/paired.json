@@ -145,7 +145,295 @@
       "equals": 6.491,
       "tol": 0.001
      }
-    ]
+    ],
+    "case": {
+     "title": "Cerebrospinal fluid flow while awake and asleep",
+     "context": "Researchers interested in the cleansing or \"housekeeping\" effects of sleep on the brain evaluated the volumetric flow rate of cerebrospinal fluid (CSF) through the ventricles of the brain using fMRI. Each subject was evaluated for 15 minutes while awake (measurement 1) and again for 15 minutes while asleep (measurement 2). Assume that any quantities of interest are Normally distributed.",
+     "table": {
+      "headers": [
+       "Subject",
+       "Awake (mL/min)",
+       "Asleep (mL/min)"
+      ],
+      "rows": [
+       [
+        1,
+        "0.20",
+        "0.44"
+       ],
+       [
+        2,
+        "0.41",
+        "0.47"
+       ],
+       [
+        3,
+        "0.32",
+        "0.54"
+       ],
+       [
+        4,
+        "0.18",
+        "0.27"
+       ],
+       [
+        5,
+        "0.25",
+        "0.59"
+       ],
+       [
+        6,
+        "0.36",
+        "0.53"
+       ],
+       [
+        7,
+        "0.20",
+        "0.56"
+       ],
+       [
+        8,
+        "0.46",
+        "0.59"
+       ],
+       [
+        9,
+        "0.25",
+        "0.49"
+       ],
+       [
+        10,
+        "0.57",
+        "0.74"
+       ]
+      ]
+     },
+     "tasks": [
+      "Based on the recorded data, is there evidence that the volumetric flow rate of CSF is different in these two states?"
+     ],
+     "hypotheses": {
+      "null": "H_0:\\delta=0",
+      "alternative": "H_A:\\delta\\ne0",
+      "nullWords": "There is no difference in the volumetric flow rate of CSF between the sleeping and waking states.",
+      "alternativeWords": "The volumetric flow rate of CSF differs between the sleeping and waking states."
+     },
+     "steps": [
+      {
+       "title": "Name the test and the null hypothesis",
+       "general": [
+        "H_0:\\delta=0"
+       ],
+       "work": [
+        "\\delta=\\mu_{\\text{asleep}}-\\mu_{\\text{awake}}"
+       ],
+       "words": "The procedure is the paired t test, because the same 10 subjects are measured awake and asleep. The null hypothesis is that there is no difference in the volumetric flow rate of CSF between the sleeping and waking states."
+      },
+      {
+       "title": "Form the differences",
+       "general": [
+        "d_i=x_{\\text{asleep},i}-x_{\\text{awake},i}"
+       ],
+       "work": [
+        "d_1=0.44-0.20=0.24",
+        "d_i=(0.24,0.06,0.22,0.09,0.34,0.17,0.36,0.13,0.24,0.17)"
+       ],
+       "words": "Every subject is subtracted in the same order, asleep minus awake. The ten differences are now the only data the test uses.",
+       "table": {
+        "headers": [
+         "Subject",
+         "Awake",
+         "Asleep",
+         "d"
+        ],
+        "rows": [
+         [
+          1,
+          0.2,
+          0.44,
+          0.24
+         ],
+         [
+          2,
+          0.41,
+          0.47,
+          0.06
+         ],
+         [
+          3,
+          0.32,
+          0.54,
+          0.22
+         ],
+         [
+          4,
+          0.18,
+          0.27,
+          0.09
+         ],
+         [
+          5,
+          0.25,
+          0.59,
+          0.34
+         ],
+         [
+          6,
+          0.36,
+          0.53,
+          0.17
+         ],
+         [
+          7,
+          0.2,
+          0.56,
+          0.36
+         ],
+         [
+          8,
+          0.46,
+          0.59,
+          0.13
+         ],
+         [
+          9,
+          0.25,
+          0.49,
+          0.24
+         ],
+         [
+          10,
+          0.57,
+          0.74,
+          0.17
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Mean difference",
+       "general": [
+        "\\bar d=\\frac{1}{n}\\sum d_i"
+       ],
+       "work": [
+        "\\sum d_i=0.24+0.06+0.22+0.09+0.34+0.17+0.36+0.13+0.24+0.17=2.02",
+        "\\bar d=\\frac{2.02}{10}=0.2020\\ \\text{mL/min}"
+       ],
+       "words": "The mean difference is 0.2020 mL/min, and it estimates the true mean change \\(\\delta\\)."
+      },
+      {
+       "title": "SD of the differences",
+       "general": [
+        "s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}"
+       ],
+       "work": [
+        "\\sum(d_i-\\bar d)^2=0.00144+0.02016+\\cdots+0.00102=0.08716",
+        "s_d=\\sqrt{\\frac{0.08716}{9}}=0.09841\\ \\text{mL/min}"
+       ],
+       "words": "The squared deviations of the differences from their mean add to 0.08716. Dividing by 9 and taking the root gives 0.09841 mL/min.",
+       "table": {
+        "headers": [
+         "Subject",
+         "d",
+         "d − d̄",
+         "(d − d̄)²"
+        ],
+        "rows": [
+         [
+          1,
+          0.24,
+          0.038,
+          0.00144
+         ],
+         [
+          2,
+          0.06,
+          -0.142,
+          0.02016
+         ],
+         [
+          3,
+          0.22,
+          0.018,
+          0.00032
+         ],
+         [
+          4,
+          0.09,
+          -0.112,
+          0.01254
+         ],
+         [
+          5,
+          0.34,
+          0.138,
+          0.01904
+         ],
+         [
+          6,
+          0.17,
+          -0.032,
+          0.00102
+         ],
+         [
+          7,
+          0.36,
+          0.158,
+          0.02496
+         ],
+         [
+          8,
+          0.13,
+          -0.072,
+          0.00518
+         ],
+         [
+          9,
+          0.24,
+          0.038,
+          0.00144
+         ],
+         [
+          10,
+          0.17,
+          -0.032,
+          0.00102
+         ],
+         [
+          "Sum",
+          2.02,
+          0,
+          0.08716
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Standard error and t",
+       "general": [
+        "s_{\\bar d}=\\frac{s_d}{\\sqrt n}",
+        "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1"
+       ],
+       "work": [
+        "s_{\\bar d}=\\frac{0.09841}{\\sqrt{10}}=0.03112\\ \\text{mL/min}",
+        "t=\\frac{0.2020}{0.03112}=6.491,\\qquad \\nu=10-1=9"
+       ],
+       "words": "The standard error is 0.03112 mL/min, so t is 6.491 on 9 degrees of freedom."
+      },
+      {
+       "title": "Cutoff, decision and P range",
+       "general": [
+        "|t|>t_{0.05}(\\nu)"
+       ],
+       "work": [
+        "t_{0.05}(9)=2.262",
+        "|t|=6.491>t_{0.001}(9)=4.781",
+        "P<0.001"
+       ],
+       "words": "The statistic passes the 0.05 cutoff of 2.262, so the null hypothesis is rejected. Reading across row 9, it also passes 4.781 in the last column, so P is below 0.001."
+      }
+     ],
+     "conclusion": "The mean difference, asleep minus awake, is 0.2020 mL/min and t is 6.491 on 9 degrees of freedom. There is a difference in the volumetric flow rate of CSF between the sleeping and waking states, with higher flow during sleep (P < 0.001)."
+    }
    }
   },
   {
@@ -277,7 +565,296 @@
       "equals": -3.3247,
       "tol": 0.001
      }
-    ]
+    ],
+    "case": {
+     "title": "Oral contraceptives and blood pressure, differences in the other order",
+     "context": "Ten women had systolic blood pressure measured while not using oral contraceptives and again while using them. Assume the differences are Normally distributed.",
+     "table": {
+      "headers": [
+       "Woman",
+       "Without oral contraceptives (mmHg)",
+       "With oral contraceptives (mmHg)"
+      ],
+      "rows": [
+       [
+        1,
+        115,
+        128
+       ],
+       [
+        2,
+        112,
+        115
+       ],
+       [
+        3,
+        107,
+        106
+       ],
+       [
+        4,
+        119,
+        128
+       ],
+       [
+        5,
+        115,
+        122
+       ],
+       [
+        6,
+        138,
+        145
+       ],
+       [
+        7,
+        126,
+        132
+       ],
+       [
+        8,
+        105,
+        109
+       ],
+       [
+        9,
+        104,
+        102
+       ],
+       [
+        10,
+        115,
+        117
+       ]
+      ]
+     },
+     "tasks": [
+      "Using the differences without minus with, is there evidence that systolic blood pressure changes with oral contraceptive use?"
+     ],
+     "hypotheses": {
+      "null": "H_0:\\delta=0",
+      "alternative": "H_A:\\delta\\ne0",
+      "nullWords": "Oral contraceptive use produces no change in mean systolic blood pressure.",
+      "alternativeWords": "Mean systolic blood pressure changes with oral contraceptive use."
+     },
+     "steps": [
+      {
+       "title": "Name the test and the null hypothesis",
+       "general": [
+        "H_0:\\delta=0"
+       ],
+       "work": [
+        "\\delta=\\mu_{\\text{without}}-\\mu_{\\text{with}}"
+       ],
+       "words": "The procedure is the paired t test, because the same ten women are measured under both conditions. The null hypothesis is that oral contraceptive use produces no change in mean systolic blood pressure."
+      },
+      {
+       "title": "Form the differences without minus with",
+       "general": [
+        "d_i=x_{\\text{without},i}-x_{\\text{with},i}"
+       ],
+       "work": [
+        "d_i=(-13,-3,1,-9,-7,-7,-6,-4,2,-2)"
+       ],
+       "words": "Every woman is subtracted in the requested order, so most differences are negative.",
+       "table": {
+        "headers": [
+         "Woman",
+         "Without",
+         "With",
+         "d = without − with"
+        ],
+        "rows": [
+         [
+          1,
+          115,
+          128,
+          -13
+         ],
+         [
+          2,
+          112,
+          115,
+          -3
+         ],
+         [
+          3,
+          107,
+          106,
+          1
+         ],
+         [
+          4,
+          119,
+          128,
+          -9
+         ],
+         [
+          5,
+          115,
+          122,
+          -7
+         ],
+         [
+          6,
+          138,
+          145,
+          -7
+         ],
+         [
+          7,
+          126,
+          132,
+          -6
+         ],
+         [
+          8,
+          105,
+          109,
+          -4
+         ],
+         [
+          9,
+          104,
+          102,
+          2
+         ],
+         [
+          10,
+          115,
+          117,
+          -2
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Mean, SD and standard error",
+       "general": [
+        "\\bar d=\\frac{1}{n}\\sum d_i",
+        "s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}",
+        "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+       ],
+       "work": [
+        "\\sum d_i=-13-3+1-9-7-7-6-4+2-2=-48",
+        "\\sum(d_i-\\bar d)^2=67.24+3.24+\\cdots+7.84=187.6",
+        "\\bar d=\\frac{-48}{10}=-4.8\\ \\text{mmHg}",
+        "s_d=\\sqrt{\\frac{187.6}{9}}=4.566\\ \\text{mmHg}",
+        "s_{\\bar d}=\\frac{4.566}{\\sqrt{10}}=1.444\\ \\text{mmHg}"
+       ],
+       "words": "The mean difference is negative, but the SD and the standard error are the same as for with minus without.",
+       "table": {
+        "headers": [
+         "Subject",
+         "d",
+         "d − d̄",
+         "(d − d̄)²"
+        ],
+        "rows": [
+         [
+          1,
+          -13,
+          -8.2,
+          67.24
+         ],
+         [
+          2,
+          -3,
+          1.8,
+          3.24
+         ],
+         [
+          3,
+          1,
+          5.8,
+          33.64
+         ],
+         [
+          4,
+          -9,
+          -4.2,
+          17.64
+         ],
+         [
+          5,
+          -7,
+          -2.2,
+          4.84
+         ],
+         [
+          6,
+          -7,
+          -2.2,
+          4.84
+         ],
+         [
+          7,
+          -6,
+          -1.2,
+          1.44
+         ],
+         [
+          8,
+          -4,
+          0.8,
+          0.64
+         ],
+         [
+          9,
+          2,
+          6.8,
+          46.24
+         ],
+         [
+          10,
+          -2,
+          2.8,
+          7.84
+         ],
+         [
+          "Sum",
+          -48,
+          0,
+          187.6
+         ]
+        ]
+       }
+      },
+      {
+       "title": "t and degrees of freedom",
+       "general": [
+        "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1"
+       ],
+       "work": [
+        "t=\\frac{-4.8}{1.444}=-3.325,\\qquad \\nu=9"
+       ],
+       "words": "The statistic is negative 3.325, the same size as for the other order."
+      },
+      {
+       "title": "Cutoff, decision and P range",
+       "general": [
+        "|t|>t_{0.05}(\\nu)"
+       ],
+       "work": [
+        "|t|=3.325>t_{0.05}(9)=2.262",
+        "t_{0.01}(9)=3.250<3.325<t_{0.005}(9)=3.690",
+        "0.005<P<0.01"
+       ],
+       "words": "The size of t passes 2.262, so the null hypothesis is rejected. In row 9 it passes 3.250 but not 3.690, so P lies between 0.005 and 0.01."
+      },
+      {
+       "title": "State the direction",
+       "general": [
+        "\\bar d<0\\Rightarrow\\mu_{\\text{with}}>\\mu_{\\text{without}}"
+       ],
+       "work": [
+        "\\bar d=-4.8\\ \\text{mmHg}"
+       ],
+       "words": "Without minus with is negative, so blood pressure is higher with oral contraceptives."
+      }
+     ],
+     "conclusion": "The mean difference without minus with is \\(-4.8\\) mmHg and t is \\(-3.325\\) on 9 degrees of freedom. Systolic blood pressure is higher with oral contraceptive use (0.005 < P < 0.01), the same conclusion as with minus without."
+    }
    }
   },
   {
@@ -390,7 +967,183 @@
       "equals": 3.795,
       "tol": 0.001
      }
-    ]
+    ],
+    "case": {
+     "title": "Peak expiratory flow after a bronchodilator",
+     "context": "Four patients with asthma had peak expiratory flow measured before and 15 minutes after an inhaled bronchodilator. Assume the differences are Normally distributed.",
+     "table": {
+      "headers": [
+       "Patient",
+       "Before (L/min)",
+       "After (L/min)"
+      ],
+      "rows": [
+       [
+        1,
+        310,
+        338
+       ],
+       [
+        2,
+        280,
+        292
+       ],
+       [
+        3,
+        350,
+        390
+       ],
+       [
+        4,
+        400,
+        416
+       ]
+      ]
+     },
+     "tasks": [
+      "Is there evidence that peak expiratory flow changes after the bronchodilator?"
+     ],
+     "hypotheses": {
+      "null": "H_0:\\delta=0",
+      "alternative": "H_A:\\delta\\ne0",
+      "nullWords": "The bronchodilator produces no change in mean peak expiratory flow.",
+      "alternativeWords": "Mean peak expiratory flow changes after the bronchodilator."
+     },
+     "steps": [
+      {
+       "title": "Name the test and the null hypothesis",
+       "general": [
+        "H_0:\\delta=0"
+       ],
+       "work": [
+        "\\delta=\\mu_{\\text{after}}-\\mu_{\\text{before}}"
+       ],
+       "words": "The procedure is the paired t test, because each patient is measured before and after. The null hypothesis is that the bronchodilator produces no change in mean peak expiratory flow."
+      },
+      {
+       "title": "Form the differences after minus before",
+       "general": [
+        "d_i=x_{\\text{after},i}-x_{\\text{before},i}"
+       ],
+       "work": [
+        "d_i=(28,12,40,16)"
+       ],
+       "words": "Every patient improves, but there are only four differences.",
+       "table": {
+        "headers": [
+         "Patient",
+         "Before",
+         "After",
+         "d = after − before"
+        ],
+        "rows": [
+         [
+          1,
+          310,
+          338,
+          28
+         ],
+         [
+          2,
+          280,
+          292,
+          12
+         ],
+         [
+          3,
+          350,
+          390,
+          40
+         ],
+         [
+          4,
+          400,
+          416,
+          16
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Mean, SD and standard error",
+       "general": [
+        "\\bar d=\\frac{1}{n}\\sum d_i",
+        "s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}",
+        "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+       ],
+       "work": [
+        "\\sum d_i=28+12+40+16=96",
+        "\\sum(d_i-\\bar d)^2=16+144+256+64=480",
+        "\\bar d=\\frac{96}{4}=24\\ \\text{L/min}",
+        "s_d=\\sqrt{\\frac{480}{3}}=12.65\\ \\text{L/min}",
+        "s_{\\bar d}=\\frac{12.65}{\\sqrt4}=6.325\\ \\text{L/min}"
+       ],
+       "words": "Dividing by the root of 4 halves the SD, so the standard error is still 6.325 L/min.",
+       "table": {
+        "headers": [
+         "Subject",
+         "d",
+         "d − d̄",
+         "(d − d̄)²"
+        ],
+        "rows": [
+         [
+          1,
+          28,
+          4,
+          16
+         ],
+         [
+          2,
+          12,
+          -12,
+          144
+         ],
+         [
+          3,
+          40,
+          16,
+          256
+         ],
+         [
+          4,
+          16,
+          -8,
+          64
+         ],
+         [
+          "Sum",
+          96,
+          0,
+          480
+         ]
+        ]
+       }
+      },
+      {
+       "title": "t and degrees of freedom",
+       "general": [
+        "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1"
+       ],
+       "work": [
+        "t=\\frac{24}{6.325}=3.795,\\qquad \\nu=4-1=3"
+       ],
+       "words": "The statistic is 3.795 on only 3 degrees of freedom."
+      },
+      {
+       "title": "Cutoff, decision and P range",
+       "general": [
+        "|t|>t_{0.05}(\\nu)"
+       ],
+       "work": [
+        "t_{0.05}(3)=3.182<3.795<t_{0.02}(3)=4.541",
+        "0.02<P<0.05"
+       ],
+       "words": "The statistic passes 3.182 in row 3, so the null hypothesis is rejected. It does not pass 4.541 in the 0.02 column, so P lies between 0.02 and 0.05."
+      }
+     ],
+     "conclusion": "The mean increase is 24 L/min and t is 3.795 on 3 degrees of freedom, just past the cutoff of 3.182. Peak expiratory flow increases after the bronchodilator (0.02 < P < 0.05)."
+    }
    }
   },
   {
@@ -488,7 +1241,224 @@
       "equals": 1.1882,
       "tol": 0.001
      }
-    ]
+    ],
+    "case": {
+     "title": "Grip strength in the morning and evening",
+     "context": "Seven volunteers had dominant-hand grip strength measured in the morning and again in the evening of the same day. Assume the differences are Normally distributed.",
+     "table": {
+      "headers": [
+       "Volunteer",
+       "Morning (kg)",
+       "Evening (kg)"
+      ],
+      "rows": [
+       [
+        1,
+        38,
+        39
+       ],
+       [
+        2,
+        42,
+        41
+       ],
+       [
+        3,
+        30,
+        32
+       ],
+       [
+        4,
+        45,
+        44
+       ],
+       [
+        5,
+        36,
+        38
+       ],
+       [
+        6,
+        40,
+        41
+       ],
+       [
+        7,
+        33,
+        33
+       ]
+      ]
+     },
+     "tasks": [
+      "Is there evidence that grip strength differs between morning and evening?"
+     ],
+     "hypotheses": {
+      "null": "H_0:\\delta=0",
+      "alternative": "H_A:\\delta\\ne0",
+      "nullWords": "Time of day produces no change in mean grip strength.",
+      "alternativeWords": "Mean grip strength differs between morning and evening."
+     },
+     "steps": [
+      {
+       "title": "Name the test and the null hypothesis",
+       "general": [
+        "H_0:\\delta=0"
+       ],
+       "work": [
+        "\\delta=\\mu_{\\text{evening}}-\\mu_{\\text{morning}}"
+       ],
+       "words": "The procedure is the paired t test, because the same volunteers are measured twice. The null hypothesis is that time of day produces no change in mean grip strength."
+      },
+      {
+       "title": "Form the differences evening minus morning",
+       "general": [
+        "d_i=x_{\\text{evening},i}-x_{\\text{morning},i}"
+       ],
+       "work": [
+        "d_i=(1,-1,2,-1,2,1,0)"
+       ],
+       "words": "The differences go both ways and include a zero.",
+       "table": {
+        "headers": [
+         "Volunteer",
+         "Morning",
+         "Evening",
+         "d = evening − morning"
+        ],
+        "rows": [
+         [
+          1,
+          38,
+          39,
+          1
+         ],
+         [
+          2,
+          42,
+          41,
+          -1
+         ],
+         [
+          3,
+          30,
+          32,
+          2
+         ],
+         [
+          4,
+          45,
+          44,
+          -1
+         ],
+         [
+          5,
+          36,
+          38,
+          2
+         ],
+         [
+          6,
+          40,
+          41,
+          1
+         ],
+         [
+          7,
+          33,
+          33,
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Mean, SD and standard error",
+       "general": [
+        "\\bar d=\\frac{1}{n}\\sum d_i",
+        "s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}",
+        "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+       ],
+       "work": [
+        "\\sum d_i=1-1+2-1+2+1+0=4",
+        "\\sum(d_i-\\bar d)^2=0.1837+2.4694+\\cdots+0.3265=9.714",
+        "\\bar d=\\frac{4}{7}=0.5714\\ \\text{kg}",
+        "s_d=\\sqrt{\\frac{9.714}{6}}=1.272\\ \\text{kg}",
+        "s_{\\bar d}=\\frac{1.272}{\\sqrt7}=0.4809\\ \\text{kg}"
+       ],
+       "words": "The mean change of 0.5714 kg is small next to the spread of the differences.",
+       "table": {
+        "headers": [
+         "Subject",
+         "d",
+         "d − d̄",
+         "(d − d̄)²"
+        ],
+        "rows": [
+         [
+          1,
+          1,
+          0.4286,
+          0.1837
+         ],
+         [
+          2,
+          -1,
+          -1.5714,
+          2.4694
+         ],
+         [
+          3,
+          2,
+          1.4286,
+          2.0408
+         ],
+         [
+          4,
+          -1,
+          -1.5714,
+          2.4694
+         ],
+         [
+          5,
+          2,
+          1.4286,
+          2.0408
+         ],
+         [
+          6,
+          1,
+          0.4286,
+          0.1837
+         ],
+         [
+          7,
+          0,
+          -0.5714,
+          0.3265
+         ],
+         [
+          "Sum",
+          4,
+          0,
+          9.7143
+         ]
+        ]
+       }
+      },
+      {
+       "title": "t, cutoff and decision",
+       "general": [
+        "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1"
+       ],
+       "work": [
+        "t=\\frac{0.5714}{0.4809}=1.188,\\qquad \\nu=6",
+        "|t|=1.188<t_{0.05}(6)=2.447"
+       ],
+       "words": "The statistic 1.188 is below the cutoff 2.447 in row 6, so the null hypothesis is not rejected."
+      }
+     ],
+     "conclusion": "The mean evening minus morning difference is 0.571 kg and t is 1.188 on 6 degrees of freedom, below the cutoff of 2.447. These data give no evidence that grip strength differs between morning and evening (P > 0.05)."
+    }
    }
   },
   {
@@ -584,7 +1554,85 @@
       "equals": 2.6452,
       "tol": 0.001
      }
-    ]
+    ],
+    "case": {
+     "title": "Blood pressure on a low-sodium diet",
+     "context": "Sixteen adults with mild hypertension had systolic blood pressure measured before and after 8 weeks on a low-sodium diet. Assume the differences are Normally distributed.",
+     "table": {
+      "headers": [
+       "Summary of the differences (before − after)",
+       "Value"
+      ],
+      "rows": [
+       [
+        "Number of adults, n",
+        16
+       ],
+       [
+        "Mean decrease (mmHg)",
+        4.1
+       ],
+       [
+        "SD of the differences (mmHg)",
+        6.2
+       ]
+      ]
+     },
+     "tasks": [
+      "Is there evidence that systolic blood pressure changes on the diet?"
+     ],
+     "hypotheses": {
+      "null": "H_0:\\delta=0",
+      "alternative": "H_A:\\delta\\ne0",
+      "nullWords": "The diet produces no change in mean systolic blood pressure.",
+      "alternativeWords": "Mean systolic blood pressure changes on the low-sodium diet."
+     },
+     "steps": [
+      {
+       "title": "Name the test and the null hypothesis",
+       "general": [
+        "H_0:\\delta=0"
+       ],
+       "work": [
+        "\\delta=\\mu_{\\text{before}}-\\mu_{\\text{after}}"
+       ],
+       "words": "The procedure is the paired t test, because each adult is measured before and after the diet. The null hypothesis is that the diet produces no change in mean systolic blood pressure."
+      },
+      {
+       "title": "Standard error from the summary values",
+       "general": [
+        "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+       ],
+       "work": [
+        "s_{\\bar d}=\\frac{6.2}{\\sqrt{16}}=1.55\\ \\text{mmHg}"
+       ],
+       "words": "The given SD is the SD of the differences, so it goes straight into the standard error."
+      },
+      {
+       "title": "t and degrees of freedom",
+       "general": [
+        "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1"
+       ],
+       "work": [
+        "t=\\frac{4.1}{1.55}=2.645,\\qquad \\nu=16-1=15"
+       ],
+       "words": "The statistic is 2.645 on 15 degrees of freedom."
+      },
+      {
+       "title": "Cutoff, decision and P range",
+       "general": [
+        "|t|>t_{0.05}(\\nu)"
+       ],
+       "work": [
+        "t_{0.05}(15)=2.131",
+        "t_{0.02}(15)=2.602<2.645<t_{0.01}(15)=2.947",
+        "0.01<P<0.02"
+       ],
+       "words": "The statistic passes 2.131, so the null hypothesis is rejected. In row 15 it passes 2.602 but not 2.947, so P lies between 0.01 and 0.02."
+      }
+     ],
+     "conclusion": "The standard error is 1.55 mmHg and t is 2.645 on 15 degrees of freedom. Systolic blood pressure falls on the low-sodium diet (0.01 < P < 0.02)."
+    }
    }
   },
   {
@@ -710,7 +1758,101 @@
       "equals": 2.9503,
       "tol": 0.001
      }
-    ]
+    ],
+    "case": {
+     "title": "Resting heart rate seated and standing in R",
+     "context": "Eight volunteers had resting heart rate recorded for 5 minutes while seated and again for 5 minutes while standing. The data were analyzed in R with t.test(standing, seated, paired = TRUE), which printed the output below.",
+     "rOutput": [
+      "\tPaired t-test",
+      "",
+      "data:  standing and seated",
+      "t = 2.9503, df = 7, p-value = 0.0214",
+      "alternative hypothesis: true mean difference is not equal to 0",
+      "95 percent confidence interval:",
+      " 1.066971 9.683029",
+      "sample estimates:",
+      "mean difference ",
+      "          5.375"
+     ],
+     "tasks": [
+      "Mark the lines of the output that correspond to the hand calculation of the paired t test.",
+      "Find the standard error of the mean difference.",
+      "State whether the difference is statistically significant at a level of significance of 0.05."
+     ],
+     "hypotheses": {
+      "null": "H_0:\\delta=0",
+      "alternative": "H_A:\\delta\\ne0",
+      "nullWords": "Posture produces no change in mean resting heart rate.",
+      "alternativeWords": "Mean resting heart rate differs between standing and seated."
+     },
+     "steps": [
+      {
+       "title": "State the test and the null hypothesis",
+       "general": [
+        "H_0:\\delta=0"
+       ],
+       "work": [
+        "\\delta=\\mu_{\\text{standing}}-\\mu_{\\text{seated}}"
+       ],
+       "words": "The same eight volunteers are measured seated and standing, so the procedure is the paired t test. The null hypothesis is that posture produces no change in mean resting heart rate."
+      },
+      {
+       "title": "Order of subtraction",
+       "general": [
+        "d_i=x1_i-x2_i"
+       ],
+       "work": [
+        "d_i=x_{\\text{standing},i}-x_{\\text{seated},i}"
+       ],
+       "words": "Standing is the first argument, so every difference is standing minus seated."
+      },
+      {
+       "title": "t and df lines",
+       "general": [
+        "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1"
+       ],
+       "work": [
+        "t=2.9503",
+        "\\nu=8-1=7"
+       ],
+       "words": "The t line is the hand statistic and the df line is the number of volunteers minus 1."
+      },
+      {
+       "title": "Mean difference and standard error",
+       "general": [
+        "s_{\\bar d}=\\frac{\\bar d}{t}"
+       ],
+       "work": [
+        "\\bar d=5.375\\ \\text{beats/min}",
+        "s_{\\bar d}=\\frac{5.375}{2.9503}=1.822\\ \\text{beats/min}"
+       ],
+       "words": "The mean difference line is \\(\\bar d\\), and dividing it by t gives the standard error that R does not print."
+      },
+      {
+       "title": "p-value against the table",
+       "general": [
+        "t_{0.05}(\\nu)<|t|<t_{0.02}(\\nu)\\Rightarrow0.02<P<0.05"
+       ],
+       "work": [
+        "t_{0.05}(7)=2.365<2.950<t_{0.02}(7)=2.998",
+        "P=0.0214"
+       ],
+       "words": "By hand, 2.950 passes 2.365 but not 2.998 in row 7, so P lies between 0.02 and 0.05. The exact p-value 0.0214 falls inside that range."
+      },
+      {
+       "title": "Interval line",
+       "general": [
+        "\\bar d\\pm t_{0.05}(\\nu)\\,s_{\\bar d}"
+       ],
+       "work": [
+        "2.365(1.822)=4.309",
+        "5.375\\pm2.365(1.822)=1.066\\ \\text{to}\\ 9.684"
+       ],
+       "words": "The printed interval of 1.067 to 9.683 matches the hand interval to rounding, and it excludes 0."
+      }
+     ],
+     "conclusion": "The t, df, p-value and mean difference lines match the hand t of 2.950 on 7 degrees of freedom and a mean difference of 5.375 beats/min. The standard error is 1.822 beats/min. Resting heart rate is higher standing than seated (P = 0.0214)."
+    }
    }
   },
   {
@@ -819,7 +1961,218 @@
       "equals": 3.3247,
       "tol": 0.001
      }
-    ]
+    ],
+    "case": {
+     "title": "Paired blood pressure data analyzed as two groups",
+     "context": "The systolic blood pressures of ten women measured without and with oral contraceptives were analyzed by a student as if they came from two independent groups, with 10 values in each column.",
+     "table": {
+      "headers": [
+       "Woman",
+       "Without oral contraceptives (mmHg)",
+       "With oral contraceptives (mmHg)"
+      ],
+      "rows": [
+       [
+        1,
+        115,
+        128
+       ],
+       [
+        2,
+        112,
+        115
+       ],
+       [
+        3,
+        107,
+        106
+       ],
+       [
+        4,
+        119,
+        128
+       ],
+       [
+        5,
+        115,
+        122
+       ],
+       [
+        6,
+        138,
+        145
+       ],
+       [
+        7,
+        126,
+        132
+       ],
+       [
+        8,
+        105,
+        109
+       ],
+       [
+        9,
+        104,
+        102
+       ],
+       [
+        10,
+        115,
+        117
+       ],
+       [
+        "Mean",
+        115.6,
+        120.4
+       ],
+       [
+        "SD",
+        "10.31",
+        "13.23"
+       ]
+      ]
+     },
+     "tasks": [
+      "Carry out the unpaired t test at a level of significance of 0.05.",
+      "Then explain why the paired t test on the same data (t = 3.325 with 9 degrees of freedom) reaches a different conclusion."
+     ],
+     "hypotheses": {
+      "null": "H_0:\\mu_1=\\mu_2",
+      "alternative": "H_A:\\mu_1\\ne\\mu_2",
+      "nullWords": "Mean systolic blood pressure is the same with and without oral contraceptives.",
+      "alternativeWords": "Mean systolic blood pressure differs with and without oral contraceptives."
+     },
+     "steps": [
+      {
+       "title": "State the unpaired test and its null hypothesis",
+       "general": [
+        "H_0:\\mu_1=\\mu_2"
+       ],
+       "work": [
+        "n_1=n_2=10"
+       ],
+       "words": "The student treats the two columns as two independent groups of 10, so the unpaired t test is used. Its null hypothesis is that the two population means are equal."
+      },
+      {
+       "title": "Pooled variance",
+       "general": [
+        "s^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}"
+       ],
+       "work": [
+        "13.23^2=175.03,\\qquad 10.31^2=106.30",
+        "s^2=\\frac{9(13.23)^2+9(10.31)^2}{18}=140.6\\ \\text{mmHg}^2"
+       ],
+       "words": "With equal group sizes the pooled variance is the average of the two column variances."
+      },
+      {
+       "title": "Unpaired t",
+       "general": [
+        "t=\\frac{\\bar x_1-\\bar x_2}{\\sqrt{s^2/n_1+s^2/n_2}}"
+       ],
+       "work": [
+        "\\sqrt{\\frac{140.6}{10}+\\frac{140.6}{10}}=5.303\\ \\text{mmHg}",
+        "t=\\frac{120.4-115.6}{5.303}=0.905"
+       ],
+       "words": "The difference of 4.8 mmHg is divided by a standard error of 5.303 mmHg, so t is only 0.905."
+      },
+      {
+       "title": "Cutoff and decision",
+       "general": [
+        "\\nu=n_1+n_2-2"
+       ],
+       "work": [
+        "\\nu=18",
+        "|t|=0.905<t_{0.05}(18)=2.101"
+       ],
+       "words": "The unpaired statistic is below 2.101, so the unpaired test does not reject."
+      },
+      {
+       "title": "Why the paired test differs",
+       "general": [
+        "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+       ],
+       "work": [
+        "s_d=\\sqrt{\\frac{187.6}{9}}=4.566\\ \\text{mmHg}",
+        "s_{\\bar d}=\\frac{4.566}{\\sqrt{10}}=1.444\\ \\text{mmHg}",
+        "t_{\\text{paired}}=\\frac{4.8}{1.444}=3.325>t_{0.05}(9)=2.262"
+       ],
+       "words": "The paired standard error is 1.444 mmHg instead of 5.303 mmHg. This is because pairing removes the large differences in baseline blood pressure between women.",
+       "table": {
+        "headers": [
+         "Woman",
+         "Without",
+         "With",
+         "d = with − without"
+        ],
+        "rows": [
+         [
+          1,
+          115,
+          128,
+          13
+         ],
+         [
+          2,
+          112,
+          115,
+          3
+         ],
+         [
+          3,
+          107,
+          106,
+          -1
+         ],
+         [
+          4,
+          119,
+          128,
+          9
+         ],
+         [
+          5,
+          115,
+          122,
+          7
+         ],
+         [
+          6,
+          138,
+          145,
+          7
+         ],
+         [
+          7,
+          126,
+          132,
+          6
+         ],
+         [
+          8,
+          105,
+          109,
+          4
+         ],
+         [
+          9,
+          104,
+          102,
+          -2
+         ],
+         [
+          10,
+          115,
+          117,
+          2
+         ]
+        ]
+       }
+      }
+     ],
+     "conclusion": "The unpaired t is 0.905 on 18 degrees of freedom, below 2.101, so it finds no difference (P > 0.05). The paired t test rejects (0.005 < P < 0.01) because each woman serves as her own control, so the unpaired analysis is wrong for this design."
+    }
    }
   },
   {
@@ -929,7 +2282,224 @@
       "equals": 15.6308,
       "tol": 0.001
      }
-    ]
+    ],
+    "case": {
+     "title": "Platelet aggregation after one cigarette",
+     "context": "Eleven people had maximum percent platelet aggregation measured before and after smoking one cigarette. The change for each person is after minus before, in percentage points. Assume the differences are Normally distributed.",
+     "table": {
+      "headers": [
+       "Person",
+       "Change, after − before (percentage points)"
+      ],
+      "rows": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        10
+       ],
+       [
+        4,
+        12
+       ],
+       [
+        5,
+        16
+       ],
+       [
+        6,
+        15
+       ],
+       [
+        7,
+        4
+       ],
+       [
+        8,
+        27
+       ],
+       [
+        9,
+        9
+       ],
+       [
+        10,
+        -1
+       ],
+       [
+        11,
+        15
+       ]
+      ]
+     },
+     "tasks": [
+      "Find the 95% confidence interval of the mean change in platelet aggregation.",
+      "Is this change statistically significant at a level of significance of 0.05?"
+     ],
+     "hypotheses": {
+      "null": "H_0:\\delta=0",
+      "alternative": "H_A:\\delta\\ne0",
+      "nullWords": "Smoking one cigarette produces no change in mean platelet aggregation.",
+      "alternativeWords": "Mean platelet aggregation changes after smoking one cigarette."
+     },
+     "steps": [
+      {
+       "title": "State the procedure and the null hypothesis",
+       "general": [
+        "\\bar d\\pm t_\\alpha(\\nu)\\,s_{\\bar d}"
+       ],
+       "work": [
+        "\\delta=\\mu_{\\text{after}}-\\mu_{\\text{before}}"
+       ],
+       "words": "Each person is measured before and after smoking, so the interval is built from the paired differences. The null hypothesis is that smoking one cigarette produces no change in mean platelet aggregation."
+      },
+      {
+       "title": "Mean difference",
+       "general": [
+        "\\bar d=\\frac{1}{n}\\sum d_i"
+       ],
+       "work": [
+        "\\sum d_i=2+4+10+12+16+15+4+27+9-1+15=113",
+        "\\bar d=\\frac{113}{11}=10.27\\ \\text{percentage points}"
+       ],
+       "words": "The eleven changes average 10.27 percentage points."
+      },
+      {
+       "title": "SD and standard error",
+       "general": [
+        "s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}",
+        "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+       ],
+       "work": [
+        "\\sum(d_i-\\bar d)^2=68.44+39.35+\\cdots+22.35=636.18",
+        "s_d=\\sqrt{\\frac{636.18}{10}}=7.976",
+        "s_{\\bar d}=\\frac{7.976}{\\sqrt{11}}=2.405"
+       ],
+       "words": "The standard error of the mean change is 2.405 percentage points.",
+       "table": {
+        "headers": [
+         "Subject",
+         "d",
+         "d − d̄",
+         "(d − d̄)²"
+        ],
+        "rows": [
+         [
+          1,
+          2,
+          -8.2727,
+          68.44
+         ],
+         [
+          2,
+          4,
+          -6.2727,
+          39.35
+         ],
+         [
+          3,
+          10,
+          -0.2727,
+          0.07
+         ],
+         [
+          4,
+          12,
+          1.7273,
+          2.98
+         ],
+         [
+          5,
+          16,
+          5.7273,
+          32.8
+         ],
+         [
+          6,
+          15,
+          4.7273,
+          22.35
+         ],
+         [
+          7,
+          4,
+          -6.2727,
+          39.35
+         ],
+         [
+          8,
+          27,
+          16.7273,
+          279.8
+         ],
+         [
+          9,
+          9,
+          -1.2727,
+          1.62
+         ],
+         [
+          10,
+          -1,
+          -11.2727,
+          127.07
+         ],
+         [
+          11,
+          15,
+          4.7273,
+          22.35
+         ],
+         [
+          "Sum",
+          113,
+          0,
+          636.18
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Cutoff",
+       "general": [
+        "\\nu=n-1"
+       ],
+       "work": [
+        "\\nu=10,\\qquad t_{0.05}(10)=2.228"
+       ],
+       "words": "The 95% interval uses row 10 and the 0.05 column."
+      },
+      {
+       "title": "Interval",
+       "general": [
+        "\\bar d-t_{0.05}(\\nu)\\,s_{\\bar d}<\\delta<\\bar d+t_{0.05}(\\nu)\\,s_{\\bar d}"
+       ],
+       "work": [
+        "10.27-2.228(2.405)<\\delta<10.27+2.228(2.405)",
+        "2.228(2.405)=5.358",
+        "4.91<\\delta<15.63\\ \\text{percentage points}"
+       ],
+       "words": "The interval runs from 4.91 to 15.63 percentage points and does not include 0."
+      },
+      {
+       "title": "Decide",
+       "general": [
+        "0\\notin\\text{CI}\\Rightarrow\\text{reject }H_0"
+       ],
+       "work": [
+        "0\\notin(4.91,\\ 15.63)\\Rightarrow P<0.05"
+       ],
+       "words": "The interval does not include 0, so the null hypothesis is rejected at the 0.05 level."
+      }
+     ],
+     "conclusion": "The 95% confidence interval of the mean change is 4.91 to 15.63 percentage points. It does not include 0, so smoking one cigarette increases platelet aggregation (P < 0.05)."
+    }
    }
   }
  ],
@@ -983,7 +2553,74 @@
         "t_{0.002}(10)=4.144<4.27<t_{0.001}(10)=4.587"
        ]
       }
-     ]
+     ],
+     "case": {
+      "title": "Platelet aggregation from summary values",
+      "context": "Eleven smokers had platelet aggregation measured before and after smoking one cigarette. Assume the differences are Normally distributed.",
+      "table": {
+       "headers": [
+        "Summary of the differences (after − before)",
+        "Value"
+       ],
+       "rows": [
+        [
+         "Number of smokers, n",
+         11
+        ],
+        [
+         "Mean change (percentage points)",
+         10.27
+        ],
+        [
+         "SD of the differences",
+         7.98
+        ]
+       ]
+      },
+      "tasks": [
+       "What are t and the P range?"
+      ],
+      "hypotheses": {
+       "null": "H_0:\\delta=0",
+       "alternative": "H_A:\\delta\\ne0",
+       "nullWords": "Smoking one cigarette produces no change in mean platelet aggregation.",
+       "alternativeWords": "Mean platelet aggregation changes after smoking one cigarette."
+      },
+      "steps": [
+       {
+        "title": "Standard error",
+        "general": [
+         "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+        ],
+        "work": [
+         "s_{\\bar d}=\\frac{7.98}{\\sqrt{11}}=\\frac{7.98}{3.3166}=2.406"
+        ],
+        "words": "The SD of the differences is divided by the root of 11."
+       },
+       {
+        "title": "t and degrees of freedom",
+        "general": [
+         "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1"
+        ],
+        "work": [
+         "t=\\frac{10.27}{2.406}=4.27,\\qquad \\nu=10"
+        ],
+        "words": "The statistic is 4.27 on 10 degrees of freedom."
+       },
+       {
+        "title": "P range",
+        "general": [
+         "t_{0.002}(\\nu)<|t|<t_{0.001}(\\nu)"
+        ],
+        "work": [
+         "t_{0.002}(10)=4.144<4.27<t_{0.001}(10)=4.587",
+         "0.001<P<0.002"
+        ],
+        "words": "Row 10 places the statistic between the 0.002 and 0.001 columns."
+       }
+      ],
+      "conclusion": "t is 4.27 on 10 degrees of freedom, so smoking one cigarette increases platelet aggregation (0.001 < P < 0.002)."
+     }
     },
     {
      "q": "Why are the degrees of freedom for the paired t test n - 1 and not 2n - 2?",
@@ -992,7 +2629,117 @@
        "text": "They are \\(n-1\\) because the test works on one difference per subject. This is because pairing turns two columns of n values into a single column of n differences.",
        "math": []
       }
-     ]
+     ],
+     "case": {
+      "title": "Degrees of freedom for paired data",
+      "context": "Ten subjects had the volumetric flow rate of CSF measured awake and asleep, so there are 2n = 20 measurements.",
+      "table": {
+       "headers": [
+        "Subject",
+        "Awake (mL/min)",
+        "Asleep (mL/min)",
+        "d = asleep − awake"
+       ],
+       "rows": [
+        [
+         1,
+         "0.20",
+         "0.44",
+         0.24
+        ],
+        [
+         2,
+         "0.41",
+         "0.47",
+         0.06
+        ],
+        [
+         3,
+         "0.32",
+         "0.54",
+         0.22
+        ],
+        [
+         4,
+         "0.18",
+         "0.27",
+         0.09
+        ],
+        [
+         5,
+         "0.25",
+         "0.59",
+         0.34
+        ],
+        [
+         6,
+         "0.36",
+         "0.53",
+         0.17
+        ],
+        [
+         7,
+         "0.20",
+         "0.56",
+         0.36
+        ],
+        [
+         8,
+         "0.46",
+         "0.59",
+         0.13
+        ],
+        [
+         9,
+         "0.25",
+         "0.49",
+         0.24
+        ],
+        [
+         10,
+         "0.57",
+         "0.74",
+         0.17
+        ]
+       ]
+      },
+      "tasks": [
+       "Why are the degrees of freedom for the paired t test n - 1 and not 2n - 2?"
+      ],
+      "steps": [
+       {
+        "title": "One difference per subject",
+        "general": [
+         "d_i=x_{2,i}-x_{1,i}"
+        ],
+        "work": [
+         "n=10\\ \\text{differences}"
+        ],
+        "words": "Pairing turns two columns of 10 values into one column of 10 differences."
+       },
+       {
+        "title": "Degrees of freedom of the differences",
+        "general": [
+         "\\nu=n-1"
+        ],
+        "work": [
+         "\\nu=10-1=9"
+        ],
+        "words": "One degree of freedom is used by the mean difference, so 9 remain."
+       },
+       {
+        "title": "The unpaired count does not apply",
+        "general": [
+         "\\nu_{\\text{unpaired}}=2n-2"
+        ],
+        "work": [
+         "2(10)-2=18"
+        ],
+        "words": "The count of 18 would treat the 20 values as independent, but the two values of each subject are linked."
+       }
+      ],
+      "conclusion": "The paired t test has \\(n-1\\) = 9 degrees of freedom here because it works on one difference per subject. The count \\(2n-2\\) = 18 belongs to two independent groups."
+     }
     },
     {
      "q": "A student divides the mean difference by the standard deviation of the differences. What goes wrong?",
@@ -1042,7 +2789,73 @@
        "text": "They correspond to the hand t of 2.950, the \\(n-1\\) degrees of freedom of 7, the table range of 0.02 to 0.05, and the mean difference of 5.375 beats/min. This is because R runs the same one sample t test on the differences.",
        "math": []
       }
-     ]
+     ],
+     "case": {
+      "title": "Matching R lines to the hand calculation",
+      "context": "Eight volunteers had resting heart rate recorded seated and standing. The data were analyzed with t.test(standing, seated, paired = TRUE), which printed the output below.",
+      "rOutput": [
+       "\tPaired t-test",
+       "",
+       "data:  standing and seated",
+       "t = 2.9503, df = 7, p-value = 0.0214",
+       "sample estimates:",
+       "mean difference ",
+       "          5.375"
+      ],
+      "tasks": [
+       "Which hand values do these lines correspond to?"
+      ],
+      "hypotheses": {
+       "null": "H_0:\\delta=0",
+       "alternative": "H_A:\\delta\\ne0",
+       "nullWords": "Posture produces no change in mean resting heart rate.",
+       "alternativeWords": "Mean resting heart rate differs between standing and seated."
+      },
+      "steps": [
+       {
+        "title": "t line",
+        "general": [
+         "t=\\frac{\\bar d}{s_{\\bar d}}"
+        ],
+        "work": [
+         "t=2.9503"
+        ],
+        "words": "This is the hand statistic computed from the standing minus seated differences."
+       },
+       {
+        "title": "df line",
+        "general": [
+         "\\nu=n-1"
+        ],
+        "work": [
+         "\\nu=8-1=7"
+        ],
+        "words": "The degrees of freedom are the number of volunteers minus 1."
+       },
+       {
+        "title": "p-value line",
+        "general": [
+         "t_{0.05}(7)<|t|<t_{0.02}(7)"
+        ],
+        "work": [
+         "2.365<2.950<2.998\\Rightarrow 0.02<P<0.05",
+         "P=0.0214"
+        ],
+        "words": "The exact p-value falls inside the hand table range."
+       },
+       {
+        "title": "Mean difference line",
+        "general": [
+         "\\bar d=\\frac1n\\sum d_i"
+        ],
+        "work": [
+         "\\bar d=5.375\\ \\text{beats/min}"
+        ],
+        "words": "The mean difference is the mean of the standing minus seated differences."
+       }
+      ],
+      "conclusion": "The lines correspond to the hand t of 2.950, the \\(n-1\\) = 7 degrees of freedom, the table range of 0.02 to 0.05 and the mean difference of 5.375 beats/min. Heart rate is higher standing (P = 0.0214)."
+     }
     },
     {
      "q": "How is the standard error of the mean difference recovered from that output?",
@@ -1165,7 +2978,84 @@
      ],
      "words": "The null hypothesis is rejected, and P lies between 0.02 and 0.05."
     }
-   ]
+   ],
+   "case": {
+    "title": "Before and after a treatment from summary values",
+    "context": "Ten subjects were measured before and after a treatment. Assume the differences are Normally distributed.",
+    "table": {
+     "headers": [
+      "Summary of the differences",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Number of subjects, n",
+       10
+      ],
+      [
+       "Mean difference (units)",
+       3.2
+      ],
+      [
+       "SD of the differences (units)",
+       "4.0"
+      ]
+     ]
+    },
+    "tasks": [
+     "Is this difference statistically significant at a level of significance of 0.05?"
+    ],
+    "hypotheses": {
+     "null": "H_0:\\delta=0",
+     "alternative": "H_A:\\delta\\ne0",
+     "nullWords": "The treatment produces no change in the mean.",
+     "alternativeWords": "The treatment changes the mean."
+    },
+    "steps": [
+     {
+      "title": "State the test and the null hypothesis",
+      "general": [
+       "t=\\frac{\\bar d}{s_{\\bar d}}"
+      ],
+      "work": [
+       "n=10"
+      ],
+      "words": "The same subjects are measured before and after, so the procedure is the paired t test. The null hypothesis is that the treatment produces no change in the mean."
+     },
+     {
+      "title": "Standard error",
+      "general": [
+       "s_{\\bar d}=\\frac{s_d}{\\sqrt n}"
+      ],
+      "work": [
+       "s_{\\bar d}=\\frac{4.0}{\\sqrt{10}}=\\frac{4.0}{3.1623}=1.265"
+      ],
+      "words": "The SD of the differences is divided by the root of 10."
+     },
+     {
+      "title": "t and degrees of freedom",
+      "general": [
+       "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1"
+      ],
+      "work": [
+       "t=\\frac{3.2}{1.265}=2.530,\\qquad \\nu=9"
+      ],
+      "words": "The statistic is 2.530 on 9 degrees of freedom."
+     },
+     {
+      "title": "Cutoff and P range",
+      "general": [
+       "|t|>t_{0.05}(\\nu)"
+      ],
+      "work": [
+       "t_{0.05}(9)=2.262<2.530<t_{0.02}(9)=2.821",
+       "0.02<P<0.05"
+      ],
+      "words": "The null hypothesis is rejected, and P lies between 0.02 and 0.05."
+     }
+    ],
+    "conclusion": "t is 2.530 on 9 degrees of freedom, which passes 2.262 but not 2.821. The treatment changes the mean (0.02 < P < 0.05)."
+   }
   },
   {
    "kind": "calculation",
@@ -1198,7 +3088,84 @@
      ],
      "words": "The interval is the mean difference plus or minus the cutoff times the standard error."
     }
-   ]
+   ],
+   "case": {
+    "title": "Interval for the CSF mean difference",
+    "context": "For the CSF data from 10 subjects measured awake and asleep, the mean difference and its standard error were found by hand.",
+    "table": {
+     "headers": [
+      "Summary of the differences (asleep − awake)",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Number of subjects, n",
+       10
+      ],
+      [
+       "Mean difference (mL/min)",
+       "0.2020"
+      ],
+      [
+       "Standard error (mL/min)",
+       0.03112
+      ]
+     ]
+    },
+    "tasks": [
+     "Find the 95% confidence interval of the mean difference in volumetric flow rate of CSF."
+    ],
+    "hypotheses": {
+     "null": "H_0:\\delta=0",
+     "alternative": "H_A:\\delta\\ne0",
+     "nullWords": "There is no difference in the volumetric flow rate of CSF between the sleeping and waking states.",
+     "alternativeWords": "The volumetric flow rate of CSF differs between the sleeping and waking states."
+    },
+    "steps": [
+     {
+      "title": "State the procedure",
+      "general": [
+       "\\bar d-t_\\alpha(\\nu)\\,s_{\\bar d}<\\delta<\\bar d+t_\\alpha(\\nu)\\,s_{\\bar d}"
+      ],
+      "work": [
+       "\\nu=10-1=9"
+      ],
+      "words": "The interval is built from the mean of the paired differences and its standard error. Its degrees of freedom are the number of subjects minus 1."
+     },
+     {
+      "title": "Cutoff",
+      "general": [
+       "\\nu=n-1"
+      ],
+      "work": [
+       "t_{0.05}(9)=2.262"
+      ],
+      "words": "The 95% interval uses the 0.05 column of row 9."
+     },
+     {
+      "title": "Interval",
+      "general": [
+       "\\bar d\\pm t_{0.05}(\\nu)\\,s_{\\bar d}"
+      ],
+      "work": [
+       "0.2020\\pm2.262(0.03112)=0.2020\\pm0.0704",
+       "0.1316<\\delta<0.2724\\ \\text{mL/min}"
+      ],
+      "words": "The interval is the mean difference plus or minus the cutoff times the standard error."
+     },
+     {
+      "title": "Check against the test",
+      "general": [
+       "0\\notin\\text{CI}\\Rightarrow\\text{reject }H_0"
+      ],
+      "work": [
+       "0\\notin(0.1316,\\ 0.2724)"
+      ],
+      "words": "The interval excludes 0, which agrees with rejecting the null hypothesis of no difference."
+     }
+    ],
+    "conclusion": "The 95% confidence interval of the mean difference, asleep minus awake, is 0.1316 to 0.2724 mL/min. It excludes 0, so CSF flow is higher during sleep (P < 0.05)."
+   }
   },
   {
    "kind": "read-output",
@@ -1214,7 +3181,88 @@
      "text": "The interval runs from negative 0.272 to negative 0.132 mL/min and excludes 0. This is because it is the hand interval with both signs flipped.",
      "math": []
     }
-   ]
+   ],
+   "case": {
+    "title": "Reading the R paired t test for the CSF data",
+    "context": "The CSF data from 10 subjects measured awake and asleep were run in R as t.test(awake, asleep, paired = TRUE), which printed the output below.",
+    "rOutput": [
+     "\tPaired t-test",
+     "",
+     "data:  awake and asleep",
+     "t = -6.491, df = 9, p-value = 0.0001126",
+     "alternative hypothesis: true mean difference is not equal to 0",
+     "95 percent confidence interval:",
+     " -0.2723976 -0.1316024",
+     "sample estimates:",
+     "mean difference ",
+     "         -0.202"
+    ],
+    "tasks": [
+     "Interpret each line of the R output."
+    ],
+    "hypotheses": {
+     "null": "H_0:\\delta=0",
+     "alternative": "H_A:\\delta\\ne0",
+     "nullWords": "There is no difference in the volumetric flow rate of CSF between the sleeping and waking states.",
+     "alternativeWords": "The volumetric flow rate of CSF differs between the sleeping and waking states."
+    },
+    "steps": [
+     {
+      "title": "Order of subtraction",
+      "general": [
+       "d_i=x_{1,i}-x_{2,i}"
+      ],
+      "work": [
+       "d_i=x_{\\text{awake},i}-x_{\\text{asleep},i}"
+      ],
+      "words": "Awake is the first argument, so R subtracts asleep from awake. This is the hand order reversed, so every sign flips."
+     },
+     {
+      "title": "Mean difference line",
+      "general": [
+       "\\bar d_{\\text{R}}=-\\bar d_{\\text{hand}}"
+      ],
+      "work": [
+       "\\bar d=-0.202\\ \\text{mL/min}"
+      ],
+      "words": "The mean difference of negative 0.202 mL/min is the hand value of 0.2020 mL/min with the sign flipped."
+     },
+     {
+      "title": "t and df lines",
+      "general": [
+       "t=\\frac{\\bar d}{s_{\\bar d}},\\qquad \\nu=n-1"
+      ],
+      "work": [
+       "t=\\frac{-0.2020}{0.03112}=-6.491",
+       "\\nu=10-1=9"
+      ],
+      "words": "The size of t is unchanged and the degrees of freedom are the number of subjects minus 1."
+     },
+     {
+      "title": "p-value line against the table",
+      "general": [
+       "|t|>t_{0.001}(\\nu)\\Rightarrow P<0.001"
+      ],
+      "work": [
+       "6.491>t_{0.001}(9)=4.781",
+       "P=0.0001126<0.001"
+      ],
+      "words": "By hand the statistic passes the last column of row 9, so P is below 0.001. The printed p-value agrees."
+     },
+     {
+      "title": "Interval line",
+      "general": [
+       "\\bar d\\pm t_{0.05}(\\nu)\\,s_{\\bar d}"
+      ],
+      "work": [
+       "-0.2020\\pm2.262(0.03112)=-0.2020\\pm0.0704",
+       "-0.2724<\\mu_{\\text{awake}}-\\mu_{\\text{asleep}}<-0.1316"
+      ],
+      "words": "The printed interval is the hand interval of 0.1316 to 0.2724 mL/min with both signs flipped, and it excludes 0."
+     }
+    ],
+    "conclusion": "The output shows the same result as the hand calculation. R subtracts asleep from awake, so the mean difference and t are negative, while the size of t, 6.491 on 9 degrees of freedom, is unchanged. Flow is higher during sleep (P < 0.001)."
+   }
   },
   {
    "kind": "variation",
@@ -1226,7 +3274,86 @@
       "\\bar d\\pm t_{0.01}(\\nu)\\,s_{\\bar d}"
      ]
     }
-   ]
+   ],
+   "case": {
+    "title": "A 99% interval for the CSF mean difference",
+    "context": "For the CSF data from 10 subjects measured awake and asleep, the mean difference and its standard error were found by hand. The 95% confidence interval was 0.1316 to 0.2724 mL/min.",
+    "table": {
+     "headers": [
+      "Summary of the differences (asleep − awake)",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Number of subjects, n",
+       10
+      ],
+      [
+       "Mean difference (mL/min)",
+       "0.2020"
+      ],
+      [
+       "Standard error (mL/min)",
+       0.03112
+      ]
+     ]
+    },
+    "tasks": [
+     "Find the 99% confidence interval of the mean difference in volumetric flow rate of CSF instead of the 95% interval.",
+     "Is the difference statistically significant at a level of significance of 0.01?"
+    ],
+    "hypotheses": {
+     "null": "H_0:\\delta=0",
+     "alternative": "H_A:\\delta\\ne0",
+     "nullWords": "There is no difference in the volumetric flow rate of CSF between the sleeping and waking states.",
+     "alternativeWords": "The volumetric flow rate of CSF differs between the sleeping and waking states."
+    },
+    "steps": [
+     {
+      "title": "What stays the same",
+      "general": [
+       "\\bar d,\\ s_{\\bar d},\\ \\nu=n-1"
+      ],
+      "work": [
+       "\\bar d=0.2020,\\qquad s_{\\bar d}=0.03112,\\qquad \\nu=9"
+      ],
+      "words": "The mean difference and its standard error do not depend on the confidence level."
+     },
+     {
+      "title": "99% cutoff",
+      "general": [
+       "t_{0.01}(\\nu)"
+      ],
+      "work": [
+       "t_{0.01}(9)=3.250>t_{0.05}(9)=2.262"
+      ],
+      "words": "The 0.01 column of row 9 replaces the 0.05 column, so the cutoff is larger."
+     },
+     {
+      "title": "Interval",
+      "general": [
+       "\\bar d-t_{0.01}(\\nu)\\,s_{\\bar d}<\\delta<\\bar d+t_{0.01}(\\nu)\\,s_{\\bar d}"
+      ],
+      "work": [
+       "M=3.250(0.03112)=0.1011",
+       "0.2020-0.1011<\\delta<0.2020+0.1011",
+       "0.1009<\\delta<0.3031\\ \\text{mL/min}"
+      ],
+      "words": "The 99% interval is wider than the 95% interval around the same center."
+     },
+     {
+      "title": "Decide",
+      "general": [
+       "0\\notin\\text{CI}\\Rightarrow\\text{reject }H_0"
+      ],
+      "work": [
+       "0\\notin(0.1009,\\ 0.3031)\\Rightarrow P<0.01"
+      ],
+      "words": "The wider interval still excludes 0, so the difference is significant at 0.01."
+     }
+    ],
+    "conclusion": "The 99% confidence interval of the mean difference, asleep minus awake, is 0.1009 to 0.3031 mL/min. It is wider than the 95% interval but still excludes 0, so CSF flow is higher during sleep (P < 0.01)."
+   }
   },
   {
    "kind": "variation",
@@ -1236,7 +3363,206 @@
      "text": "No, the paired t statistic cannot be computed from them alone. This is because the SD of the differences depends on how the two values in each subject move together, which the separate SDs do not show.",
      "math": []
     }
-   ]
+   ],
+   "case": {
+    "title": "Why the column SDs cannot give the paired t",
+    "context": "Ten women had systolic blood pressure measured without and with oral contraceptives. A question gives the mean and standard deviation of each condition but not the standard deviation of the differences.",
+    "table": {
+     "headers": [
+      "Woman",
+      "Without oral contraceptives (mmHg)",
+      "With oral contraceptives (mmHg)"
+     ],
+     "rows": [
+      [
+       1,
+       115,
+       128
+      ],
+      [
+       2,
+       112,
+       115
+      ],
+      [
+       3,
+       107,
+       106
+      ],
+      [
+       4,
+       119,
+       128
+      ],
+      [
+       5,
+       115,
+       122
+      ],
+      [
+       6,
+       138,
+       145
+      ],
+      [
+       7,
+       126,
+       132
+      ],
+      [
+       8,
+       105,
+       109
+      ],
+      [
+       9,
+       104,
+       102
+      ],
+      [
+       10,
+       115,
+       117
+      ],
+      [
+       "Mean",
+       115.6,
+       120.4
+      ],
+      [
+       "SD",
+       10.31,
+       13.23
+      ]
+     ]
+    },
+    "tasks": [
+     "Can the paired t statistic be computed from the mean and standard deviation of each condition alone?"
+    ],
+    "hypotheses": {
+     "null": "H_0:\\delta=0",
+     "alternative": "H_A:\\delta\\ne0",
+     "nullWords": "Oral contraceptive use produces no change in mean systolic blood pressure.",
+     "alternativeWords": "Mean systolic blood pressure changes with oral contraceptive use."
+    },
+    "steps": [
+     {
+      "title": "What the paired t statistic needs",
+      "general": [
+       "t=\\frac{\\bar d}{s_d/\\sqrt n}"
+      ],
+      "work": [
+       "\\bar d=\\bar x_{\\text{with}}-\\bar x_{\\text{without}}=120.4-115.6=4.8\\ \\text{mmHg}"
+      ],
+      "words": "The mean difference follows from the two means. The SD of the differences is the missing piece."
+     },
+     {
+      "title": "Variance of a difference",
+      "general": [
+       "s_d^2=s_1^2+s_2^2-2\\,s_{12}",
+       "s_{12}=\\frac{\\sum(x_{1i}-\\bar x_1)(x_{2i}-\\bar x_2)}{n-1}"
+      ],
+      "work": [
+       "s_1^2=\\frac{1574.4}{9}=174.93,\\qquad s_2^2=\\frac{956.4}{9}=106.27",
+       "s_{12}=\\frac{1171.6}{9}=130.18"
+      ],
+      "words": "The covariance term measures how the two values of each woman move together. It needs the pairs, so the separate SDs cannot supply it."
+     },
+     {
+      "title": "SD of the differences from the pairs",
+      "general": [
+       "s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}"
+      ],
+      "work": [
+       "s_d^2=174.93+106.27-2(130.18)=20.84",
+       "s_d=\\sqrt{\\frac{187.6}{9}}=4.566\\ \\text{mmHg}"
+      ],
+      "words": "Women with high blood pressure without the pill also have high values with it, so the covariance is large and the SD of the differences is small.",
+      "table": {
+       "headers": [
+        "Woman",
+        "Without",
+        "With",
+        "d = with − without"
+       ],
+       "rows": [
+        [
+         1,
+         115,
+         128,
+         13
+        ],
+        [
+         2,
+         112,
+         115,
+         3
+        ],
+        [
+         3,
+         107,
+         106,
+         -1
+        ],
+        [
+         4,
+         119,
+         128,
+         9
+        ],
+        [
+         5,
+         115,
+         122,
+         7
+        ],
+        [
+         6,
+         138,
+         145,
+         7
+        ],
+        [
+         7,
+         126,
+         132,
+         6
+        ],
+        [
+         8,
+         105,
+         109,
+         4
+        ],
+        [
+         9,
+         104,
+         102,
+         -2
+        ],
+        [
+         10,
+         115,
+         117,
+         2
+        ]
+       ]
+      }
+     },
+     {
+      "title": "Paired t",
+      "general": [
+       "t=\\frac{\\bar d}{s_d/\\sqrt n},\\qquad \\nu=n-1"
+      ],
+      "work": [
+       "t=\\frac{4.8}{4.566/\\sqrt{10}}=\\frac{4.8}{1.444}=3.325,\\qquad \\nu=9",
+       "t_{0.01}(9)=3.250<3.325<t_{0.005}(9)=3.690"
+      ],
+      "words": "With the pairs the statistic is 3.325, far larger than any value the column SDs alone would suggest."
+     }
+    ],
+    "conclusion": "No, the paired t statistic cannot be computed from the means and SDs of each condition alone. The SD of the differences, 4.566 mmHg here, depends on how the two values in each woman move together, which only the paired data show."
+   }
   },
   {
    "kind": "concept",

@@ -178,7 +178,263 @@
       "equals": 5.055,
       "tol": 0.001
      }
-    ]
+    ],
+    "case": {
+     "title": "Spiciness of Jalapeño peppers grown in three soil types",
+     "context": "A small study was done to evaluate the effect of soil type on the spiciness of Jalapeño peppers. Eight batches of peppers were grown in each of three types of soil, and the spiciness of each batch (in Scoville heat units, SHU) was recorded. You cannot assume that the spiciness values are Normally distributed.",
+     "table": {
+      "headers": [
+       "Soil option 1 (SHU)",
+       "Soil option 2 (SHU)",
+       "Soil option 3 (SHU)"
+      ],
+      "rows": [
+       [
+        2569,
+        2700,
+        3110
+       ],
+       [
+        2699,
+        3444,
+        3914
+       ],
+       [
+        2716,
+        3957,
+        4586
+       ],
+       [
+        3194,
+        4229,
+        5533
+       ],
+       [
+        3820,
+        4789,
+        6177
+       ],
+       [
+        4801,
+        5738,
+        7325
+       ],
+       [
+        4995,
+        7125,
+        7336
+       ],
+       [
+        5512,
+        8052,
+        8104
+       ]
+      ]
+     },
+     "tasks": [
+      "Do these data support the hypothesis that there is a difference in the amount of pepper spiciness across these three soil-type groups?"
+     ],
+     "hypotheses": {
+      "null": "H_0:\\text{spiciness distributions are the same in the three soil types}",
+      "alternative": "H_A:\\text{the spiciness distributions differ}",
+      "nullWords": "There is no difference in the amount of pepper spiciness across the three soil-type groups.",
+      "alternativeWords": "The amount of pepper spiciness differs across the three soil-type groups."
+     },
+     "steps": [
+      {
+       "title": "Choose the test and state the null hypothesis",
+       "general": [
+        "k=3\\ \\text{groups of different subjects}"
+       ],
+       "work": [
+        "k=3,\\quad n_1=8,\\ n_2=8,\\ n_3=8"
+       ],
+       "words": "There are three soil groups of different peppers and Normality cannot be assumed, so the test is the Kruskal-Wallis test. The null hypothesis is that there is no difference in spiciness among the three soil-type groups."
+      },
+      {
+       "title": "Rank all 24 values together",
+       "general": [
+        "\\text{rank all }N=\\sum n_t\\text{ values}"
+       ],
+       "work": [
+        "N=8+8+8=24",
+        "2569\\to1,\\ 2699\\to2,\\ 2700\\to3,\\ 2716\\to4,\\ 3110\\to5,\\ 3194\\to6",
+        "3444\\to7,\\ 3820\\to8,\\ 3914\\to9,\\ 3957\\to10,\\ 4229\\to11,\\ 4586\\to12",
+        "4789\\to13,\\ 4801\\to14,\\ 4995\\to15,\\ 5512\\to16,\\ 5533\\to17,\\ 5738\\to18",
+        "6177\\to19,\\ 7125\\to20,\\ 7325\\to21,\\ 7336\\to22,\\ 8052\\to23,\\ 8104\\to24"
+       ],
+       "words": "All 24 spiciness values are ranked in one list, regardless of soil type. No two values are equal, so there are no ties.",
+       "table": {
+        "headers": [
+         "Soil option 1 (SHU)",
+         "Rank",
+         "Soil option 2 (SHU)",
+         "Rank",
+         "Soil option 3 (SHU)",
+         "Rank"
+        ],
+        "rows": [
+         [
+          2569,
+          1,
+          2700,
+          3,
+          3110,
+          5
+         ],
+         [
+          2699,
+          2,
+          3444,
+          7,
+          3914,
+          9
+         ],
+         [
+          2716,
+          4,
+          3957,
+          10,
+          4586,
+          12
+         ],
+         [
+          3194,
+          6,
+          4229,
+          11,
+          5533,
+          17
+         ],
+         [
+          3820,
+          8,
+          4789,
+          13,
+          6177,
+          19
+         ],
+         [
+          4801,
+          14,
+          5738,
+          18,
+          7325,
+          21
+         ],
+         [
+          4995,
+          15,
+          7125,
+          20,
+          7336,
+          22
+         ],
+         [
+          5512,
+          16,
+          8052,
+          23,
+          8104,
+          24
+         ],
+         [
+          "Rank sum R_1",
+          66,
+          "Rank sum R_2",
+          105,
+          "Rank sum R_3",
+          129
+         ],
+         [
+          "n_1",
+          8,
+          "n_2",
+          8,
+          "n_3",
+          8
+         ],
+         [
+          "Mean rank R̄_1",
+          8.25,
+          "Mean rank R̄_2",
+          13.125,
+          "Mean rank R̄_3",
+          16.125
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Rank sums and mean ranks",
+       "general": [
+        "R_t=\\sum_{s=1}^{n_t}R_{ts},\\quad \\bar R_t=\\frac{R_t}{n_t}"
+       ],
+       "work": [
+        "R_1=1+2+4+6+8+14+15+16=66,\\quad \\bar R_1=\\frac{66}{8}=8.25",
+        "R_2=3+7+10+11+13+18+20+23=105,\\quad \\bar R_2=\\frac{105}{8}=13.125",
+        "R_3=5+9+12+17+19+21+22+24=129,\\quad \\bar R_3=\\frac{129}{8}=16.125",
+        "\\text{check: }66+105+129=300=\\frac{24(25)}{2}"
+       ],
+       "words": "Each rank sum is divided by its own group size. The rank sums add to N(N+1)/2, which checks the ranking."
+      },
+      {
+       "title": "Mean of all ranks",
+       "general": [
+        "\\bar R=\\frac{N+1}{2}"
+       ],
+       "work": [
+        "\\bar R=\\frac{24+1}{2}=12.5"
+       ],
+       "words": "This is the mean rank every group would be near if the null hypothesis were true."
+      },
+      {
+       "title": "Weighted squared differences D",
+       "general": [
+        "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+       ],
+       "work": [
+        "D=8(8.25-12.5)^2+8(13.125-12.5)^2+8(16.125-12.5)^2",
+        "=8(-4.25)^2+8(0.625)^2+8(3.625)^2",
+        "=144.5+3.125+105.125",
+        "D=252.7500"
+       ],
+       "words": "Each squared distance from 12.5 is weighted by the size of its group."
+      },
+      {
+       "title": "Kruskal-Wallis statistic H",
+       "general": [
+        "H=\\frac{12}{N(N+1)}\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+       ],
+       "work": [
+        "H=\\frac{12(252.7500)}{24(25)}=\\frac{3033}{600}=5.0550"
+       ],
+       "words": "D is multiplied by 12 and divided by N(N+1)."
+      },
+      {
+       "title": "Correction factor for ties",
+       "general": [
+        "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}"
+       ],
+       "work": [
+        "\\text{no ties}\\Rightarrow CF=1"
+       ],
+       "words": "There are no tied values, so no correction is needed."
+      },
+      {
+       "title": "Compare with the chi-square table",
+       "general": [
+        "\\nu=k-1"
+       ],
+       "work": [
+        "\\nu=3-1=2,\\quad \\chi^2_{0.05}(2)=5.991",
+        "H=5.055<5.991\\Rightarrow\\text{do not reject }H_0,\\quad P>0.05"
+       ],
+       "words": "H = 5.055 does not exceed 5.991, so the null hypothesis is not rejected and P is above 0.05."
+      }
+     ],
+     "conclusion": "H = 5.055 does not exceed the critical value 5.991 with 2 degrees of freedom, so the null hypothesis is not rejected (P > 0.05). There is no difference in the amount of pepper spiciness across these three soil-type groups."
+    }
    }
   },
   {
@@ -348,7 +604,250 @@
       "equals": 7.8346,
       "tol": 0.001
      }
-    ]
+    ],
+    "case": {
+     "title": "Cerebral blood flow in three groups of older adults",
+     "context": "Resting cerebral blood flow (in mL/100 g/min) was measured in 5 patients with Alzheimer's disease, 6 different patients with mild cognitive impairment, and 7 different healthy older adults. You cannot assume that blood flow values are Normally distributed.",
+     "table": {
+      "headers": [
+       "Alzheimer's disease (mL/100 g/min)",
+       "Mild cognitive impairment (mL/100 g/min)",
+       "Healthy (mL/100 g/min)"
+      ],
+      "rows": [
+       [
+        41.1,
+        53.9,
+        51.1
+       ],
+       [
+        36.9,
+        45.0,
+        51.0
+       ],
+       [
+        37.5,
+        51.6,
+        48.2
+       ],
+       [
+        25.4,
+        48.7,
+        55.7
+       ],
+       [
+        50.8,
+        43.7,
+        52.4
+       ],
+       [
+        "",
+        52.9,
+        56.3
+       ],
+       [
+        "",
+        "",
+        49.4
+       ]
+      ]
+     },
+     "tasks": [
+      "Based on these data, is there evidence of a difference in cerebral blood flow among the three groups?"
+     ],
+     "hypotheses": {
+      "null": "H_0:\\text{blood flow distributions are the same in the three groups}",
+      "alternative": "H_A:\\text{the blood flow distributions differ}",
+      "nullWords": "There is no difference in cerebral blood flow among the three groups.",
+      "alternativeWords": "Cerebral blood flow differs among the three groups."
+     },
+     "steps": [
+      {
+       "title": "Choose the test and state the null hypothesis",
+       "general": [
+        "k=3\\ \\text{groups of different subjects}"
+       ],
+       "work": [
+        "k=3,\\quad n_1=5,\\ n_2=6,\\ n_3=7"
+       ],
+       "words": "There are three groups of different people and Normality cannot be assumed, so the test is the Kruskal-Wallis test. The null hypothesis is that there is no difference in cerebral blood flow among the three groups."
+      },
+      {
+       "title": "Rank all 18 values together",
+       "general": [
+        "\\text{rank all }N=\\sum n_t\\text{ values}"
+       ],
+       "work": [
+        "N=5+6+7=18",
+        "25.4\\to1,\\ 36.9\\to2,\\ 37.5\\to3,\\ 41.1\\to4,\\ 43.7\\to5,\\ 45\\to6",
+        "48.2\\to7,\\ 48.7\\to8,\\ 49.4\\to9,\\ 50.8\\to10,\\ 51\\to11,\\ 51.1\\to12",
+        "51.6\\to13,\\ 52.4\\to14,\\ 52.9\\to15,\\ 53.9\\to16,\\ 55.7\\to17,\\ 56.3\\to18"
+       ],
+       "words": "All 18 values are ranked in one list with no ties. The groups have different sizes, which only matters when the mean ranks are formed.",
+       "table": {
+        "headers": [
+         "Alzheimer's disease (mL/100 g/min)",
+         "Rank",
+         "Mild cognitive impairment (mL/100 g/min)",
+         "Rank",
+         "Healthy (mL/100 g/min)",
+         "Rank"
+        ],
+        "rows": [
+         [
+          41.1,
+          4,
+          53.9,
+          16,
+          51.1,
+          12
+         ],
+         [
+          36.9,
+          2,
+          45.0,
+          6,
+          51.0,
+          11
+         ],
+         [
+          37.5,
+          3,
+          51.6,
+          13,
+          48.2,
+          7
+         ],
+         [
+          25.4,
+          1,
+          48.7,
+          8,
+          55.7,
+          17
+         ],
+         [
+          50.8,
+          10,
+          43.7,
+          5,
+          52.4,
+          14
+         ],
+         [
+          "",
+          "",
+          52.9,
+          15,
+          56.3,
+          18
+         ],
+         [
+          "",
+          "",
+          "",
+          "",
+          49.4,
+          9
+         ],
+         [
+          "Rank sum R_1",
+          20,
+          "Rank sum R_2",
+          63,
+          "Rank sum R_3",
+          88
+         ],
+         [
+          "n_1",
+          5,
+          "n_2",
+          6,
+          "n_3",
+          7
+         ],
+         [
+          "Mean rank R̄_1",
+          4.0,
+          "Mean rank R̄_2",
+          10.5,
+          "Mean rank R̄_3",
+          12.5714
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Rank sums and mean ranks",
+       "general": [
+        "R_t=\\sum_{s=1}^{n_t}R_{ts},\\quad \\bar R_t=\\frac{R_t}{n_t}"
+       ],
+       "work": [
+        "R_1=4+2+3+1+10=20,\\quad \\bar R_1=\\frac{20}{5}=4",
+        "R_2=16+6+13+8+5+15=63,\\quad \\bar R_2=\\frac{63}{6}=10.5",
+        "R_3=12+11+7+17+14+18+9=88,\\quad \\bar R_3=\\frac{88}{7}=12.5714",
+        "\\text{check: }20+63+88=171=\\frac{18(19)}{2}"
+       ],
+       "words": "Each rank sum is divided by its own group size. The rank sums add to N(N+1)/2, which checks the ranking."
+      },
+      {
+       "title": "Mean of all ranks",
+       "general": [
+        "\\bar R=\\frac{N+1}{2}"
+       ],
+       "work": [
+        "\\bar R=\\frac{18+1}{2}=9.5"
+       ],
+       "words": "This is the mean rank every group would be near if the null hypothesis were true."
+      },
+      {
+       "title": "Weighted squared differences D",
+       "general": [
+        "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+       ],
+       "work": [
+        "D=5(4-9.5)^2+6(10.5-9.5)^2+7(12.5714-9.5)^2",
+        "=5(-5.5)^2+6(1)^2+7(3.0714)^2",
+        "=151.25+6+66.0357",
+        "D=223.2857"
+       ],
+       "words": "Each squared distance from 9.5 is weighted by the size of its group."
+      },
+      {
+       "title": "Kruskal-Wallis statistic H",
+       "general": [
+        "H=\\frac{12}{N(N+1)}\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+       ],
+       "work": [
+        "H=\\frac{12(223.2857)}{18(19)}=\\frac{2679.4286}{342}=7.8346"
+       ],
+       "words": "D is multiplied by 12 and divided by N(N+1)."
+      },
+      {
+       "title": "Correction factor for ties",
+       "general": [
+        "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}"
+       ],
+       "work": [
+        "\\text{no ties}\\Rightarrow CF=1"
+       ],
+       "words": "There are no tied values, so no correction is needed."
+      },
+      {
+       "title": "Compare with the chi-square table",
+       "general": [
+        "\\nu=k-1"
+       ],
+       "work": [
+        "\\nu=3-1=2",
+        "H=7.8346>\\chi^2_{0.05}(2)=5.991\\Rightarrow\\text{reject }H_0",
+        "\\chi^2_{0.025}(2)=7.378<7.8346<\\chi^2_{0.01}(2)=9.210\\Rightarrow0.01<P<0.025"
+       ],
+       "words": "H exceeds 5.991, so the null hypothesis is rejected. It also passes 7.378 but not 9.210, so P lies between 0.01 and 0.025."
+      }
+     ],
+     "conclusion": "H = 7.835 exceeds the critical value 5.991 with 2 degrees of freedom, so the null hypothesis is rejected (0.01 < P < 0.025). Cerebral blood flow differs among the three groups, with the Alzheimer's group holding the lowest ranks."
+    }
    }
   },
   {
@@ -542,7 +1041,240 @@
       "equals": 7.5566,
       "tol": 0.001
      }
-    ]
+    ],
+    "case": {
+     "title": "Nausea ratings under three antiemetic regimens",
+     "context": "Eighteen different patients receiving the same chemotherapy were divided into three groups of six, and each group received one antiemetic regimen (A, B or C). On the day after treatment each patient rated nausea on a 0 to 10 scale (0 = none, 10 = worst).",
+     "table": {
+      "headers": [
+       "Regimen A rating",
+       "Regimen B rating",
+       "Regimen C rating"
+      ],
+      "rows": [
+       [
+        4,
+        4,
+        5
+       ],
+       [
+        5,
+        4,
+        7
+       ],
+       [
+        5,
+        4,
+        7
+       ],
+       [
+        5,
+        5,
+        7
+       ],
+       [
+        6,
+        6,
+        8
+       ],
+       [
+        6,
+        7,
+        9
+       ]
+      ]
+     },
+     "tasks": [
+      "Do these data support the hypothesis that there is a difference in nausea ratings among the three regimens?",
+      "Correct for ties and give the P range."
+     ],
+     "hypotheses": {
+      "null": "H_0:\\text{nausea rating distributions are the same under the three regimens}",
+      "alternative": "H_A:\\text{the nausea rating distributions differ}",
+      "nullWords": "There is no difference in nausea ratings among the three regimens.",
+      "alternativeWords": "Nausea ratings differ among the three regimens."
+     },
+     "steps": [
+      {
+       "title": "Choose the test and state the null hypothesis",
+       "general": [
+        "k=3\\ \\text{groups of different subjects}"
+       ],
+       "work": [
+        "k=3,\\quad n_1=6,\\ n_2=6,\\ n_3=6"
+       ],
+       "words": "The nausea ratings are ordinal and the three groups contain different patients, so the test is the Kruskal-Wallis test. The null hypothesis is that there is no difference in nausea ratings among the three regimens."
+      },
+      {
+       "title": "Rank all 18 values together",
+       "general": [
+        "\\text{rank all }N=\\sum n_t\\text{ values}"
+       ],
+       "work": [
+        "N=6+6+6=18",
+        "4,4,4,4\\to\\frac{1+2+3+4}{4}=2.5,\\ 5,5,5,5,5\\to\\frac{5+6+7+8+9}{5}=7,\\ 6,6,6\\to\\frac{10+11+12}{3}=11",
+        "7,7,7,7\\to\\frac{13+14+15+16}{4}=14.5,\\ 8\\to17,\\ 9\\to18"
+       ],
+       "words": "The 18 ratings contain many repeated values. The four 4s fill positions 1 to 4, the five 5s fill 5 to 9, the three 6s fill 10 to 12 and the four 7s fill 13 to 16.",
+       "table": {
+        "headers": [
+         "Regimen A rating",
+         "Rank",
+         "Regimen B rating",
+         "Rank",
+         "Regimen C rating",
+         "Rank"
+        ],
+        "rows": [
+         [
+          4,
+          2.5,
+          4,
+          2.5,
+          5,
+          7
+         ],
+         [
+          5,
+          7,
+          4,
+          2.5,
+          7,
+          14.5
+         ],
+         [
+          5,
+          7,
+          4,
+          2.5,
+          7,
+          14.5
+         ],
+         [
+          5,
+          7,
+          5,
+          7,
+          7,
+          14.5
+         ],
+         [
+          6,
+          11,
+          6,
+          11,
+          8,
+          17
+         ],
+         [
+          6,
+          11,
+          7,
+          14.5,
+          9,
+          18
+         ],
+         [
+          "Rank sum R_1",
+          45.5,
+          "Rank sum R_2",
+          40,
+          "Rank sum R_3",
+          85.5
+         ],
+         [
+          "n_1",
+          6,
+          "n_2",
+          6,
+          "n_3",
+          6
+         ],
+         [
+          "Mean rank R̄_1",
+          7.5833,
+          "Mean rank R̄_2",
+          6.6667,
+          "Mean rank R̄_3",
+          14.25
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Rank sums and mean ranks",
+       "general": [
+        "R_t=\\sum_{s=1}^{n_t}R_{ts},\\quad \\bar R_t=\\frac{R_t}{n_t}"
+       ],
+       "work": [
+        "R_1=2.5+7+7+7+11+11=45.5,\\quad \\bar R_1=\\frac{45.5}{6}=7.5833",
+        "R_2=2.5+2.5+2.5+7+11+14.5=40,\\quad \\bar R_2=\\frac{40}{6}=6.6667",
+        "R_3=7+14.5+14.5+14.5+17+18=85.5,\\quad \\bar R_3=\\frac{85.5}{6}=14.25",
+        "\\text{check: }45.5+40+85.5=171=\\frac{18(19)}{2}"
+       ],
+       "words": "Each rank sum is divided by its own group size. The rank sums add to N(N+1)/2, which checks the ranking."
+      },
+      {
+       "title": "Mean of all ranks",
+       "general": [
+        "\\bar R=\\frac{N+1}{2}"
+       ],
+       "work": [
+        "\\bar R=\\frac{18+1}{2}=9.5"
+       ],
+       "words": "This is the mean rank every group would be near if the null hypothesis were true."
+      },
+      {
+       "title": "Weighted squared differences D",
+       "general": [
+        "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+       ],
+       "work": [
+        "D=6(7.5833-9.5)^2+6(6.6667-9.5)^2+6(14.25-9.5)^2",
+        "=6(-1.9167)^2+6(-2.8333)^2+6(4.75)^2",
+        "=22.0417+48.1667+135.375",
+        "D=205.5833"
+       ],
+       "words": "Each squared distance from 9.5 is weighted by the size of its group."
+      },
+      {
+       "title": "Kruskal-Wallis statistic H",
+       "general": [
+        "H=\\frac{12}{N(N+1)}\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+       ],
+       "work": [
+        "H=\\frac{12(205.5833)}{18(19)}=\\frac{2467}{342}=7.2135"
+       ],
+       "words": "D is multiplied by 12 and divided by N(N+1)."
+      },
+      {
+       "title": "Correction factor for ties",
+       "general": [
+        "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)},\\quad H_{\\text{corrected}}=\\frac{H}{CF}"
+       ],
+       "work": [
+        "\\tau=4\\ (4\\text{s}),\\ 5\\ (5\\text{s}),\\ 3\\ (6\\text{s}),\\ 4\\ (7\\text{s})",
+        "\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)=(3)(4)(5)+(4)(5)(6)+(2)(3)(4)+(3)(4)(5)=60+120+24+60=264",
+        "CF=1-\\frac{264}{18(18^2-1)}=1-\\frac{264}{5814}=0.95459",
+        "H_{\\text{corrected}}=\\frac{7.2135}{0.95459}=7.5566"
+       ],
+       "words": "There are four sets of ties, of sizes 4, 5, 3 and 4. They give a tie sum of 264, so H is divided by 0.9546."
+      },
+      {
+       "title": "Compare with the chi-square table",
+       "general": [
+        "\\nu=k-1"
+       ],
+       "work": [
+        "\\nu=3-1=2",
+        "\\text{uncorrected }H=7.2135\\Rightarrow5.991<H<7.378\\Rightarrow0.025<P<0.05",
+        "H_{\\text{corrected}}=7.5566\\Rightarrow7.378<H<9.210\\Rightarrow0.01<P<0.025"
+       ],
+       "words": "Both values exceed 5.991, so the null hypothesis is rejected. The corrected H passes 7.378, so the P range tightens from between 0.025 and 0.05 to between 0.01 and 0.025."
+      }
+     ],
+     "conclusion": "The corrected H = 7.557 exceeds 5.991 with 2 degrees of freedom, so the null hypothesis is rejected (0.01 < P < 0.025). The uncorrected H = 7.213 would have given only 0.025 < P < 0.05, and regimen C has the highest nausea ratings."
+    }
    }
   },
   {
@@ -709,7 +1441,250 @@
       "equals": 10.0286,
       "tol": 0.001
      }
-    ]
+    ],
+    "case": {
+     "title": "Pegboard completion time under four rehabilitation programs",
+     "context": "Twenty different stroke patients were assigned in groups of five to one of four rehabilitation programs, and the time (in seconds) to complete a pegboard dexterity test was recorded after six weeks. You cannot assume that completion times are Normally distributed.",
+     "table": {
+      "headers": [
+       "Program 1 (s)",
+       "Program 2 (s)",
+       "Program 3 (s)",
+       "Program 4 (s)"
+      ],
+      "rows": [
+       [
+        18.3,
+        29.5,
+        32.5,
+        30.5
+       ],
+       [
+        23.7,
+        33.1,
+        35.5,
+        36.4
+       ],
+       [
+        26.1,
+        35.0,
+        37.5,
+        37.0
+       ],
+       [
+        28.6,
+        37.1,
+        46.6,
+        39.5
+       ],
+       [
+        32.8,
+        38.0,
+        47.0,
+        40.3
+       ]
+      ]
+     },
+     "tasks": [
+      "Is there evidence of a difference in completion time among the four programs?"
+     ],
+     "hypotheses": {
+      "null": "H_0:\\text{completion time distributions are the same in the four programs}",
+      "alternative": "H_A:\\text{the completion time distributions differ}",
+      "nullWords": "There is no difference in completion time among the four rehabilitation programs.",
+      "alternativeWords": "Completion time differs among the four rehabilitation programs."
+     },
+     "steps": [
+      {
+       "title": "Choose the test and state the null hypothesis",
+       "general": [
+        "k=4\\ \\text{groups of different subjects}"
+       ],
+       "work": [
+        "k=4,\\quad n_1=5,\\ n_2=5,\\ n_3=5,\\ n_4=5"
+       ],
+       "words": "There are four groups of different patients and Normality cannot be assumed, so the test is the Kruskal-Wallis test. The null hypothesis is that there is no difference in completion time among the four programs."
+      },
+      {
+       "title": "Rank all 20 values together",
+       "general": [
+        "\\text{rank all }N=\\sum n_t\\text{ values}"
+       ],
+       "work": [
+        "N=5+5+5+5=20",
+        "18.3\\to1,\\ 23.7\\to2,\\ 26.1\\to3,\\ 28.6\\to4,\\ 29.5\\to5,\\ 30.5\\to6",
+        "32.5\\to7,\\ 32.8\\to8,\\ 33.1\\to9,\\ 35\\to10,\\ 35.5\\to11,\\ 36.4\\to12",
+        "37\\to13,\\ 37.1\\to14,\\ 37.5\\to15,\\ 38\\to16,\\ 39.5\\to17,\\ 40.3\\to18",
+        "46.6\\to19,\\ 47\\to20"
+       ],
+       "words": "All 20 completion times are ranked in one list with no ties.",
+       "table": {
+        "headers": [
+         "Program 1 (s)",
+         "Rank",
+         "Program 2 (s)",
+         "Rank",
+         "Program 3 (s)",
+         "Rank",
+         "Program 4 (s)",
+         "Rank"
+        ],
+        "rows": [
+         [
+          18.3,
+          1,
+          29.5,
+          5,
+          32.5,
+          7,
+          30.5,
+          6
+         ],
+         [
+          23.7,
+          2,
+          33.1,
+          9,
+          35.5,
+          11,
+          36.4,
+          12
+         ],
+         [
+          26.1,
+          3,
+          35.0,
+          10,
+          37.5,
+          15,
+          37.0,
+          13
+         ],
+         [
+          28.6,
+          4,
+          37.1,
+          14,
+          46.6,
+          19,
+          39.5,
+          17
+         ],
+         [
+          32.8,
+          8,
+          38.0,
+          16,
+          47.0,
+          20,
+          40.3,
+          18
+         ],
+         [
+          "Rank sum R_1",
+          18,
+          "Rank sum R_2",
+          54,
+          "Rank sum R_3",
+          72,
+          "Rank sum R_4",
+          66
+         ],
+         [
+          "n_1",
+          5,
+          "n_2",
+          5,
+          "n_3",
+          5,
+          "n_4",
+          5
+         ],
+         [
+          "Mean rank R̄_1",
+          3.6,
+          "Mean rank R̄_2",
+          10.8,
+          "Mean rank R̄_3",
+          14.4,
+          "Mean rank R̄_4",
+          13.2
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Rank sums and mean ranks",
+       "general": [
+        "R_t=\\sum_{s=1}^{n_t}R_{ts},\\quad \\bar R_t=\\frac{R_t}{n_t}"
+       ],
+       "work": [
+        "R_1=1+2+3+4+8=18,\\quad \\bar R_1=\\frac{18}{5}=3.6",
+        "R_2=5+9+10+14+16=54,\\quad \\bar R_2=\\frac{54}{5}=10.8",
+        "R_3=7+11+15+19+20=72,\\quad \\bar R_3=\\frac{72}{5}=14.4",
+        "R_4=6+12+13+17+18=66,\\quad \\bar R_4=\\frac{66}{5}=13.2",
+        "\\text{check: }18+54+72+66=210=\\frac{20(21)}{2}"
+       ],
+       "words": "Each rank sum is divided by its own group size. The rank sums add to N(N+1)/2, which checks the ranking."
+      },
+      {
+       "title": "Mean of all ranks",
+       "general": [
+        "\\bar R=\\frac{N+1}{2}"
+       ],
+       "work": [
+        "\\bar R=\\frac{20+1}{2}=10.5"
+       ],
+       "words": "This is the mean rank every group would be near if the null hypothesis were true."
+      },
+      {
+       "title": "Weighted squared differences D",
+       "general": [
+        "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+       ],
+       "work": [
+        "D=5(3.6-10.5)^2+5(10.8-10.5)^2+5(14.4-10.5)^2+5(13.2-10.5)^2",
+        "=5(-6.9)^2+5(0.3)^2+5(3.9)^2+5(2.7)^2",
+        "=238.05+0.45+76.05+36.45",
+        "D=351.0000"
+       ],
+       "words": "Each squared distance from 10.5 is weighted by the size of its group."
+      },
+      {
+       "title": "Kruskal-Wallis statistic H",
+       "general": [
+        "H=\\frac{12}{N(N+1)}\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+       ],
+       "work": [
+        "H=\\frac{12(351.0000)}{20(21)}=\\frac{4212}{420}=10.0286"
+       ],
+       "words": "D is multiplied by 12 and divided by N(N+1)."
+      },
+      {
+       "title": "Correction factor for ties",
+       "general": [
+        "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}"
+       ],
+       "work": [
+        "\\text{no ties}\\Rightarrow CF=1"
+       ],
+       "words": "There are no tied values, so no correction is needed."
+      },
+      {
+       "title": "Compare with the chi-square table at 3 degrees of freedom",
+       "general": [
+        "\\nu=k-1"
+       ],
+       "work": [
+        "\\nu=4-1=3",
+        "H=10.0286>\\chi^2_{0.05}(3)=7.815\\Rightarrow\\text{reject }H_0",
+        "\\chi^2_{0.025}(3)=9.348<10.0286<\\chi^2_{0.01}(3)=11.345\\Rightarrow0.01<P<0.025"
+       ],
+       "words": "With four groups the row is 3, not 2, so the 0.05 cutoff is 7.815. H exceeds it and also passes 9.348, so P lies between 0.01 and 0.025."
+      }
+     ],
+     "conclusion": "H = 10.029 exceeds the critical value 7.815 with 3 degrees of freedom, so the null hypothesis is rejected (0.01 < P < 0.025). Completion time differs among the programs, with program 1 giving the fastest times."
+    }
    }
   },
   {
@@ -898,7 +1873,239 @@
       "equals": 5.8313,
       "tol": 0.001
      }
-    ]
+    ],
+    "case": {
+     "title": "Working-memory scores under three stimulant doses",
+     "context": "Eighteen different volunteers were assigned in groups of six to placebo, a low dose or a high dose of a stimulant, and the number of correct responses (out of 40) on a working-memory task was recorded. You cannot assume that the numbers of correct responses are Normally distributed.",
+     "table": {
+      "headers": [
+       "Placebo (correct responses)",
+       "Low dose (correct responses)",
+       "High dose (correct responses)"
+      ],
+      "rows": [
+       [
+        15,
+        10,
+        20
+       ],
+       [
+        15,
+        21,
+        21
+       ],
+       [
+        16,
+        21,
+        23
+       ],
+       [
+        17,
+        24,
+        27
+       ],
+       [
+        19,
+        26,
+        29
+       ],
+       [
+        25,
+        28,
+        33
+       ]
+      ]
+     },
+     "tasks": [
+      "Is this difference statistically significant at a level of significance of 0.05?"
+     ],
+     "hypotheses": {
+      "null": "H_0:\\text{correct response distributions are the same at the three doses}",
+      "alternative": "H_A:\\text{the correct response distributions differ}",
+      "nullWords": "There is no difference in working-memory performance among the three doses.",
+      "alternativeWords": "Working-memory performance differs among the three doses."
+     },
+     "steps": [
+      {
+       "title": "Choose the test and state the null hypothesis",
+       "general": [
+        "k=3\\ \\text{groups of different subjects}"
+       ],
+       "work": [
+        "k=3,\\quad n_1=6,\\ n_2=6,\\ n_3=6"
+       ],
+       "words": "There are three groups of different subjects and Normality cannot be assumed, so the test is the Kruskal-Wallis test. The null hypothesis is that there is no difference in correct responses among the three doses."
+      },
+      {
+       "title": "Rank all 18 values together",
+       "general": [
+        "\\text{rank all }N=\\sum n_t\\text{ values}"
+       ],
+       "work": [
+        "N=6+6+6=18",
+        "10\\to1,\\ 15,15\\to\\frac{2+3}{2}=2.5,\\ 16\\to4,\\ 17\\to5,\\ 19\\to6,\\ 20\\to7",
+        "21,21,21\\to\\frac{8+9+10}{3}=9,\\ 23\\to11,\\ 24\\to12,\\ 25\\to13,\\ 26\\to14,\\ 27\\to15",
+        "28\\to16,\\ 29\\to17,\\ 33\\to18"
+       ],
+       "words": "The two 15s fill positions 2 and 3 and get 2.5. The three 21s fill positions 8 to 10 and get 9.",
+       "table": {
+        "headers": [
+         "Placebo (correct responses)",
+         "Rank",
+         "Low dose (correct responses)",
+         "Rank",
+         "High dose (correct responses)",
+         "Rank"
+        ],
+        "rows": [
+         [
+          15,
+          2.5,
+          10,
+          1,
+          20,
+          7
+         ],
+         [
+          15,
+          2.5,
+          21,
+          9,
+          21,
+          9
+         ],
+         [
+          16,
+          4,
+          21,
+          9,
+          23,
+          11
+         ],
+         [
+          17,
+          5,
+          24,
+          12,
+          27,
+          15
+         ],
+         [
+          19,
+          6,
+          26,
+          14,
+          29,
+          17
+         ],
+         [
+          25,
+          13,
+          28,
+          16,
+          33,
+          18
+         ],
+         [
+          "Rank sum R_1",
+          33,
+          "Rank sum R_2",
+          61,
+          "Rank sum R_3",
+          77
+         ],
+         [
+          "n_1",
+          6,
+          "n_2",
+          6,
+          "n_3",
+          6
+         ],
+         [
+          "Mean rank R̄_1",
+          5.5,
+          "Mean rank R̄_2",
+          10.1667,
+          "Mean rank R̄_3",
+          12.8333
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Rank sums and mean ranks",
+       "general": [
+        "R_t=\\sum_{s=1}^{n_t}R_{ts},\\quad \\bar R_t=\\frac{R_t}{n_t}"
+       ],
+       "work": [
+        "R_1=2.5+2.5+4+5+6+13=33,\\quad \\bar R_1=\\frac{33}{6}=5.5",
+        "R_2=1+9+9+12+14+16=61,\\quad \\bar R_2=\\frac{61}{6}=10.1667",
+        "R_3=7+9+11+15+17+18=77,\\quad \\bar R_3=\\frac{77}{6}=12.8333",
+        "\\text{check: }33+61+77=171=\\frac{18(19)}{2}"
+       ],
+       "words": "Each rank sum is divided by its own group size. The rank sums add to N(N+1)/2, which checks the ranking."
+      },
+      {
+       "title": "Mean of all ranks",
+       "general": [
+        "\\bar R=\\frac{N+1}{2}"
+       ],
+       "work": [
+        "\\bar R=\\frac{18+1}{2}=9.5"
+       ],
+       "words": "This is the mean rank every group would be near if the null hypothesis were true."
+      },
+      {
+       "title": "Weighted squared differences D",
+       "general": [
+        "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+       ],
+       "work": [
+        "D=6(5.5-9.5)^2+6(10.1667-9.5)^2+6(12.8333-9.5)^2",
+        "=6(-4)^2+6(0.6667)^2+6(3.3333)^2",
+        "=96+2.6667+66.6667",
+        "D=165.3333"
+       ],
+       "words": "Each squared distance from 9.5 is weighted by the size of its group."
+      },
+      {
+       "title": "Kruskal-Wallis statistic H",
+       "general": [
+        "H=\\frac{12}{N(N+1)}\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+       ],
+       "work": [
+        "H=\\frac{12(165.3333)}{18(19)}=\\frac{1984}{342}=5.8012"
+       ],
+       "words": "D is multiplied by 12 and divided by N(N+1)."
+      },
+      {
+       "title": "Correction factor for ties",
+       "general": [
+        "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)},\\quad H_{\\text{corrected}}=\\frac{H}{CF}"
+       ],
+       "work": [
+        "\\tau=2\\ (15\\text{s}),\\ 3\\ (21\\text{s})",
+        "\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)=(1)(2)(3)+(2)(3)(4)=6+24=30",
+        "CF=1-\\frac{30}{18(18^2-1)}=1-\\frac{30}{5814}=0.99484",
+        "H_{\\text{corrected}}=\\frac{5.8012}{0.99484}=5.8313"
+       ],
+       "words": "Only a pair and a set of three are tied, so the correction raises H only slightly."
+      },
+      {
+       "title": "Compare with the chi-square table",
+       "general": [
+        "\\nu=k-1"
+       ],
+       "work": [
+        "\\nu=3-1=2",
+        "H_{\\text{corrected}}=5.8313<\\chi^2_{0.05}(2)=5.991\\Rightarrow\\text{do not reject }H_0,\\quad P>0.05"
+       ],
+       "words": "The corrected H is still below 5.991, so the null hypothesis is not rejected even though H is close to the cutoff."
+      }
+     ],
+     "conclusion": "The corrected H = 5.831 is just below the critical value 5.991 with 2 degrees of freedom, so the null hypothesis is not rejected (P > 0.05). These data do not show a difference in working-memory performance among the three doses."
+    }
    }
   }
  ],
@@ -949,7 +2156,90 @@
         "H=\\frac{12(367)}{24(25)}=7.34"
        ]
       }
-     ]
+     ],
+     "case": {
+      "title": "Three groups of eight with known rank sums",
+      "context": "Three groups of 8 different subjects are compared with the Kruskal-Wallis test. All 24 values were ranked together, and the rank sums are listed below.",
+      "table": {
+       "headers": [
+        "Group",
+        "n_t",
+        "Rank sum R_t"
+       ],
+       "rows": [
+        [
+         1,
+         8,
+         74
+        ],
+        [
+         2,
+         8,
+         82
+        ],
+        [
+         3,
+         8,
+         144
+        ]
+       ]
+      },
+      "tasks": [
+       "Three groups of 8 have rank sums 74, 82 and 144. Compute H."
+      ],
+      "hypotheses": {
+       "null": "H_0:\\text{the distributions are the same in the three groups}",
+       "alternative": "H_A:\\text{the distributions differ}",
+       "nullWords": "There is no difference in the measured value among the three groups.",
+       "alternativeWords": "The measured value differs among the three groups."
+      },
+      "steps": [
+       {
+        "title": "Check the rank sums",
+        "general": [
+         "\\sum R_t=\\frac{N(N+1)}{2}"
+        ],
+        "work": [
+         "N=3(8)=24",
+         "74+82+144=300=\\frac{24(25)}{2}"
+        ],
+        "words": "The rank sums add to N(N+1)/2, so the ranking is complete."
+       },
+       {
+        "title": "Mean ranks",
+        "general": [
+         "\\bar R_t=\\frac{R_t}{n_t},\\quad \\bar R=\\frac{N+1}{2}"
+        ],
+        "work": [
+         "\\bar R_1=\\frac{74}{8}=9.25,\\ \\bar R_2=\\frac{82}{8}=10.25,\\ \\bar R_3=\\frac{144}{8}=18",
+         "\\bar R=\\frac{24+1}{2}=12.5"
+        ],
+        "words": "Each rank sum is divided by 8, and the overall mean rank is 12.5."
+       },
+       {
+        "title": "Weighted squared differences D",
+        "general": [
+         "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+        ],
+        "work": [
+         "D=8(9.25-12.5)^2+8(10.25-12.5)^2+8(18-12.5)^2",
+         "=8(10.5625)+8(5.0625)+8(30.25)=84.5+40.5+242=367"
+        ],
+        "words": "Group 3 sits furthest from 12.5 and contributes most of D."
+       },
+       {
+        "title": "Kruskal-Wallis statistic H",
+        "general": [
+         "H=\\frac{12D}{N(N+1)}"
+        ],
+        "work": [
+         "H=\\frac{12(367)}{24(25)}=\\frac{4404}{600}=7.34"
+        ],
+        "words": "D is multiplied by 12 and divided by N(N+1)."
+       }
+      ],
+      "conclusion": "H = 7.34. The mean ranks 9.25, 10.25 and 18 are compared with the overall mean rank 12.5, which gives D = 367."
+     }
     },
     {
      "q": "Why is each squared difference multiplied by the group size?",
@@ -975,7 +2265,65 @@
         "CF=1-\\frac{60+24}{18(18^2-1)}=1-\\frac{84}{5814}=0.98555"
        ]
       }
-     ]
+     ],
+     "case": {
+      "title": "Correction factor with two sets of ties",
+      "context": "A Kruskal-Wallis test pools N = 18 values. The pooled values contain two sets of ties, four values of 4 and three values of 6.",
+      "table": {
+       "headers": [
+        "Tied value",
+        "Number of tied values τ"
+       ],
+       "rows": [
+        [
+         4,
+         4
+        ],
+        [
+         6,
+         3
+        ]
+       ]
+      },
+      "tasks": [
+       "With N = 18, the ties are four values of 4 and three values of 6. Find the correction factor."
+      ],
+      "steps": [
+       {
+        "title": "Tie terms",
+        "general": [
+         "(\\tau_i-1)\\tau_i(\\tau_i+1)"
+        ],
+        "work": [
+         "\\tau=4\\colon\\ (3)(4)(5)=60",
+         "\\tau=3\\colon\\ (2)(3)(4)=24"
+        ],
+        "words": "The set of four contributes 60 and the set of three contributes 24."
+       },
+       {
+        "title": "Tie sum and denominator",
+        "general": [
+         "\\sum(\\tau_i-1)\\tau_i(\\tau_i+1),\\quad N(N^2-1)"
+        ],
+        "work": [
+         "60+24=84",
+         "18(18^2-1)=18(323)=5814"
+        ],
+        "words": "The tie sum is 84 and the denominator is 5814."
+       },
+       {
+        "title": "Correction factor",
+        "general": [
+         "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}"
+        ],
+        "work": [
+         "CF=1-\\frac{84}{5814}=1-0.01445=0.98555"
+        ],
+        "words": "The correction factor is just below 1, so dividing H by it raises H only slightly."
+       }
+      ],
+      "conclusion": "CF = 0.98555. The set of four contributes 60 and the set of three contributes 24, for a tie sum of 84 over a denominator of 5814."
+     }
     },
     {
      "q": "When is the correction factor not needed?",
@@ -1047,7 +2395,74 @@
      "text": "The degrees of freedom become 4, so the chi-square row for 4 is used. This is because \\(\\nu\\) equals the number of groups minus 1.",
      "math": []
     }
-   ]
+   ],
+   "case": {
+    "title": "Five groups instead of three",
+    "context": "A Kruskal-Wallis question uses five groups of different subjects instead of three. Everything else about the data and the question stays the same.",
+    "table": {
+     "headers": [
+      "Number of groups k",
+      "Degrees of freedom ν = k − 1",
+      "Chi-square cutoff at 0.05"
+     ],
+     "rows": [
+      [
+       3,
+       2,
+       5.991
+      ],
+      [
+       5,
+       4,
+       9.488
+      ]
+     ]
+    },
+    "tasks": [
+     "A question uses five groups instead of three. What changes in the decision step?"
+    ],
+    "hypotheses": {
+     "null": "H_0:\\text{the distributions are the same in all five groups}",
+     "alternative": "H_A:\\text{the distributions differ}",
+     "nullWords": "There is no difference in the measured value among the five groups.",
+     "alternativeWords": "The measured value differs among the five groups."
+    },
+    "steps": [
+     {
+      "title": "Statistic is computed the same way",
+      "general": [
+       "H=\\frac{12}{N(N+1)}\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+      ],
+      "work": [
+       "k=5\\Rightarrow\\text{five terms in the sum}"
+      ],
+      "words": "All values are still ranked together and H is still formed from the mean ranks. The sum just has five terms instead of three."
+     },
+     {
+      "title": "Degrees of freedom",
+      "general": [
+       "\\nu=k-1"
+      ],
+      "work": [
+       "k=3\\Rightarrow\\nu=3-1=2",
+       "k=5\\Rightarrow\\nu=5-1=4"
+      ],
+      "words": "The degrees of freedom equal the number of groups minus 1, so five groups give 4."
+     },
+     {
+      "title": "Critical value",
+      "general": [
+       "H>\\chi^2_{0.05}(\\nu)\\Rightarrow\\text{reject }H_0"
+      ],
+      "work": [
+       "\\chi^2_{0.05}(2)=5.991",
+       "\\chi^2_{0.05}(4)=9.488"
+      ],
+      "words": "The chi-square row for 4 degrees of freedom is used, so H must now exceed 9.488 rather than 5.991."
+     }
+    ],
+    "conclusion": "Only the decision row changes. With five groups the degrees of freedom are 4, so H is compared with the chi-square cutoff 9.488 instead of 5.991."
+   }
   },
   {
    "kind": "variation",
@@ -1057,7 +2472,74 @@
      "text": "It depends on the corrected H. This is because dividing by CF raises H, and with enough ties the corrected value can pass 5.991.",
      "math": []
     }
-   ]
+   ],
+   "case": {
+    "title": "Uncorrected H just below the cutoff with many ties",
+    "context": "A Kruskal-Wallis test on three groups gives an uncorrected H of 5.85, and the data contain many tied values.",
+    "table": {
+     "headers": [
+      "Quantity",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Groups k",
+       3
+      ],
+      [
+       "Uncorrected H",
+       5.85
+      ],
+      [
+       "Chi-square cutoff at 0.05 with 2 degrees of freedom",
+       5.991
+      ]
+     ]
+    },
+    "tasks": [
+     "The uncorrected H is 5.85 and there are many ties. Can the null hypothesis be rejected at a level of significance of 0.05?"
+    ],
+    "hypotheses": {
+     "null": "H_0:\\text{the distributions are the same in the three groups}",
+     "alternative": "H_A:\\text{the distributions differ}",
+     "nullWords": "There is no difference in the measured value among the three groups.",
+     "alternativeWords": "The measured value differs among the three groups."
+    },
+    "steps": [
+     {
+      "title": "Compare the uncorrected H",
+      "general": [
+       "\\nu=k-1"
+      ],
+      "work": [
+       "\\nu=3-1=2",
+       "H=5.85<\\chi^2_{0.05}(2)=5.991"
+      ],
+      "words": "Before the correction H is below the cutoff, so the question cannot be settled yet."
+     },
+     {
+      "title": "Effect of the correction",
+      "general": [
+       "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)},\\quad H_{\\text{corrected}}=\\frac{H}{CF}"
+      ],
+      "work": [
+       "\\text{ties}\\Rightarrow CF<1\\Rightarrow H_{\\text{corrected}}>H"
+      ],
+      "words": "Every set of ties makes CF smaller than 1, and dividing by a number below 1 raises H."
+     },
+     {
+      "title": "Correction factor needed to cross the cutoff",
+      "general": [
+       "\\frac{5.85}{CF}>5.991"
+      ],
+      "work": [
+       "CF<\\frac{5.85}{5.991}=0.9765"
+      ],
+      "words": "If the ties bring CF below 0.9765, the corrected H passes 5.991 and the null hypothesis is rejected. Otherwise it is not rejected."
+     }
+    ],
+    "conclusion": "It depends on the corrected H. Dividing by CF raises H, and the null hypothesis is rejected only if the ties push CF below 0.9765, so that the corrected H passes 5.991."
+   }
   },
   {
    "kind": "calculation",
@@ -1100,7 +2582,106 @@
      ],
      "words": "H is below 7.815, so the null hypothesis is not rejected."
     }
-   ]
+   ],
+   "case": {
+    "title": "Four groups of six with known rank sums",
+    "context": "Four groups of 6 different subjects are compared with the Kruskal-Wallis test. All 24 values were ranked together, and the rank sums of the four groups are listed below.",
+    "table": {
+     "headers": [
+      "Group",
+      "n_t",
+      "Rank sum R_t"
+     ],
+     "rows": [
+      [
+       1,
+       6,
+       45
+      ],
+      [
+       2,
+       6,
+       60
+      ],
+      [
+       3,
+       6,
+       90
+      ],
+      [
+       4,
+       6,
+       105
+      ]
+     ]
+    },
+    "tasks": [
+     "Is there evidence of a difference among the groups?"
+    ],
+    "hypotheses": {
+     "null": "H_0:\\text{the distributions are the same in the four groups}",
+     "alternative": "H_A:\\text{the distributions differ}",
+     "nullWords": "There is no difference in the measured value among the four groups.",
+     "alternativeWords": "The measured value differs among the four groups."
+    },
+    "steps": [
+     {
+      "title": "Check the rank sums",
+      "general": [
+       "\\sum R_t=\\frac{N(N+1)}{2}"
+      ],
+      "work": [
+       "N=4(6)=24",
+       "45+60+90+105=300=\\frac{24(25)}{2}"
+      ],
+      "words": "The rank sums add to N(N+1)/2, so the ranking is complete."
+     },
+     {
+      "title": "Mean ranks",
+      "general": [
+       "\\bar R_t=\\frac{R_t}{n_t},\\quad \\bar R=\\frac{N+1}{2}"
+      ],
+      "work": [
+       "\\bar R_1=\\frac{45}{6}=7.5,\\ \\bar R_2=\\frac{60}{6}=10,\\ \\bar R_3=\\frac{90}{6}=15,\\ \\bar R_4=\\frac{105}{6}=17.5",
+       "\\bar R=\\frac{24+1}{2}=12.5"
+      ],
+      "words": "Each rank sum is divided by 6."
+     },
+     {
+      "title": "Weighted squared differences D",
+      "general": [
+       "D=\\sum_{t=1}^{k}n_t\\left(\\bar R_t-\\bar R\\right)^2"
+      ],
+      "work": [
+       "D=6(7.5-12.5)^2+6(10-12.5)^2+6(15-12.5)^2+6(17.5-12.5)^2",
+       "=6(25+6.25+6.25+25)=150+37.5+37.5+150=375"
+      ],
+      "words": "The weighted squared distances add to 375."
+     },
+     {
+      "title": "Kruskal-Wallis statistic H",
+      "general": [
+       "H=\\frac{12D}{N(N+1)}"
+      ],
+      "work": [
+       "H=\\frac{12(375)}{24(25)}=\\frac{4500}{600}=7.5"
+      ],
+      "words": "D is multiplied by 12 and divided by N(N+1)."
+     },
+     {
+      "title": "Decide",
+      "general": [
+       "\\nu=k-1"
+      ],
+      "work": [
+       "\\nu=4-1=3",
+       "7.5<\\chi^2_{0.05}(3)=7.815\\Rightarrow\\text{do not reject }H_0,\\quad P>0.05"
+      ],
+      "words": "Four groups use the row for 3 degrees of freedom. H = 7.5 would have passed the 2 degree cutoff of 5.991 but does not reach 7.815."
+     }
+    ],
+    "conclusion": "H = 7.5 is below 7.815 with 3 degrees of freedom, so the null hypothesis is not rejected (P > 0.05). There is no evidence of a difference among the four groups."
+   }
   },
   {
    "kind": "calculation",
@@ -1112,7 +2693,90 @@
       "CF=1-\\frac{204}{18(18^2-1)}=0.96491,\\quad H_{\\text{corrected}}=\\frac{5.845}{0.96491}=6.0576"
      ]
     }
-   ]
+   ],
+   "case": {
+    "title": "Tie correction for pain scores under three regimens",
+    "context": "Pain scores were recorded for N = 18 different patients split among three analgesic regimens and analyzed with the Kruskal-Wallis test. The uncorrected H is 5.845, and the pooled scores contain four sets of ties.",
+    "table": {
+     "headers": [
+      "Tied pain score",
+      "Number of tied values τ"
+     ],
+     "rows": [
+      [
+       4,
+       4
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       8,
+       4
+      ]
+     ]
+    },
+    "tasks": [
+     "For the pain-score data with N = 18 and four sets of ties (four 4s, three 6s, four 7s and four 8s), the uncorrected H is 5.845. Is there evidence of a difference among the three regimens at a level of significance of 0.05?"
+    ],
+    "hypotheses": {
+     "null": "H_0:\\text{pain score distributions are the same under the three regimens}",
+     "alternative": "H_A:\\text{the pain score distributions differ}",
+     "nullWords": "There is no difference in pain scores among the three analgesic regimens.",
+     "alternativeWords": "Pain scores differ among the three analgesic regimens."
+    },
+    "steps": [
+     {
+      "title": "Tie sum",
+      "general": [
+       "\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)"
+      ],
+      "work": [
+       "(3)(4)(5)+(2)(3)(4)+(3)(4)(5)+(3)(4)(5)=60+24+60+60=204"
+      ],
+      "words": "Each set of four tied values adds 60 and the set of three adds 24."
+     },
+     {
+      "title": "Correction factor",
+      "general": [
+       "CF=1-\\frac{\\sum(\\tau_i-1)\\tau_i(\\tau_i+1)}{N(N^2-1)}"
+      ],
+      "work": [
+       "N(N^2-1)=18(18^2-1)=18(323)=5814",
+       "CF=1-\\frac{204}{5814}=0.96491"
+      ],
+      "words": "The tie sum is divided by 5814 and the result is taken away from 1."
+     },
+     {
+      "title": "Corrected H",
+      "general": [
+       "H_{\\text{corrected}}=\\frac{H}{CF}"
+      ],
+      "work": [
+       "H_{\\text{corrected}}=\\frac{5.845}{0.96491}=6.0576"
+      ],
+      "words": "Dividing by a correction factor below 1 raises H."
+     },
+     {
+      "title": "Decide and bracket P",
+      "general": [
+       "\\nu=k-1"
+      ],
+      "work": [
+       "\\nu=3-1=2",
+       "\\chi^2_{0.05}(2)=5.991<6.0576<\\chi^2_{0.025}(2)=7.378\\Rightarrow0.025<P<0.05",
+       "\\text{uncorrected }5.845<5.991"
+      ],
+      "words": "The uncorrected H falls short of 5.991, but the corrected H passes it. It does not reach 7.378, so P lies between 0.025 and 0.05."
+     }
+    ],
+    "conclusion": "There is evidence of a difference. The tie sum of 204 gives CF = 0.96491, which lifts H to 6.058, above 5.991, so the null hypothesis is rejected with 0.025 < P < 0.05."
+   }
   },
   {
    "kind": "choose",

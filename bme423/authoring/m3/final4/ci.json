@@ -151,7 +151,118 @@
       "equals": 9.31,
       "tol": 0.001
      }
-    ]
+    ],
+    "case": {
+     "title": "Nerve conduction velocity in diabetes",
+     "context": "A study compared motor nerve conduction velocity in the median nerve of healthy adults and of patients with type 2 diabetes. There were 16 healthy controls and 12 patients with diabetes.",
+     "table": {
+      "headers": [
+       "Group",
+       "n",
+       "Mean (m/s)",
+       "SD (m/s)"
+      ],
+      "rows": [
+       [
+        "Healthy controls",
+        16,
+        47.5,
+        4.1
+       ],
+       [
+        "Type 2 diabetes",
+        12,
+        41.8,
+        5.2
+       ]
+      ]
+     },
+     "tasks": [
+      "Find the 95% confidence interval of the difference in mean conduction velocity between the healthy controls and the patients with diabetes.",
+      "Is this difference statistically significant at a level of significance of 0.05?"
+     ],
+     "hypotheses": {
+      "null": "H_0:\\mu_1=\\mu_2",
+      "alternative": "H_A:\\mu_1\\ne\\mu_2",
+      "nullWords": "There is no difference in mean conduction velocity between healthy adults and patients with type 2 diabetes.",
+      "alternativeWords": "Mean conduction velocity differs between healthy adults and patients with type 2 diabetes."
+     },
+     "steps": [
+      {
+       "title": "Procedure and null hypothesis",
+       "general": [
+        "H_0:\\ \\mu_1-\\mu_2=0"
+       ],
+       "work": [],
+       "words": "The procedure is a 95% confidence interval for the true difference of population means, checked for 0. The null hypothesis is that mean conduction velocity does not differ between healthy adults and patients with diabetes."
+      },
+      {
+       "title": "Pooled variance",
+       "general": [
+        "s^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}"
+       ],
+       "work": [
+        "s^2=\\frac{(16-1)(4.1)^2+(12-1)(5.2)^2}{16+12-2}=\\frac{252.15+297.44}{26}=21.138\\ (\\text{m/s})^2"
+       ],
+       "words": "The 16 controls carry 15 degrees of freedom and the 12 patients carry 11, so the controls' variance gets more weight."
+      },
+      {
+       "title": "Standard error of the difference",
+       "general": [
+        "s_{\\bar x_1-\\bar x_2}=\\sqrt{\\frac{s^2}{n_1}+\\frac{s^2}{n_2}}"
+       ],
+       "work": [
+        "s_{\\bar x_1-\\bar x_2}=\\sqrt{\\frac{21.138}{16}+\\frac{21.138}{12}}=\\sqrt{1.3211+1.7615}=1.7557\\ \\text{m/s}"
+       ],
+       "words": "The smaller patient group contributes the larger share of the standard error."
+      },
+      {
+       "title": "Degrees of freedom and cutoff",
+       "general": [
+        "\\nu=n_1+n_2-2"
+       ],
+       "work": [
+        "\\nu=16+12-2=26",
+        "t_{0.05}(26)=2.056"
+       ],
+       "words": "Row 26 of the two-tailed t table in the 0.05 column gives the cutoff for a 95% interval."
+      },
+      {
+       "title": "Difference and margin",
+       "general": [
+        "d=\\bar x_1-\\bar x_2",
+        "M=t_{0.05}(\\nu)\\,s_{\\bar x_1-\\bar x_2}"
+       ],
+       "work": [
+        "d=47.5-41.8=5.70\\ \\text{m/s}",
+        "M=2.056(1.7557)=3.6098\\ \\text{m/s}"
+       ],
+       "words": "The margin of error is the cutoff times the standard error."
+      },
+      {
+       "title": "Interval",
+       "general": [
+        "(\\bar x_1-\\bar x_2)-t_\\alpha(\\nu)\\,s_{\\bar x_1-\\bar x_2}<\\mu_1-\\mu_2<(\\bar x_1-\\bar x_2)+t_\\alpha(\\nu)\\,s_{\\bar x_1-\\bar x_2}"
+       ],
+       "work": [
+        "5.70-3.6098<\\mu_1-\\mu_2<5.70+3.6098",
+        "2.09\\ \\text{m/s}<\\mu_1-\\mu_2<9.31\\ \\text{m/s}"
+       ],
+       "words": "Both limits are positive, so the healthy controls have the higher mean."
+      },
+      {
+       "title": "Decision",
+       "general": [
+        "L>0\\ \\text{or}\\ U<0\\ \\Rightarrow\\ \\text{reject }H_0"
+       ],
+       "work": [
+        "0\\notin(2.09,\\ 9.31)\\ \\Rightarrow\\ P<0.05"
+       ],
+       "words": "The interval does not include 0, so the null hypothesis is rejected at the 0.05 level."
+      }
+     ],
+     "conclusion": "The 95% confidence interval for controls minus patients is 2.09 m/s to 9.31 m/s. It does not include 0, so mean conduction velocity is lower in patients with type 2 diabetes (P < 0.05)."
+    }
    }
   },
   {
@@ -286,7 +397,121 @@
       "equals": 0.2943943,
       "tol": 1e-06
      }
-    ]
+    ],
+    "case": {
+     "title": "Heart transport method and 6-month survival",
+     "context": "The table below shows data on 6-month survival after heart-transplant surgery when the heart was transported using either the traditional method (stopped and put on ice) or a warm and beating method.",
+     "table": {
+      "headers": [
+       "Transport method",
+       "Alive at 6 months",
+       "Not alive at 6 months",
+       "Total"
+      ],
+      "rows": [
+       [
+        "Warm and beating",
+        82,
+        11,
+        93
+       ],
+       [
+        "Stopped and on ice",
+        72,
+        26,
+        98
+       ],
+       [
+        "Total",
+        154,
+        37,
+        191
+       ]
+      ]
+     },
+     "tasks": [
+      "What is the 95% confidence interval for the difference in the proportion of patients still alive 6 months after surgery between the two groups?",
+      "What is the 99% confidence interval?",
+      "Using only these intervals, is the difference statistically significant with P < 0.05? With P < 0.01?"
+     ],
+     "hypotheses": {
+      "null": "H_0:p_1=p_2",
+      "alternative": "H_A:p_1\\ne p_2",
+      "nullWords": "The proportion of patients alive 6 months after surgery is the same with both transport methods.",
+      "alternativeWords": "The proportion of patients alive 6 months after surgery differs between the transport methods."
+     },
+     "steps": [
+      {
+       "title": "State the procedure and the null hypothesis",
+       "general": [
+        "\\hat p_1-\\hat p_2\\pm z_\\alpha\\,s_{\\hat p_1-\\hat p_2}"
+       ],
+       "work": [
+        "n_1=82+11=93,\\qquad n_2=72+26=98"
+       ],
+       "words": "The outcome is alive or not alive, so the procedure is a confidence interval for the difference of two proportions. The null hypothesis is that 6-month survival is the same with both transport methods."
+      },
+      {
+       "title": "Sample and pooled proportions",
+       "general": [
+        "\\hat p_i=\\frac{m_i}{n_i}",
+        "\\hat p=\\frac{m_1+m_2}{n_1+n_2}"
+       ],
+       "work": [
+        "\\hat p_1=\\frac{82}{93}=0.8817204,\\qquad \\hat p_2=\\frac{72}{98}=0.7346939",
+        "1-\\hat p=1-0.8062827=0.1937173",
+        "\\hat p=\\frac{82+72}{93+98}=\\frac{154}{191}=0.8062827"
+       ],
+       "words": "Group 1 is warm and beating and group 2 is stopped and on ice. Each group total adds the alive and not alive counts."
+      },
+      {
+       "title": "Difference and standard error",
+       "general": [
+        "s_{\\hat p_1-\\hat p_2}=\\sqrt{\\hat p(1-\\hat p)\\left(\\frac{1}{n_1}+\\frac{1}{n_2}\\right)}"
+       ],
+       "work": [
+        "\\hat p_1-\\hat p_2=0.8817204-0.7346939=0.1470266",
+        "s_{\\hat p_1-\\hat p_2}=\\sqrt{0.8062827(0.1937173)\\left(\\frac{1}{93}+\\frac{1}{98}\\right)}=0.0572124"
+       ],
+       "words": "The standard error uses the pooled proportion from both groups together."
+      },
+      {
+       "title": "95% interval",
+       "general": [
+        "(\\hat p_1-\\hat p_2)-z_\\alpha\\,s_{\\hat p_1-\\hat p_2}<p_1-p_2<(\\hat p_1-\\hat p_2)+z_\\alpha\\,s_{\\hat p_1-\\hat p_2}"
+       ],
+       "work": [
+        "z_{0.05}=t_{0.05}(\\infty)=1.96",
+        "1.96(0.0572124)=0.1121363",
+        "0.0348903<p_1-p_2<0.2591629"
+       ],
+       "words": "A difference of proportions is Normally distributed, so the cutoff comes from the infinity row."
+      },
+      {
+       "title": "99% interval",
+       "general": [
+        "(\\hat p_1-\\hat p_2)-z_\\alpha\\,s_{\\hat p_1-\\hat p_2}<p_1-p_2<(\\hat p_1-\\hat p_2)+z_\\alpha\\,s_{\\hat p_1-\\hat p_2}"
+       ],
+       "work": [
+        "z_{0.01}=t_{0.01}(\\infty)=2.5758",
+        "2.5758(0.0572124)=0.1473677",
+        "-0.0003411<p_1-p_2<0.2943943"
+       ],
+       "words": "Only the cutoff changes, so the 99% interval is wider around the same center."
+      },
+      {
+       "title": "Decision from the two intervals",
+       "general": [
+        "0\\notin CI_{95}\\ \\text{and}\\ 0\\in CI_{99}"
+       ],
+       "work": [
+        "0.01<P<0.05"
+       ],
+       "words": "The 95% interval excludes 0, so the difference is significant at 0.05. The 99% interval includes 0, so it is not significant at 0.01."
+      }
+     ],
+     "conclusion": "The 95% interval for warm and beating minus stopped and on ice is 0.0349 to 0.2592, and the 99% interval is \\(-0.0003\\) to 0.2944. Six-month survival is higher with the warm and beating method at the 0.05 level, but not at the 0.01 level (0.01 < P < 0.05)."
+    }
    }
   },
   {
@@ -421,7 +646,107 @@
       "equals": 3.711,
       "tol": 0.001
      }
-    ]
+    ],
+    "case": {
+     "title": "Fasting glucose with a glucose-lowering drug",
+     "context": "A trial of 1,700 pre-diabetic participants compared a glucose-lowering drug with placebo, with 850 participants in each group. Fasting glucose was measured in mg/dL.",
+     "table": {
+      "headers": [
+       "Group",
+       "n",
+       "Mean (mg/dL)",
+       "SD (mg/dL)"
+      ],
+      "rows": [
+       [
+        "Placebo",
+        850,
+        112.4,
+        4.7
+       ],
+       [
+        "Drug",
+        850,
+        109.1,
+        3.9
+       ]
+      ]
+     },
+     "tasks": [
+      "Find the 95% confidence interval of the difference in mean fasting glucose between placebo and drug.",
+      "Is this difference statistically significant at a level of significance of 0.05?"
+     ],
+     "hypotheses": {
+      "null": "H_0:\\mu_1=\\mu_2",
+      "alternative": "H_A:\\mu_1\\ne\\mu_2",
+      "nullWords": "There is no difference in mean fasting glucose between the drug and placebo.",
+      "alternativeWords": "Mean fasting glucose differs between the drug and placebo."
+     },
+     "steps": [
+      {
+       "title": "Procedure and null hypothesis",
+       "general": [
+        "H_0:\\ \\mu_1-\\mu_2=0"
+       ],
+       "work": [],
+       "words": "The procedure is a 95% confidence interval for the true difference of population means. The null hypothesis is that mean fasting glucose is the same with the drug and with placebo."
+      },
+      {
+       "title": "Pooled variance",
+       "general": [
+        "s^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}"
+       ],
+       "work": [
+        "s^2=\\frac{4.7^2+3.9^2}{2}=\\frac{22.09+15.21}{2}=18.65\\ (\\text{mg/dL})^2"
+       ],
+       "words": "With 850 in each group the weights are equal, so the pooled variance is the plain average of the two variances."
+      },
+      {
+       "title": "Standard error of the difference",
+       "general": [
+        "s_{\\bar x_1-\\bar x_2}=\\sqrt{\\frac{s^2}{n_1}+\\frac{s^2}{n_2}}"
+       ],
+       "work": [
+        "s_{\\bar x_1-\\bar x_2}=\\sqrt{\\frac{18.65}{850}+\\frac{18.65}{850}}=0.20948\\ \\text{mg/dL}"
+       ],
+       "words": "Very large groups make the standard error small."
+      },
+      {
+       "title": "Degrees of freedom and cutoff",
+       "general": [
+        "\\nu=n_1+n_2-2"
+       ],
+       "work": [
+        "\\nu=850+850-2=1698",
+        "t_{0.05}(200)=1.972,\\qquad t_{0.05}(\\infty)=1.9600"
+       ],
+       "words": "There is no row 1698. Row 200 is the safe choice and the infinity row is the Normal approximation."
+      },
+      {
+       "title": "Interval",
+       "general": [
+        "(\\bar x_1-\\bar x_2)-t_\\alpha(\\nu)\\,s_{\\bar x_1-\\bar x_2}<\\mu_1-\\mu_2<(\\bar x_1-\\bar x_2)+t_\\alpha(\\nu)\\,s_{\\bar x_1-\\bar x_2}"
+       ],
+       "work": [
+        "d=112.4-109.1=3.30\\ \\text{mg/dL}",
+        "\\text{row }200{:}\\ 3.30\\pm1.972(0.20948)\\Rightarrow 2.887<\\mu_1-\\mu_2<3.713",
+        "\\text{row }\\infty{:}\\ 3.30\\pm1.9600(0.20948)\\Rightarrow 2.889<\\mu_1-\\mu_2<3.711"
+       ],
+       "words": "The two intervals differ by about 0.002 mg/dL at each end."
+      },
+      {
+       "title": "Decision",
+       "general": [
+        "L>0\\ \\text{or}\\ U<0\\ \\Rightarrow\\ \\text{reject }H_0"
+       ],
+       "work": [
+        "P<0.05"
+       ],
+       "words": "Neither interval includes 0, so the null hypothesis is rejected and the drug lowers mean fasting glucose."
+      }
+     ],
+     "conclusion": "The 95% confidence interval for placebo minus drug is 2.887 to 3.713 mg/dL with row 200, and 2.889 to 3.711 mg/dL with the infinity row. It does not include 0, so mean fasting glucose is lower with the drug (P < 0.05)."
+    }
    }
   },
   {
@@ -540,7 +865,91 @@
       "equals": 121.59,
       "tol": 0.001
      }
-    ]
+    ],
+    "case": {
+     "title": "LDL cholesterol on a new diet",
+     "context": "Sixteen adults followed a new diet for 12 weeks, and their LDL cholesterol was then measured. Assume that LDL cholesterol is Normally distributed.",
+     "table": {
+      "headers": [
+       "Group",
+       "n",
+       "Mean (mg/dL)",
+       "SD (mg/dL)"
+      ],
+      "rows": [
+       [
+        "Adults on the diet",
+        16,
+        112,
+        18
+       ]
+      ]
+     },
+     "tasks": [
+      "Find the 95% confidence interval of the mean LDL cholesterol of adults on this diet.",
+      "Is the mean LDL cholesterol different from 100 mg/dL at a level of significance of 0.05?"
+     ],
+     "hypotheses": {
+      "null": "H_0:\\mu=100\\ \\text{mg/dL}",
+      "alternative": "H_A:\\mu\\ne100\\ \\text{mg/dL}",
+      "nullWords": "The mean LDL cholesterol of adults on the diet is 100 mg/dL.",
+      "alternativeWords": "The mean LDL cholesterol of adults on the diet is different from 100 mg/dL."
+     },
+     "steps": [
+      {
+       "title": "Procedure and null hypothesis",
+       "general": [
+        "H_0:\\ \\mu=100\\ \\text{mg/dL}"
+       ],
+       "work": [],
+       "words": "The procedure is a 95% confidence interval for one population mean, checked for the reference 100 mg/dL. The null hypothesis is that mean LDL on the diet is 100 mg/dL."
+      },
+      {
+       "title": "Standard error",
+       "general": [
+        "s_{\\bar x}=\\frac{s}{\\sqrt n}"
+       ],
+       "work": [
+        "s_{\\bar x}=\\frac{18}{\\sqrt{16}}=4.5\\ \\text{mg/dL}"
+       ],
+       "words": "Dividing by the root of 16 turns the spread of single people into the spread of the mean."
+      },
+      {
+       "title": "Degrees of freedom and cutoff",
+       "general": [
+        "\\nu=n-1"
+       ],
+       "work": [
+        "\\nu=16-1=15",
+        "t_{0.05}(15)=2.131"
+       ],
+       "words": "Row 15 of the two-tailed t table in the 0.05 column gives the cutoff."
+      },
+      {
+       "title": "Interval",
+       "general": [
+        "\\bar x-t_\\alpha(\\nu)\\frac{s}{\\sqrt n}<\\mu<\\bar x+t_\\alpha(\\nu)\\frac{s}{\\sqrt n}"
+       ],
+       "work": [
+        "M=2.131(4.5)=9.5895",
+        "112-9.5895<\\mu<112+9.5895",
+        "102.41\\ \\text{mg/dL}<\\mu<121.59\\ \\text{mg/dL}"
+       ],
+       "words": "The interval is centered on the sample mean of 112 mg/dL."
+      },
+      {
+       "title": "Decision",
+       "general": [
+        "\\mu_0\\notin\\text{CI}"
+       ],
+       "work": [
+        "100<102.41\\Rightarrow P<0.05"
+       ],
+       "words": "The reference 100 mg/dL lies below the whole interval, so the null hypothesis is rejected."
+      }
+     ],
+     "conclusion": "The 95% confidence interval for mean LDL cholesterol on the diet is 102.41 to 121.59 mg/dL. It does not include 100 mg/dL, so mean LDL on the diet is higher than 100 mg/dL (P < 0.05)."
+    }
    }
   },
   {
@@ -673,7 +1082,107 @@
       "equals": 0.28783,
       "tol": 1e-05
      }
-    ]
+    ],
+    "case": {
+     "title": "Vomiting with a new antiemetic",
+     "context": "In a randomized trial of a new antiemetic, chemotherapy patients were given either the new drug or the standard drug, and vomiting within 24 hours was recorded.",
+     "table": {
+      "headers": [
+       "Drug",
+       "Vomited within 24 h",
+       "Did not vomit",
+       "Total"
+      ],
+      "rows": [
+       [
+        "Standard drug",
+        48,
+        67,
+        115
+       ],
+       [
+        "New drug",
+        30,
+        90,
+        120
+       ],
+       [
+        "Total",
+        78,
+        157,
+        235
+       ]
+      ]
+     },
+     "tasks": [
+      "Find the 95% confidence interval of the difference in the proportion of patients who vomited between the standard drug and the new drug.",
+      "Is this difference statistically significant at a level of significance of 0.05?"
+     ],
+     "hypotheses": {
+      "null": "H_0:p_1=p_2",
+      "alternative": "H_A:p_1\\ne p_2",
+      "nullWords": "The proportion of patients who vomit within 24 hours is the same with both drugs.",
+      "alternativeWords": "The proportion of patients who vomit within 24 hours differs between the drugs."
+     },
+     "steps": [
+      {
+       "title": "Procedure and null hypothesis",
+       "general": [
+        "H_0:\\ p_1-p_2=0"
+       ],
+       "work": [],
+       "words": "The procedure is a 95% confidence interval for the difference of two proportions. The null hypothesis is that the proportion of patients who vomit is the same with both drugs."
+      },
+      {
+       "title": "Sample and pooled proportions",
+       "general": [
+        "\\hat p_i=\\frac{m_i}{n_i}",
+        "\\hat p=\\frac{m_1+m_2}{n_1+n_2}"
+       ],
+       "work": [
+        "n_1=48+67=115,\\qquad n_2=30+90=120",
+        "\\hat p_1=\\frac{48}{115}=0.41739,\\qquad \\hat p_2=\\frac{30}{120}=0.25000",
+        "\\hat p=\\frac{48+30}{115+120}=\\frac{78}{235}=0.33191"
+       ],
+       "words": "Group 1 is the standard drug and group 2 is the new drug, matching the order in the question."
+      },
+      {
+       "title": "Standard error",
+       "general": [
+        "s_{\\hat p_1-\\hat p_2}=\\sqrt{\\hat p(1-\\hat p)\\left(\\frac{1}{n_1}+\\frac{1}{n_2}\\right)}"
+       ],
+       "work": [
+        "1-\\hat p=1-0.33191=0.66809",
+        "\\frac{1}{115}+\\frac{1}{120}=0.0170290",
+        "s_{\\hat p_1-\\hat p_2}=\\sqrt{0.33191(0.66809)\\left(\\frac{1}{115}+\\frac{1}{120}\\right)}=0.061450"
+       ],
+       "words": "The pooled proportion feeds one common binary variance."
+      },
+      {
+       "title": "Interval",
+       "general": [
+        "(\\hat p_1-\\hat p_2)-z_\\alpha\\,s_{\\hat p_1-\\hat p_2}<p_1-p_2<(\\hat p_1-\\hat p_2)+z_\\alpha\\,s_{\\hat p_1-\\hat p_2}"
+       ],
+       "work": [
+        "\\hat p_1-\\hat p_2=0.41739-0.25000=0.16739",
+        "M=1.96(0.061450)=0.12044",
+        "0.04695<p_1-p_2<0.28783"
+       ],
+       "words": "The margin is the Normal cutoff times the standard error."
+      },
+      {
+       "title": "Decision",
+       "general": [
+        "L>0\\ \\text{or}\\ U<0\\ \\Rightarrow\\ \\text{reject }H_0"
+       ],
+       "work": [
+        "P<0.05"
+       ],
+       "words": "Both limits are positive, so fewer patients vomit with the new drug."
+      }
+     ],
+     "conclusion": "The 95% confidence interval for standard minus new is 0.047 to 0.288. It does not include 0, so the proportion of patients who vomit is lower with the new drug (P < 0.05)."
+    }
    }
   },
   {
@@ -788,7 +1297,97 @@
       "equals": 0.6284,
       "tol": 0.0001
      }
-    ]
+    ],
+    "case": {
+     "title": "Migraine and poor sleep",
+     "context": "In a survey of 400 randomly chosen adults with migraine, each adult reported whether their headaches were worse during periods of poor sleep.",
+     "table": {
+      "headers": [
+       "Response",
+       "Number of adults"
+      ],
+      "rows": [
+       [
+        "Headaches worse with poor sleep",
+        232
+       ],
+       [
+        "Headaches not worse with poor sleep",
+        168
+       ],
+       [
+        "Total",
+        400
+       ]
+      ]
+     },
+     "tasks": [
+      "Find the 95% confidence interval of the proportion of adults with migraine who report worse headaches with poor sleep.",
+      "Is this proportion different from one half at a level of significance of 0.05?"
+     ],
+     "hypotheses": {
+      "null": "H_0:p=0.5",
+      "alternative": "H_A:p\\ne0.5",
+      "nullWords": "Half of adults with migraine report worse headaches with poor sleep.",
+      "alternativeWords": "The proportion of adults with migraine who report worse headaches with poor sleep is different from one half."
+     },
+     "steps": [
+      {
+       "title": "Procedure and null hypothesis",
+       "general": [
+        "H_0:\\ p=0.5"
+       ],
+       "work": [],
+       "words": "The procedure is a 95% confidence interval for one proportion, checked for 0.5. The null hypothesis is that half of adults with migraine report worse headaches with poor sleep."
+      },
+      {
+       "title": "Sample proportion",
+       "general": [
+        "\\hat p=\\frac{m}{n}"
+       ],
+       "work": [
+        "\\hat p=\\frac{232}{400}=0.580"
+       ],
+       "words": "The sample proportion is the center of the interval."
+      },
+      {
+       "title": "Standard error",
+       "general": [
+        "s_{\\hat p}=\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}}"
+       ],
+       "work": [
+        "1-\\hat p=1-0.580=0.420",
+        "\\frac{0.580(0.420)}{400}=0.000609",
+        "s_{\\hat p}=\\sqrt{\\frac{0.580(0.420)}{400}}=0.024678"
+       ],
+       "words": "The standard error shrinks as the survey grows."
+      },
+      {
+       "title": "Interval",
+       "general": [
+        "\\hat p-z_\\alpha\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}}<p<\\hat p+z_\\alpha\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}}"
+       ],
+       "work": [
+        "z_{0.05}=t_{0.05}(\\infty)=1.96",
+        "M=1.96(0.024678)=0.048369",
+        "0.580-0.048369<p<0.580+0.048369",
+        "0.5316<p<0.6284"
+       ],
+       "words": "The margin of error is about 4.8 percentage points."
+      },
+      {
+       "title": "Decision",
+       "general": [
+        "p_0\\notin\\text{CI}"
+       ],
+       "work": [
+        "0.5<0.5316\\Rightarrow P<0.05"
+       ],
+       "words": "One half lies below the whole interval, so the null hypothesis is rejected."
+      }
+     ],
+     "conclusion": "The 95% confidence interval for the proportion is 0.532 to 0.628. It does not include 0.5, so more than half of adults with migraine report worse headaches with poor sleep (P < 0.05)."
+    }
    }
   },
   {
@@ -915,7 +1514,104 @@
       "equals": 7.0801,
       "tol": 0.0001
      }
-    ]
+    ],
+    "case": {
+     "title": "A reported interval for blood pressure reduction",
+     "context": "A study of 40 patients given an antihypertensive drug and 40 patients given placebo reported a 95% confidence interval for the difference in mean reduction of systolic blood pressure between drug and placebo.",
+     "table": {
+      "headers": [
+       "Reported value",
+       "Drug minus placebo"
+      ],
+      "rows": [
+       [
+        "Patients given the drug",
+        40
+       ],
+       [
+        "Patients given placebo",
+        40
+       ],
+       [
+        "Lower limit of the 95% CI (mm Hg)",
+        0.8
+       ],
+       [
+        "Upper limit of the 95% CI (mm Hg)",
+        6.2
+       ]
+      ]
+     },
+     "tasks": [
+      "Is this difference statistically significant at a level of significance of 0.05?",
+      "Find the 99% confidence interval of the same difference.",
+      "Is this difference statistically significant at a level of significance of 0.01?"
+     ],
+     "hypotheses": {
+      "null": "H_0:\\mu_1=\\mu_2",
+      "alternative": "H_A:\\mu_1\\ne\\mu_2",
+      "nullWords": "There is no difference in mean reduction of systolic blood pressure between drug and placebo.",
+      "alternativeWords": "Mean reduction of systolic blood pressure differs between drug and placebo."
+     },
+     "steps": [
+      {
+       "title": "Decision at 0.05",
+       "general": [
+        "L>0\\ \\text{or}\\ U<0\\ \\Rightarrow\\ \\text{reject }H_0"
+       ],
+       "work": [
+        "0<0.8\\Rightarrow P<0.05"
+       ],
+       "words": "The reported 95% interval lies entirely above 0, so the difference is significant at 0.05."
+      },
+      {
+       "title": "Center and margin",
+       "general": [
+        "d=\\frac{L+U}{2},\\quad M=\\frac{U-L}{2}"
+       ],
+       "work": [
+        "d=\\frac{0.8+6.2}{2}=3.5\\ \\text{mm Hg}",
+        "M=\\frac{6.2-0.8}{2}=2.7\\ \\text{mm Hg}"
+       ],
+       "words": "The observed difference in mean reduction is 3.5 mm Hg."
+      },
+      {
+       "title": "Degrees of freedom and standard error",
+       "general": [
+        "\\nu=n_1+n_2-2",
+        "s_d=\\frac{M}{t_{0.05}(\\nu)}"
+       ],
+       "work": [
+        "\\nu=40+40-2=78,\\qquad t_{0.05}(78)=1.991",
+        "s_d=\\frac{2.7}{1.991}=1.3561\\ \\text{mm Hg}"
+       ],
+       "words": "Row 78 is printed in the t table, so its 0.05 cutoff recovers the standard error."
+      },
+      {
+       "title": "99% interval",
+       "general": [
+        "d\\pm t_{0.01}(\\nu)\\,s_d"
+       ],
+       "work": [
+        "t_{0.01}(78)=2.640",
+        "M_{99}=2.640(1.3561)=3.5801",
+        "-0.08\\ \\text{mm Hg}<\\mu_1-\\mu_2<7.08\\ \\text{mm Hg}"
+       ],
+       "words": "The 99% interval is wider and now crosses 0."
+      },
+      {
+       "title": "Decision at 0.01",
+       "general": [
+        "L\\le0\\le U\\ \\Rightarrow\\ \\text{do not reject }H_0"
+       ],
+       "work": [
+        "0.01<P<0.05"
+       ],
+       "words": "Zero lies inside the 99% interval, so the difference is not significant at 0.01."
+      }
+     ],
+     "conclusion": "The 95% interval of 0.8 to 6.2 mm Hg excludes 0, so the drug reduces systolic blood pressure more than placebo at the 0.05 level. The 99% interval of \\(-0.08\\) to 7.08 mm Hg includes 0, so the difference is not significant at 0.01 (0.01 < P < 0.05)."
+    }
    }
   },
   {
@@ -1033,7 +1729,98 @@
       "equals": -3.74,
       "tol": 0.005
      }
-    ]
+    ],
+    "case": {
+     "title": "Reading time with CARP, difference in the other order",
+     "context": "A radiologist read 250 mammograms using a conventional reading protocol and 250 mammograms using a computer-assisted reading protocol called CARP.",
+     "table": {
+      "headers": [
+       "Protocol",
+       "n",
+       "Mean (seconds)",
+       "SD (seconds)"
+      ],
+      "rows": [
+       [
+        "Conventional",
+        250,
+        65.32,
+        1.98
+       ],
+       [
+        "CARP",
+        250,
+        61.22,
+        "2.10"
+       ]
+      ]
+     },
+     "tasks": [
+      "Find the 95% confidence interval of the difference in mean reading time between CARP and the conventional reading protocol.",
+      "Is this difference statistically significant at a level of significance of 0.05?"
+     ],
+     "hypotheses": {
+      "null": "H_0:\\mu_{\\text{CARP}}=\\mu_{\\text{conv}}",
+      "alternative": "H_A:\\mu_{\\text{CARP}}\\ne\\mu_{\\text{conv}}",
+      "nullWords": "There is no difference in mean reading time between CARP and the conventional reading protocol.",
+      "alternativeWords": "Mean reading time differs between CARP and the conventional reading protocol."
+     },
+     "steps": [
+      {
+       "title": "Procedure and null hypothesis",
+       "general": [
+        "H_0:\\ \\mu_{\\text{CARP}}-\\mu_{\\text{conv}}=0"
+       ],
+       "work": [],
+       "words": "The procedure is a 95% confidence interval for the true difference of population means. The null hypothesis is that mean reading time is the same with CARP and with the conventional protocol."
+      },
+      {
+       "title": "Pooled variance and standard error",
+       "general": [
+        "s^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}",
+        "s_{\\bar x_1-\\bar x_2}=\\sqrt{\\frac{s^2}{n_1}+\\frac{s^2}{n_2}}"
+       ],
+       "work": [
+        "s^2=\\frac{1.98^2+2.10^2}{2}=4.1652\\ \\text{s}^2",
+        "s_{\\bar x_1-\\bar x_2}=\\sqrt{\\frac{4.1652}{250}+\\frac{4.1652}{250}}=0.18254\\ \\text{s}"
+       ],
+       "words": "Equal groups of 250 make the pooled variance the plain average."
+      },
+      {
+       "title": "Degrees of freedom and cutoff",
+       "general": [
+        "\\nu=n_1+n_2-2"
+       ],
+       "work": [
+        "\\nu=498,\\qquad t_{0.05}(200)=1.972"
+       ],
+       "words": "Row 498 is not printed, so row 200 gives a slightly larger, safe cutoff."
+      },
+      {
+       "title": "Interval in the requested order",
+       "general": [
+        "d\\pm t_{0.05}(\\nu)\\,s_d"
+       ],
+       "work": [
+        "d=61.22-65.32=-4.10\\ \\text{s}",
+        "M=1.972(0.18254)=0.35997\\ \\text{s}",
+        "-4.46\\ \\text{s}<\\mu_{\\text{CARP}}-\\mu_{\\text{conv}}<-3.74\\ \\text{s}"
+       ],
+       "words": "These are the limits 3.74 to 4.46 s with their signs flipped and their places swapped."
+      },
+      {
+       "title": "Decision",
+       "general": [
+        "L>0\\ \\text{or}\\ U<0\\ \\Rightarrow\\ \\text{reject }H_0"
+       ],
+       "work": [
+        "U=-3.74<0\\Rightarrow P<0.05"
+       ],
+       "words": "The whole interval lies below 0, so CARP reading time is shorter."
+      }
+     ],
+     "conclusion": "The 95% confidence interval for CARP minus conventional is \\(-4.46\\) s to \\(-3.74\\) s. It does not include 0, so mean reading time is shorter with CARP (P < 0.05)."
+    }
    }
   }
  ],
@@ -1051,7 +1838,98 @@
         "220\\pm2.101(89.867)\\Rightarrow 31.2<\\mu_1-\\mu_2<408.8\\ \\text{mL/day}"
        ]
       }
-     ]
+     ],
+     "case": {
+      "title": "Urine production with a diuretic",
+      "context": "Urine production was measured in 10 people given a diuretic and 10 people given a placebo.",
+      "table": {
+       "headers": [
+        "Group",
+        "n",
+        "Mean (mL/day)",
+        "SD (mL/day)"
+       ],
+       "rows": [
+        [
+         "Diuretic",
+         10,
+         "1,400",
+         245
+        ],
+        [
+         "Placebo",
+         10,
+         "1,180",
+         144
+        ]
+       ]
+      },
+      "tasks": [
+       "Find the 95% confidence interval of the difference in mean urine production between diuretic and placebo."
+      ],
+      "hypotheses": {
+       "null": "H_0:\\mu_1=\\mu_2",
+       "alternative": "H_A:\\mu_1\\ne\\mu_2",
+       "nullWords": "There is no difference in mean urine production between the diuretic and placebo.",
+       "alternativeWords": "Mean urine production differs between the diuretic and placebo."
+      },
+      "steps": [
+       {
+        "title": "Pool the variances",
+        "general": [
+         "s^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}"
+        ],
+        "work": [
+         "s^2=\\frac{9(245)^2+9(144)^2}{18}=\\frac{60025+20736}{2}=40380.5\\ (\\text{mL/day})^2"
+        ],
+        "words": "With 10 people in each group the pooled variance is the plain average of the two variances."
+       },
+       {
+        "title": "Standard error of the difference",
+        "general": [
+         "s_{\\bar x_1-\\bar x_2}=\\sqrt{\\frac{s^2}{n_1}+\\frac{s^2}{n_2}}"
+        ],
+        "work": [
+         "s_{\\bar x_1-\\bar x_2}=\\sqrt{\\frac{2(40380.5)}{10}}=\\sqrt{8076.1}=89.867\\ \\text{mL/day}"
+        ],
+        "words": "The standard error measures how much the difference in sample means varies from sample to sample."
+       },
+       {
+        "title": "Degrees of freedom and cutoff",
+        "general": [
+         "\\nu=n_1+n_2-2"
+        ],
+        "work": [
+         "\\nu=10+10-2=18",
+         "t_{0.05}(18)=2.101"
+        ],
+        "words": "Row 18 of the two-tailed t table in the 0.05 column gives the cutoff."
+       },
+       {
+        "title": "Interval",
+        "general": [
+         "(\\bar x_1-\\bar x_2)-t_\\alpha(\\nu)\\,s_{\\bar x_1-\\bar x_2}<\\mu_1-\\mu_2<(\\bar x_1-\\bar x_2)+t_\\alpha(\\nu)\\,s_{\\bar x_1-\\bar x_2}"
+        ],
+        "work": [
+         "d=1400-1180=220\\ \\text{mL/day}",
+         "M=2.101(89.867)=188.8\\ \\text{mL/day}",
+         "31.2\\ \\text{mL/day}<\\mu_1-\\mu_2<408.8\\ \\text{mL/day}"
+        ],
+        "words": "The margin is added to and subtracted from the observed difference."
+       },
+       {
+        "title": "Decide",
+        "general": [
+         "0\\notin\\text{CI}\\Rightarrow\\text{reject }H_0"
+        ],
+        "work": [
+         "0\\notin(31.2,\\ 408.8)\\Rightarrow P<0.05"
+        ],
+        "words": "The interval does not include 0, so the difference is significant at the 0.05 level."
+       }
+      ],
+      "conclusion": "The 95% confidence interval for diuretic minus placebo is 31.2 to 408.8 mL/day. It excludes 0, so the diuretic raises mean urine production (P < 0.05)."
+     }
     },
     {
      "q": "Why are the degrees of freedom for the interval of two means equal to n1 + n2 - 2?",
@@ -1090,7 +1968,66 @@
         "67\\pm2.262\\frac{9}{\\sqrt{10}}=67\\pm6.44"
        ]
       }
-     ]
+     ],
+     "case": {
+      "title": "Heart rate of ten students",
+      "context": "The resting heart rate of ten students was measured in beats/min. Assume that heart rate is Normally distributed.",
+      "table": {
+       "headers": [
+        "Group",
+        "n",
+        "Mean (beats/min)",
+        "SD (beats/min)"
+       ],
+       "rows": [
+        [
+         "Students",
+         10,
+         67,
+         9
+        ]
+       ]
+      },
+      "tasks": [
+       "Find the 95% confidence interval of the mean heart rate."
+      ],
+      "steps": [
+       {
+        "title": "Standard error",
+        "general": [
+         "s_{\\bar x}=\\frac{s}{\\sqrt n}"
+        ],
+        "work": [
+         "s_{\\bar x}=\\frac{9}{\\sqrt{10}}=2.846\\ \\text{beats/min}"
+        ],
+        "words": "Dividing by the root of 10 turns the spread of single students into the spread of the mean."
+       },
+       {
+        "title": "Degrees of freedom and cutoff",
+        "general": [
+         "\\nu=n-1"
+        ],
+        "work": [
+         "\\nu=10-1=9",
+         "t_{0.05}(9)=2.262"
+        ],
+        "words": "Row 9 of the two-tailed t table in the 0.05 column gives the cutoff."
+       },
+       {
+        "title": "Interval",
+        "general": [
+         "\\bar x-t_\\alpha(\\nu)\\frac{s}{\\sqrt n}<\\mu<\\bar x+t_\\alpha(\\nu)\\frac{s}{\\sqrt n}"
+        ],
+        "work": [
+         "M=2.262(2.846)=6.44\\ \\text{beats/min}",
+         "67-6.44<\\mu<67+6.44",
+         "60.6\\ \\text{beats/min}<\\mu<73.4\\ \\text{beats/min}"
+        ],
+        "words": "The interval is centered on the sample mean of 67 beats/min."
+       }
+      ],
+      "conclusion": "The 95% confidence interval of the mean heart rate is 60.6 to 73.4 beats/min."
+     }
     },
     {
      "q": "Among 500 college students, 177 reported taking a non-prescribed stimulant during the past year. Find the 95% confidence interval of the proportion of students who take a non-prescribed stimulant.",
@@ -1101,7 +2038,69 @@
         "0.354\\pm1.96\\sqrt{\\frac{0.354(0.646)}{500}}=0.354\\pm0.0419"
        ]
       }
-     ]
+     ],
+     "case": {
+      "title": "Non-prescribed stimulant use",
+      "context": "Among 500 college students, each student reported whether they took a non-prescribed stimulant during the past year.",
+      "table": {
+       "headers": [
+        "Response",
+        "Number of students"
+       ],
+       "rows": [
+        [
+         "Took a non-prescribed stimulant",
+         177
+        ],
+        [
+         "Did not",
+         323
+        ],
+        [
+         "Total",
+         500
+        ]
+       ]
+      },
+      "tasks": [
+       "Find the 95% confidence interval of the proportion of students who take a non-prescribed stimulant."
+      ],
+      "steps": [
+       {
+        "title": "Sample proportion",
+        "general": [
+         "\\hat p=\\frac{m}{n}"
+        ],
+        "work": [
+         "\\hat p=\\frac{177}{500}=0.354"
+        ],
+        "words": "The sample proportion is the center of the interval."
+       },
+       {
+        "title": "Standard error",
+        "general": [
+         "s_{\\hat p}=\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}}"
+        ],
+        "work": [
+         "s_{\\hat p}=\\sqrt{\\frac{0.354(0.646)}{500}}=0.021386"
+        ],
+        "words": "The standard error uses the sample proportion and its complement."
+       },
+       {
+        "title": "Interval",
+        "general": [
+         "\\hat p-z_\\alpha\\,s_{\\hat p}<p<\\hat p+z_\\alpha\\,s_{\\hat p}"
+        ],
+        "work": [
+         "z_{0.05}=t_{0.05}(\\infty)=1.96",
+         "M=1.96(0.021386)=0.0419",
+         "0.312<p<0.396"
+        ],
+        "words": "A proportion from a large sample is Normally distributed, so the cutoff comes from the infinity row."
+       }
+      ],
+      "conclusion": "The 95% confidence interval of the proportion of students who take a non-prescribed stimulant is 0.312 to 0.396."
+     }
     },
     {
      "q": "Which standard error goes with a confidence interval for the difference of two proportions?",
@@ -1130,7 +2129,72 @@
         "0.01<P<0.05"
        ]
       }
-     ]
+     ],
+     "case": {
+      "title": "Significance from two reported intervals",
+      "context": "Two confidence intervals were reported for the same difference in proportions.",
+      "table": {
+       "headers": [
+        "Interval",
+        "Lower limit",
+        "Upper limit"
+       ],
+       "rows": [
+        [
+         "95% confidence interval",
+         0.0349,
+         0.2592
+        ],
+        [
+         "99% confidence interval",
+         -0.0003,
+         0.2944
+        ]
+       ]
+      },
+      "tasks": [
+       "Using only these intervals, is the difference statistically significant with P < 0.05? With P < 0.01?"
+      ],
+      "hypotheses": {
+       "null": "H_0:p_1=p_2",
+       "alternative": "H_A:p_1\\ne p_2",
+       "nullWords": "The two population proportions are equal.",
+       "alternativeWords": "The two population proportions differ."
+      },
+      "steps": [
+       {
+        "title": "Check the 95% interval",
+        "general": [
+         "0\\notin CI_{95}\\Rightarrow P<0.05"
+        ],
+        "work": [
+         "0<0.0349\\Rightarrow 0\\notin(0.0349,\\ 0.2592)"
+        ],
+        "words": "The whole 95% interval lies above 0, so the difference is significant at 0.05."
+       },
+       {
+        "title": "Check the 99% interval",
+        "general": [
+         "0\\in CI_{99}\\Rightarrow P>0.01"
+        ],
+        "work": [
+         "-0.0003<0<0.2944"
+        ],
+        "words": "The 99% interval includes 0, so the difference is not significant at 0.01."
+       },
+       {
+        "title": "P range",
+        "general": [
+         "0.01<P<0.05"
+        ],
+        "work": [
+         "0.01<P<0.05"
+        ],
+        "words": "Together the two intervals place P between 0.01 and 0.05."
+       }
+      ],
+      "conclusion": "The difference is significant at 0.05 but not at 0.01, because 0 lies outside the 95% interval and inside the 99% interval (0.01 < P < 0.05)."
+     }
     },
     {
      "q": "A 95% confidence interval for one proportion is 0.312 to 0.396. Is the proportion different from one half at a level of significance of 0.05?",
@@ -1139,7 +2203,67 @@
        "text": "Yes, the proportion is below one half. This is because the null value for this question is 0.5, and 0.5 lies above the whole interval.",
        "math": []
       }
-     ]
+     ],
+     "case": {
+      "title": "A proportion against one half",
+      "context": "A 95% confidence interval was reported for one proportion.",
+      "table": {
+       "headers": [
+        "Interval",
+        "Lower limit",
+        "Upper limit"
+       ],
+       "rows": [
+        [
+         "95% confidence interval",
+         0.312,
+         0.396
+        ]
+       ]
+      },
+      "tasks": [
+       "Is the proportion different from one half at a level of significance of 0.05?"
+      ],
+      "hypotheses": {
+       "null": "H_0:p=0.5",
+       "alternative": "H_A:p\\ne0.5",
+       "nullWords": "The population proportion is one half.",
+       "alternativeWords": "The population proportion is different from one half."
+      },
+      "steps": [
+       {
+        "title": "Null value",
+        "general": [
+         "p_0=0.5"
+        ],
+        "work": [
+         "H_0:\\ p=0.5"
+        ],
+        "words": "The question compares the proportion with one half, so the null value is 0.5."
+       },
+       {
+        "title": "Compare with the interval",
+        "general": [
+         "p_0\\notin\\text{CI}\\Rightarrow\\text{reject }H_0"
+        ],
+        "work": [
+         "0.396<0.5"
+        ],
+        "words": "One half lies above the whole interval."
+       },
+       {
+        "title": "Decide",
+        "general": [
+         "P<0.05"
+        ],
+        "work": [
+         "0.5\\notin(0.312,\\ 0.396)\\Rightarrow P<0.05"
+        ],
+        "words": "The null value is outside the interval, so the null hypothesis is rejected."
+       }
+      ],
+      "conclusion": "The proportion is different from one half and lies below it, because 0.5 lies above the whole 95% interval of 0.312 to 0.396 (P < 0.05)."
+     }
     }
    ],
    "why": "The CARP question and the heart transport question both end with a significance decision made from the interval alone. Reading off the P range is graded."
@@ -1252,7 +2376,92 @@
      ],
      "words": "The interval excludes 0, so the null hypothesis of no difference is rejected."
     }
-   ]
+   ],
+   "case": {
+    "title": "Reading time with a computer-assisted mammogram protocol",
+    "context": "Radiologists read 250 mammograms with a conventional reading protocol and 250 mammograms with CARP, a computer-assisted reading protocol. Reading time was recorded in seconds.",
+    "table": {
+     "headers": [
+      "Protocol",
+      "n",
+      "Mean (seconds)",
+      "SD (seconds)"
+     ],
+     "rows": [
+      [
+       "Conventional",
+       250,
+       65.32,
+       1.98
+      ],
+      [
+       "CARP",
+       250,
+       61.22,
+       "2.10"
+      ]
+     ]
+    },
+    "tasks": [
+     "Find the 95% confidence interval of the difference in mean reading time between the conventional reading protocol and CARP.",
+     "Is this difference statistically significant at a level of significance of 0.05?"
+    ],
+    "hypotheses": {
+     "null": "H_0:\\mu_1=\\mu_2",
+     "alternative": "H_A:\\mu_1\\ne\\mu_2",
+     "nullWords": "There is no difference in mean reading time between the conventional reading protocol and CARP.",
+     "alternativeWords": "Mean reading time differs between the conventional reading protocol and CARP."
+    },
+    "steps": [
+     {
+      "title": "State the procedure and the null hypothesis",
+      "general": [
+       "(\\bar x_1-\\bar x_2)\\pm t_\\alpha(\\nu)\\,s_{\\bar x_1-\\bar x_2}"
+      ],
+      "work": [
+       "\\alpha=0.05"
+      ],
+      "words": "The procedure is the 95% confidence interval of the difference of two population means, checked for 0. The null hypothesis is that mean reading time is the same with both protocols."
+     },
+     {
+      "title": "Pooled variance and standard error",
+      "general": [
+       "s^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}",
+       "s_{\\bar x_1-\\bar x_2}=\\sqrt{\\frac{s^2}{n_1}+\\frac{s^2}{n_2}}"
+      ],
+      "work": [
+       "s^2=\\frac{1.98^2+2.10^2}{2}=4.165",
+       "s_{\\bar x_1-\\bar x_2}=\\sqrt{\\frac{4.165}{250}+\\frac{4.165}{250}}=0.1825\\ \\text{s}"
+      ],
+      "words": "Equal groups make the pooled variance the plain average."
+     },
+     {
+      "title": "Cutoff",
+      "general": [
+       "\\nu=n_1+n_2-2"
+      ],
+      "work": [
+       "\\nu=498,\\qquad t_{0.05}(200)=1.972"
+      ],
+      "words": "Row 498 is not printed, so row 200 is used."
+     },
+     {
+      "title": "Interval and decision",
+      "general": [
+       "(\\bar x_1-\\bar x_2)-t_\\alpha(\\nu)\\,s_{\\bar x_1-\\bar x_2}<\\mu_1-\\mu_2<(\\bar x_1-\\bar x_2)+t_\\alpha(\\nu)\\,s_{\\bar x_1-\\bar x_2}"
+      ],
+      "work": [
+       "\\bar x_1-\\bar x_2=65.32-61.22=4.10\\ \\text{s}",
+       "1.972(0.1825)=0.3599\\ \\text{s}",
+       "4.10-0.3599<\\mu_1-\\mu_2<4.10+0.3599",
+       "3.74<\\mu_1-\\mu_2<4.46",
+       "0\\notin(3.74,\\ 4.46)\\Rightarrow P<0.05"
+      ],
+      "words": "The interval excludes 0, so the null hypothesis of no difference is rejected."
+     }
+    ],
+    "conclusion": "The 95% confidence interval for conventional minus CARP is 3.74 s to 4.46 s. It does not include 0, so mean reading time is shorter with CARP (P < 0.05)."
+   }
   },
   {
    "kind": "calculation",
@@ -1298,7 +2507,122 @@
      ],
      "words": "Zero moves inside the interval at 99%, so P lies between 0.01 and 0.05."
     }
-   ]
+   ],
+   "case": {
+    "title": "Urine production with a diuretic, 99% interval",
+    "context": "Urine production was measured in 10 people given a diuretic and 10 people given placebo.",
+    "table": {
+     "headers": [
+      "Group",
+      "n",
+      "Mean (mL/day)",
+      "SD (mL/day)"
+     ],
+     "rows": [
+      [
+       "Diuretic",
+       10,
+       "1,400",
+       245
+      ],
+      [
+       "Placebo",
+       10,
+       "1,180",
+       144
+      ]
+     ]
+    },
+    "tasks": [
+     "Find the 99% confidence interval of the difference in mean urine production between the diuretic and placebo.",
+     "Is the difference statistically significant at a level of significance of 0.01?"
+    ],
+    "hypotheses": {
+     "null": "H_0:\\mu_1=\\mu_2",
+     "alternative": "H_A:\\mu_1\\ne\\mu_2",
+     "nullWords": "There is no difference in mean urine production between the diuretic and placebo.",
+     "alternativeWords": "Mean urine production differs between the diuretic and placebo."
+    },
+    "steps": [
+     {
+      "title": "State the procedure and the null hypothesis",
+      "general": [
+       "(\\bar x_1-\\bar x_2)\\pm t_\\alpha(\\nu)\\,s_{\\bar x_1-\\bar x_2}"
+      ],
+      "work": [
+       "\\alpha=0.01"
+      ],
+      "words": "The procedure is the 99% confidence interval of the difference of two population means, checked for 0. The null hypothesis is that mean urine production is the same with the diuretic and with placebo."
+     },
+     {
+      "title": "Pool the variances",
+      "general": [
+       "s^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}"
+      ],
+      "work": [
+       "s^2=\\frac{9(245)^2+9(144)^2}{18}=\\frac{60025+20736}{2}=40380.5\\ (\\text{mL/day})^2"
+      ],
+      "words": "With 10 people in each group the pooled variance is the plain average of the two variances."
+     },
+     {
+      "title": "Standard error of the difference",
+      "general": [
+       "s_{\\bar x_1-\\bar x_2}=\\sqrt{\\frac{s^2}{n_1}+\\frac{s^2}{n_2}}"
+      ],
+      "work": [
+       "s_{\\bar x_1-\\bar x_2}=\\sqrt{\\frac{40380.5}{10}+\\frac{40380.5}{10}}=\\sqrt{8076.1}=89.867\\ \\text{mL/day}"
+      ],
+      "words": "The standard error does not depend on the confidence level."
+     },
+     {
+      "title": "Degrees of freedom and 99% cutoff",
+      "general": [
+       "\\nu=n_1+n_2-2"
+      ],
+      "work": [
+       "\\nu=10+10-2=18",
+       "t_{0.01}(18)=2.878"
+      ],
+      "words": "Row 18 of the two-tailed t table in the 0.01 column gives the cutoff for a 99% interval."
+     },
+     {
+      "title": "Difference and margin",
+      "general": [
+       "d=\\bar x_1-\\bar x_2",
+       "M=t_{0.01}(\\nu)\\,s_{\\bar x_1-\\bar x_2}"
+      ],
+      "work": [
+       "d=1400-1180=220\\ \\text{mL/day}",
+       "M=2.878(89.867)=258.6\\ \\text{mL/day}"
+      ],
+      "words": "The margin of error is the cutoff times the standard error."
+     },
+     {
+      "title": "Interval",
+      "general": [
+       "(\\bar x_1-\\bar x_2)-t_\\alpha(\\nu)\\,s_{\\bar x_1-\\bar x_2}<\\mu_1-\\mu_2<(\\bar x_1-\\bar x_2)+t_\\alpha(\\nu)\\,s_{\\bar x_1-\\bar x_2}"
+      ],
+      "work": [
+       "220-258.6<\\mu_1-\\mu_2<220+258.6",
+       "-38.6\\ \\text{mL/day}<\\mu_1-\\mu_2<478.6\\ \\text{mL/day}"
+      ],
+      "words": "The lower limit is below 0 and the upper limit is above 0."
+     },
+     {
+      "title": "Decision and P range",
+      "general": [
+       "L\\le0\\le U\\ \\Rightarrow\\ \\text{do not reject }H_0"
+      ],
+      "work": [
+       "t_{0.05}(18)=2.101",
+       "220\\pm2.101(89.867)=220\\pm188.8\\Rightarrow 31.2<\\mu_1-\\mu_2<408.8",
+       "0.01<P<0.05"
+      ],
+      "words": "Zero lies inside the 99% interval, so the difference is not significant at 0.01. The 95% interval excludes 0, so P lies between 0.01 and 0.05."
+     }
+    ],
+    "conclusion": "The 99% confidence interval for diuretic minus placebo is \\(-38.6\\) to 478.6 mL/day. It includes 0, so the difference in mean urine production is not significant at 0.01, although the 95% interval excludes 0 (0.01 < P < 0.05)."
+   }
   },
   {
    "kind": "concept",
@@ -1321,7 +2645,110 @@
       "\\nu=8+14-2=20,\\qquad t_{0.05}(20)=2.086"
      ]
     }
-   ]
+   ],
+   "case": {
+    "title": "Urine production with groups of 8 and 14",
+    "context": "The urine production study is repeated with 8 people given the diuretic and 14 people given placebo. The group means and standard deviations are the same as before.",
+    "table": {
+     "headers": [
+      "Group",
+      "n",
+      "Mean (mL/day)",
+      "SD (mL/day)"
+     ],
+     "rows": [
+      [
+       "Diuretic",
+       8,
+       "1,400",
+       245
+      ],
+      [
+       "Placebo",
+       14,
+       "1,180",
+       144
+      ]
+     ]
+    },
+    "tasks": [
+     "Find the 95% confidence interval of the difference in mean urine production between the diuretic and placebo.",
+     "Is this difference statistically significant at a level of significance of 0.05?"
+    ],
+    "hypotheses": {
+     "null": "H_0:\\mu_1=\\mu_2",
+     "alternative": "H_A:\\mu_1\\ne\\mu_2",
+     "nullWords": "There is no difference in mean urine production between the diuretic and placebo.",
+     "alternativeWords": "Mean urine production differs between the diuretic and placebo."
+    },
+    "steps": [
+     {
+      "title": "State the procedure and the null hypothesis",
+      "general": [
+       "(\\bar x_1-\\bar x_2)\\pm t_\\alpha(\\nu)\\,s_{\\bar x_1-\\bar x_2}"
+      ],
+      "work": [
+       "\\alpha=0.05"
+      ],
+      "words": "The procedure is the 95% confidence interval of the difference of two population means, checked for 0. The null hypothesis is that mean urine production is the same with the diuretic and with placebo."
+     },
+     {
+      "title": "Pool the variances with unequal weights",
+      "general": [
+       "s^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}"
+      ],
+      "work": [
+       "s^2=\\frac{(8-1)(245)^2+(14-1)(144)^2}{8+14-2}",
+       "s^2=\\frac{7(60025)+13(20736)}{20}=\\frac{420175+269568}{20}=34487.15\\ (\\text{mL/day})^2"
+      ],
+      "words": "The groups differ in size, so each variance is weighted by its own degrees of freedom, 7 and 13. The placebo variance gets the larger weight."
+     },
+     {
+      "title": "Standard error of the difference",
+      "general": [
+       "s_{\\bar x_1-\\bar x_2}=\\sqrt{\\frac{s^2}{n_1}+\\frac{s^2}{n_2}}"
+      ],
+      "work": [
+       "s_{\\bar x_1-\\bar x_2}=\\sqrt{\\frac{34487.15}{8}+\\frac{34487.15}{14}}=\\sqrt{4310.89+2463.37}=82.306\\ \\text{mL/day}"
+      ],
+      "words": "The pooled variance is divided by 8 and by 14 separately, so the smaller diuretic group adds the larger share."
+     },
+     {
+      "title": "Degrees of freedom and cutoff",
+      "general": [
+       "\\nu=n_1+n_2-2"
+      ],
+      "work": [
+       "\\nu=8+14-2=20",
+       "t_{0.05}(20)=2.086"
+      ],
+      "words": "Row 20 of the two-tailed t table in the 0.05 column gives the cutoff."
+     },
+     {
+      "title": "Difference, margin and interval",
+      "general": [
+       "(\\bar x_1-\\bar x_2)-t_\\alpha(\\nu)\\,s_{\\bar x_1-\\bar x_2}<\\mu_1-\\mu_2<(\\bar x_1-\\bar x_2)+t_\\alpha(\\nu)\\,s_{\\bar x_1-\\bar x_2}"
+      ],
+      "work": [
+       "d=1400-1180=220\\ \\text{mL/day}",
+       "M=2.086(82.306)=171.7\\ \\text{mL/day}",
+       "48.3\\ \\text{mL/day}<\\mu_1-\\mu_2<391.7\\ \\text{mL/day}"
+      ],
+      "words": "The interval is centered on the observed difference of 220 mL/day."
+     },
+     {
+      "title": "Decision",
+      "general": [
+       "L>0\\ \\text{or}\\ U<0\\ \\Rightarrow\\ \\text{reject }H_0"
+      ],
+      "work": [
+       "0\\notin(48.3,\\ 391.7)\\Rightarrow P<0.05"
+      ],
+      "words": "The interval does not include 0, so the null hypothesis is rejected at the 0.05 level."
+     }
+    ],
+    "conclusion": "With 8 and 14 people the pooled variance uses weights 7 and 13 and the cutoff comes from row 20. The 95% confidence interval for diuretic minus placebo is 48.3 to 391.7 mL/day, which excludes 0, so the diuretic raises mean urine production (P < 0.05)."
+   }
   },
   {
    "kind": "variation",
@@ -1333,7 +2760,116 @@
       "0.1470266\\pm1.6449(0.0572124)=0.1470266\\pm0.0941"
      ]
     }
-   ]
+   ],
+   "case": {
+    "title": "Heart transport method, 90% interval",
+    "context": "Six-month survival after heart-transplant surgery was compared between hearts transported warm and beating and hearts stopped and put on ice.",
+    "table": {
+     "headers": [
+      "Transport method",
+      "Alive at 6 months",
+      "Not alive at 6 months",
+      "Total"
+     ],
+     "rows": [
+      [
+       "Warm and beating",
+       82,
+       11,
+       93
+      ],
+      [
+       "Stopped and on ice",
+       72,
+       26,
+       98
+      ],
+      [
+       "Total",
+       154,
+       37,
+       191
+      ]
+     ]
+    },
+    "tasks": [
+     "Find the 90% confidence interval of the difference in the proportion of patients still alive 6 months after heart-transplant surgery between the warm and beating group and the stopped and on ice group."
+    ],
+    "hypotheses": {
+     "null": "H_0:p_1=p_2",
+     "alternative": "H_A:p_1\\ne p_2",
+     "nullWords": "The proportion of patients alive 6 months after surgery is the same with both transport methods.",
+     "alternativeWords": "The proportion of patients alive 6 months after surgery differs between the transport methods."
+    },
+    "steps": [
+     {
+      "title": "State the procedure and the null hypothesis",
+      "general": [
+       "\\hat p_1-\\hat p_2\\pm z_\\alpha\\,s_{\\hat p_1-\\hat p_2}"
+      ],
+      "work": [
+       "\\alpha=0.10"
+      ],
+      "words": "The procedure is a 90% confidence interval for the difference of two proportions. The null hypothesis is that 6-month survival is the same with both transport methods."
+     },
+     {
+      "title": "Sample and pooled proportions",
+      "general": [
+       "\\hat p_i=\\frac{m_i}{n_i}",
+       "\\hat p=\\frac{m_1+m_2}{n_1+n_2}"
+      ],
+      "work": [
+       "\\hat p_1=\\frac{82}{93}=0.8817204,\\qquad \\hat p_2=\\frac{72}{98}=0.7346939",
+       "\\hat p=\\frac{82+72}{93+98}=\\frac{154}{191}=0.8062827"
+      ],
+      "words": "Group 1 is warm and beating and group 2 is stopped and on ice. Each group total adds the alive and not alive counts."
+     },
+     {
+      "title": "Difference and standard error",
+      "general": [
+       "s_{\\hat p_1-\\hat p_2}=\\sqrt{\\hat p(1-\\hat p)\\left(\\frac{1}{n_1}+\\frac{1}{n_2}\\right)}"
+      ],
+      "work": [
+       "\\hat p_1-\\hat p_2=0.8817204-0.7346939=0.1470266",
+       "s_{\\hat p_1-\\hat p_2}=\\sqrt{0.8062827(0.1937173)\\left(\\frac{1}{93}+\\frac{1}{98}\\right)}=0.0572124"
+      ],
+      "words": "The standard error uses the pooled proportion from both groups together."
+     },
+     {
+      "title": "90% cutoff",
+      "general": [
+       "z_{0.10}=t_{0.10}(\\infty)"
+      ],
+      "work": [
+       "z_{0.10}=1.6449"
+      ],
+      "words": "A 90% interval leaves 0.10 in the two tails, so the cutoff comes from the 0.10 column of the infinity row."
+     },
+     {
+      "title": "Interval",
+      "general": [
+       "(\\hat p_1-\\hat p_2)-z_\\alpha\\,s_{\\hat p_1-\\hat p_2}<p_1-p_2<(\\hat p_1-\\hat p_2)+z_\\alpha\\,s_{\\hat p_1-\\hat p_2}"
+      ],
+      "work": [
+       "M=1.6449(0.0572124)=0.0941",
+       "0.1470266-0.0941<p_1-p_2<0.1470266+0.0941",
+       "0.053<p_1-p_2<0.241"
+      ],
+      "words": "Only the cutoff changes, so the 90% interval is narrower than the 95% interval around the same center."
+     },
+     {
+      "title": "Decision",
+      "general": [
+       "L>0\\ \\text{or}\\ U<0\\ \\Rightarrow\\ \\text{reject }H_0"
+      ],
+      "work": [
+       "0\\notin(0.053,\\ 0.241)\\Rightarrow P<0.10"
+      ],
+      "words": "The interval does not include 0, so the difference is significant at the 0.10 level."
+     }
+    ],
+    "conclusion": "The 90% confidence interval for warm and beating minus stopped and on ice is 0.053 to 0.241. It does not include 0, so 6-month survival is higher with the warm and beating method (P < 0.10)."
+   }
   },
   {
    "kind": "calculation",
@@ -1345,7 +2881,93 @@
       "11.2\\pm2.131\\frac{1.6}{\\sqrt{16}}=11.2\\pm0.852"
      ]
     }
-   ]
+   ],
+   "case": {
+    "title": "Hemoglobin in chronic kidney disease",
+    "context": "Sixteen patients with chronic kidney disease had their hemoglobin measured in g/dL. Assume that hemoglobin is Normally distributed.",
+    "table": {
+     "headers": [
+      "Group",
+      "n",
+      "Mean (g/dL)",
+      "SD (g/dL)"
+     ],
+     "rows": [
+      [
+       "Chronic kidney disease",
+       16,
+       11.2,
+       1.6
+      ]
+     ]
+    },
+    "tasks": [
+     "Find the 95% confidence interval of the mean hemoglobin.",
+     "Is the mean different from 12 g/dL at a level of significance of 0.05?"
+    ],
+    "hypotheses": {
+     "null": "H_0:\\mu=12\\ \\text{g/dL}",
+     "alternative": "H_A:\\mu\\ne12\\ \\text{g/dL}",
+     "nullWords": "The mean hemoglobin of patients with chronic kidney disease is 12 g/dL.",
+     "alternativeWords": "The mean hemoglobin of patients with chronic kidney disease is different from 12 g/dL."
+    },
+    "steps": [
+     {
+      "title": "State the procedure and the null hypothesis",
+      "general": [
+       "\\bar x\\pm t_\\alpha(\\nu)\\frac{s}{\\sqrt n}"
+      ],
+      "work": [
+       "\\alpha=0.05"
+      ],
+      "words": "The procedure is a 95% confidence interval for one population mean, checked for the reference 12 g/dL. The null hypothesis is that mean hemoglobin is 12 g/dL."
+     },
+     {
+      "title": "Standard error",
+      "general": [
+       "s_{\\bar x}=\\frac{s}{\\sqrt n}"
+      ],
+      "work": [
+       "s_{\\bar x}=\\frac{1.6}{\\sqrt{16}}=\\frac{1.6}{4}=0.4\\ \\text{g/dL}"
+      ],
+      "words": "Dividing by the root of 16 turns the spread of single patients into the spread of the mean."
+     },
+     {
+      "title": "Degrees of freedom and cutoff",
+      "general": [
+       "\\nu=n-1"
+      ],
+      "work": [
+       "\\nu=16-1=15",
+       "t_{0.05}(15)=2.131"
+      ],
+      "words": "Row 15 of the two-tailed t table in the 0.05 column gives the cutoff."
+     },
+     {
+      "title": "Interval",
+      "general": [
+       "\\bar x-t_\\alpha(\\nu)\\frac{s}{\\sqrt n}<\\mu<\\bar x+t_\\alpha(\\nu)\\frac{s}{\\sqrt n}"
+      ],
+      "work": [
+       "M=2.131(0.4)=0.852\\ \\text{g/dL}",
+       "11.2-0.852<\\mu<11.2+0.852",
+       "10.35\\ \\text{g/dL}<\\mu<12.05\\ \\text{g/dL}"
+      ],
+      "words": "The interval is centered on the sample mean of 11.2 g/dL."
+     },
+     {
+      "title": "Decision",
+      "general": [
+       "\\mu_0\\in\\text{CI}\\Rightarrow\\text{do not reject }H_0"
+      ],
+      "work": [
+       "10.35<12<12.05\\Rightarrow P>0.05"
+      ],
+      "words": "The reference 12 g/dL lies inside the interval, so the null hypothesis is not rejected."
+     }
+    ],
+    "conclusion": "The 95% confidence interval for mean hemoglobin is 10.35 to 12.05 g/dL. It includes 12 g/dL, so these data do not show that mean hemoglobin differs from 12 g/dL (P > 0.05)."
+   }
   },
   {
    "kind": "concept",
@@ -1399,7 +3021,81 @@
       "2.89<\\mu_1-\\mu_2<3.71\\iff-3.71<\\mu_2-\\mu_1<-2.89"
      ]
     }
-   ]
+   ],
+   "case": {
+    "title": "Fasting glucose interval in the other order",
+    "context": "A trial compared fasting glucose between placebo and a glucose-lowering drug. The 95% confidence interval for placebo minus drug was reported.",
+    "table": {
+     "headers": [
+      "Reported value",
+      "Placebo minus drug (mg/dL)"
+     ],
+     "rows": [
+      [
+       "Lower limit of the 95% CI",
+       2.89
+      ],
+      [
+       "Upper limit of the 95% CI",
+       3.71
+      ]
+     ]
+    },
+    "tasks": [
+     "What is the 95% confidence interval for drug minus placebo?"
+    ],
+    "hypotheses": {
+     "null": "H_0:\\mu_1=\\mu_2",
+     "alternative": "H_A:\\mu_1\\ne\\mu_2",
+     "nullWords": "There is no difference in mean fasting glucose between the drug and placebo.",
+     "alternativeWords": "Mean fasting glucose differs between the drug and placebo."
+    },
+    "steps": [
+     {
+      "title": "Center and margin of the reported interval",
+      "general": [
+       "d=\\frac{L+U}{2},\\quad M=\\frac{U-L}{2}"
+      ],
+      "work": [
+       "d=\\frac{2.89+3.71}{2}=3.30\\ \\text{mg/dL}",
+       "M=\\frac{3.71-2.89}{2}=0.41\\ \\text{mg/dL}"
+      ],
+      "words": "The observed difference sits in the middle of the interval, and the margin is half its width."
+     },
+     {
+      "title": "Reverse the order of subtraction",
+      "general": [
+       "\\mu_2-\\mu_1=-(\\mu_1-\\mu_2)"
+      ],
+      "work": [
+       "d_{\\text{drug}-\\text{placebo}}=-3.30\\ \\text{mg/dL}"
+      ],
+      "words": "Reversing the order flips the sign of the difference, while the standard error and the margin stay the same."
+     },
+     {
+      "title": "Interval in the requested order",
+      "general": [
+       "-U<\\mu_2-\\mu_1<-L"
+      ],
+      "work": [
+       "-3.30-0.41<\\mu_2-\\mu_1<-3.30+0.41",
+       "-3.71\\ \\text{mg/dL}<\\mu_2-\\mu_1<-2.89\\ \\text{mg/dL}"
+      ],
+      "words": "The limits change sign and swap places, so the width stays 0.82 mg/dL."
+     },
+     {
+      "title": "Decision is unchanged",
+      "general": [
+       "L>0\\ \\text{or}\\ U<0\\ \\Rightarrow\\ \\text{reject }H_0"
+      ],
+      "work": [
+       "U=-2.89<0\\Rightarrow P<0.05"
+      ],
+      "words": "Both intervals exclude 0, so the conclusion about significance does not depend on the order."
+     }
+    ],
+    "conclusion": "The 95% confidence interval for drug minus placebo is \\(-3.71\\) to \\(-2.89\\) mg/dL. It excludes 0, so mean fasting glucose is lower with the drug (P < 0.05), the same conclusion as for placebo minus drug."
+   }
   }
  ]
 }
