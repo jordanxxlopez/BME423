@@ -4,7 +4,7 @@ Usage: python3 authoring/m3/final4/check_final4.py [id ...]
 import json, re, sys, math, pathlib, subprocess
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-ids = sys.argv[1:] or [p.stem for p in sorted(HERE.glob('*.json'))]
+ids = [a for a in sys.argv[1:] if not a.startswith('--')] or [p.stem for p in sorted(HERE.glob('*.json'))]
 COUNTS = {'heavy': ('ci slr paired mw friedman', (6, 8), (4, 5), (10, 12)), 'medium': ('mlr mcnemar wilcoxon kw survival', (4, 6), (3, 4), (7, 9)),
           'light': ('rmanova ml', (3, 4), (3, 3), (5, 6)), 'select': ('select', (6, 8), (3, 3), (12, 15))}
 MATH = re.compile(r'\\\(.*?\\\)')
@@ -43,6 +43,34 @@ def steps(where, st):
         TEX.extend(s.get('general', [])); TEX.extend(s.get('work', []))
         teach(f'{where}[{i}].words', s.get('words', ''))
 SAFE = {'math': math, 'abs': abs, 'round': round, 'sum': sum, 'min': min, 'max': max, 'sorted': sorted, 'len': len}
+NUM = re.compile(r'(?<![\w.])-?\d+(?:\.\d+)?')
+def case_check(w, c, qtext):
+    if not isinstance(c, dict): P.append(f'{w}: missing case'); return
+    for k in ('title', 'context', 'tasks', 'steps', 'conclusion'):
+        if not c.get(k): P.append(f'{w}.case: missing {k}')
+    if not (c.get('table') or c.get('rOutput')): P.append(f'{w}.case: no data table or R output')
+    t = c.get('table')
+    if t and (not t.get('headers') or not t.get('rows')): P.append(f'{w}.case: table needs headers and rows')
+    question(w + '.case.context', c.get('context'))
+    for i, x in enumerate(c.get('tasks') or []): question(f'{w}.case.tasks[{i}]', x)
+    for i, s in enumerate(c.get('steps') or []):
+        for k in ('title', 'general', 'work', 'words'):
+            if k not in s: P.append(f'{w}.case.steps[{i}]: missing {k}')
+        TEX.extend(s.get('general', [])); TEX.extend(s.get('work', []))
+        teach(f'{w}.case.steps[{i}].words', s.get('words', ''))
+        st = s.get('table')
+        if st and (not st.get('headers') or not st.get('rows')): P.append(f'{w}.case.steps[{i}]: step table needs headers and rows')
+    if len(c.get('steps') or []) < 3: P.append(f'{w}.case: fewer than 3 steps')
+    teach(w + '.case.conclusion', c.get('conclusion', ''))
+    h = c.get('hypotheses')
+    if h:
+        TEX.extend([h.get('null', ''), h.get('alternative', '')]); teach(w + '.case.nullWords', h.get('nullWords', '')); teach(w + '.case.alternativeWords', h.get('alternativeWords', ''))
+    data = json.dumps(t, ensure_ascii=False) + json.dumps(c.get('rOutput'), ensure_ascii=False) + c.get('context', '') + ' '.join(c.get('tasks') or [])
+    have = {x.replace('−', '-') for x in NUM.findall(data)} | {x.lstrip('0') for x in NUM.findall(data)}
+    lost = sorted({x for x in NUM.findall(qtext or '') if x not in have and x.lstrip('0') not in have and not re.fullmatch(r'-?\d', x)})
+    if lost: P.append(f'{w}.case: numbers in the question missing from the case data: {lost[:6]}')
+V2 = '--v2' in sys.argv
+ids = [i for i in ids if not i.startswith('--')]
 for uid in ids:
     try: u = json.loads((HERE / f'{uid}.json').read_text())
     except Exception as e: P.append(f'{uid}: cannot read ({e})'); continue
@@ -59,6 +87,7 @@ for uid in ids:
         question(w + '.example.question', ex.get('question'))
         steps(w + '.example.steps', ex.get('steps'))
         teach(w + '.example.answer', ex.get('answer', ''))
+        if V2 and uid != 'select': case_check(w + '.example', ex.get('case'), ex.get('question'))
         ver = ex.get('verify') or []
         if uid != 'select' and not ver: P.append(f'{w}: example has no verify entries')
         for j, vv in enumerate(ver):
@@ -70,12 +99,15 @@ for uid in ids:
         w = f'{uid}.objectives[{i}]'
         teach(w + '.objective', o.get('objective', '')); teach(w + '.why', o.get('why', ''))
         if not 2 <= len(o.get('questions', [])) <= 4: P.append(f'{w}: needs 2 to 4 questions')
-        for j, q in enumerate(o.get('questions', [])): question(f'{w}.questions[{j}].q', q.get('q')); teach(f'{w}.questions[{j}].a', q.get('a'))
+        for j, q in enumerate(o.get('questions', [])):
+            question(f'{w}.questions[{j}].q', q.get('q')); teach(f'{w}.questions[{j}].a', q.get('a'))
+            if V2 and len(NUM.findall(q.get('q') or '')) >= 3: case_check(f'{w}.questions[{j}]', q.get('case'), q.get('q'))
     for i, a in enumerate(u.get('ask', [])):
         w = f'{uid}.ask[{i}]'
         if a.get('kind') not in ('concept', 'variation', 'calculation', 'read-output', 'choose'): P.append(f'{w}: bad kind')
         question(w + '.q', a.get('q')); teach(w + '.a', a.get('a'))
         if a.get('steps'): steps(w + '.steps', a['steps'])
+        if V2 and a.get('kind') in ('calculation', 'variation', 'read-output'): case_check(w, a.get('case'), a.get('q'))
 if TEX:
     js = "const k=require(%s);const t=%s;let bad=[];for(const s of t){try{k.renderToString(s,{throwOnError:true})}catch(e){bad.push(s.slice(0,60)+' :: '+e.message.slice(0,80))}}console.log(JSON.stringify(bad))" % (json.dumps(str(ROOT / 'vendor' / 'katex' / 'katex.min.js')), json.dumps(TEX))
     r = subprocess.run(['node', '-e', js], capture_output=True, text=True)

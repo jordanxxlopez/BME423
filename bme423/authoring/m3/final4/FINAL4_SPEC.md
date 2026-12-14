@@ -57,3 +57,23 @@ Counts by emphasis (Module III prediction): heavy units (ci, slr, paired, mw, fr
 
 ## Check
 `/Users/jordanlopez/fsl/bin/python3 authoring/m3/final4/check_final4.py <id> ...` must print OK.
+
+## Version 2 · every calculation question in the full problem format (2026-12-13)
+Every `variations[].example` and every `ask[]` item whose kind is `calculation`, `variation` or `read-output` gets a `case` object, shown exactly like the course's worked problems:
+```json
+"case": {
+  "title": "The situation in a few words (no test name)",
+  "context": "Setup sentences in the professor's style: who was studied, what was done, what was measured with units, the design. No data lists here beyond counts and assumptions.",
+  "table": {"headers": ["Subject", "Before (mg/dL)", "After (mg/dL)"], "rows": [[1, 162, 149], [2, 148, 141]]},
+  "tasks": ["Each part of the question exactly as the exam asks it"],
+  "hypotheses": {"null": "H_0:\\mu_d=0", "alternative": "H_A:\\mu_d\\ne0", "nullWords": "...", "alternativeWords": "..."},
+  "steps": [{"title": "...", "general": ["general equation"], "work": ["the numbers"], "words": "teaching sentence(s)", "table": {"headers": [...], "rows": [...]}}],
+  "conclusion": "The full conclusion in words, with the P range."
+}
+```
+- ALL the data goes in `table` (raw data, or summary statistics as a table of group, n, mean, SD; counts as a contingency table; R output goes in `rOutput` as lines). Nothing the solver needs may be hidden in prose. A question that only gives a reported interval or output still shows it as a table or `rOutput`.
+- `steps` show ALL the work, nothing skipped: every intermediate value, and the working tables a by-hand answer needs as a step `table` (ranks with ties averaged, signed ranks, differences and squared deviations, survival table columns, expected counts, rank sums by subject). General equation first, then the numbers, each on its own line.
+- `hypotheses` is required for every test; omit only for pure estimation or reading output with no test.
+- `conclusion` states the decision, the P range and the meaning in words.
+- The `question` / `q` text stays as the one-paragraph version for the summary line; the `case` is what is shown when opened.
+- `hypotheses.nullWords` and `alternativeWords`, step `words` and `conclusion` follow the teaching-text rules; `context` and `tasks` follow the question rules (professor's voice).
